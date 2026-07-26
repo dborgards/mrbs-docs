@@ -55,168 +55,115 @@ plugins:
           name: English
           build: true
           default: true
-        - locale: de
-          name: Deutsch
+        - locale: id
+          name: Bahasa Indonesia
           build: true
           nav_translations:
-            Home: Start
-            Getting started: Erste Schritte
-            Requirements: Voraussetzungen
-            Installation: Installation
-            First setup: Ersteinrichtung
-            User guide: Benutzerhandbuch
-            Calendar and navigation: Kalender und Navigation
-            Create and manage bookings: Buchungen erstellen und verwalten
-            Recurring bookings: Wiederkehrende Buchungen
-            Search and reports: Suche und Berichte
-            Administrator guide: Administratorhandbuch
-            Areas and rooms: Bereiche und Räume
-            Users and permissions: Benutzer und Berechtigungen
-            Configuration: Konfiguration
-            config.inc.php in depth: config.inc.php im Detail
-            Custom fields: Eigene Felder
-            Text and translations: Texte und Übersetzungen
-            Booking policies: Buchungsregeln
-            Email notifications: E-Mail-Benachrichtigungen
-            Authentication: Authentifizierung
-            Choose a method: Methode auswählen
-            Database authentication: Datenbank-Authentifizierung
-            LDAP authentication: LDAP-Authentifizierung
-            External identity providers: Externe Identitätsanbieter
-            Operations: Betrieb
-            Security: Sicherheit
-            Upgrading: Aktualisierung
-            Multisite: Mehrere Sites
-            Troubleshooting: Fehlerbehebung
-            Reference: Referenz
-            Configuration reference: Konfigurationsreferenz
-            Frequently asked questions: Häufige Fragen
-            Release notes: Versionshinweise
-            Original documentation: Ursprüngliche Dokumentation
-            Architecture: Architektur
-            Overview: Überblick
-            Introduction and goals: Einführung und Ziele
-            Architecture constraints: Randbedingungen
-            Context and scope: Kontext und Abgrenzung
-            Solution strategy: Lösungsstrategie
-            Building block view: Bausteinsicht
-            Runtime view: Laufzeitsicht
-            Deployment view: Verteilungssicht
-            Cross-cutting concepts: Querschnittliche Konzepte
-            Architecture decisions: Architekturentscheidungen
-            Quality requirements: Qualitätsanforderungen
-            Risks and technical debt: Risiken und technische Schulden
-            Glossary: Glossar
-            Contributing: Mitwirken
-            Improve this manual: Dieses Handbuch verbessern
-        - locale: fr
-          name: Français
+            "Home": "Rumah"
+            "Getting started": "Memulai"
+            "Requirements": "Persyaratan"
+            "Installation": "Instalasi"
+            "First setup": "Pengaturan pertama"
+            "User guide": "Panduan pengguna"
+            "Calendar and navigation": "Kalender dan navigasi"
+            "Create and manage bookings": "Membuat dan mengelola pemesanan"
+            "Recurring bookings": "Pemesanan berulang"
+            "Search and reports": "Cari dan laporkan"
+            "Administrator guide": "Panduan administrator"
+            "Areas and rooms": "Area dan ruangan"
+            "Users and permissions": "Pengguna dan izin"
+            "Configuration": "Konfigurasi"
+            "config.inc.php in depth": "config.inc.php secara mendalam"
+            "Custom fields": "Bidang khusus"
+            "Text and translations": "Teks dan terjemahan"
+            "Booking policies": "Kebijakan pemesanan"
+            "Email notifications": "Pemberitahuan email"
+            "Authentication": "Otentikasi"
+            "Choose a method": "Pilih metode"
+            "Database authentication": "Otentikasi basis data"
+            "LDAP authentication": "LDAP otentikasi"
+            "External identity providers": "Penyedia identitas eksternal"
+            "Operations": "Operasi"
+            "Security": "Keamanan"
+            "Upgrading": "Perbaikan"
+            "Multisite": "Multisitus"
+            "Troubleshooting": "Pemecahan masalah"
+            "Reference": "Referensi"
+            "Configuration reference": "Referensi konfigurasi"
+            "Frequently asked questions": "Pertanyaan yang sering diajukan"
+            "Release notes": "Catatan rilis"
+            "Original documentation": "Dokumentasi asli"
+            "Architecture": "Arsitektur"
+            "Overview": "Ringkasan"
+            "Introduction and goals": "Pendahuluan dan tujuan"
+            "Architecture constraints": "Kendala arsitektur"
+            "Context and scope": "Konteks dan ruang lingkup"
+            "Solution strategy": "Strategi solusi"
+            "Building block view": "Tampilan blok bangunan"
+            "Runtime view": "Tampilan waktu proses"
+            "Deployment view": "Tampilan penerapan"
+            "Cross-cutting concepts": "Konsep lintas sektoral"
+            "Architecture decisions": "Keputusan arsitektur"
+            "Quality requirements": "Persyaratan kualitas"
+            "Risks and technical debt": "Risiko dan utang teknis"
+            "Glossary": "Glosarium"
+            "Contributing": "Berkontribusi"
+            "Improve this manual": "Sempurnakan panduan ini"
+
+        - locale: ms
+          name: Bahasa Melayu
           build: true
           nav_translations:
-            Home: Accueil
-            Getting started: Bien démarrer
-            Requirements: Prérequis
-            Installation: Installation
-            First setup: Configuration initiale
-            User guide: Guide utilisateur
-            Calendar and navigation: Calendrier et navigation
-            Create and manage bookings: Créer et gérer les réservations
-            Recurring bookings: Réservations récurrentes
-            Search and reports: Recherche et rapports
-            Administrator guide: Guide d’administration
-            Areas and rooms: Zones et salles
-            Users and permissions: Utilisateurs et autorisations
-            Configuration: Configuration
-            config.inc.php in depth: config.inc.php en détail
-            Custom fields: Champs personnalisés
-            Text and translations: Textes et traductions
-            Booking policies: Règles de réservation
-            Email notifications: Notifications par e-mail
-            Authentication: Authentification
-            Choose a method: Choisir une méthode
-            Database authentication: Authentification par base de données
-            LDAP authentication: Authentification LDAP
-            External identity providers: Fournisseurs d’identité externes
-            Operations: Exploitation
-            Security: Sécurité
-            Upgrading: Mise à niveau
-            Multisite: Multisite
-            Troubleshooting: Dépannage
-            Reference: Référence
-            Configuration reference: Référence de configuration
-            Frequently asked questions: Questions fréquentes
-            Release notes: Notes de version
-            Original documentation: Documentation d’origine
-            Architecture: Architecture
-            Overview: Vue d’ensemble
-            Introduction and goals: Introduction et objectifs
-            Architecture constraints: Contraintes d’architecture
-            Context and scope: Contexte et périmètre
-            Solution strategy: Stratégie de solution
-            Building block view: Vue des blocs de construction
-            Runtime view: Vue d’exécution
-            Deployment view: Vue de déploiement
-            Cross-cutting concepts: Concepts transversaux
-            Architecture decisions: Décisions d’architecture
-            Quality requirements: Exigences de qualité
-            Risks and technical debt: Risques et dette technique
-            Glossary: Glossaire
-            Contributing: Contribuer
-            Improve this manual: Améliorer ce manuel
-        - locale: es
-          name: Español
-          build: true
-          nav_translations:
-            Home: Inicio
-            Getting started: Primeros pasos
-            Requirements: Requisitos
-            Installation: Instalación
-            First setup: Configuración inicial
-            User guide: Guía del usuario
-            Calendar and navigation: Calendario y navegación
-            Create and manage bookings: Crear y gestionar reservas
-            Recurring bookings: Reservas periódicas
-            Search and reports: Búsqueda e informes
-            Administrator guide: Guía de administración
-            Areas and rooms: Áreas y salas
-            Users and permissions: Usuarios y permisos
-            Configuration: Configuración
-            config.inc.php in depth: config.inc.php en detalle
-            Custom fields: Campos personalizados
-            Text and translations: Textos y traducciones
-            Booking policies: Políticas de reserva
-            Email notifications: Notificaciones por correo
-            Authentication: Autenticación
-            Choose a method: Elegir un método
-            Database authentication: Autenticación por base de datos
-            LDAP authentication: Autenticación LDAP
-            External identity providers: Proveedores de identidad externos
-            Operations: Operaciones
-            Security: Seguridad
-            Upgrading: Actualización
-            Multisite: Multisitio
-            Troubleshooting: Solución de problemas
-            Reference: Referencia
-            Configuration reference: Referencia de configuración
-            Frequently asked questions: Preguntas frecuentes
-            Release notes: Notas de la versión
-            Original documentation: Documentación original
-            Architecture: Arquitectura
-            Overview: Resumen
-            Introduction and goals: Introducción y objetivos
-            Architecture constraints: Restricciones de arquitectura
-            Context and scope: Contexto y alcance
-            Solution strategy: Estrategia de solución
-            Building block view: Vista de bloques
-            Runtime view: Vista de ejecución
-            Deployment view: Vista de despliegue
-            Cross-cutting concepts: Conceptos transversales
-            Architecture decisions: Decisiones de arquitectura
-            Quality requirements: Requisitos de calidad
-            Risks and technical debt: Riesgos y deuda técnica
-            Glossary: Glosario
-            Contributing: Colaborar
-            Improve this manual: Mejorar este manual
+            "Home": "Rumah"
+            "Getting started": "Bermula"
+            "Requirements": "Keperluan"
+            "Installation": "Pemasangan"
+            "First setup": "Persediaan pertama"
+            "User guide": "Panduan pengguna"
+            "Calendar and navigation": "Kalendar dan navigasi"
+            "Create and manage bookings": "Buat dan urus tempahan"
+            "Recurring bookings": "Tempahan berulang"
+            "Search and reports": "Carian dan laporan"
+            "Administrator guide": "Panduan pentadbir"
+            "Areas and rooms": "Kawasan dan bilik"
+            "Users and permissions": "Pengguna dan kebenaran"
+            "Configuration": "Konfigurasi"
+            "config.inc.php in depth": "config.inc.php secara mendalam"
+            "Custom fields": "Medan tersuai"
+            "Text and translations": "Teks dan terjemahan"
+            "Booking policies": "Polisi tempahan"
+            "Email notifications": "Pemberitahuan e-mel"
+            "Authentication": "Pengesahan"
+            "Choose a method": "Pilih kaedah"
+            "Database authentication": "Pengesahan pangkalan data"
+            "LDAP authentication": "LDAP pengesahan"
+            "External identity providers": "Pembekal identiti luaran"
+            "Operations": "operasi"
+            "Security": "Keselamatan"
+            "Upgrading": "Menaik taraf"
+            "Multisite": "Berbilang tapak"
+            "Troubleshooting": "Menyelesaikan masalah"
+            "Reference": "Rujukan"
+            "Configuration reference": "Rujukan konfigurasi"
+            "Frequently asked questions": "Soalan lazim"
+            "Release notes": "Nota keluaran"
+            "Original documentation": "Dokumentasi asal"
+            "Architecture": "Seni bina"
+            "Overview": "Gambaran keseluruhan"
+            "Introduction and goals": "Pengenalan dan matlamat"
+            "Architecture constraints": "Kekangan seni bina"
+            "Context and scope": "Konteks dan skop"
+            "Solution strategy": "Strategi penyelesaian"
+            "Building block view": "Pandangan blok bangunan"
+            "Runtime view": "Paparan masa jalan"
+            "Deployment view": "Paparan kerahan"
+            "Cross-cutting concepts": "Konsep keratan rentas"
+            "Architecture decisions": "Keputusan seni bina"
+            "Quality requirements": "Keperluan kualiti"
+            "Risks and technical debt": "Risiko dan hutang teknikal"
+            "Glossary": "Glosari"
+            "Contributing": "Menyumbang"
+            "Improve this manual": "Perbaiki manual ini"
 
         - locale: ca
           name: Català
@@ -383,60 +330,114 @@ plugins:
             "Contributing": "Bidrager"
             "Improve this manual": "Forbedre denne manual"
 
-        - locale: el
-          name: Ελληνικά
+        - locale: de
+          name: Deutsch
           build: true
           nav_translations:
-            "Home": "Σπίτι"
-            "Getting started": "Ξεκινώντας"
-            "Requirements": "Απαιτήσεις"
-            "Installation": "Εγκατάσταση"
-            "First setup": "Πρώτη ρύθμιση"
-            "User guide": "Οδηγός χρήσης"
-            "Calendar and navigation": "Ημερολόγιο και πλοήγηση"
-            "Create and manage bookings": "Δημιουργία και διαχείριση κρατήσεων"
-            "Recurring bookings": "Επαναλαμβανόμενες κρατήσεις"
-            "Search and reports": "Αναζήτηση και αναφορές"
-            "Administrator guide": "Οδηγός διαχειριστή"
-            "Areas and rooms": "Χώροι και δωμάτια"
-            "Users and permissions": "Χρήστες και δικαιώματα"
-            "Configuration": "Διαμόρφωση"
-            "config.inc.php in depth": "config.inc.php σε βάθος"
-            "Custom fields": "Προσαρμοσμένα πεδία"
-            "Text and translations": "Κείμενο και μεταφράσεις"
-            "Booking policies": "Πολιτικές κρατήσεων"
-            "Email notifications": "Ειδοποιήσεις μέσω email"
-            "Authentication": "Έλεγχος ταυτότητας"
-            "Choose a method": "Επιλέξτε μια μέθοδο"
-            "Database authentication": "Έλεγχος ταυτότητας βάσης δεδομένων"
-            "LDAP authentication": "LDAP έλεγχος ταυτότητας"
-            "External identity providers": "Εξωτερικοί πάροχοι ταυτότητας"
-            "Operations": "Λειτουργίες"
-            "Security": "Ασφάλεια"
-            "Upgrading": "Αναβάθμιση"
-            "Multisite": "Multisite"
-            "Troubleshooting": "Αντιμετώπιση προβλημάτων"
-            "Reference": "Αναφορά"
-            "Configuration reference": "Αναφορά διαμόρφωσης"
-            "Frequently asked questions": "Συχνές ερωτήσεις"
-            "Release notes": "Σημειώσεις έκδοσης"
-            "Original documentation": "Πρωτότυπη τεκμηρίωση"
-            "Architecture": "Αρχιτεκτονική"
-            "Overview": "Επισκόπηση"
-            "Introduction and goals": "Εισαγωγή και στόχοι"
-            "Architecture constraints": "Αρχιτεκτονικοί περιορισμοί"
-            "Context and scope": "Πλαίσιο και εύρος"
-            "Solution strategy": "Στρατηγική λύσης"
-            "Building block view": "Άποψη οικοδομικού τετραγώνου"
-            "Runtime view": "Προβολή χρόνου εκτέλεσης"
-            "Deployment view": "Προβολή ανάπτυξης"
-            "Cross-cutting concepts": "Οριζόντιες έννοιες"
-            "Architecture decisions": "Αρχιτεκτονικές αποφάσεις"
-            "Quality requirements": "Απαιτήσεις ποιότητας"
-            "Risks and technical debt": "Κίνδυνοι και τεχνικό χρέος"
-            "Glossary": "Γλωσσάρι"
-            "Contributing": "Συμβάλλοντας"
-            "Improve this manual": "Βελτιώστε αυτό το εγχειρίδιο"
+            Home: Start
+            Getting started: Erste Schritte
+            Requirements: Voraussetzungen
+            Installation: Installation
+            First setup: Ersteinrichtung
+            User guide: Benutzerhandbuch
+            Calendar and navigation: Kalender und Navigation
+            Create and manage bookings: Buchungen erstellen und verwalten
+            Recurring bookings: Wiederkehrende Buchungen
+            Search and reports: Suche und Berichte
+            Administrator guide: Administratorhandbuch
+            Areas and rooms: Bereiche und Räume
+            Users and permissions: Benutzer und Berechtigungen
+            Configuration: Konfiguration
+            config.inc.php in depth: config.inc.php im Detail
+            Custom fields: Eigene Felder
+            Text and translations: Texte und Übersetzungen
+            Booking policies: Buchungsregeln
+            Email notifications: E-Mail-Benachrichtigungen
+            Authentication: Authentifizierung
+            Choose a method: Methode auswählen
+            Database authentication: Datenbank-Authentifizierung
+            LDAP authentication: LDAP-Authentifizierung
+            External identity providers: Externe Identitätsanbieter
+            Operations: Betrieb
+            Security: Sicherheit
+            Upgrading: Aktualisierung
+            Multisite: Mehrere Sites
+            Troubleshooting: Fehlerbehebung
+            Reference: Referenz
+            Configuration reference: Konfigurationsreferenz
+            Frequently asked questions: Häufige Fragen
+            Release notes: Versionshinweise
+            Original documentation: Ursprüngliche Dokumentation
+            Architecture: Architektur
+            Overview: Überblick
+            Introduction and goals: Einführung und Ziele
+            Architecture constraints: Randbedingungen
+            Context and scope: Kontext und Abgrenzung
+            Solution strategy: Lösungsstrategie
+            Building block view: Bausteinsicht
+            Runtime view: Laufzeitsicht
+            Deployment view: Verteilungssicht
+            Cross-cutting concepts: Querschnittliche Konzepte
+            Architecture decisions: Architekturentscheidungen
+            Quality requirements: Qualitätsanforderungen
+            Risks and technical debt: Risiken und technische Schulden
+            Glossary: Glossar
+            Contributing: Mitwirken
+            Improve this manual: Dieses Handbuch verbessern
+        - locale: es
+          name: Español
+          build: true
+          nav_translations:
+            Home: Inicio
+            Getting started: Primeros pasos
+            Requirements: Requisitos
+            Installation: Instalación
+            First setup: Configuración inicial
+            User guide: Guía del usuario
+            Calendar and navigation: Calendario y navegación
+            Create and manage bookings: Crear y gestionar reservas
+            Recurring bookings: Reservas periódicas
+            Search and reports: Búsqueda e informes
+            Administrator guide: Guía de administración
+            Areas and rooms: Áreas y salas
+            Users and permissions: Usuarios y permisos
+            Configuration: Configuración
+            config.inc.php in depth: config.inc.php en detalle
+            Custom fields: Campos personalizados
+            Text and translations: Textos y traducciones
+            Booking policies: Políticas de reserva
+            Email notifications: Notificaciones por correo
+            Authentication: Autenticación
+            Choose a method: Elegir un método
+            Database authentication: Autenticación por base de datos
+            LDAP authentication: Autenticación LDAP
+            External identity providers: Proveedores de identidad externos
+            Operations: Operaciones
+            Security: Seguridad
+            Upgrading: Actualización
+            Multisite: Multisitio
+            Troubleshooting: Solución de problemas
+            Reference: Referencia
+            Configuration reference: Referencia de configuración
+            Frequently asked questions: Preguntas frecuentes
+            Release notes: Notas de la versión
+            Original documentation: Documentación original
+            Architecture: Arquitectura
+            Overview: Resumen
+            Introduction and goals: Introducción y objetivos
+            Architecture constraints: Restricciones de arquitectura
+            Context and scope: Contexto y alcance
+            Solution strategy: Estrategia de solución
+            Building block view: Vista de bloques
+            Runtime view: Vista de ejecución
+            Deployment view: Vista de despliegue
+            Cross-cutting concepts: Conceptos transversales
+            Architecture decisions: Decisiones de arquitectura
+            Quality requirements: Requisitos de calidad
+            Risks and technical debt: Riesgos y deuda técnica
+            Glossary: Glosario
+            Contributing: Colaborar
+            Improve this manual: Mejorar este manual
 
         - locale: eu
           name: Euskara
@@ -493,115 +494,114 @@ plugins:
             "Contributing": "Ekartzen"
             "Improve this manual": "Hobetu eskuliburu hau"
 
-        - locale: fi
-          name: Suomi
+        - locale: fr
+          name: Français
           build: true
           nav_translations:
-            "Home": "Kotiin"
-            "Getting started": "Aloittaminen"
-            "Requirements": "Vaatimukset"
-            "Installation": "Asennus"
-            "First setup": "Ensimmäinen asennus"
-            "User guide": "Käyttöopas"
-            "Calendar and navigation": "Kalenteri ja navigointi"
-            "Create and manage bookings": "Luo ja hallinnoi varauksia"
-            "Recurring bookings": "Toistuvat varaukset"
-            "Search and reports": "Haku ja raportit"
-            "Administrator guide": "Järjestelmänvalvojan opas"
-            "Areas and rooms": "Alueet ja huoneet"
-            "Users and permissions": "Käyttäjät ja käyttöoikeudet"
-            "Configuration": "Kokoonpano"
-            "config.inc.php in depth": "config.inc.php perusteellisesti"
-            "Custom fields": "Mukautetut kentät"
-            "Text and translations": "Teksti ja käännökset"
-            "Booking policies": "Varauskäytännöt"
-            "Email notifications": "Sähköposti-ilmoitukset"
-            "Authentication": "Todennus"
-            "Choose a method": "Valitse menetelmä"
-            "Database authentication": "Tietokannan todennus"
-            "LDAP authentication": "LDAP todennus"
-            "External identity providers": "Ulkoiset identiteetin tarjoajat"
-            "Operations": "Toiminnot"
-            "Security": "Turvallisuus"
-            "Upgrading": "Päivitys"
-            "Multisite": "Monisivusto"
-            "Troubleshooting": "Vianetsintä"
-            "Reference": "Viite"
-            "Configuration reference": "Kokoonpanon viite"
-            "Frequently asked questions": "Usein kysytyt kysymykset"
-            "Release notes": "Julkaisutiedot"
-            "Original documentation": "Alkuperäinen dokumentaatio"
-            "Architecture": "Arkkitehtuuri"
-            "Overview": "Yleiskatsaus"
-            "Introduction and goals": "Johdanto ja tavoitteet"
-            "Architecture constraints": "Arkkitehtuurin rajoitukset"
-            "Context and scope": "Konteksti ja laajuus"
-            "Solution strategy": "Ratkaisustrategia"
-            "Building block view": "Rakennuspalikkanäkymä"
-            "Runtime view": "Ajonaikainen näkymä"
-            "Deployment view": "Käyttöönottonäkymä"
-            "Cross-cutting concepts": "Poikkileikkaavat käsitteet"
-            "Architecture decisions": "Arkkitehtuuripäätökset"
-            "Quality requirements": "Laatuvaatimukset"
-            "Risks and technical debt": "Riskit ja tekniset velat"
-            "Glossary": "Sanasto"
-            "Contributing": "Osallistuminen"
-            "Improve this manual": "Paranna tätä käsikirjaa"
-
-        - locale: he
-          name: עברית
+            Home: Accueil
+            Getting started: Bien démarrer
+            Requirements: Prérequis
+            Installation: Installation
+            First setup: Configuration initiale
+            User guide: Guide utilisateur
+            Calendar and navigation: Calendrier et navigation
+            Create and manage bookings: Créer et gérer les réservations
+            Recurring bookings: Réservations récurrentes
+            Search and reports: Recherche et rapports
+            Administrator guide: Guide d’administration
+            Areas and rooms: Zones et salles
+            Users and permissions: Utilisateurs et autorisations
+            Configuration: Configuration
+            config.inc.php in depth: config.inc.php en détail
+            Custom fields: Champs personnalisés
+            Text and translations: Textes et traductions
+            Booking policies: Règles de réservation
+            Email notifications: Notifications par e-mail
+            Authentication: Authentification
+            Choose a method: Choisir une méthode
+            Database authentication: Authentification par base de données
+            LDAP authentication: Authentification LDAP
+            External identity providers: Fournisseurs d’identité externes
+            Operations: Exploitation
+            Security: Sécurité
+            Upgrading: Mise à niveau
+            Multisite: Multisite
+            Troubleshooting: Dépannage
+            Reference: Référence
+            Configuration reference: Référence de configuration
+            Frequently asked questions: Questions fréquentes
+            Release notes: Notes de version
+            Original documentation: Documentation d’origine
+            Architecture: Architecture
+            Overview: Vue d’ensemble
+            Introduction and goals: Introduction et objectifs
+            Architecture constraints: Contraintes d’architecture
+            Context and scope: Contexte et périmètre
+            Solution strategy: Stratégie de solution
+            Building block view: Vue des blocs de construction
+            Runtime view: Vue d’exécution
+            Deployment view: Vue de déploiement
+            Cross-cutting concepts: Concepts transversaux
+            Architecture decisions: Décisions d’architecture
+            Quality requirements: Exigences de qualité
+            Risks and technical debt: Risques et dette technique
+            Glossary: Glossaire
+            Contributing: Contribuer
+            Improve this manual: Améliorer ce manuel
+        - locale: it
+          name: Italiano
           build: true
           nav_translations:
-            "Home": "בית"
-            "Getting started": "מתחילים"
-            "Requirements": "דרישות"
-            "Installation": "התקנה"
-            "First setup": "הגדרה ראשונה"
-            "User guide": "מדריך למשתמש"
-            "Calendar and navigation": "לוח שנה וניווט"
-            "Create and manage bookings": "צור ונהל הזמנות"
-            "Recurring bookings": "הזמנות חוזרות"
-            "Search and reports": "חיפוש ודוחות"
-            "Administrator guide": "מדריך למנהלים"
-            "Areas and rooms": "אזורים וחדרים"
-            "Users and permissions": "משתמשים והרשאות"
-            "Configuration": "תצורה"
-            "config.inc.php in depth": "config.inc.php לעומק"
-            "Custom fields": "שדות מותאמים אישית"
-            "Text and translations": "טקסט ותרגומים"
-            "Booking policies": "מדיניות הזמנה"
-            "Email notifications": "התראות באימייל"
-            "Authentication": "אימות"
-            "Choose a method": "בחר שיטה"
-            "Database authentication": "אימות מסד נתונים"
-            "LDAP authentication": "LDAP אימות"
-            "External identity providers": "ספקי זהות חיצוניים"
-            "Operations": "פעולות"
-            "Security": "אבטחה"
-            "Upgrading": "משדרג"
-            "Multisite": "ריבוי אתרים"
-            "Troubleshooting": "פתרון בעיות"
-            "Reference": "הפניה"
-            "Configuration reference": "הפניה לתצורה"
-            "Frequently asked questions": "שאלות נפוצות"
-            "Release notes": "הערות שחרור"
-            "Original documentation": "תיעוד מקורי"
-            "Architecture": "אדריכלות"
-            "Overview": "סקירה כללית"
-            "Introduction and goals": "מבוא ומטרות"
-            "Architecture constraints": "אילוצי אדריכלות"
-            "Context and scope": "הקשר והיקף"
-            "Solution strategy": "אסטרטגיית פתרון"
-            "Building block view": "נוף של אבני בניין"
-            "Runtime view": "תצוגת זמן ריצה"
-            "Deployment view": "תצוגת פריסה"
-            "Cross-cutting concepts": "מושגים רוחביים"
-            "Architecture decisions": "החלטות אדריכלות"
-            "Quality requirements": "דרישות איכות"
-            "Risks and technical debt": "סיכונים וחובות טכניים"
-            "Glossary": "מילון מונחים"
-            "Contributing": "תורם"
-            "Improve this manual": "שפר את המדריך הזה"
+            "Home": "Casa"
+            "Getting started": "Iniziare"
+            "Requirements": "Requisiti"
+            "Installation": "Installazione"
+            "First setup": "Prima configurazione"
+            "User guide": "Guida per l'utente"
+            "Calendar and navigation": "Calendario e navigazione"
+            "Create and manage bookings": "Creare e gestire le prenotazioni"
+            "Recurring bookings": "Prenotazioni ricorrenti"
+            "Search and reports": "Ricerca e rapporti"
+            "Administrator guide": "Guida per l'amministratore"
+            "Areas and rooms": "Aree e stanze"
+            "Users and permissions": "Utenti e permessi"
+            "Configuration": "Configurazione"
+            "config.inc.php in depth": "config.inc.php in modo approfondito"
+            "Custom fields": "Campi personalizzati"
+            "Text and translations": "Testi e traduzioni"
+            "Booking policies": "Politiche di prenotazione"
+            "Email notifications": "Notifiche e-mail"
+            "Authentication": "Autenticazione"
+            "Choose a method": "Scegli un metodo"
+            "Database authentication": "Autenticazione del database"
+            "LDAP authentication": "LDAP autenticazione"
+            "External identity providers": "Provider di identità esterni"
+            "Operations": "Operazioni"
+            "Security": "Sicurezza"
+            "Upgrading": "Aggiornamento"
+            "Multisite": "Multisito"
+            "Troubleshooting": "Risoluzione dei problemi"
+            "Reference": "Riferimento"
+            "Configuration reference": "Riferimento alla configurazione"
+            "Frequently asked questions": "Domande frequenti"
+            "Release notes": "Note sulla versione"
+            "Original documentation": "Documentazione originale"
+            "Architecture": "Architettura"
+            "Overview": "Panoramica"
+            "Introduction and goals": "Introduzione e obiettivi"
+            "Architecture constraints": "Vincoli dell'architettura"
+            "Context and scope": "Contesto e ambito"
+            "Solution strategy": "Strategia di soluzione"
+            "Building block view": "Visualizzazione dei blocchi predefiniti"
+            "Runtime view": "Visualizzazione in fase di esecuzione"
+            "Deployment view": "Visualizzazione della distribuzione"
+            "Cross-cutting concepts": "Concetti trasversali"
+            "Architecture decisions": "Decisioni di architettura"
+            "Quality requirements": "Requisiti di qualità"
+            "Risks and technical debt": "Rischi e debito tecnico"
+            "Glossary": "Glossario"
+            "Contributing": "Contribuire"
+            "Improve this manual": "Migliora questo manuale"
 
         - locale: hu
           name: Magyar
@@ -658,280 +658,60 @@ plugins:
             "Contributing": "Hozzájárulás"
             "Improve this manual": "Javítsa ezt a kézikönyvet"
 
-        - locale: id
-          name: Bahasa Indonesia
+        - locale: nl
+          name: Nederlands
           build: true
           nav_translations:
-            "Home": "Rumah"
-            "Getting started": "Memulai"
-            "Requirements": "Persyaratan"
-            "Installation": "Instalasi"
-            "First setup": "Pengaturan pertama"
-            "User guide": "Panduan pengguna"
-            "Calendar and navigation": "Kalender dan navigasi"
-            "Create and manage bookings": "Membuat dan mengelola pemesanan"
-            "Recurring bookings": "Pemesanan berulang"
-            "Search and reports": "Cari dan laporkan"
-            "Administrator guide": "Panduan administrator"
-            "Areas and rooms": "Area dan ruangan"
-            "Users and permissions": "Pengguna dan izin"
-            "Configuration": "Konfigurasi"
-            "config.inc.php in depth": "config.inc.php secara mendalam"
-            "Custom fields": "Bidang khusus"
-            "Text and translations": "Teks dan terjemahan"
-            "Booking policies": "Kebijakan pemesanan"
-            "Email notifications": "Pemberitahuan email"
-            "Authentication": "Otentikasi"
-            "Choose a method": "Pilih metode"
-            "Database authentication": "Otentikasi basis data"
-            "LDAP authentication": "LDAP otentikasi"
-            "External identity providers": "Penyedia identitas eksternal"
-            "Operations": "Operasi"
-            "Security": "Keamanan"
-            "Upgrading": "Perbaikan"
-            "Multisite": "Multisitus"
-            "Troubleshooting": "Pemecahan masalah"
-            "Reference": "Referensi"
-            "Configuration reference": "Referensi konfigurasi"
-            "Frequently asked questions": "Pertanyaan yang sering diajukan"
-            "Release notes": "Catatan rilis"
-            "Original documentation": "Dokumentasi asli"
-            "Architecture": "Arsitektur"
-            "Overview": "Ringkasan"
-            "Introduction and goals": "Pendahuluan dan tujuan"
-            "Architecture constraints": "Kendala arsitektur"
-            "Context and scope": "Konteks dan ruang lingkup"
-            "Solution strategy": "Strategi solusi"
-            "Building block view": "Tampilan blok bangunan"
-            "Runtime view": "Tampilan waktu proses"
-            "Deployment view": "Tampilan penerapan"
-            "Cross-cutting concepts": "Konsep lintas sektoral"
-            "Architecture decisions": "Keputusan arsitektur"
-            "Quality requirements": "Persyaratan kualitas"
-            "Risks and technical debt": "Risiko dan utang teknis"
-            "Glossary": "Glosarium"
-            "Contributing": "Berkontribusi"
-            "Improve this manual": "Sempurnakan panduan ini"
-
-        - locale: it
-          name: Italiano
-          build: true
-          nav_translations:
-            "Home": "Casa"
-            "Getting started": "Iniziare"
-            "Requirements": "Requisiti"
-            "Installation": "Installazione"
-            "First setup": "Prima configurazione"
-            "User guide": "Guida per l'utente"
-            "Calendar and navigation": "Calendario e navigazione"
-            "Create and manage bookings": "Creare e gestire le prenotazioni"
-            "Recurring bookings": "Prenotazioni ricorrenti"
-            "Search and reports": "Ricerca e rapporti"
-            "Administrator guide": "Guida per l'amministratore"
-            "Areas and rooms": "Aree e stanze"
-            "Users and permissions": "Utenti e permessi"
-            "Configuration": "Configurazione"
-            "config.inc.php in depth": "config.inc.php in modo approfondito"
-            "Custom fields": "Campi personalizzati"
-            "Text and translations": "Testi e traduzioni"
-            "Booking policies": "Politiche di prenotazione"
-            "Email notifications": "Notifiche e-mail"
-            "Authentication": "Autenticazione"
-            "Choose a method": "Scegli un metodo"
-            "Database authentication": "Autenticazione del database"
-            "LDAP authentication": "LDAP autenticazione"
-            "External identity providers": "Provider di identità esterni"
-            "Operations": "Operazioni"
-            "Security": "Sicurezza"
-            "Upgrading": "Aggiornamento"
-            "Multisite": "Multisito"
-            "Troubleshooting": "Risoluzione dei problemi"
-            "Reference": "Riferimento"
-            "Configuration reference": "Riferimento alla configurazione"
-            "Frequently asked questions": "Domande frequenti"
-            "Release notes": "Note sulla versione"
-            "Original documentation": "Documentazione originale"
-            "Architecture": "Architettura"
-            "Overview": "Panoramica"
-            "Introduction and goals": "Introduzione e obiettivi"
-            "Architecture constraints": "Vincoli dell'architettura"
-            "Context and scope": "Contesto e ambito"
-            "Solution strategy": "Strategia di soluzione"
-            "Building block view": "Visualizzazione dei blocchi predefiniti"
-            "Runtime view": "Visualizzazione in fase di esecuzione"
-            "Deployment view": "Visualizzazione della distribuzione"
-            "Cross-cutting concepts": "Concetti trasversali"
-            "Architecture decisions": "Decisioni di architettura"
-            "Quality requirements": "Requisiti di qualità"
-            "Risks and technical debt": "Rischi e debito tecnico"
-            "Glossary": "Glossario"
-            "Contributing": "Contribuire"
-            "Improve this manual": "Migliora questo manuale"
-
-        - locale: ja
-          name: 日本語
-          build: true
-          nav_translations:
-            "Home": "ホーム"
-            "Getting started": "はじめに"
-            "Requirements": "要件"
-            "Installation": "インストール"
-            "First setup": "最初のセットアップ"
-            "User guide": "ユーザーガイド"
-            "Calendar and navigation": "カレンダーとナビゲーション"
-            "Create and manage bookings": "予約の作成と管理"
-            "Recurring bookings": "定期的な予約"
-            "Search and reports": "検索とレポート"
-            "Administrator guide": "管理者ガイド"
-            "Areas and rooms": "エリアと部屋"
-            "Users and permissions": "ユーザーと権限"
-            "Configuration": "構成"
-            "config.inc.php in depth": "config.inc.phpの詳細"
-            "Custom fields": "カスタムフィールド"
-            "Text and translations": "テキストと翻訳"
-            "Booking policies": "予約ポリシー"
-            "Email notifications": "電子メール通知"
-            "Authentication": "認証"
-            "Choose a method": "方法を選択してください"
-            "Database authentication": "データベース認証"
-            "LDAP authentication": "LDAP 認証"
-            "External identity providers": "外部アイデンティティプロバイダー"
-            "Operations": "運営"
-            "Security": "セキュリティ"
-            "Upgrading": "アップグレード中"
-            "Multisite": "マルチサイト"
-            "Troubleshooting": "トラブルシューティング"
-            "Reference": "参考資料"
-            "Configuration reference": "構成リファレンス"
-            "Frequently asked questions": "よくある質問"
-            "Release notes": "リリースノート"
-            "Original documentation": "オリジナルのドキュメント"
-            "Architecture": "建築"
-            "Overview": "概要"
-            "Introduction and goals": "はじめにと目標"
-            "Architecture constraints": "アーキテクチャの制約"
-            "Context and scope": "コンテキストと範囲"
-            "Solution strategy": "ソリューション戦略"
-            "Building block view": "ビルディングブロックビュー"
-            "Runtime view": "ランタイムビュー"
-            "Deployment view": "展開ビュー"
-            "Cross-cutting concepts": "横断的な概念"
-            "Architecture decisions": "アーキテクチャに関する決定"
-            "Quality requirements": "品質要件"
-            "Risks and technical debt": "リスクと技術的負債"
-            "Glossary": "用語集"
-            "Contributing": "貢献する"
-            "Improve this manual": "このマニュアルを改善する"
-
-        - locale: ko
-          name: 한국어
-          build: true
-          nav_translations:
-            "Home": "홈"
-            "Getting started": "시작하기"
-            "Requirements": "요구사항"
-            "Installation": "설치"
-            "First setup": "첫 번째 설정"
-            "User guide": "사용자 가이드"
-            "Calendar and navigation": "캘린더 및 탐색"
-            "Create and manage bookings": "예약 생성 및 관리"
-            "Recurring bookings": "반복 예약"
-            "Search and reports": "검색 및 신고"
-            "Administrator guide": "관리자 가이드"
-            "Areas and rooms": "면적 및 객실"
-            "Users and permissions": "사용자 및 권한"
-            "Configuration": "구성"
-            "config.inc.php in depth": "config.inc.php 심층 분석"
-            "Custom fields": "사용자 정의 필드"
-            "Text and translations": "텍스트 및 번역"
-            "Booking policies": "예약 정책"
-            "Email notifications": "이메일 알림"
-            "Authentication": "인증"
-            "Choose a method": "방법을 선택하세요"
-            "Database authentication": "데이터베이스 인증"
-            "LDAP authentication": "LDAP 인증"
-            "External identity providers": "외부 ID 공급자"
-            "Operations": "운영"
-            "Security": "보안"
-            "Upgrading": "업그레이드 중"
-            "Multisite": "멀티사이트"
-            "Troubleshooting": "문제 해결"
-            "Reference": "참고자료"
-            "Configuration reference": "구성 참조"
-            "Frequently asked questions": "자주 묻는 질문"
-            "Release notes": "릴리스 노트"
-            "Original documentation": "원본 문서"
-            "Architecture": "건축"
-            "Overview": "개요"
-            "Introduction and goals": "소개 및 목표"
-            "Architecture constraints": "아키텍처 제약"
-            "Context and scope": "맥락과 범위"
-            "Solution strategy": "솔루션 전략"
-            "Building block view": "빌딩 블록 보기"
-            "Runtime view": "런타임 보기"
-            "Deployment view": "배포 보기"
-            "Cross-cutting concepts": "교차 개념"
-            "Architecture decisions": "아키텍처 결정"
-            "Quality requirements": "품질 요구 사항"
-            "Risks and technical debt": "위험 및 기술 부채"
-            "Glossary": "용어집"
-            "Contributing": "기여"
-            "Improve this manual": "이 매뉴얼을 개선하세요"
-
-        - locale: ms
-          name: Bahasa Melayu
-          build: true
-          nav_translations:
-            "Home": "Rumah"
-            "Getting started": "Bermula"
-            "Requirements": "Keperluan"
-            "Installation": "Pemasangan"
-            "First setup": "Persediaan pertama"
-            "User guide": "Panduan pengguna"
-            "Calendar and navigation": "Kalendar dan navigasi"
-            "Create and manage bookings": "Buat dan urus tempahan"
-            "Recurring bookings": "Tempahan berulang"
-            "Search and reports": "Carian dan laporan"
-            "Administrator guide": "Panduan pentadbir"
-            "Areas and rooms": "Kawasan dan bilik"
-            "Users and permissions": "Pengguna dan kebenaran"
-            "Configuration": "Konfigurasi"
-            "config.inc.php in depth": "config.inc.php secara mendalam"
-            "Custom fields": "Medan tersuai"
-            "Text and translations": "Teks dan terjemahan"
-            "Booking policies": "Polisi tempahan"
-            "Email notifications": "Pemberitahuan e-mel"
-            "Authentication": "Pengesahan"
-            "Choose a method": "Pilih kaedah"
-            "Database authentication": "Pengesahan pangkalan data"
-            "LDAP authentication": "LDAP pengesahan"
-            "External identity providers": "Pembekal identiti luaran"
-            "Operations": "operasi"
-            "Security": "Keselamatan"
-            "Upgrading": "Menaik taraf"
-            "Multisite": "Berbilang tapak"
-            "Troubleshooting": "Menyelesaikan masalah"
-            "Reference": "Rujukan"
-            "Configuration reference": "Rujukan konfigurasi"
-            "Frequently asked questions": "Soalan lazim"
-            "Release notes": "Nota keluaran"
-            "Original documentation": "Dokumentasi asal"
-            "Architecture": "Seni bina"
-            "Overview": "Gambaran keseluruhan"
-            "Introduction and goals": "Pengenalan dan matlamat"
-            "Architecture constraints": "Kekangan seni bina"
-            "Context and scope": "Konteks dan skop"
-            "Solution strategy": "Strategi penyelesaian"
-            "Building block view": "Pandangan blok bangunan"
-            "Runtime view": "Paparan masa jalan"
-            "Deployment view": "Paparan kerahan"
-            "Cross-cutting concepts": "Konsep keratan rentas"
-            "Architecture decisions": "Keputusan seni bina"
-            "Quality requirements": "Keperluan kualiti"
-            "Risks and technical debt": "Risiko dan hutang teknikal"
-            "Glossary": "Glosari"
-            "Contributing": "Menyumbang"
-            "Improve this manual": "Perbaiki manual ini"
+            "Home": "Thuis"
+            "Getting started": "Aan de slag"
+            "Requirements": "Vereisten"
+            "Installation": "Installatie"
+            "First setup": "Eerste opstelling"
+            "User guide": "Gebruikershandleiding"
+            "Calendar and navigation": "Kalender en navigatie"
+            "Create and manage bookings": "Boekingen maken en beheren"
+            "Recurring bookings": "Terugkerende boekingen"
+            "Search and reports": "Zoeken en rapporteren"
+            "Administrator guide": "Handleiding voor beheerders"
+            "Areas and rooms": "Gebieden en kamers"
+            "Users and permissions": "Gebruikers en machtigingen"
+            "Configuration": "Configuratie"
+            "config.inc.php in depth": "config.inc.php diepgaand"
+            "Custom fields": "Aangepaste velden"
+            "Text and translations": "Tekst en vertalingen"
+            "Booking policies": "Boekingsbeleid"
+            "Email notifications": "E-mailmeldingen"
+            "Authentication": "Authenticatie"
+            "Choose a method": "Kies een methode"
+            "Database authentication": "Database-authenticatie"
+            "LDAP authentication": "LDAP authenticatie"
+            "External identity providers": "Externe identiteitsproviders"
+            "Operations": "Operaties"
+            "Security": "Beveiliging"
+            "Upgrading": "Upgraden"
+            "Multisite": "Meerdere locaties"
+            "Troubleshooting": "Problemen oplossen"
+            "Reference": "Referentie"
+            "Configuration reference": "Configuratiereferentie"
+            "Frequently asked questions": "Veelgestelde vragen"
+            "Release notes": "Release-opmerkingen"
+            "Original documentation": "Originele documentatie"
+            "Architecture": "Architectuur"
+            "Overview": "Overzicht"
+            "Introduction and goals": "Introductie en doelstellingen"
+            "Architecture constraints": "Architectuurbeperkingen"
+            "Context and scope": "Context en reikwijdte"
+            "Solution strategy": "Oplossingsstrategie"
+            "Building block view": "Bouwsteenweergave"
+            "Runtime view": "Runtime-weergave"
+            "Deployment view": "Implementatieweergave"
+            "Cross-cutting concepts": "Transversale concepten"
+            "Architecture decisions": "Architectuurbeslissingen"
+            "Quality requirements": "Kwaliteitseisen"
+            "Risks and technical debt": "Risico's en technische schulden"
+            "Glossary": "Woordenlijst"
+            "Contributing": "Bijdragen"
+            "Improve this manual": "Verbeter deze handleiding"
 
         - locale: nb
           name: Norsk bokmål
@@ -987,61 +767,6 @@ plugins:
             "Glossary": "Ordliste"
             "Contributing": "Bidrar"
             "Improve this manual": "Forbedre denne håndboken"
-
-        - locale: nl
-          name: Nederlands
-          build: true
-          nav_translations:
-            "Home": "Thuis"
-            "Getting started": "Aan de slag"
-            "Requirements": "Vereisten"
-            "Installation": "Installatie"
-            "First setup": "Eerste opstelling"
-            "User guide": "Gebruikershandleiding"
-            "Calendar and navigation": "Kalender en navigatie"
-            "Create and manage bookings": "Boekingen maken en beheren"
-            "Recurring bookings": "Terugkerende boekingen"
-            "Search and reports": "Zoeken en rapporteren"
-            "Administrator guide": "Handleiding voor beheerders"
-            "Areas and rooms": "Gebieden en kamers"
-            "Users and permissions": "Gebruikers en machtigingen"
-            "Configuration": "Configuratie"
-            "config.inc.php in depth": "config.inc.php diepgaand"
-            "Custom fields": "Aangepaste velden"
-            "Text and translations": "Tekst en vertalingen"
-            "Booking policies": "Boekingsbeleid"
-            "Email notifications": "E-mailmeldingen"
-            "Authentication": "Authenticatie"
-            "Choose a method": "Kies een methode"
-            "Database authentication": "Database-authenticatie"
-            "LDAP authentication": "LDAP authenticatie"
-            "External identity providers": "Externe identiteitsproviders"
-            "Operations": "Operaties"
-            "Security": "Beveiliging"
-            "Upgrading": "Upgraden"
-            "Multisite": "Meerdere locaties"
-            "Troubleshooting": "Problemen oplossen"
-            "Reference": "Referentie"
-            "Configuration reference": "Configuratiereferentie"
-            "Frequently asked questions": "Veelgestelde vragen"
-            "Release notes": "Release-opmerkingen"
-            "Original documentation": "Originele documentatie"
-            "Architecture": "Architectuur"
-            "Overview": "Overzicht"
-            "Introduction and goals": "Introductie en doelstellingen"
-            "Architecture constraints": "Architectuurbeperkingen"
-            "Context and scope": "Context en reikwijdte"
-            "Solution strategy": "Oplossingsstrategie"
-            "Building block view": "Bouwsteenweergave"
-            "Runtime view": "Runtime-weergave"
-            "Deployment view": "Implementatieweergave"
-            "Cross-cutting concepts": "Transversale concepten"
-            "Architecture decisions": "Architectuurbeslissingen"
-            "Quality requirements": "Kwaliteitseisen"
-            "Risks and technical debt": "Risico's en technische schulden"
-            "Glossary": "Woordenlijst"
-            "Contributing": "Bijdragen"
-            "Improve this manual": "Verbeter deze handleiding"
 
         - locale: pl
           name: Polski
@@ -1265,61 +990,6 @@ plugins:
             "Contributing": "Contribuind"
             "Improve this manual": "Îmbunătățiți acest manual"
 
-        - locale: ru
-          name: Русский
-          build: true
-          nav_translations:
-            "Home": "Главная"
-            "Getting started": "Начало работы"
-            "Requirements": "Требования"
-            "Installation": "Установка"
-            "First setup": "Первая настройка"
-            "User guide": "Руководство пользователя"
-            "Calendar and navigation": "Календарь и навигация"
-            "Create and manage bookings": "Создавайте и управляйте бронированиями"
-            "Recurring bookings": "Повторяющиеся бронирования"
-            "Search and reports": "Поиск и отчеты"
-            "Administrator guide": "Руководство администратора"
-            "Areas and rooms": "Площади и комнаты"
-            "Users and permissions": "Пользователи и разрешения"
-            "Configuration": "Конфигурация"
-            "config.inc.php in depth": "Подробности о config.inc.php"
-            "Custom fields": "Пользовательские поля"
-            "Text and translations": "Текст и переводы"
-            "Booking policies": "Политика бронирования"
-            "Email notifications": "Уведомления по электронной почте"
-            "Authentication": "Аутентификация"
-            "Choose a method": "Выберите метод"
-            "Database authentication": "Аутентификация базы данных"
-            "LDAP authentication": "LDAP аутентификация"
-            "External identity providers": "Внешние поставщики удостоверений"
-            "Operations": "Операции"
-            "Security": "Безопасность"
-            "Upgrading": "Обновление"
-            "Multisite": "Мультисайт"
-            "Troubleshooting": "Устранение неполадок"
-            "Reference": "Ссылка"
-            "Configuration reference": "Справочник по конфигурации"
-            "Frequently asked questions": "Часто задаваемые вопросы"
-            "Release notes": "Примечания к выпуску"
-            "Original documentation": "Оригинальная документация"
-            "Architecture": "Архитектура"
-            "Overview": "Обзор"
-            "Introduction and goals": "Введение и цели"
-            "Architecture constraints": "Ограничения архитектуры"
-            "Context and scope": "Контекст и масштаб"
-            "Solution strategy": "Стратегия решения"
-            "Building block view": "Вид строительного блока"
-            "Runtime view": "Представление во время выполнения"
-            "Deployment view": "Представление развертывания"
-            "Cross-cutting concepts": "Сквозные концепции"
-            "Architecture decisions": "Архитектурные решения"
-            "Quality requirements": "Требования к качеству"
-            "Risks and technical debt": "Риски и технический долг"
-            "Glossary": "Глоссарий"
-            "Contributing": "Содействие"
-            "Improve this manual": "Улучшите это руководство"
-
         - locale: sk
           name: Slovenčina
           build: true
@@ -1487,6 +1157,61 @@ plugins:
             "Contributing": "Doprinos"
             "Improve this manual": "Poboljšajte ovaj priručnik"
 
+        - locale: fi
+          name: Suomi
+          build: true
+          nav_translations:
+            "Home": "Kotiin"
+            "Getting started": "Aloittaminen"
+            "Requirements": "Vaatimukset"
+            "Installation": "Asennus"
+            "First setup": "Ensimmäinen asennus"
+            "User guide": "Käyttöopas"
+            "Calendar and navigation": "Kalenteri ja navigointi"
+            "Create and manage bookings": "Luo ja hallinnoi varauksia"
+            "Recurring bookings": "Toistuvat varaukset"
+            "Search and reports": "Haku ja raportit"
+            "Administrator guide": "Järjestelmänvalvojan opas"
+            "Areas and rooms": "Alueet ja huoneet"
+            "Users and permissions": "Käyttäjät ja käyttöoikeudet"
+            "Configuration": "Kokoonpano"
+            "config.inc.php in depth": "config.inc.php perusteellisesti"
+            "Custom fields": "Mukautetut kentät"
+            "Text and translations": "Teksti ja käännökset"
+            "Booking policies": "Varauskäytännöt"
+            "Email notifications": "Sähköposti-ilmoitukset"
+            "Authentication": "Todennus"
+            "Choose a method": "Valitse menetelmä"
+            "Database authentication": "Tietokannan todennus"
+            "LDAP authentication": "LDAP todennus"
+            "External identity providers": "Ulkoiset identiteetin tarjoajat"
+            "Operations": "Toiminnot"
+            "Security": "Turvallisuus"
+            "Upgrading": "Päivitys"
+            "Multisite": "Monisivusto"
+            "Troubleshooting": "Vianetsintä"
+            "Reference": "Viite"
+            "Configuration reference": "Kokoonpanon viite"
+            "Frequently asked questions": "Usein kysytyt kysymykset"
+            "Release notes": "Julkaisutiedot"
+            "Original documentation": "Alkuperäinen dokumentaatio"
+            "Architecture": "Arkkitehtuuri"
+            "Overview": "Yleiskatsaus"
+            "Introduction and goals": "Johdanto ja tavoitteet"
+            "Architecture constraints": "Arkkitehtuurin rajoitukset"
+            "Context and scope": "Konteksti ja laajuus"
+            "Solution strategy": "Ratkaisustrategia"
+            "Building block view": "Rakennuspalikkanäkymä"
+            "Runtime view": "Ajonaikainen näkymä"
+            "Deployment view": "Käyttöönottonäkymä"
+            "Cross-cutting concepts": "Poikkileikkaavat käsitteet"
+            "Architecture decisions": "Arkkitehtuuripäätökset"
+            "Quality requirements": "Laatuvaatimukset"
+            "Risks and technical debt": "Riskit ja tekniset velat"
+            "Glossary": "Sanasto"
+            "Contributing": "Osallistuminen"
+            "Improve this manual": "Paranna tätä käsikirjaa"
+
         - locale: sv
           name: Svenska
           build: true
@@ -1541,6 +1266,226 @@ plugins:
             "Glossary": "Ordlista"
             "Contributing": "Bidrar"
             "Improve this manual": "Förbättra den här manualen"
+
+        - locale: tr
+          name: Türkçe
+          build: true
+          nav_translations:
+            "Home": "Ana sayfa"
+            "Getting started": "Başlarken"
+            "Requirements": "Gereksinimler"
+            "Installation": "Kurulum"
+            "First setup": "İlk kurulum"
+            "User guide": "Kullanım kılavuzu"
+            "Calendar and navigation": "Takvim ve gezinme"
+            "Create and manage bookings": "Rezervasyonları oluşturun ve yönetin"
+            "Recurring bookings": "Yinelenen rezervasyonlar"
+            "Search and reports": "Arama ve raporlar"
+            "Administrator guide": "Yönetici kılavuzu"
+            "Areas and rooms": "Alanlar ve odalar"
+            "Users and permissions": "Kullanıcılar ve izinler"
+            "Configuration": "Yapılandırma"
+            "config.inc.php in depth": "config.inc.php derinlemesine"
+            "Custom fields": "Özel alanlar"
+            "Text and translations": "Metin ve çeviriler"
+            "Booking policies": "Rezervasyon politikaları"
+            "Email notifications": "E-posta bildirimleri"
+            "Authentication": "Kimlik doğrulama"
+            "Choose a method": "Bir yöntem seçin"
+            "Database authentication": "Veritabanı kimlik doğrulaması"
+            "LDAP authentication": "LDAP kimlik doğrulama"
+            "External identity providers": "Harici kimlik sağlayıcıları"
+            "Operations": "Operasyonlar"
+            "Security": "Güvenlik"
+            "Upgrading": "Yükseltme"
+            "Multisite": "Çok bölgeli"
+            "Troubleshooting": "Sorun giderme"
+            "Reference": "Referans"
+            "Configuration reference": "Yapılandırma referansı"
+            "Frequently asked questions": "Sık sorulan sorular"
+            "Release notes": "Sürüm notları"
+            "Original documentation": "Orijinal belgeler"
+            "Architecture": "Mimarlık"
+            "Overview": "Genel Bakış"
+            "Introduction and goals": "Giriş ve hedefler"
+            "Architecture constraints": "Mimari kısıtlamalar"
+            "Context and scope": "Bağlam ve kapsam"
+            "Solution strategy": "Çözüm stratejisi"
+            "Building block view": "Yapı taşı görünümü"
+            "Runtime view": "Çalışma zamanı görünümü"
+            "Deployment view": "Dağıtım görünümü"
+            "Cross-cutting concepts": "Kesişen kavramlar"
+            "Architecture decisions": "Mimari kararlar"
+            "Quality requirements": "Kalite gereksinimleri"
+            "Risks and technical debt": "Riskler ve teknik borç"
+            "Glossary": "Sözlük"
+            "Contributing": "Katkıda Bulunmak"
+            "Improve this manual": "Bu kılavuzu geliştirin"
+
+        - locale: el
+          name: Ελληνικά
+          build: true
+          nav_translations:
+            "Home": "Σπίτι"
+            "Getting started": "Ξεκινώντας"
+            "Requirements": "Απαιτήσεις"
+            "Installation": "Εγκατάσταση"
+            "First setup": "Πρώτη ρύθμιση"
+            "User guide": "Οδηγός χρήσης"
+            "Calendar and navigation": "Ημερολόγιο και πλοήγηση"
+            "Create and manage bookings": "Δημιουργία και διαχείριση κρατήσεων"
+            "Recurring bookings": "Επαναλαμβανόμενες κρατήσεις"
+            "Search and reports": "Αναζήτηση και αναφορές"
+            "Administrator guide": "Οδηγός διαχειριστή"
+            "Areas and rooms": "Χώροι και δωμάτια"
+            "Users and permissions": "Χρήστες και δικαιώματα"
+            "Configuration": "Διαμόρφωση"
+            "config.inc.php in depth": "config.inc.php σε βάθος"
+            "Custom fields": "Προσαρμοσμένα πεδία"
+            "Text and translations": "Κείμενο και μεταφράσεις"
+            "Booking policies": "Πολιτικές κρατήσεων"
+            "Email notifications": "Ειδοποιήσεις μέσω email"
+            "Authentication": "Έλεγχος ταυτότητας"
+            "Choose a method": "Επιλέξτε μια μέθοδο"
+            "Database authentication": "Έλεγχος ταυτότητας βάσης δεδομένων"
+            "LDAP authentication": "LDAP έλεγχος ταυτότητας"
+            "External identity providers": "Εξωτερικοί πάροχοι ταυτότητας"
+            "Operations": "Λειτουργίες"
+            "Security": "Ασφάλεια"
+            "Upgrading": "Αναβάθμιση"
+            "Multisite": "Multisite"
+            "Troubleshooting": "Αντιμετώπιση προβλημάτων"
+            "Reference": "Αναφορά"
+            "Configuration reference": "Αναφορά διαμόρφωσης"
+            "Frequently asked questions": "Συχνές ερωτήσεις"
+            "Release notes": "Σημειώσεις έκδοσης"
+            "Original documentation": "Πρωτότυπη τεκμηρίωση"
+            "Architecture": "Αρχιτεκτονική"
+            "Overview": "Επισκόπηση"
+            "Introduction and goals": "Εισαγωγή και στόχοι"
+            "Architecture constraints": "Αρχιτεκτονικοί περιορισμοί"
+            "Context and scope": "Πλαίσιο και εύρος"
+            "Solution strategy": "Στρατηγική λύσης"
+            "Building block view": "Άποψη οικοδομικού τετραγώνου"
+            "Runtime view": "Προβολή χρόνου εκτέλεσης"
+            "Deployment view": "Προβολή ανάπτυξης"
+            "Cross-cutting concepts": "Οριζόντιες έννοιες"
+            "Architecture decisions": "Αρχιτεκτονικές αποφάσεις"
+            "Quality requirements": "Απαιτήσεις ποιότητας"
+            "Risks and technical debt": "Κίνδυνοι και τεχνικό χρέος"
+            "Glossary": "Γλωσσάρι"
+            "Contributing": "Συμβάλλοντας"
+            "Improve this manual": "Βελτιώστε αυτό το εγχειρίδιο"
+
+        - locale: ru
+          name: Русский
+          build: true
+          nav_translations:
+            "Home": "Главная"
+            "Getting started": "Начало работы"
+            "Requirements": "Требования"
+            "Installation": "Установка"
+            "First setup": "Первая настройка"
+            "User guide": "Руководство пользователя"
+            "Calendar and navigation": "Календарь и навигация"
+            "Create and manage bookings": "Создавайте и управляйте бронированиями"
+            "Recurring bookings": "Повторяющиеся бронирования"
+            "Search and reports": "Поиск и отчеты"
+            "Administrator guide": "Руководство администратора"
+            "Areas and rooms": "Площади и комнаты"
+            "Users and permissions": "Пользователи и разрешения"
+            "Configuration": "Конфигурация"
+            "config.inc.php in depth": "Подробности о config.inc.php"
+            "Custom fields": "Пользовательские поля"
+            "Text and translations": "Текст и переводы"
+            "Booking policies": "Политика бронирования"
+            "Email notifications": "Уведомления по электронной почте"
+            "Authentication": "Аутентификация"
+            "Choose a method": "Выберите метод"
+            "Database authentication": "Аутентификация базы данных"
+            "LDAP authentication": "LDAP аутентификация"
+            "External identity providers": "Внешние поставщики удостоверений"
+            "Operations": "Операции"
+            "Security": "Безопасность"
+            "Upgrading": "Обновление"
+            "Multisite": "Мультисайт"
+            "Troubleshooting": "Устранение неполадок"
+            "Reference": "Ссылка"
+            "Configuration reference": "Справочник по конфигурации"
+            "Frequently asked questions": "Часто задаваемые вопросы"
+            "Release notes": "Примечания к выпуску"
+            "Original documentation": "Оригинальная документация"
+            "Architecture": "Архитектура"
+            "Overview": "Обзор"
+            "Introduction and goals": "Введение и цели"
+            "Architecture constraints": "Ограничения архитектуры"
+            "Context and scope": "Контекст и масштаб"
+            "Solution strategy": "Стратегия решения"
+            "Building block view": "Вид строительного блока"
+            "Runtime view": "Представление во время выполнения"
+            "Deployment view": "Представление развертывания"
+            "Cross-cutting concepts": "Сквозные концепции"
+            "Architecture decisions": "Архитектурные решения"
+            "Quality requirements": "Требования к качеству"
+            "Risks and technical debt": "Риски и технический долг"
+            "Glossary": "Глоссарий"
+            "Contributing": "Содействие"
+            "Improve this manual": "Улучшите это руководство"
+
+        - locale: he
+          name: עברית
+          build: true
+          nav_translations:
+            "Home": "בית"
+            "Getting started": "מתחילים"
+            "Requirements": "דרישות"
+            "Installation": "התקנה"
+            "First setup": "הגדרה ראשונה"
+            "User guide": "מדריך למשתמש"
+            "Calendar and navigation": "לוח שנה וניווט"
+            "Create and manage bookings": "צור ונהל הזמנות"
+            "Recurring bookings": "הזמנות חוזרות"
+            "Search and reports": "חיפוש ודוחות"
+            "Administrator guide": "מדריך למנהלים"
+            "Areas and rooms": "אזורים וחדרים"
+            "Users and permissions": "משתמשים והרשאות"
+            "Configuration": "תצורה"
+            "config.inc.php in depth": "config.inc.php לעומק"
+            "Custom fields": "שדות מותאמים אישית"
+            "Text and translations": "טקסט ותרגומים"
+            "Booking policies": "מדיניות הזמנה"
+            "Email notifications": "התראות באימייל"
+            "Authentication": "אימות"
+            "Choose a method": "בחר שיטה"
+            "Database authentication": "אימות מסד נתונים"
+            "LDAP authentication": "LDAP אימות"
+            "External identity providers": "ספקי זהות חיצוניים"
+            "Operations": "פעולות"
+            "Security": "אבטחה"
+            "Upgrading": "משדרג"
+            "Multisite": "ריבוי אתרים"
+            "Troubleshooting": "פתרון בעיות"
+            "Reference": "הפניה"
+            "Configuration reference": "הפניה לתצורה"
+            "Frequently asked questions": "שאלות נפוצות"
+            "Release notes": "הערות שחרור"
+            "Original documentation": "תיעוד מקורי"
+            "Architecture": "אדריכלות"
+            "Overview": "סקירה כללית"
+            "Introduction and goals": "מבוא ומטרות"
+            "Architecture constraints": "אילוצי אדריכלות"
+            "Context and scope": "הקשר והיקף"
+            "Solution strategy": "אסטרטגיית פתרון"
+            "Building block view": "נוף של אבני בניין"
+            "Runtime view": "תצוגת זמן ריצה"
+            "Deployment view": "תצוגת פריסה"
+            "Cross-cutting concepts": "מושגים רוחביים"
+            "Architecture decisions": "החלטות אדריכלות"
+            "Quality requirements": "דרישות איכות"
+            "Risks and technical debt": "סיכונים וחובות טכניים"
+            "Glossary": "מילון מונחים"
+            "Contributing": "תורם"
+            "Improve this manual": "שפר את המדריך הזה"
 
         - locale: th
           name: ไทย
@@ -1597,60 +1542,115 @@ plugins:
             "Contributing": "มีส่วนร่วม"
             "Improve this manual": "ปรับปรุงคู่มือนี้"
 
-        - locale: tr
-          name: Türkçe
+        - locale: ko
+          name: 한국어
           build: true
           nav_translations:
-            "Home": "Ana sayfa"
-            "Getting started": "Başlarken"
-            "Requirements": "Gereksinimler"
-            "Installation": "Kurulum"
-            "First setup": "İlk kurulum"
-            "User guide": "Kullanım kılavuzu"
-            "Calendar and navigation": "Takvim ve gezinme"
-            "Create and manage bookings": "Rezervasyonları oluşturun ve yönetin"
-            "Recurring bookings": "Yinelenen rezervasyonlar"
-            "Search and reports": "Arama ve raporlar"
-            "Administrator guide": "Yönetici kılavuzu"
-            "Areas and rooms": "Alanlar ve odalar"
-            "Users and permissions": "Kullanıcılar ve izinler"
-            "Configuration": "Yapılandırma"
-            "config.inc.php in depth": "config.inc.php derinlemesine"
-            "Custom fields": "Özel alanlar"
-            "Text and translations": "Metin ve çeviriler"
-            "Booking policies": "Rezervasyon politikaları"
-            "Email notifications": "E-posta bildirimleri"
-            "Authentication": "Kimlik doğrulama"
-            "Choose a method": "Bir yöntem seçin"
-            "Database authentication": "Veritabanı kimlik doğrulaması"
-            "LDAP authentication": "LDAP kimlik doğrulama"
-            "External identity providers": "Harici kimlik sağlayıcıları"
-            "Operations": "Operasyonlar"
-            "Security": "Güvenlik"
-            "Upgrading": "Yükseltme"
-            "Multisite": "Çok bölgeli"
-            "Troubleshooting": "Sorun giderme"
-            "Reference": "Referans"
-            "Configuration reference": "Yapılandırma referansı"
-            "Frequently asked questions": "Sık sorulan sorular"
-            "Release notes": "Sürüm notları"
-            "Original documentation": "Orijinal belgeler"
-            "Architecture": "Mimarlık"
-            "Overview": "Genel Bakış"
-            "Introduction and goals": "Giriş ve hedefler"
-            "Architecture constraints": "Mimari kısıtlamalar"
-            "Context and scope": "Bağlam ve kapsam"
-            "Solution strategy": "Çözüm stratejisi"
-            "Building block view": "Yapı taşı görünümü"
-            "Runtime view": "Çalışma zamanı görünümü"
-            "Deployment view": "Dağıtım görünümü"
-            "Cross-cutting concepts": "Kesişen kavramlar"
-            "Architecture decisions": "Mimari kararlar"
-            "Quality requirements": "Kalite gereksinimleri"
-            "Risks and technical debt": "Riskler ve teknik borç"
-            "Glossary": "Sözlük"
-            "Contributing": "Katkıda Bulunmak"
-            "Improve this manual": "Bu kılavuzu geliştirin"
+            "Home": "홈"
+            "Getting started": "시작하기"
+            "Requirements": "요구사항"
+            "Installation": "설치"
+            "First setup": "첫 번째 설정"
+            "User guide": "사용자 가이드"
+            "Calendar and navigation": "캘린더 및 탐색"
+            "Create and manage bookings": "예약 생성 및 관리"
+            "Recurring bookings": "반복 예약"
+            "Search and reports": "검색 및 신고"
+            "Administrator guide": "관리자 가이드"
+            "Areas and rooms": "면적 및 객실"
+            "Users and permissions": "사용자 및 권한"
+            "Configuration": "구성"
+            "config.inc.php in depth": "config.inc.php 심층 분석"
+            "Custom fields": "사용자 정의 필드"
+            "Text and translations": "텍스트 및 번역"
+            "Booking policies": "예약 정책"
+            "Email notifications": "이메일 알림"
+            "Authentication": "인증"
+            "Choose a method": "방법을 선택하세요"
+            "Database authentication": "데이터베이스 인증"
+            "LDAP authentication": "LDAP 인증"
+            "External identity providers": "외부 ID 공급자"
+            "Operations": "운영"
+            "Security": "보안"
+            "Upgrading": "업그레이드 중"
+            "Multisite": "멀티사이트"
+            "Troubleshooting": "문제 해결"
+            "Reference": "참고자료"
+            "Configuration reference": "구성 참조"
+            "Frequently asked questions": "자주 묻는 질문"
+            "Release notes": "릴리스 노트"
+            "Original documentation": "원본 문서"
+            "Architecture": "건축"
+            "Overview": "개요"
+            "Introduction and goals": "소개 및 목표"
+            "Architecture constraints": "아키텍처 제약"
+            "Context and scope": "맥락과 범위"
+            "Solution strategy": "솔루션 전략"
+            "Building block view": "빌딩 블록 보기"
+            "Runtime view": "런타임 보기"
+            "Deployment view": "배포 보기"
+            "Cross-cutting concepts": "교차 개념"
+            "Architecture decisions": "아키텍처 결정"
+            "Quality requirements": "품질 요구 사항"
+            "Risks and technical debt": "위험 및 기술 부채"
+            "Glossary": "용어집"
+            "Contributing": "기여"
+            "Improve this manual": "이 매뉴얼을 개선하세요"
+
+        - locale: ja
+          name: 日本語
+          build: true
+          nav_translations:
+            "Home": "ホーム"
+            "Getting started": "はじめに"
+            "Requirements": "要件"
+            "Installation": "インストール"
+            "First setup": "最初のセットアップ"
+            "User guide": "ユーザーガイド"
+            "Calendar and navigation": "カレンダーとナビゲーション"
+            "Create and manage bookings": "予約の作成と管理"
+            "Recurring bookings": "定期的な予約"
+            "Search and reports": "検索とレポート"
+            "Administrator guide": "管理者ガイド"
+            "Areas and rooms": "エリアと部屋"
+            "Users and permissions": "ユーザーと権限"
+            "Configuration": "構成"
+            "config.inc.php in depth": "config.inc.phpの詳細"
+            "Custom fields": "カスタムフィールド"
+            "Text and translations": "テキストと翻訳"
+            "Booking policies": "予約ポリシー"
+            "Email notifications": "電子メール通知"
+            "Authentication": "認証"
+            "Choose a method": "方法を選択してください"
+            "Database authentication": "データベース認証"
+            "LDAP authentication": "LDAP 認証"
+            "External identity providers": "外部アイデンティティプロバイダー"
+            "Operations": "運営"
+            "Security": "セキュリティ"
+            "Upgrading": "アップグレード中"
+            "Multisite": "マルチサイト"
+            "Troubleshooting": "トラブルシューティング"
+            "Reference": "参考資料"
+            "Configuration reference": "構成リファレンス"
+            "Frequently asked questions": "よくある質問"
+            "Release notes": "リリースノート"
+            "Original documentation": "オリジナルのドキュメント"
+            "Architecture": "建築"
+            "Overview": "概要"
+            "Introduction and goals": "はじめにと目標"
+            "Architecture constraints": "アーキテクチャの制約"
+            "Context and scope": "コンテキストと範囲"
+            "Solution strategy": "ソリューション戦略"
+            "Building block view": "ビルディングブロックビュー"
+            "Runtime view": "ランタイムビュー"
+            "Deployment view": "展開ビュー"
+            "Cross-cutting concepts": "横断的な概念"
+            "Architecture decisions": "アーキテクチャに関する決定"
+            "Quality requirements": "品質要件"
+            "Risks and technical debt": "リスクと技術的負債"
+            "Glossary": "用語集"
+            "Contributing": "貢献する"
+            "Improve this manual": "このマニュアルを改善する"
 
         - locale: zh-Hans
           name: 简体中文
@@ -1800,7 +1800,15 @@ extra:
       link: https://github.com/meeting-room-booking-system/mrbs-code
       name: MRBS on GitHub
 
-copyright: Documentation for MRBS 1.12.2
+copyright: >
+  Documentation for MRBS 1.12.2 ·
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+    CC BY-SA 4.0
+  </a>
+  · Software:
+  <a href="https://github.com/meeting-room-booking-system/mrbs-code/blob/main/COPYING">
+    GNU GPL v2
+  </a>
 
 nav:
   - Home: index.md

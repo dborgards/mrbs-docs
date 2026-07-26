@@ -72,7 +72,8 @@ For each language, the script:
 3. preserves front matter, Markdown structure, links, code fences, inline code,
    URLs, icons, and important technical names;
 4. writes files using the `<name>.<locale>.md` convention;
-5. updates the locale block in `mkdocs.yml`;
+5. updates the locale block in `mkdocs.yml` and keeps English first followed by
+   the displayed native language names in alphabetical order;
 6. compares structural and technical values with the English source;
 7. runs `.venv/bin/mkdocs build --strict`;
 8. stages only `mkdocs.yml` and the files for that language; and

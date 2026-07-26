@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -785,6 +786,51 @@ def add_language_config(
     if marker not in text:
         raise RuntimeError("Could not locate markdown_extensions in mkdocs.yml")
     MKDOCS.write_text(text.replace(marker, "\n" + block + marker, 1), encoding="utf-8")
+    sort_language_config()
+
+
+def language_sort_key(block: str) -> tuple[int, str]:
+    locale_match = re.search(r"(?m)^        - locale: (.+)$", block)
+    name_match = re.search(r"(?m)^          name: (.+)$", block)
+    if not locale_match or not name_match:
+        raise RuntimeError("Could not read locale metadata from mkdocs.yml")
+    locale = locale_match.group(1).strip()
+    name = name_match.group(1).strip()
+    normalized = unicodedata.normalize("NFKD", name)
+    comparable = "".join(
+        char for char in normalized if not unicodedata.combining(char)
+    ).casefold()
+    return (0 if locale == "en" else 1, comparable)
+
+
+def sort_language_config() -> None:
+    text = MKDOCS.read_text(encoding="utf-8")
+    marker = "      languages:\n"
+    start = text.find(marker)
+    if start < 0:
+        raise RuntimeError("Could not locate i18n languages in mkdocs.yml")
+    start += len(marker)
+    end = text.find("\nmarkdown_extensions:\n", start)
+    if end < 0:
+        raise RuntimeError("Could not locate the end of i18n languages")
+    section = text[start:end]
+    starts = list(re.finditer(r"(?m)^        - locale: ", section))
+    if not starts:
+        raise RuntimeError("No i18n locale blocks found in mkdocs.yml")
+    prefix = section[:starts[0].start()]
+    blocks = [
+        section[match.start():(
+            starts[index + 1].start()
+            if index + 1 < len(starts)
+            else len(section)
+        )]
+        for index, match in enumerate(starts)
+    ]
+    ordered = "".join(sorted(blocks, key=language_sort_key))
+    MKDOCS.write_text(
+        text[:start] + prefix + ordered + text[end:],
+        encoding="utf-8",
+    )
 
 
 def remove_language_config(code: str) -> None:
