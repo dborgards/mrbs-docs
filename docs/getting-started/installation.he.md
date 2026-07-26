@@ -1,0 +1,94 @@
+# התקנה
+
+התקנה של MRBS כוללת שלושה חלקים: קבצי יישומים, טבלאות מסד נתונים ותצורת אתר.
+
+## 1. התקן את קבצי היישום
+
+הורד את המהדורה MRBS 1.12.2 ופרק אותה מחוץ לשורש האינטרנט. פרסם את התוכן של ספריית `web/` שלו בכתובת האתר שבה אמור להיות MRBS זמין.
+
+לדוגמה:
+
+```console
+tar -xzf mrbs-1.12.2.tar.gz
+cp -R mrbs-1.12.2/web /var/www/mrbs
+```
+
+הגדר את שרת האינטרנט כך ש-`/var/www/mrbs` הוא שורש מסמך היישום או שנחשף כנתיב ייעודי.
+
+!!! warning "פרסם רק את ספריית היישומים"
+
+    המהדורה מכילה סקריפטים של מסד נתונים וקבצי פרויקטים מחוץ ל-`web/`. הם לא צריכים להיות נגישים לציבור.
+
+## 2. צור את מסד הנתונים
+
+=== "MySQL או MariaDB"
+
+    צור את מסד הנתונים ולאחר מכן טען את הסכימה שסופקה עם המהדורה:
+
+    ```console
+    mysqladmin create mrbs
+    mysql mrbs < tables.my.sql
+    ```
+
+=== "PostgreSQL"
+
+    צור מסד נתונים UTF-8 וטען את הסכימה PostgreSQL:
+
+    ```console
+    createdb -E UTF8 -T template0 mrbs
+    psql -a -f tables.pg.sql mrbs
+    ```
+
+    בדוק את `grant.pg.sql` אם חשבון מסד הנתונים של זמן הריצה זקוק להרשאות מפורשות.
+
+הסקריפטים של הסכימה משתמשים בקידומת הטבלה `mrbs_`. אם תשנה את `$db_tbl_prefix`, החל את אותה קידומת באופן עקבי על הסכימה.
+
+## 3. צור את התצורה
+
+העתק את הקובץ לדוגמה:
+
+```console
+cd /var/www/mrbs
+cp config.inc.php-sample config.inc.php
+```
+
+ערוך את `config.inc.php` והגדר לפחות את אזור הזמן וחיבור מסד הנתונים:
+
+```php
+$timezone = "Europe/Berlin";
+
+$dbsys = "mysql";
+$db_host = "localhost";
+$db_database = "mrbs";
+$db_login = "mrbs";
+$db_password = "replace-this-password";
+$db_tbl_prefix = "mrbs_";
+```
+
+עבור PostgreSQL, השתמש ב:
+
+```php
+$dbsys = "pgsql";
+```
+
+שמור על `config.inc.php` קריא רק על ידי חשבון שרת האינטרנט ומנהלי מערכת מהימנים מכיוון שהוא מכיל אישורים.
+
+## 4. פתח את MRBS
+
+בקר בכתובת האתר שהוגדרה, לדוגמה:
+
+```text
+https://rooms.example.org/
+```
+
+עם ברירת המחדל של שיטת האימות `db`, MRBS מבקש ממך ליצור את המנהל הראשון. המשך עם [הגדרה ראשונה](first-setup.md).
+
+## בעלות על תצורה
+
+אין לערוך את `systemdefaults.inc.php` או `areadefaults.inc.php`. העתק רק את ההגדרות שאתה צריך כדי לעקוף אל `config.inc.php`.
+
+ההפרדה הזו חשובה במהלך השדרוגים:
+
+- `systemdefaults.inc.php` מכיל ברירות מחדל של יישומים;
+- `areadefaults.inc.php` מכיל ברירות מחדל עבור אזורים חדשים שנוצרו;
+- `config.inc.php` מכיל את העקיפות הספציפיות להתקנה שלך.
