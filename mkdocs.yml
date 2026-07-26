@@ -218,6 +218,61 @@ plugins:
             Contributing: Colaborar
             Improve this manual: Mejorar este manual
 
+        - locale: ca
+          name: Català
+          build: true
+          nav_translations:
+            "Home": "a casa"
+            "Getting started": "Per començar"
+            "Requirements": "Requisits"
+            "Installation": "Instal·lació"
+            "First setup": "Primera configuració"
+            "User guide": "Guia d'usuari"
+            "Calendar and navigation": "Calendari i navegació"
+            "Create and manage bookings": "Crear i gestionar reserves"
+            "Recurring bookings": "Reserves recurrents"
+            "Search and reports": "Recerca i informes"
+            "Administrator guide": "Guia de l'administrador"
+            "Areas and rooms": "Zones i habitacions"
+            "Users and permissions": "Usuaris i permisos"
+            "Configuration": "Configuració"
+            "config.inc.php in depth": "config.inc.php en profunditat"
+            "Custom fields": "Camps personalitzats"
+            "Text and translations": "Text i traduccions"
+            "Booking policies": "Polítiques de reserves"
+            "Email notifications": "Notificacions per correu electrònic"
+            "Authentication": "Autenticació"
+            "Choose a method": "Trieu un mètode"
+            "Database authentication": "Autenticació de bases de dades"
+            "LDAP authentication": "Autenticació LDAP"
+            "External identity providers": "Proveïdors d'identitat externs"
+            "Operations": "Operacions"
+            "Security": "Seguretat"
+            "Upgrading": "Actualització"
+            "Multisite": "Multilloc"
+            "Troubleshooting": "Resolució de problemes"
+            "Reference": "Referència"
+            "Configuration reference": "Referència de configuració"
+            "Frequently asked questions": "Preguntes freqüents"
+            "Release notes": "Notes de publicació"
+            "Original documentation": "Documentació original"
+            "Architecture": "Arquitectura"
+            "Overview": "Visió general"
+            "Introduction and goals": "Introducció i objectius"
+            "Architecture constraints": "Restriccions arquitectòniques"
+            "Context and scope": "Context i abast"
+            "Solution strategy": "Estratègia de solució"
+            "Building block view": "Vista de blocs de construcció"
+            "Runtime view": "Vista en temps d'execució"
+            "Deployment view": "Vista de desplegament"
+            "Cross-cutting concepts": "Conceptes transversals"
+            "Architecture decisions": "Decisions d'arquitectura"
+            "Quality requirements": "Requisits de qualitat"
+            "Risks and technical debt": "Riscos i deute tècnic"
+            "Glossary": "Glossari"
+            "Contributing": "Contribuint"
+            "Improve this manual": "Millora aquest manual"
+
 markdown_extensions:
   - admonition
   - attr_list
