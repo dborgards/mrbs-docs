@@ -1,0 +1,158 @@
+# Besedilo in prevodi
+
+MRBS ločuje besedišče aplikacije, besedilo, specifično za spletno mesto, strani s pomočjo in ta priročnik za MkDocs. Izberite pravilno plast, da bodo nadgradnje še vedno obvladljive.
+
+| Naloga | Pravilna lokacija |
+| --- | --- |
+| Preimenujte oznako za eno namestitev | `$vocab_override` in `config.inc.php` |
+| Dodajte ali izboljšajte MRBS jezik uporabniškega vmesnika | `web/lang/lang.<language>` |
+| Prevedite ali prilagodite stran pomoči v aplikaciji | `web/site_faq/site_faq_<language>.html` |
+| Prevedite ta priročnik | Datoteka z jezikovno pripono spodaj `docs/` |
+
+## Preglasi besedilo za eno spletno mesto
+
+Poslane jezikovne datoteke ne urejajte zgolj zato, da preimenujete »Sobo« ali spremenite naslov mesta. Poiščite žeton v `web/lang/lang.en` in ga preglasite:
+
+```php
+$vocab_override['en']['mrbs'] = 'Resource Booking';
+$vocab_override['de']['mrbs'] = 'Ressourcenbuchung';
+$vocab_override['fr']['mrbs'] = 'Réservation de ressources';
+$vocab_override['es']['mrbs'] = 'Reserva de recursos';
+```
+
+Vrstni red indeksa je vedno jezik, nato žeton: `$vocab_override[LANG][TOKEN]`.
+
+Uporabni žetoni, določeni na spletnem mestu, vključujejo:
+
+```php
+$vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
+$vocab_override['en']['entry.catering'] = 'Catering';
+$vocab_override['en']['entry.description.placeholder'] =
+    'Add information for the room team';
+$vocab_override['en']['users.zip_code.oninvalid'] =
+    'Enter a valid ZIP code';
+$vocab_override['en']['type.C'] = 'Customer booking';
+```
+
+Žetoni polja po meri so opisani v [Polja po meri](custom-fields.md). Opisi vrste rezervacije uporabljajo `type.X`, kjer je `X` koda konfiguriranega tipa.
+
+Preglasitve preživijo nadgradnjo, ker živijo v konfiguraciji mesta. Ponovno preverite njihov pomen, če izdaja spremeni izvirni žeton ali njegov kontekst.
+
+## Ohranite nadomestne oznake
+
+Jezikovni nizi lahko vsebujejo oznake `printf`, kot je `%s`, `%d`, ali pozicijske oblike, kot je `%1$d`. Ohranite vsak marker in njegovo vrsto. Prevod lahko preureja argumente samo s pozicijsko obliko.
+
+Ohranite tudi namerno umetne fragmente HTML, semantiko ločil in okoliške presledke. Preizkusite nize s štetjem nič, ena in mnogo, kjer je primerno.
+
+## Izberite jezik izvajalnega okolja
+
+MRBS privzeto izbere jezik v brskalniku:
+
+```php
+$disable_automatic_language_changing = false;
+```
+
+Če želite vsiliti en jezik:
+
+```php
+$disable_automatic_language_changing = true;
+$default_language_tokens = 'de';
+```
+
+Žeton se mora ujemati z razpoložljivo datoteko `web/lang/lang.*`. Lokalno izbiro za datume in ure je mogoče ločeno preglasiti:
+
+```php
+$override_locale = 'de-DE';
+$cli_language = 'de';
+```
+
+`$override_locale` must also be supported by the server operating system. `$cli_language` controls commands run outside the browser. For diagnosis, `$language_debug = true` writes language and locale information to the error log; po odpravi težave znova onemogočite.
+
+## Dodajte ali vzdržujte jezik aplikacije
+
+Angleška datoteka je referenca in nadomestna datoteka. To create a language whose detected token is `xx`:
+
+```console
+cp web/lang/lang.en web/lang/lang.xx
+```
+
+Nato:
+
+1. Keep the PHP opening line and every `$vocab` key.
+2. Prevedite vrednosti nizov, ne imen žetonov.
+3. Shranite datoteko kot UTF-8.
+4. Ne uporabljajte entitet HTML razen `&nbsp;`; neposredno zapisati znake UTF-8.
+5. Preserve substitution markers and intentional markup.
+6. Preverite sintakso PHP.
+
+```console
+php -l web/lang/lang.xx
+```
+
+MRBS first loads the English reference and then the selected language, so missing tokens fall back to English.
+
+### Preverite popolnost
+
+`checklang.php` compares language files with `lang.en`. For a development instance, place or keep it in the MRBS web directory and open:
+
+```text
+https://example.invalid/mrbs/checklang.php?lang[]=xx
+```
+
+Without a language selection it offers all installed language files. The optional update function writes files and therefore requires write access; avoid that on production and review generated changes. Restrict or remove this development utility from a public deployment when the check is complete.
+
+Syntax checking and `checklang.php` catch different problems: use both.
+
+## Prevedite stran pomoči v aplikaciji
+
+Besedilo pomoči ne izvira iz `$vocab`. It is stored separately:
+
+```text
+web/site_faq/site_faq.html
+web/site_faq/site_faq_de.html
+web/site_faq/site_faq_fr.html
+web/site_faq/site_faq_es.html
+```
+
+Izberite pripono brez podčrtaja:
+
+```php
+$faqfilelang = 'de';
+```
+
+Older values such as `'_de'` are accepted for compatibility but deprecated. The setting is independent of the browser language, so test that the selected FAQ matches the intended audience. Local edits to shipped FAQ files must be recorded and reapplied or merged during an upgrade.
+
+## Translate this manual
+
+Spletno mesto z dokumentacijo uporablja datoteke pripon:
+
+```text
+docs/admin-guide/custom-fields.md
+docs/admin-guide/custom-fields.de.md
+docs/admin-guide/custom-fields.fr.md
+docs/admin-guide/custom-fields.es.md
+```
+
+Angleščina je nadomestna dokumentacija. These files do not affect the MRBS application UI or its Help page.
+
+## Upgrade-safe workflow
+
+1. Vnesite besedilo samo za spletno mesto v `$vocab_override`.
+2. Hranite seznam lokalno vzdrževanih jezikov in datotek s pogostimi vprašanji.
+3. Compare a new `lang.en` with the previous version for added or changed tokens.
+4. Zaženite `php -l` pri vsaki spremenjeni jezikovni datoteki.
+5. Zaženite `checklang.php` na instanci z omejenim razvojem.
+6. Oglejte si spremembe pogostih vprašanj ločeno.
+7. Pred uvedbo preizkusite vse aktivne jezike.
+
+## Kontrolni seznam za preverjanje
+
+- Zaznavanje brskalnika in prisilna privzeta izbira pričakovanega jezika.
+- Manjkajoči žetoni se vrnejo v razumljivo angleščino.
+- Strani za krmarjenje, obrazce, napake, odobritve in skrbništvo so upodobljene pravilno.
+- `%s`, `%d` in pozicijski markerji prejmejo prave vrednosti.
+- Datumi, ure, dnevi v tednu in časovni pasovi uporabljajo predvidene področne nastavitve.
+- Zadeve in telesa e-pošte, poročila, izvozi in opravila ukazne vrstice uporabljajo predvideni jezik.
+- Polja po meri, vrste rezervacij, ogradne oznake in potrditvena sporočila so prevedeni.
+- Stran s pomočjo uporablja pričakovano datoteko `site_faq`.
+- Dnevniki ne vsebujejo vztrajnega odpravljanja napak v jeziku ali občutljivih vrednosti obrazca.

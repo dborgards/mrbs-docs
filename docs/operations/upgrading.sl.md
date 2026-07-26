@@ -1,0 +1,52 @@
+# Nadgradnja
+
+Načrtujte nadgradnjo MRBS kot spremembo aplikacije in baze podatkov.
+
+## Pred nadgradnjo
+
+1. Preberite opombe ob izdaji za vsako prečkano različico.
+2. Varnostno kopirajte bazo podatkov in preverite, ali jo je mogoče obnoviti.
+3. Varnostno kopirajte `config.inc.php`, teme po meri, datoteke s pogostimi vprašanji in druge lokalne spremembe.
+4. Zabeležite trenutno konfiguracijo PHP, baze podatkov, preverjanja pristnosti in pošte.
+5. Načrtujte obdobje vzdrževanja za proizvodne sisteme.
+
+!!! warning
+
+    Ne prepišite namestitve in predvidevajte, da bodo lokalne spremembe preživele. Primerjajte svojo konfiguracijo z novim vzorcem in znova uveljavite namerne preglasitve.
+
+## Zamenjajte datoteke aplikacij
+
+Namestite čisto kopijo nove izdaje. Prenesite datoteke, specifične za spletno mesto, ne starih aplikacijskih datotek.
+
+Zlasti:
+
+- začnite z novim `config.inc.php-sample`;
+- prenesite zahtevane vrednosti iz starega `config.inc.php`;
+- namenoma ponovno uporabite teme po meri in vsebino pogostih vprašanj; in
+- ne zamenjajte novih privzetih datotek s starimi kopijami.
+
+## Nadgradnja baze podatkov
+
+MRBS samodejno nadgradi podprte zgodovinske sheme, ko se aplikacija prvič zažene. Zahteva lahko poverilnice baze podatkov s pravicami do spreminjanja tabel.
+
+Če običajni račun za čas izvajanja ne more spremeniti sheme, uporabite namenski račun za nadgradnjo.
+
+## Preverjanje
+
+Po nadgradnji preizkusite:
+
+- prijava in odjava;
+- skrbniški dostop;
+- dnevni, tedenski in mesečni pogledi;
+- ustvarjanje, urejanje in brisanje;
+- ponavljajoče se rezervacije;
+- odobritev in registracija, kjer sta omogočeni;
+- iskanje, poročila in izvoz;
+- dostava elektronske pošte; in
+- ozadje ali integracijske poti, kot je LDAP, SAML ali prijava v CMS.
+
+Preverite skrbniško stran **Help** za pričakovane različice MRBS in sheme.
+
+## Povratek nazaj
+
+Povrnitev zahteva tako prejšnje aplikacije kot tudi združljivo varnostno kopijo baze podatkov. Če obnovite samo datoteke, lahko ostane stara aplikacija povezana z novejšo shemo.

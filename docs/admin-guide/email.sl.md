@@ -1,0 +1,71 @@
+# E-poštna obvestila
+
+MRBS lahko obvesti skrbnike, stike v sobi, ustvarjalce rezervacij in druge prejemnike, ko se rezervacije spremenijo.
+
+## Izberite zaledje
+
+MRBS 1.12.2 podpira zaledja PHP mail, Sendmail, qmail in SMTP. SMTP je običajno najlažja možnost za diagnosticiranje in zaščito.
+
+```php
+$mail_settings['admin_backend'] = 'smtp';
+
+$smtp_settings['host'] = 'mail.example.org';
+$smtp_settings['port'] = 587;
+$smtp_settings['auth'] = true;
+$smtp_settings['secure'] = 'tls';
+$smtp_settings['username'] = 'mrbs@example.org';
+$smtp_settings['password'] = 'replace-this-password';
+```
+
+Ne objavljajte poštnih poverilnic.
+
+## Konfigurirajte pošiljatelja in prejemnike
+
+Nastavite veljaven naslov pošiljatelja in se odločite, katere vloge bodo prejemale sporočila:
+
+```php
+$mail_settings['from'] = 'mrbs@example.org';
+$mail_settings['recipients'] = 'facilities@example.org';
+
+$mail_settings['admin_on_bookings'] = true;
+$mail_settings['area_admin_on_bookings'] = true;
+$mail_settings['room_admin_on_bookings'] = true;
+$mail_settings['booker'] = true;
+```
+
+Neodvisno lahko omogočite sporočila za nove, spremenjene in izbrisane rezervacije.
+
+## Vsebina sporočila
+
+Sporočila lahko vključujejo:
+
+- podrobnosti o rezervaciji;
+- oblikovanje HTML; in
+- prilogo iCalendar.
+
+Consider privacy before including full details. E-pošta zapusti mejo nadzora dostopa aplikacije.
+
+## Varnost prometa
+
+Omogočite preverjanje enakovrednih in gostiteljskih imen za SMTP TLS:
+
+```php
+$smtp_settings['ssl_verify_peer'] = true;
+$smtp_settings['ssl_verify_peer_name'] = true;
+$smtp_settings['ssl_allow_self_signed'] = false;
+```
+
+Namestite pravilnega overitelja potrdil, namesto da onemogočite preverjanje.
+
+## Testna obvestila
+
+Ustvarite, spremenite in izbrišite testno rezervacijo. Preverite:
+
+- sender and reply-to addresses;
+- intended To and Cc recipients;
+- area and room administrator delivery;
+- upodabljanje HTML in navadnega besedila;
+- iCalendar attachment behavior; in
+- poštni strežnik beleži, ko sporočilo ne prispe.
+
+Omogočite `$mail_settings['debug']` samo začasno in zagotovite, da izhodni podatki za odpravljanje napak ne morejo razkriti poverilnic uporabnikom.

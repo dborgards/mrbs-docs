@@ -1,0 +1,73 @@
+# Referenca konfiguracije
+
+Ta stran preslika skupna opravila v ustrezno skupino nastavitev v MRBS 1.12.2. Veljavne privzete nastavitve in podrobni komentarji ostajajo v `web/systemdefaults.inc.php` in `web/areadefaults.inc.php` iz izdaje 1.12.2.
+
+## Osnovne nastavitve
+
+| Naloga | Nastavitev |
+| --- | --- |
+| Nastavite časovni pas namestitve | `$timezone` |
+| Izberite MySQL ali PostgreSQL | `$dbsys` |
+| Konfigurirajte dostop do baze podatkov | `$db_host`, `$db_port`, `$db_database`, `$db_login`, `$db_password` |
+| Spremenite predpono tabele | `$db_tbl_prefix` |
+| Nastavite vedenje osnovnega URL-ja | `$url_base` in povezane nastavitve URL-ja |
+| Omogoči več strani | `$multisite` |
+
+## Koledar in zaslon
+
+| Naloga | Nastavitev |
+| --- | --- |
+| Privzeti pogled | `$default_view` |
+| Začetek tedna | `$weekstarts` |
+| Delovni delavniki | `$weekdays` |
+| Mini koledarji | `$display_mincals` |
+| Časovnica | `$show_timeline` |
+| Formati datuma in časa | `$datetime_formats` |
+| Način kioska | `$kiosk_mode_enabled` |
+
+## Avtentikacija in dostop
+
+| Naloga | Nastavitev |
+| --- | --- |
+| Izberite preverjanje pristnosti | `$auth["type"]` |
+| Izberite način seje | `$auth["session"]` |
+| Zavrni dostop, ko ste odjavljeni | `$auth['deny_public_access']` |
+| Omejite rezervacijo na administratorje | `$auth['only_admin_can_book']` |
+| Od skrbnikov zahtevajte, da upoštevajo pravilnik | `$auth['admin_must_obey_policies']` |
+| Konfiguriraj LDAP | nastavitve `$ldap_*` |
+| Konfiguriraj SAML | nastavitve `$auth['saml']` |
+
+## E-pošta
+
+| Naloga | Nastavitev |
+| --- | --- |
+| Izberite zaledje | `$mail_settings['admin_backend']` |
+| Pošiljatelj | `$mail_settings['from']` |
+| Privzeti prejemniki | `$mail_settings['recipients']` |
+| Rezervacija dogodkov | `$mail_settings['on_new']`, `on_change`, `on_delete` |
+| SMTP povezava | `$smtp_settings` |
+| Pripni iCalendar | `$mail_settings['icalendar']` |
+
+## Poročila in izvoz
+
+| Naloga | Nastavitev |
+| --- | --- |
+| Privzeti obseg poročila | `$default_report_days` |
+| Ločila in kodiranje CSV | `$csv_*` nastavitve |
+| Ključi javnih poročil | `$report_keys_enabled`, `$report_keys` |
+| Dovoljeni javni prostor/soba | `$report_open_areas`, `$report_open_rooms` |
+
+## Privzete nastavitve območja
+
+`web/areadefaults.inc.php` vsebuje privzete nastavitve novega območja za:
+
+- način časa ali obdobja;
+- resolucija in odpiralni čas;
+- omejitve vnaprej in trajanja;
+- omejitve uporabe;
+- zasebnost;
+- odobritev, opomniki in potrditve;
+- registracija; in
+- vrste rezervacij.
+
+Konfigurirajte obstoječa področja prek spletnega vmesnika.

@@ -1,0 +1,60 @@
+# Varnost
+
+Varnost je odvisna od spletnega strežnika, PHP, baze podatkov, konfiguracije MRBS in izbranega ponudnika identitete.
+
+## Naj bo programska oprema posodobljena
+
+MRBS 1.12.2 vsebuje varnostne popravke, vključno z zaščito pred odprtimi preusmeritvami in ponarejanjem zahtev na strani strežnika. Spremljajte poznejše izdaje in varnostne nasvete, namesto da bi 1.12.2 obravnavali kot stalno aktualno.
+
+Ohranite PHP, bazo podatkov, spletni strežnik in operacijski sistem znotraj podprtih življenjskih ciklov prodajalca.
+
+## Zaščitite konfiguracijo in transport
+
+- Postrezite MRBS nad HTTPS.
+- Omejite dostop na `config.inc.php`.
+- Poverilnice baze podatkov, SMTP, LDAP in API-ja naj bodo izven nadzora vira.
+- Preverite TLS vrstnike in imena gostiteljev.
+- Po sumu izpostavljenosti zamenjajte poverilnice.
+
+## Privilegiji baze podatkov
+
+Uporabite namenski račun baze podatkov izvajalnega okolja. Dodelite samo privilegije, ki jih zahteva aplikacija. Uporabite ločen račun za spreminjanje sheme za nadgradnje, kjer je operativno praktično.
+
+Varnostne kopije vsebujejo podatke o rezervacijah in uporabnikih ter zahtevajo enako zaščito kot produkcijska baza podatkov.
+
+## Javni dostop
+
+Izrecno preglejte odjavljeno vedenje:
+
+- vidnost podrobnosti rezervacije;
+- zasebne rezervacije;
+- iskanje in javna poročila;
+- način kioska;
+- izvoz koledarjev; in
+- registracijska imena.
+
+Uporabite `$auth['deny_public_access']`, ko mora biti za ves dostop potrebna seja.
+
+## Namestitvene datoteke
+
+Ne izpostavljajte testnih pripomočkov, skriptov SQL, varnostnih kopij, dnevnikov ali konfiguracijskih kopij prek spletnega strežnika. Datoteke, kot je `testdata.php`, so za testiranje in ne smejo ostati javno dostopne.
+
+## Sečnja
+
+Beležite operativne napake brez poverilnic ali vsebine zasebne rezervacije. Beleženje poverilnic je privzeto onemogočeno in mora ostati onemogočeno:
+
+```php
+$auth['log_credentials'] = false;
+```
+
+## Rutinski pregled
+
+Redno pregledujte:
+
+- skrbniški računi;
+- stiki skrbnika območja in sobe;
+- javni ključi poročil;
+- skrivnosti ponudnika identitete;
+- obnovitev varnostne kopije;
+- posodobitve odvisnosti in izdaje; in
+- spletne in aplikacijske dnevnike za nepričakovan dostop.
