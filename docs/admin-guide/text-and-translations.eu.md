@@ -1,0 +1,158 @@
+# Testua eta itzulpenak
+
+MRBS aplikazioen hiztegia, guneko berariazko hitzak, Laguntza-orriak eta MkDocs eskuliburu hau bereizten ditu. Aukeratu geruza zuzena, bertsio berritzeak kudeatu ahal izateko.
+
+| Zeregin | Kokapen zuzena |
+| --- | --- |
+| Aldatu izena instalazio baterako etiketa bati | `$vocab_override` `config.inc.php` |
+| Gehitu edo hobetu MRBS UI hizkuntza bat | `web/lang/lang.<language>` |
+| Itzuli edo pertsonalizatu aplikazioko Laguntza orria | `web/site_faq/site_faq_<language>.html` |
+| Itzuli eskuliburu hau | `docs/` azpian hizkuntza-atzizkia duen fitxategi bat |
+
+## Gainidatzi gune baten testua
+
+Ez editatu bidalitako hizkuntza-fitxategi bat "Gela" izena aldatzeko edo gunearen izenburua aldatzeko. Bilatu tokena `web/lang/lang.en`-n, eta, ondoren, baliogabetu:
+
+```php
+$vocab_override['en']['mrbs'] = 'Resource Booking';
+$vocab_override['de']['mrbs'] = 'Ressourcenbuchung';
+$vocab_override['fr']['mrbs'] = 'Réservation de ressources';
+$vocab_override['es']['mrbs'] = 'Reserva de recursos';
+```
+
+Indize-ordena beti hizkuntza da, gero tokena: `$vocab_override[LANG][TOKEN]`.
+
+Guneak definitutako token erabilgarriak hauek dira:
+
+```php
+$vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
+$vocab_override['en']['entry.catering'] = 'Catering';
+$vocab_override['en']['entry.description.placeholder'] =
+    'Add information for the room team';
+$vocab_override['en']['users.zip_code.oninvalid'] =
+    'Enter a valid ZIP code';
+$vocab_override['en']['type.C'] = 'Customer booking';
+```
+
+Eremu pertsonalizatuko tokenak [Eremu pertsonalizatuak](custom-fields.md) atalean deskribatzen dira. Erreserba motako deskribapenek `type.X` erabiltzen dute, non `X` konfiguratutako motaren kodea den.
+
+Gainbadatzeek eguneratze batetik irauten dute, gunearen konfigurazioan bizi direlako. Berriro egiaztatu haien esanahia kaleratze batek jatorrizko tokena edo bere testuingurua aldatzen badu.
+
+## Gorde ordezkapen-markak
+
+Hizkuntza-kateek `printf` markatzaileak izan ditzakete, hala nola `%s`, `%d`, edo `%1$d` bezalako posizio-formak. Kontserba ezazu markatzaile bakoitza eta bere mota. Itzulpen batek posizio formarekin soilik berrantola ditzake argumentuak.
+
+Era berean, gorde nahita HTML zatiak, puntuazio-semantika eta inguruko espazioak. Probatu kateak zero, bat eta askoren zenbaketarekin, hala badagokio.
+
+## Hautatu exekuzio-denborako hizkuntza
+
+Lehenespenez, MRBS hizkuntza bat aukeratzen du arakatzailetik:
+
+```php
+$disable_automatic_language_changing = false;
+```
+
+Hizkuntza bat behartzeko:
+
+```php
+$disable_automatic_language_changing = true;
+$default_language_tokens = 'de';
+```
+
+Tokenak erabilgarri dagoen `web/lang/lang.*` fitxategi batekin bat etorri behar du. Data eta orduetarako tokiko aukeraketa bereizita baliogabe daiteke:
+
+```php
+$override_locale = 'de-DE';
+$cli_language = 'de';
+```
+
+`$override_locale` zerbitzariaren sistema eragileak ere onartu behar du. `$cli_language` arakatzailetik kanpo exekutatzen diren komandoak kontrolatzen ditu. Diagnostikoa egiteko, `$language_debug = true` hizkuntza eta tokiko informazioa idazten du erroreen erregistroan; desgaitu berriro arazoak konpondu ondoren.
+
+## Gehitu edo mantendu aplikazioaren hizkuntza
+
+Ingelesezko fitxategia erreferentzia eta ordezkoa da. Detektatutako tokena `xx` duen hizkuntza bat sortzeko:
+
+```console
+cp web/lang/lang.en web/lang/lang.xx
+```
+
+Orduan:
+
+1. Mantendu PHP hasierako lerroa eta `$vocab` tekla bakoitza.
+2. Itzuli kate-balioak, ez token-izenak.
+3. Gorde fitxategia UTF-8 gisa.
+4. Ez erabili HTML entitateak `&nbsp;` izan ezik; idatzi UTF-8 karaktereak zuzenean.
+5. Gorde ordezkapen-markak eta nahita marka.
+6. Egiaztatu PHP sintaxia.
+
+```console
+php -l web/lang/lang.xx
+```
+
+MRBS lehenik ingelesezko erreferentzia eta gero hautatutako hizkuntza kargatzen du; beraz, falta diren tokenak ingelesera itzultzen dira.
+
+### Egiaztatu osotasuna
+
+`checklang.php` hizkuntza-fitxategiak `lang.en`rekin alderatzen ditu. Garapen-instantzia baterako, jarri edo gorde MRBS web direktorioan eta ireki:
+
+```text
+https://example.invalid/mrbs/checklang.php?lang[]=xx
+```
+
+Hizkuntza aukeraketarik gabe instalatutako hizkuntza fitxategi guztiak eskaintzen ditu. Aukerako eguneratze funtzioak fitxategiak idazten ditu eta, beraz, idazteko sarbidea behar du; saihestu ekoizpenean eta berrikuspenean sortutako aldaketak. Mugatu edo kendu garapen-erabilgarritasun hau inplementazio publiko batetik egiaztapena amaitzen denean.
+
+Sintaxiaren egiaztapenak eta `checklang.php` arazo desberdinak harrapatzen ditu: biak erabili.
+
+## Itzuli aplikazioko Laguntza orria
+
+Laguntza-testua ez dator `$vocab`-tik. Bereiz gordetzen da:
+
+```text
+web/site_faq/site_faq.html
+web/site_faq/site_faq_de.html
+web/site_faq/site_faq_fr.html
+web/site_faq/site_faq_es.html
+```
+
+Hautatu atzizkia azpimarrarik gabe:
+
+```php
+$faqfilelang = 'de';
+```
+
+`'_de'` bezalako balio zaharragoak bateragarritasunerako onartzen dira baina zaharkituta daude. Ezarpena arakatzailearen hizkuntzatik independentea da, beraz, probatu hautatutako FAQ-ak nahi den publikoarekin bat datozela. Bidaltzen diren FAQ fitxategien tokiko aldaketak berritze batean grabatu eta berriro aplikatu edo batu egin behar dira.
+
+## Itzuli eskuliburu hau
+
+Dokumentazio webguneak atzizki fitxategiak erabiltzen ditu:
+
+```text
+docs/admin-guide/custom-fields.md
+docs/admin-guide/custom-fields.de.md
+docs/admin-guide/custom-fields.fr.md
+docs/admin-guide/custom-fields.es.md
+```
+
+Ingelesa dokumentazioaren ordezkoa da. Fitxategi hauek ez diote eragiten MRBS aplikazioaren interfazeari edo bere Laguntza-orrian.
+
+## Berritze-lan-fluxu segurua
+
+1. Jarri gunerako soilik hitza `$vocab_override`-n.
+2. Gorde lokalean mantentzen diren hizkuntza eta FAQ fitxategien zerrenda.
+3. Konparatu `lang.en` berri bat aurreko bertsioarekin gehitutako edo aldatutako tokenetarako.
+4. Exekutatu `php -l` aldatutako hizkuntza-fitxategi guztietan.
+5. Exekutatu `checklang.php` garapen mugatuko instantzia batean.
+6. Berrikusi ohiko aldaketak bereizita.
+7. Probatu hizkuntza aktibo guztiak zabaldu aurretik.
+
+## Egiaztapen-zerrenda
+
+- Arakatzailea hautematea eta behartutako lehenetsia hautatzen dute espero den hizkuntza.
+- Falta diren tokenak ingeles ulergarrira itzultzen dira.
+- Nabigazioa, inprimakiak, akatsak, onespenak eta administrazio-orriak behar bezala errendatzen dira.
+- `%s`, `%d` eta posizio-markak balio egokiak jasotzen dituzte.
+- Datek, orduek, astegunek eta ordu-eremuek aurreikusitako lokalizazioa erabiltzen dute.
+- Posta elektronikoaren gaiak eta organoak, txostenak, esportazioak eta komando-lerroko lanek aurreikusitako hizkuntza erabiltzen dute.
+- Eremu pertsonalizatuak, erreserba motak, leku-markak eta baliozkotze-mezuak itzultzen dira.
+- Laguntza-orriak espero den `site_faq` fitxategia erabiltzen du.
+- Erregistroek ez dute hizkuntza-arazketa iraunkorrik edo inprimaki-balio sentikorrik.
