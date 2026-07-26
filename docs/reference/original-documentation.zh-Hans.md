@@ -1,0 +1,22 @@
+# 原始文档
+
+本手册重新整理了 MRBS 1.12.2 随附的文档。原始文件作为详细的历史和技术资料仍然很有价值。
+
+| 文件 | 内容 |
+| --- | --- |
+| `README` | 项目概况及基本要求 |
+| `INSTALL` | 安装、配置、自定义字段、语言、周期和多站点 |
+| `UPGRADE` | 历史升级说明 |
+| `AUTHENTICATION` | 身份验证概念和后端特定设置 |
+| `LANGUAGE` | 翻译文件维护 |
+| `NEWS` | 完整的发布历史记录 |
+| `README.sqlapi` | 数据库抽象信息 |
+| `web/config.inc.php-sample` | 最小站点配置 |
+| `web/systemdefaults.inc.php` | 记录的全局默认值 |
+| `web/areadefaults.inc.php` | 新区域的记录默认值 |
+
+在 [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.12.2) 上浏览该版本的确切源文件。
+
+## 真相来源
+
+当本手册和 1.12.2 代码不一致时，随版本附带的代码和注释定义实际行为。请报告文档差异，以便两者保持一致。
