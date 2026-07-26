@@ -1153,6 +1153,63 @@ plugins:
             "Contributing": "Contribuindo"
             "Improve this manual": "Melhore este manual"
 
+        - locale: pt-BR
+          name: Português do Brasil
+          build: true
+          theme:
+            language: pt-BR
+          nav_translations:
+            "Home": "Página inicial"
+            "Getting started": "Primeiros passos"
+            "Requirements": "Requisitos"
+            "Installation": "Instalação"
+            "First setup": "Primeira configuração"
+            "User guide": "Guia do usuário"
+            "Calendar and navigation": "Calendário e navegação"
+            "Create and manage bookings": "Criar e gerenciar reservas"
+            "Recurring bookings": "Reservas recorrentes"
+            "Search and reports": "Pesquisa e relatórios"
+            "Administrator guide": "Guia do administrador"
+            "Areas and rooms": "Áreas e quartos"
+            "Users and permissions": "Usuários e permissões"
+            "Configuration": "Configuração"
+            "config.inc.php in depth": "config.inc.php em profundidade"
+            "Custom fields": "Campos personalizados"
+            "Text and translations": "Texto e traduções"
+            "Booking policies": "Políticas de reserva"
+            "Email notifications": "Notificações por e-mail"
+            "Authentication": "Autenticação"
+            "Choose a method": "Escolha um método"
+            "Database authentication": "Autenticação de banco de dados"
+            "LDAP authentication": "LDAP autenticação"
+            "External identity providers": "Provedores de identidade externos"
+            "Operations": "Operações"
+            "Security": "Segurança"
+            "Upgrading": "Atualizando"
+            "Multisite": "Multisite"
+            "Troubleshooting": "Solução de problemas"
+            "Reference": "Referência"
+            "Configuration reference": "Referência de configuração"
+            "Frequently asked questions": "Perguntas frequentes"
+            "Release notes": "Notas de lançamento"
+            "Original documentation": "Documentação original"
+            "Architecture": "Arquitetura"
+            "Overview": "Visão geral"
+            "Introduction and goals": "Introdução e objetivos"
+            "Architecture constraints": "Restrições de arquitetura"
+            "Context and scope": "Contexto e escopo"
+            "Solution strategy": "Estratégia de solução"
+            "Building block view": "Visualização de bloco de construção"
+            "Runtime view": "Visualização em tempo de execução"
+            "Deployment view": "Visualização de implantação"
+            "Cross-cutting concepts": "Conceitos transversais"
+            "Architecture decisions": "Decisões de arquitetura"
+            "Quality requirements": "Requisitos de qualidade"
+            "Risks and technical debt": "Riscos e dívida técnica"
+            "Glossary": "Glossário"
+            "Contributing": "Contribuindo"
+            "Improve this manual": "Melhore este manual"
+
 markdown_extensions:
   - admonition
   - attr_list
