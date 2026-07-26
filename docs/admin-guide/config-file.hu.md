@@ -1,0 +1,344 @@
+# `config.inc.php` mélységben
+
+A `web/config.inc.php` a MRBS telepítés tulajdonában lévő konfigurációs fájl. Helyspecifikus viselkedést tartalmaz, és általában titkokat tartalmaz. Kezelje éles konfigurációként, ne pedig alkalmazás forrásfájljaként.
+
+## Hozd létre a fájlt
+
+MRBS szállít `web/config.inc.php-sample`, de szándékosan nem szállít aktív `config.inc.php`-t.
+
+```console
+cd /var/www/mrbs
+cp config.inc.php-sample config.inc.php
+```
+
+Kezdje ugyanazon MRBS kiadás mintájával. Ne vigyen tovább egy régi mintát változatlan formában.
+
+## Hogyan töltődik be a konfiguráció
+
+A megosztott bootstrap a konfigurációt a következő sorrendben tölti be:
+
+1. `systemdefaults.inc.php`
+2. `areadefaults.inc.php`
+3. `config.inc.php`
+4. `site_config.inc`
+5. belső ellenőrzés és kompatibilitás kezelése
+
+A későbbi hozzárendelések felülírják a korábbiakat. Ez az oka annak, hogy egy rövid `config.inc.php` helyettesítheti az alkalmazás alapértelmezett beállításait a kiadási fájlok módosítása nélkül.
+
+```mermaid
+flowchart LR
+  System[System defaults] --> Area[New-area defaults]
+  Area --> Local[config.inc.php]
+  Local --> Site[Site-specific config]
+  Site --> Check[Validation and compatibility]
+```
+
+!!! important
+
+    Az adatbázisban már tárolt területértékek szerkesztése a **Rooms** oldalon keresztül történik. A `areadefaults.inc.php` módosítása vagy a `config.inc.php` felülírása nem írja át a meglévő területeket.
+
+## PHP szintaxis
+
+A konfiguráció végrehajtható: PHP. Minden állítás pontosvesszővel végződik. A karakterláncok egyszeres vagy dupla idézőjeleket használhatnak:
+
+```php
+$timezone = 'Europe/Berlin';
+$default_view = "week";
+$kiosk_mode_enabled = false;
+$search["count"] = 30;
+```
+
+Használjon valódi PHP logikai értékeket, ne karakterláncokat:
+
+```php
+$mail_settings['disabled'] = false;   // Correct
+$mail_settings['disabled'] = "false"; // Wrong: this is a non-empty string
+```
+
+A tömbök bármelyik támogatott PHP szintaxist használhatják:
+
+```php
+$auth['admin'] = array('alice', 'bob');
+$report_open_areas = [1, 3];
+```
+
+Ne adjon hozzá záró `?>` címkét. Véletlen kimenetet hozhat létre, és megtörheti a fejléceket vagy a cookie-kat.
+
+## Minimális beállítások
+
+Egy új webhelyhez általában szobaidőzónára és adatbázis-kapcsolatra van szükség:
+
+```php
+$timezone = 'Europe/Berlin';
+
+$dbsys = 'mysql';
+$db_host = 'localhost';
+$db_database = 'mrbs';
+$db_login = 'mrbs';
+$db_password = 'replace-this-password';
+$db_tbl_prefix = 'mrbs_';
+$db_persist = false;
+```
+
+Használja azt az időzónát, ahol a szobák találhatók. Ez eltérhet a szerver időzónájától.
+
+## Adatbázis konfiguráció
+
+### Válassza ki az adatbázist
+
+```php
+$dbsys = 'mysql'; // MySQL or MariaDB
+```
+
+vagy:
+
+```php
+$dbsys = 'pgsql'; // PostgreSQL
+```
+
+### Csatlakozási viselkedés
+
+A `localhost` az illesztőprogramtól függően választhat egy Unix aljzatot. A `127.0.0.1` használatával kényszerítheti a TCP-t a MySQL számára. Egy nem szabványos port külön is megadható:
+
+```php
+$db_host = '127.0.0.1';
+$db_port = 3306;
+```
+
+PostgreSQL több sémával rendelkező telepítések beállíthatják:
+
+```php
+$db_schema = 'public';
+```
+
+A táblázat előtagjának meg kell egyeznie a telepített sémával:
+
+```php
+$db_tbl_prefix = 'mrbs_';
+```
+
+Az állandó kapcsolatok alapértelmezés szerint le vannak tiltva. Csak akkor engedélyezze őket, ha felmérte a valós igényt, és megértette a tranzakciókkal és zárakkal való interakcióikat.
+
+## URL és fordított proxybeállítások
+
+A MRBS általában a kérésből származik az URL-címe. Ha egy fordított proxy, elérési út előtag vagy szokatlan virtuális gazdagép beállítása ezt megbízhatatlanná teszi, másolja ki a vonatkozó URL-beállításokat a `systemdefaults.inc.php` címről, és állítson be egy kifejezett nyilvános bázist.
+
+A külső URL-nek a felhasználók által látott sémát és gazdagépet kell használnia. Konfigurálja a proxyt úgy, hogy megbízható sémát és gazdagépadatokat adjon át, és utasítsa el a nem megbízható állomásfejléceket.
+
+Az URL viselkedésének megváltoztatása után tesztelje:
+
+- átirányítások bejelentkezés után;
+- linkek e-mailben;
+- iCalendar URL-ek;
+- kioszk kilépési linkek;
+- többoldalas hivatkozások; és
+- HTTP-to-HTTPS átirányítások.
+
+## Hitelesítés és munkamenetek
+
+A hitelesítés igazolja a személyazonosságot; a session metódus megszerzi és megtartja.
+
+```php
+$auth["type"] = "db";
+$auth["session"] = "php";
+```
+
+A külső rendszerek saját beállításokat adnak hozzá, például:
+
+```php
+$auth["type"] = "ldap";
+$auth["session"] = "php";
+```
+
+Ne másoljon mintafelhasználókat vagy jelszavakat a termelésbe. Adminisztrátori hozzáférést kifejezetten leképez, és normál felhasználót és rendszergazdát is tesztel. Lásd: [Hitelesítés](../authentication/index.md).
+
+## Hozzáférés-szabályozás
+
+A `$auth` alatti beállítások szabályozzák a nyilvános láthatóságot és a kiemelt foglalási viselkedést:
+
+```php
+$auth['deny_public_access'] = true;
+$auth['only_admin_can_book'] = false;
+$auth['admin_must_obey_policies'] = true;
+```
+
+Tekintse át együtt a kapcsolódó beállításokat. A nyilvános naptár, a nyilvános jelentés, a kioszk és a privát foglalás különböző információkat tartalmazhat.
+
+## Naptár és felület
+
+A gyakori globális felülbírálások a következők:
+
+```php
+$default_view = 'week';
+$weekstarts = 1;                 // Monday
+$display_mincals = true;
+$show_timeline = true;
+$kiosk_mode_enabled = false;
+```
+
+A dátum és idő formázása a területi beállításoktól függő. Másolja a teljes vonatkozó `$datetime_formats` bejegyzést egy formátum felülbírálásakor, ahelyett, hogy részlegesen rekonstruálná azt.
+
+## Foglalási szabályok
+
+Sok foglalási szabály egy területhez tartozik, és az adatbázisban adminisztrálja őket. A globális beállítások korlátokat írhatnak elő az egyes területeken, vagy korlátozhatják a képességeket.
+
+Tartsa a házirend-felülírásokat egy egyértelműen megjelölt részben, és dokumentálja az üzleti okot:
+
+```php
+// Facilities policy: every user may hold at most 20 future bookings.
+$max_per_interval_global_enabled['future'] = true;
+$max_per_interval_global['future'] = 20;
+```
+
+Tesztelje az ismétlődő, többnapos és rendszergazdai foglalásokat a szabályzat határán.
+
+## E-mail
+
+Válasszon háttérrendszert, és konfigurálja a feladót, a címzetteket, az eseményeket és a szállítást:
+
+```php
+$mail_settings['admin_backend'] = 'smtp';
+$mail_settings['from'] = 'mrbs@example.org';
+$mail_settings['booker'] = true;
+
+$smtp_settings['host'] = 'mail.example.org';
+$smtp_settings['port'] = 587;
+$smtp_settings['auth'] = true;
+$smtp_settings['secure'] = 'tls';
+$smtp_settings['username'] = 'mrbs@example.org';
+$smtp_settings['password'] = 'replace-this-password';
+```
+
+Tartsa engedélyezve a tanúsítvány ellenőrzését. Lásd: [E-mail értesítések](email.md).
+
+## Nyelv és helyi megfogalmazás
+
+Csak akkor állítson be rögzített alapértelmezett nyelvet, ha a böngésző egyeztetése nem megfelelő:
+
+```php
+$default_language_tokens = 'de';
+```
+
+Egyes címkék felülbírálása szerkesztés nélkül `web/lang/lang.*`:
+
+```php
+$vocab_override['en']['mrbs'] = 'Resource Booking';
+$vocab_override['de']['mrbs'] = 'Ressourcenbuchung';
+$vocab_override['fr']['mrbs'] = 'Réservation de ressources';
+$vocab_override['es']['mrbs'] = 'Reserva de recursos';
+```
+
+Az `$vocab_override` használata megőrzi a helyi szövegezést a frissítések során. A teljes munkafolyamatot a [Szöveg és fordítások](text-and-translations.md) tartalmazza.
+
+## Egyéni mezők
+
+Az egyéni adatbázis-oszlopok konfigurációval címkézhetők és alakíthatók:
+
+```php
+$vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
+$select_options['entry.catering'] = array(
+    'c' => 'Coffee',
+    's' => 'Sandwiches',
+    'h' => 'Hot lunch'
+);
+$is_mandatory_field['entry.catering'] = true;
+$is_private_field['entry.refreshments'] = true;
+```
+
+Először be kell fejezni az adatbázis módosításait. Az `entry` egyéni oszlophoz azonos oszlopra van szükség a `repeat`-ban. A támogatott típusokért, sémapéldákért, érvényesítésért, adatvédelemért, mezők sorrendjéért és teszteléséért lásd a [Egyéni mezők](custom-fields.md) részt.
+
+## Másik fájl titkait is beillesztheti
+
+Az `config.inc.php` tartalmazhat egy másik fájlt is, de az elérési útnak abszolútnak kell lennie:
+
+```php
+require '/etc/mrbs/database-secrets.php';
+```
+
+A mellékelt fájlnak csak a várt értékeket kell visszaadnia vagy hozzárendelnie, és olvashatónak kell lennie a PHP futási környezet számára. Tartsa a webgyökéren kívül.
+
+A környezeti változók explicit módon is olvashatók:
+
+```php
+$db_password = getenv('MRBS_DB_PASSWORD');
+```
+
+Üres titok csendes elfogadása helyett ellenőrizze, hogy létezik-e egy szükséges érték.
+
+## Több webhely
+
+A több webhely globális konfigurációt, valamint egy helyspecifikus konfigurációt használ a `sites/<site>/` alatt. Legalább minden webhelynek szüksége van egy elkülönített táblázat előtagra:
+
+```php
+$multisite = true;
+$db_tbl_prefix = 'berlin_';
+```
+
+A hitelesítés, a levelezés, a téma és egyéb beállítások webhelyenként eltérőek lehetnek. Lásd: [Több webhely](../operations/multisite.md).
+
+## Hibakeresés
+
+Csak ideiglenesen engedélyezze a hibakeresési viselkedést, és soha ne tegye ki nem megbízható felhasználóknak. Az integráció-specifikus hibakeresési kimenet címtáradatokat, fejléceket, levelezőszerver-adatokat vagy személyes adatokat tartalmazhat.
+
+A hitelesítő adatok naplózása letiltva:
+
+```php
+$auth['log_credentials'] = false;
+```
+
+## Frissítésbiztos karbantartás
+
+Minden MRBS frissítés esetén:
+
+1. Készítsen biztonsági másolatot az aktív konfigurációról.
+2. Kezdje az új kiadás `config.inc.php-sample` számától.
+3. Hasonlítsa össze a régi felülírásokat az új alapértelmezettekkel.
+4. Csak szándékos beállítások átvitele.
+5. Távolítsa el a kompatibilitási ellenőrzések által jelentett elavult változókat.
+6. Futtasson szintaktikai ellenőrzést és funkcionális teszteket.
+
+Kerülje a teljes régi alapértelmezések átmásolását az új konfigurációba; amely elrejti az új alapértelmezéseket és megnehezíti a későbbi frissítéseket.
+
+## Érvényesítési ellenőrző lista
+
+```console
+php -l /var/www/mrbs/config.inc.php
+```
+
+Ezután ellenőrizze:
+
+- alkalmazás- és adatbázisverziók a **Súgó** címen;
+- adatbázis kapcsolat és tábla előtag;
+- szoba időzóna és nyári időszámítás;
+- bejelentkezés, kijelentkezés, lejárat és rendszergazda hozzárendelés;
+- nyilvános és privát nézetek;
+- létrehozása, szerkesztése, törlése, ismétlődése és irányelvi határok létrehozása;
+- e-mail küldője, címzettjei és TLS;
+- jelentések, exportálások, kioszk és több hely, ahol használják; és
+- naplók jelszavak vagy személyes adatok nélkül.
+
+## Javasolt fájlelrendezés
+
+A fájl legyen rövid és csoportosítva:
+
+```php
+<?php
+declare(strict_types=1);
+namespace MRBS;
+
+// Timezone
+$timezone = 'Europe/Berlin';
+
+// Database
+$dbsys = 'mysql';
+// ...
+
+// Authentication
+$auth['type'] = 'db';
+$auth['session'] = 'php';
+
+// Site-specific overrides
+// ...
+```
+
+Minden nem nyilvánvaló felülírásnak meg kell magyaráznia, miért van rá szüksége a telepítésnek.
