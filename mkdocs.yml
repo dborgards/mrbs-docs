@@ -1709,6 +1709,63 @@ plugins:
             "Contributing": "贡献"
             "Improve this manual": "改进本手册"
 
+        - locale: zh-Hant
+          name: 繁體中文
+          build: true
+          theme:
+            language: zh-Hant
+          nav_translations:
+            "Home": "首頁"
+            "Getting started": "開始使用"
+            "Requirements": "要求"
+            "Installation": "安裝"
+            "First setup": "首次設定"
+            "User guide": "使用者指南"
+            "Calendar and navigation": "日曆和導航"
+            "Create and manage bookings": "建立和管理預訂"
+            "Recurring bookings": "定期預訂"
+            "Search and reports": "搜尋和報告"
+            "Administrator guide": "管理員指南"
+            "Areas and rooms": "區域和房間"
+            "Users and permissions": "使用者和權限"
+            "Configuration": "配置"
+            "config.inc.php in depth": "深入了解 config.inc.php"
+            "Custom fields": "自訂字段"
+            "Text and translations": "文字和翻譯"
+            "Booking policies": "預訂政策"
+            "Email notifications": "電子郵件通知"
+            "Authentication": "認證"
+            "Choose a method": "選擇一種方法"
+            "Database authentication": "資料庫認證"
+            "LDAP authentication": "LDAP認證"
+            "External identity providers": "外部身分提供者"
+            "Operations": "營運"
+            "Security": "安全性"
+            "Upgrading": "升級中"
+            "Multisite": "多站點"
+            "Troubleshooting": "故障排除"
+            "Reference": "參考"
+            "Configuration reference": "配置參考"
+            "Frequently asked questions": "常見問題"
+            "Release notes": "發行說明"
+            "Original documentation": "原始文檔"
+            "Architecture": "大樓"
+            "Overview": "概述"
+            "Introduction and goals": "簡介和目標"
+            "Architecture constraints": "架構限制"
+            "Context and scope": "背景和範圍"
+            "Solution strategy": "解決策略"
+            "Building block view": "建構塊視圖"
+            "Runtime view": "運行時視圖"
+            "Deployment view": "部署視圖"
+            "Cross-cutting concepts": "跨領域概念"
+            "Architecture decisions": "架構決策"
+            "Quality requirements": "品質要求"
+            "Risks and technical debt": "風險和技術債"
+            "Glossary": "詞彙表"
+            "Contributing": "貢獻"
+            "Improve this manual": "改進本手冊"
+
 markdown_extensions:
   - admonition
   - attr_list
