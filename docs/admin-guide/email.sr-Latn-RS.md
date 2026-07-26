@@ -1,0 +1,71 @@
+# Obaveštenja e-poštom
+
+MRBS može da obavesti administratore, kontakte soba, kreatore rezervacija i druge primaoce kada se rezervacije promene.
+
+## Izaberite pozadinu
+
+MRBS 1.12.2 podržava PHP mail, Sendmail, kmail i SMTP pozadine. SMTP je obično najlakša opcija za dijagnozu i obezbeđivanje.
+
+```php
+$mail_settings['admin_backend'] = 'smtp';
+
+$smtp_settings['host'] = 'mail.example.org';
+$smtp_settings['port'] = 587;
+$smtp_settings['auth'] = true;
+$smtp_settings['secure'] = 'tls';
+$smtp_settings['username'] = 'mrbs@example.org';
+$smtp_settings['password'] = 'replace-this-password';
+```
+
+Ne objavljujte akreditive za poštu.
+
+## Konfigurišite pošiljaoca i primaoce
+
+Podesite važeću adresu pošiljaoca i odlučite koje uloge primaju poruke:
+
+```php
+$mail_settings['from'] = 'mrbs@example.org';
+$mail_settings['recipients'] = 'facilities@example.org';
+
+$mail_settings['admin_on_bookings'] = true;
+$mail_settings['area_admin_on_bookings'] = true;
+$mail_settings['room_admin_on_bookings'] = true;
+$mail_settings['booker'] = true;
+```
+
+Možete samostalno omogućiti poruke za nove, promenjene i izbrisane rezervacije.
+
+## Sadržaj poruke
+
+Poruke mogu uključivati:
+
+- detalji rezervacije;
+- HTML formatiranje; i
+- iCalendar prilog.
+
+Razmotrite privatnost pre nego što uključite sve detalje. E-pošta napušta granicu kontrole pristupa aplikacije.
+
+## Bezbednost transporta
+
+Neka verifikaciju ravnopravnih i host imena bude omogućeno za SMTP TLS:
+
+```php
+$smtp_settings['ssl_verify_peer'] = true;
+$smtp_settings['ssl_verify_peer_name'] = true;
+$smtp_settings['ssl_allow_self_signed'] = false;
+```
+
+Instalirajte ispravan autoritet sertifikata umesto da onemogućite verifikaciju.
+
+## Test obaveštenja
+
+Napravite, promenite i izbrišite probnu rezervaciju. Proverite:
+
+- adrese pošiljaoca i odgovora;
+- primaoci namenjeni Za i Cc;
+- isporuka administratora prostora i sobe;
+- HTML i prikaz običnog teksta;
+- ponašanje priloga iCalendar; i
+- mail-server evidentira kada poruka ne stigne.
+
+Omogućite `$mail_settings['debug']` samo privremeno i osigurajte da izlaz za otklanjanje grešaka ne može da izloži akreditive korisnicima.

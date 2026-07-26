@@ -1430,6 +1430,63 @@ plugins:
             "Contributing": "Prispevam"
             "Improve this manual": "Izboljšajte ta priročnik"
 
+        - locale: sr-Latn-RS
+          name: Srpski (latinica)
+          build: true
+          theme:
+            language: sh
+          nav_translations:
+            "Home": "Home"
+            "Getting started": "Početak rada"
+            "Requirements": "Zahtevi"
+            "Installation": "Instalacija"
+            "First setup": "Prvo podešavanje"
+            "User guide": "Uputstvo za upotrebu"
+            "Calendar and navigation": "Kalendar i navigacija"
+            "Create and manage bookings": "Kreirajte i upravljajte rezervacijama"
+            "Recurring bookings": "Ponavljajuće rezervacije"
+            "Search and reports": "Pretraga i izveštaji"
+            "Administrator guide": "Administratorski vodič"
+            "Areas and rooms": "Površine i sobe"
+            "Users and permissions": "Korisnici i dozvole"
+            "Configuration": "Konfiguracija"
+            "config.inc.php in depth": "config.inc.php u dubini"
+            "Custom fields": "Prilagođena polja"
+            "Text and translations": "Tekst i prevodi"
+            "Booking policies": "Politika rezervacije"
+            "Email notifications": "Obaveštenja e-poštom"
+            "Authentication": "Autentifikacija"
+            "Choose a method": "Izaberite metod"
+            "Database authentication": "Provera autentičnosti baze podataka"
+            "LDAP authentication": "LDAP autentikacija"
+            "External identity providers": "Eksterni dobavljači identiteta"
+            "Operations": "Operacije"
+            "Security": "Bezbednost"
+            "Upgrading": "Nadogradnja"
+            "Multisite": "Multisite"
+            "Troubleshooting": "Rešavanje problema"
+            "Reference": "Referenca"
+            "Configuration reference": "Referenca za konfiguraciju"
+            "Frequently asked questions": "Često postavljana pitanja"
+            "Release notes": "Napomene o izdanju"
+            "Original documentation": "Originalna dokumentacija"
+            "Architecture": "Arhitektura"
+            "Overview": "Pregled"
+            "Introduction and goals": "Uvod i ciljevi"
+            "Architecture constraints": "Ograničenja arhitekture"
+            "Context and scope": "Kontekst i obim"
+            "Solution strategy": "Strategija rešenja"
+            "Building block view": "Pogled na građevinski blok"
+            "Runtime view": "Runtime viev"
+            "Deployment view": "Prikaz primene"
+            "Cross-cutting concepts": "Unakrsni koncepti"
+            "Architecture decisions": "Odluke o arhitekturi"
+            "Quality requirements": "Zahtevi kvaliteta"
+            "Risks and technical debt": "Rizici i tehnički dug"
+            "Glossary": "Glossari"
+            "Contributing": "Doprinos"
+            "Improve this manual": "Poboljšajte ovaj priručnik"
+
 markdown_extensions:
   - admonition
   - attr_list

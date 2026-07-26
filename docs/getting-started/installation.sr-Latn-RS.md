@@ -1,0 +1,94 @@
+# Instalacija
+
+Instalacija MRBS ima tri dela: datoteke aplikacije, tabele baze podataka i konfiguraciju lokacije.
+
+## 1. Instalirajte datoteke aplikacije
+
+Preuzmite izdanje MRBS 1.12.2 i raspakujte ga van korena veba. Objavite sadržaj njegovog direktorijuma `web/` na URL adresi gde bi MRBS trebalo da bude dostupno.
+
+na primer:
+
+```console
+tar -xzf mrbs-1.12.2.tar.gz
+cp -R mrbs-1.12.2/web /var/www/mrbs
+```
+
+Konfigurišite veb server tako da `/var/www/mrbs` bude koren dokumenta aplikacije ili da bude izložen kao namenska putanja.
+
+!!! warning „Objavi samo direktorijum aplikacije“
+
+    Izdanje sadrži skripte baze podataka i projektne datoteke izvan `web/`. Oni ne moraju biti javno dostupni.
+
+## 2. Kreirajte bazu podataka
+
+=== „MySQL ili MariaDB“
+
+    Kreirajte bazu podataka, a zatim učitajte šemu isporučenu sa izdanjem:
+
+    ```console
+    mysqladmin create mrbs
+    mysql mrbs < tables.my.sql
+    ```
+
+=== "PostgreSQL"
+
+    Napravite UTF-8 bazu podataka i učitajte šemu PostgreSQL:
+
+    ```console
+    createdb -E UTF8 -T template0 mrbs
+    psql -a -f tables.pg.sql mrbs
+    ```
+
+    Pregledajte `grant.pg.sql` da li nalogu baze podataka vremena izvršavanja treba izričite dozvole.
+
+Skripte šeme koriste prefiks tabele `mrbs_`. Ako promenite `$db_tbl_prefix`, primenite isti prefiks dosledno na šemu.
+
+## 3. Kreirajte konfiguraciju
+
+Kopirajte datoteku uzorka:
+
+```console
+cd /var/www/mrbs
+cp config.inc.php-sample config.inc.php
+```
+
+Uredite `config.inc.php` i postavite barem vremensku zonu i vezu sa bazom podataka:
+
+```php
+$timezone = "Europe/Berlin";
+
+$dbsys = "mysql";
+$db_host = "localhost";
+$db_database = "mrbs";
+$db_login = "mrbs";
+$db_password = "replace-this-password";
+$db_tbl_prefix = "mrbs_";
+```
+
+Za PostgreSQL koristite:
+
+```php
+$dbsys = "pgsql";
+```
+
+Neka `config.inc.php` bude čitljiv samo od strane naloga veb servera i pouzdanih administratora jer sadrži akreditive.
+
+## 4. Otvori MRBS
+
+Posetite konfigurisani URL, na primer:
+
+```text
+https://rooms.example.org/
+```
+
+Sa podrazumevanim `db` metodom autentifikacije, MRBS od vas traži da kreirate prvog administratora. Nastavite sa [Prvo podešavanje](first-setup.md).
+
+## Vlasništvo nad konfiguracijom
+
+Nemojte uređivati `systemdefaults.inc.php` ili `areadefaults.inc.php`. Kopirajte samo podešavanja koja treba da zamenite u `config.inc.php`.
+
+Ovo razdvajanje je važno tokom nadogradnje:
+
+- `systemdefaults.inc.php` sadrži podrazumevane vrednosti aplikacije;
+- `areadefaults.inc.php` sadrži podrazumevane vrednosti za novokreirane oblasti;
+- `config.inc.php` sadrži vaše zamene specifične za instalaciju.

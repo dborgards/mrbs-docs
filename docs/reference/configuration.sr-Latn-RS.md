@@ -1,0 +1,73 @@
+# Referenca za konfiguraciju
+
+Ova stranica mapira uobičajene zadatke u relevantnu grupu podešavanja u MRBS 1.12.2. Merodavna podešavanja i detaljni komentari ostaju u `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` od izdanja 1.12.2.
+
+## Osnovna podešavanja
+
+| Zadatak | Podešavanje |
+| --- | --- |
+| Podesite vremensku zonu za instalaciju | `$timezone` |
+| Izaberite MySQL ili PostgreSQL | `$dbsys` |
+| Konfigurišite pristup bazi podataka | `$db_host`, `$db_port`, `$db_database`, `$db_login`, `$db_password` |
+| Promenite prefiks tabele | `$db_tbl_prefix` |
+| Podesite ponašanje osnovnog URL-a | `$url_base` i srodna podešavanja URL-a |
+| Omogući više lokacija | `$multisite` |
+
+## Kalendar i displej
+
+| Zadatak | Podešavanje |
+| --- | --- |
+| Podrazumevani prikaz | `$default_view` |
+| Početak nedelje | `$weekstarts` |
+| Radnim danima | `$weekdays` |
+| Mini kalendari | `$display_mincals` |
+| Vremenska linija | `$show_timeline` |
+| Formati datuma i vremena | `$datetime_formats` |
+| Režim kioska | `$kiosk_mode_enabled` |
+
+## Autentifikacija i pristup
+
+| Zadatak | Podešavanje |
+| --- | --- |
+| Izaberite autentifikaciju | `$auth["type"]` |
+| Izaberite metod sesije | `$auth["session"]` |
+| Zabrani pristup odjavljenim | `$auth['deny_public_access']` |
+| Ograničite rezervaciju na administratore | `$auth['only_admin_can_book']` |
+| Zahtevajte od administratora da poštuju smernice | `$auth['admin_must_obey_policies']` |
+| Konfigurišite LDAP | `$ldap_*` podešavanja |
+| Konfigurišite SAML | `$auth['saml']` podešavanja |
+
+## Email
+
+| Zadatak | Podešavanje |
+| --- | --- |
+| Izaberite pozadinu | `$mail_settings['admin_backend']` |
+| Sender | `$mail_settings['from']` |
+| Podrazumevani primaoci | `$mail_settings['recipients']` |
+| Rezervacija događaja | `$mail_settings['on_new']`, `on_change`, `on_delete` |
+| SMTP veza | `$smtp_settings` |
+| Priložite iCalendar | `$mail_settings['icalendar']` |
+
+## Izveštaji i izvoz
+
+| Zadatak | Podešavanje |
+| --- | --- |
+| Podrazumevani opseg izveštaja | `$default_report_days` |
+| CSV separatori i kodiranje | `$csv_*` podešavanja |
+| Ključevi javnih izveštaja | `$report_keys_enabled`, `$report_keys` |
+| Lista dozvoljenih javnih površina/prostora | `$report_open_areas`, `$report_open_rooms` |
+
+## Podrazumevane vrednosti oblasti
+
+`web/areadefaults.inc.php` sadrži podrazumevane vrednosti nove oblasti za:
+
+- režim vremena ili perioda;
+- rezolucija i radno vreme;
+- ograničenja unapred i trajanja;
+- ograničenja upotrebe;
+- privatnost;
+- odobrenje, podsetnici i potvrde;
+- registracija; i
+- vrste rezervacija.
+
+Konfigurišite postojeće oblasti preko veb interfejsa.
