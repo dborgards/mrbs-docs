@@ -1,0 +1,180 @@
+# Text and translations
+
+MRBS separates application vocabulary, site-specific wording, Help pages, and
+this MkDocs manual. Choose the correct layer so that upgrades remain manageable.
+
+| Task | Correct location |
+| --- | --- |
+| Rename a label for one installation | `$vocab_override` in `config.inc.php` |
+| Add or improve an MRBS UI language | `web/lang/lang.<language>` |
+| Translate or customize the in-application Help page | `web/site_faq/site_faq_<language>.html` |
+| Translate this manual | A language-suffixed file below `docs/` |
+
+## Override wording for one site
+
+Do not edit a shipped language file merely to rename “Room” or change the site
+title. Find the token in `web/lang/lang.en`, then override it:
+
+```php
+$vocab_override['en']['mrbs'] = 'Resource Booking';
+$vocab_override['de']['mrbs'] = 'Ressourcenbuchung';
+$vocab_override['fr']['mrbs'] = 'Réservation de ressources';
+$vocab_override['es']['mrbs'] = 'Reserva de recursos';
+```
+
+The index order is always language, then token:
+`$vocab_override[LANG][TOKEN]`.
+
+Useful site-defined tokens include:
+
+```php
+$vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
+$vocab_override['en']['entry.catering'] = 'Catering';
+$vocab_override['en']['entry.description.placeholder'] =
+    'Add information for the room team';
+$vocab_override['en']['users.zip_code.oninvalid'] =
+    'Enter a valid ZIP code';
+$vocab_override['en']['type.C'] = 'Customer booking';
+```
+
+Custom-field tokens are described in [Custom fields](custom-fields.md).
+Booking-type descriptions use `type.X`, where `X` is the configured type code.
+
+Overrides survive an upgrade because they live in the site configuration.
+Recheck their meaning if a release changes the original token or its context.
+
+## Preserve substitution markers
+
+Language strings can contain `printf` markers such as `%s`, `%d`, or positional
+forms such as `%1$d`. Preserve every marker and its type. A translation may
+reorder arguments only with the positional form.
+
+Also preserve deliberate HTML fragments, punctuation semantics, and surrounding
+spaces. Test strings with counts of zero, one, and many where applicable.
+
+## Select the runtime language
+
+By default, MRBS chooses a language from the browser:
+
+```php
+$disable_automatic_language_changing = false;
+```
+
+To force one language:
+
+```php
+$disable_automatic_language_changing = true;
+$default_language_tokens = 'de';
+```
+
+The token must match an available `web/lang/lang.*` file. Locale selection for
+dates and times can be overridden separately:
+
+```php
+$override_locale = 'de-DE';
+$cli_language = 'de';
+```
+
+`$override_locale` must also be supported by the server operating system.
+`$cli_language` controls commands run outside the browser. For diagnosis,
+`$language_debug = true` writes language and locale information to the error
+log; disable it again after troubleshooting.
+
+## Add or maintain an application language
+
+The English file is the reference and fallback. To create a language whose
+detected token is `xx`:
+
+```console
+cp web/lang/lang.en web/lang/lang.xx
+```
+
+Then:
+
+1. Keep the PHP opening line and every `$vocab` key.
+2. Translate string values, not token names.
+3. Save the file as UTF-8.
+4. Do not use HTML entities except `&nbsp;`; write UTF-8 characters directly.
+5. Preserve substitution markers and intentional markup.
+6. Validate the PHP syntax.
+
+```console
+php -l web/lang/lang.xx
+```
+
+MRBS first loads the English reference and then the selected language, so
+missing tokens fall back to English.
+
+### Check completeness
+
+`checklang.php` compares language files with `lang.en`. For a development
+instance, place or keep it in the MRBS web directory and open:
+
+```text
+https://example.invalid/mrbs/checklang.php?lang[]=xx
+```
+
+Without a language selection it offers all installed language files. The
+optional update function writes files and therefore requires write access;
+avoid that on production and review generated changes. Restrict or remove this
+development utility from a public deployment when the check is complete.
+
+Syntax checking and `checklang.php` catch different problems: use both.
+
+## Translate the in-application Help page
+
+Help text does not come from `$vocab`. It is stored separately:
+
+```text
+web/site_faq/site_faq.html
+web/site_faq/site_faq_de.html
+web/site_faq/site_faq_fr.html
+web/site_faq/site_faq_es.html
+```
+
+Select the suffix without an underscore:
+
+```php
+$faqfilelang = 'de';
+```
+
+Older values such as `'_de'` are accepted for compatibility but deprecated.
+The setting is independent of the browser language, so test that the selected
+FAQ matches the intended audience. Local edits to shipped FAQ files must be
+recorded and reapplied or merged during an upgrade.
+
+## Translate this manual
+
+The documentation website uses suffix files:
+
+```text
+docs/admin-guide/custom-fields.md
+docs/admin-guide/custom-fields.de.md
+docs/admin-guide/custom-fields.fr.md
+docs/admin-guide/custom-fields.es.md
+```
+
+English is the documentation fallback. These files do not affect the MRBS
+application UI or its Help page.
+
+## Upgrade-safe workflow
+
+1. Put site-only wording in `$vocab_override`.
+2. Keep a list of locally maintained language and FAQ files.
+3. Compare a new `lang.en` with the previous version for added or changed tokens.
+4. Run `php -l` on every changed language file.
+5. Run `checklang.php` on a restricted development instance.
+6. Review FAQ changes separately.
+7. Test all active languages before deployment.
+
+## Verification checklist
+
+- Browser detection and the forced default select the expected language.
+- Missing tokens fall back to understandable English.
+- Navigation, forms, errors, approvals, and administration pages render correctly.
+- `%s`, `%d`, and positional markers receive the right values.
+- Dates, times, weekdays, and time zones use the intended locale.
+- Email subjects and bodies, reports, exports, and command-line jobs use the intended language.
+- Custom fields, booking types, placeholders, and validation messages are translated.
+- The Help page uses the expected `site_faq` file.
+- Logs contain no persistent language debugging or sensitive form values.

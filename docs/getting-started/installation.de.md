@@ -1,0 +1,74 @@
+# Installation
+
+Eine MRBS-Installation besteht aus Anwendungsdateien, Datenbanktabellen und der
+lokalen Konfiguration.
+
+## 1. Anwendungsdateien installieren
+
+Das Release MRBS 1.12.2 außerhalb des Webroots entpacken und nur den Inhalt des
+Verzeichnisses `web/` veröffentlichen:
+
+```console
+tar -xzf mrbs-1.12.2.tar.gz
+cp -R mrbs-1.12.2/web /var/www/mrbs
+```
+
+!!! warning
+
+    Datenbankskripte, Tests und Projektdateien außerhalb von `web/` müssen
+    nicht öffentlich erreichbar sein.
+
+## 2. Datenbank anlegen
+
+=== "MySQL oder MariaDB"
+
+    ```console
+    mysqladmin create mrbs
+    mysql mrbs < tables.my.sql
+    ```
+
+=== "PostgreSQL"
+
+    ```console
+    createdb -E UTF8 -T template0 mrbs
+    psql -a -f tables.pg.sql mrbs
+    ```
+
+Die Schemadateien verwenden standardmäßig das Präfix `mrbs_`.
+
+## 3. Konfiguration erstellen
+
+```console
+cd /var/www/mrbs
+cp config.inc.php-sample config.inc.php
+```
+
+Mindestens Zeitzone und Datenbankzugang konfigurieren:
+
+```php
+$timezone = "Europe/Berlin";
+$dbsys = "mysql";
+$db_host = "localhost";
+$db_database = "mrbs";
+$db_login = "mrbs";
+$db_password = "dieses-passwort-ersetzen";
+$db_tbl_prefix = "mrbs_";
+```
+
+Für PostgreSQL `$dbsys = "pgsql";` verwenden. `config.inc.php` enthält
+Zugangsdaten und darf nur für vertrauenswürdige Konten lesbar sein.
+
+## 4. MRBS öffnen
+
+Die konfigurierte URL im Browser öffnen. Bei der voreingestellten
+`db`-Authentifizierung fordert MRBS zur Erstellung des ersten Administrators
+auf. Weiter mit der [Ersteinrichtung](first-setup.md).
+
+## Zuständigkeit der Konfigurationsdateien
+
+`systemdefaults.inc.php` und `areadefaults.inc.php` nicht bearbeiten.
+Gewünschte Zuweisungen nach `config.inc.php` kopieren und dort überschreiben.
+
+- `systemdefaults.inc.php` enthält Anwendungsvorgaben;
+- `areadefaults.inc.php` Vorgaben für neu angelegte Bereiche;
+- `config.inc.php` standortspezifische Überschreibungen.

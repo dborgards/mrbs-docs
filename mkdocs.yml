@@ -1,0 +1,307 @@
+site_name: MRBS Manual
+site_description: Installation, administration, and user documentation for MRBS 1.12.2
+site_url: https://meeting-room-booking-system.github.io/mrbs-code/
+repo_url: https://github.com/meeting-room-booking-system/mrbs-code
+repo_name: meeting-room-booking-system/mrbs-code
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  icon:
+    logo: material/calendar-month
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - content.code.copy
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+    - navigation.tabs
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - toc.follow
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          build: true
+          default: true
+        - locale: de
+          name: Deutsch
+          build: true
+          nav_translations:
+            Home: Start
+            Getting started: Erste Schritte
+            Requirements: Voraussetzungen
+            Installation: Installation
+            First setup: Ersteinrichtung
+            User guide: Benutzerhandbuch
+            Calendar and navigation: Kalender und Navigation
+            Create and manage bookings: Buchungen erstellen und verwalten
+            Recurring bookings: Wiederkehrende Buchungen
+            Search and reports: Suche und Berichte
+            Administrator guide: Administratorhandbuch
+            Areas and rooms: Bereiche und Räume
+            Users and permissions: Benutzer und Berechtigungen
+            Configuration: Konfiguration
+            config.inc.php in depth: config.inc.php im Detail
+            Custom fields: Eigene Felder
+            Text and translations: Texte und Übersetzungen
+            Booking policies: Buchungsregeln
+            Email notifications: E-Mail-Benachrichtigungen
+            Authentication: Authentifizierung
+            Choose a method: Methode auswählen
+            Database authentication: Datenbank-Authentifizierung
+            LDAP authentication: LDAP-Authentifizierung
+            External identity providers: Externe Identitätsanbieter
+            Operations: Betrieb
+            Security: Sicherheit
+            Upgrading: Aktualisierung
+            Multisite: Mehrere Sites
+            Troubleshooting: Fehlerbehebung
+            Reference: Referenz
+            Configuration reference: Konfigurationsreferenz
+            Frequently asked questions: Häufige Fragen
+            Release notes: Versionshinweise
+            Original documentation: Ursprüngliche Dokumentation
+            Architecture: Architektur
+            Overview: Überblick
+            Introduction and goals: Einführung und Ziele
+            Architecture constraints: Randbedingungen
+            Context and scope: Kontext und Abgrenzung
+            Solution strategy: Lösungsstrategie
+            Building block view: Bausteinsicht
+            Runtime view: Laufzeitsicht
+            Deployment view: Verteilungssicht
+            Cross-cutting concepts: Querschnittliche Konzepte
+            Architecture decisions: Architekturentscheidungen
+            Quality requirements: Qualitätsanforderungen
+            Risks and technical debt: Risiken und technische Schulden
+            Glossary: Glossar
+            Contributing: Mitwirken
+            Improve this manual: Dieses Handbuch verbessern
+        - locale: fr
+          name: Français
+          build: true
+          nav_translations:
+            Home: Accueil
+            Getting started: Bien démarrer
+            Requirements: Prérequis
+            Installation: Installation
+            First setup: Configuration initiale
+            User guide: Guide utilisateur
+            Calendar and navigation: Calendrier et navigation
+            Create and manage bookings: Créer et gérer les réservations
+            Recurring bookings: Réservations récurrentes
+            Search and reports: Recherche et rapports
+            Administrator guide: Guide d’administration
+            Areas and rooms: Zones et salles
+            Users and permissions: Utilisateurs et autorisations
+            Configuration: Configuration
+            config.inc.php in depth: config.inc.php en détail
+            Custom fields: Champs personnalisés
+            Text and translations: Textes et traductions
+            Booking policies: Règles de réservation
+            Email notifications: Notifications par e-mail
+            Authentication: Authentification
+            Choose a method: Choisir une méthode
+            Database authentication: Authentification par base de données
+            LDAP authentication: Authentification LDAP
+            External identity providers: Fournisseurs d’identité externes
+            Operations: Exploitation
+            Security: Sécurité
+            Upgrading: Mise à niveau
+            Multisite: Multisite
+            Troubleshooting: Dépannage
+            Reference: Référence
+            Configuration reference: Référence de configuration
+            Frequently asked questions: Questions fréquentes
+            Release notes: Notes de version
+            Original documentation: Documentation d’origine
+            Architecture: Architecture
+            Overview: Vue d’ensemble
+            Introduction and goals: Introduction et objectifs
+            Architecture constraints: Contraintes d’architecture
+            Context and scope: Contexte et périmètre
+            Solution strategy: Stratégie de solution
+            Building block view: Vue des blocs de construction
+            Runtime view: Vue d’exécution
+            Deployment view: Vue de déploiement
+            Cross-cutting concepts: Concepts transversaux
+            Architecture decisions: Décisions d’architecture
+            Quality requirements: Exigences de qualité
+            Risks and technical debt: Risques et dette technique
+            Glossary: Glossaire
+            Contributing: Contribuer
+            Improve this manual: Améliorer ce manuel
+        - locale: es
+          name: Español
+          build: true
+          nav_translations:
+            Home: Inicio
+            Getting started: Primeros pasos
+            Requirements: Requisitos
+            Installation: Instalación
+            First setup: Configuración inicial
+            User guide: Guía del usuario
+            Calendar and navigation: Calendario y navegación
+            Create and manage bookings: Crear y gestionar reservas
+            Recurring bookings: Reservas periódicas
+            Search and reports: Búsqueda e informes
+            Administrator guide: Guía de administración
+            Areas and rooms: Áreas y salas
+            Users and permissions: Usuarios y permisos
+            Configuration: Configuración
+            config.inc.php in depth: config.inc.php en detalle
+            Custom fields: Campos personalizados
+            Text and translations: Textos y traducciones
+            Booking policies: Políticas de reserva
+            Email notifications: Notificaciones por correo
+            Authentication: Autenticación
+            Choose a method: Elegir un método
+            Database authentication: Autenticación por base de datos
+            LDAP authentication: Autenticación LDAP
+            External identity providers: Proveedores de identidad externos
+            Operations: Operaciones
+            Security: Seguridad
+            Upgrading: Actualización
+            Multisite: Multisitio
+            Troubleshooting: Solución de problemas
+            Reference: Referencia
+            Configuration reference: Referencia de configuración
+            Frequently asked questions: Preguntas frecuentes
+            Release notes: Notas de la versión
+            Original documentation: Documentación original
+            Architecture: Arquitectura
+            Overview: Resumen
+            Introduction and goals: Introducción y objetivos
+            Architecture constraints: Restricciones de arquitectura
+            Context and scope: Contexto y alcance
+            Solution strategy: Estrategia de solución
+            Building block view: Vista de bloques
+            Runtime view: Vista de ejecución
+            Deployment view: Vista de despliegue
+            Cross-cutting concepts: Conceptos transversales
+            Architecture decisions: Decisiones de arquitectura
+            Quality requirements: Requisitos de calidad
+            Risks and technical debt: Riesgos y deuda técnica
+            Glossary: Glosario
+            Contributing: Colaborar
+            Improve this manual: Mejorar este manual
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - javascripts/mermaid.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/meeting-room-booking-system/mrbs-code
+      name: MRBS on GitHub
+
+copyright: Documentation for MRBS 1.12.2
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Requirements: getting-started/requirements.md
+      - Installation: getting-started/installation.md
+      - First setup: getting-started/first-setup.md
+  - User guide:
+      - Calendar and navigation: user-guide/calendar.md
+      - Create and manage bookings: user-guide/bookings.md
+      - Recurring bookings: user-guide/recurring-bookings.md
+      - Search and reports: user-guide/search-and-reports.md
+  - Administrator guide:
+      - Areas and rooms: admin-guide/areas-and-rooms.md
+      - Users and permissions: admin-guide/users-and-permissions.md
+      - Configuration: admin-guide/configuration.md
+      - config.inc.php in depth: admin-guide/config-file.md
+      - Custom fields: admin-guide/custom-fields.md
+      - Text and translations: admin-guide/text-and-translations.md
+      - Booking policies: admin-guide/booking-policies.md
+      - Email notifications: admin-guide/email.md
+  - Authentication:
+      - Choose a method: authentication/index.md
+      - Database authentication: authentication/database.md
+      - LDAP authentication: authentication/ldap.md
+      - External identity providers: authentication/external.md
+  - Operations:
+      - Security: operations/security.md
+      - Upgrading: operations/upgrading.md
+      - Multisite: operations/multisite.md
+      - Troubleshooting: operations/troubleshooting.md
+  - Reference:
+      - Configuration reference: reference/configuration.md
+      - Frequently asked questions: reference/faq.md
+      - Release notes: reference/release-notes.md
+      - Original documentation: reference/original-documentation.md
+  - Architecture:
+      - Overview: architecture/index.md
+      - Introduction and goals: architecture/01-introduction-and-goals.md
+      - Architecture constraints: architecture/02-constraints.md
+      - Context and scope: architecture/03-context-and-scope.md
+      - Solution strategy: architecture/04-solution-strategy.md
+      - Building block view: architecture/05-building-block-view.md
+      - Runtime view: architecture/06-runtime-view.md
+      - Deployment view: architecture/07-deployment-view.md
+      - Cross-cutting concepts: architecture/08-crosscutting-concepts.md
+      - Architecture decisions: architecture/09-architecture-decisions.md
+      - Quality requirements: architecture/10-quality-requirements.md
+      - Risks and technical debt: architecture/11-risks-and-technical-debt.md
+      - Glossary: architecture/12-glossary.md
+  - Contributing:
+      - Improve this manual: contributing/documentation.md

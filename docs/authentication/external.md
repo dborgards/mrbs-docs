@@ -1,0 +1,69 @@
+# External identity providers
+
+MRBS 1.12.2 can integrate with several existing identity systems. Prefer the
+method already operated and supported by your organization.
+
+## CAS
+
+Configure the CAS host, port, and context, and provide a trusted CA certificate
+path.
+
+```php
+$auth["type"] = "cas";
+$auth['cas']['host'] = 'cas.example.org';
+$auth['cas']['port'] = 443;
+$auth['cas']['context'] = '/cas';
+$auth['cas']['ca_cert_path'] = '/path/to/ca-chain.pem';
+```
+
+Keep server validation enabled in production.
+
+## SAML
+
+SAML support uses an existing SimpleSAMLphp installation. Configure its
+absolute path, authentication source, and attribute mapping:
+
+```php
+$auth["type"] = "saml";
+$auth['saml']['ssp_path'] = '/opt/simplesamlphp';
+$auth['saml']['authsource'] = 'default-sp';
+$auth['saml']['attr']['username'] = 'sAMAccountName';
+```
+
+Map an immutable, unique identity to the MRBS username. Test attribute absence
+and changes as well as the successful path.
+
+## WordPress and Joomla
+
+These methods load the surrounding CMS and reuse its accounts and roles.
+Configure the relative installation path and explicitly map user and
+administrator roles.
+
+Upgrades to the CMS can affect integration behavior. Test MRBS login after each
+CMS upgrade.
+
+## Wix
+
+Wix integration uses a site API key and badge or profile information. Keep API
+credentials out of the repository and use the narrowest available permissions.
+
+## External database
+
+`db_ext` reads users from a separate SQL database. Configure a dedicated
+read-only database account where possible and select the correct password
+format.
+
+## External program
+
+The `ext` method passes authentication work to a configured executable. Treat
+the program and every argument as security-sensitive. Avoid shell
+interpolation, restrict filesystem permissions, and never log passwords.
+
+## Rollout checklist
+
+- Verify identity-provider TLS.
+- Map administrators explicitly.
+- Test logout and session expiry.
+- Test disabled and removed users.
+- Define behavior during provider downtime.
+- Keep a recovery procedure for configuration mistakes.
