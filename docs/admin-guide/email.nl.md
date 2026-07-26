@@ -1,0 +1,71 @@
+# E-mailmeldingen
+
+MRBS kan beheerders, kamercontacten, makers van boekingen en andere ontvangers op de hoogte stellen wanneer boekingen veranderen.
+
+## Kies een backend
+
+MRBS 1.12.2 ondersteunt PHP mail, Sendmail, qmail en SMTP backends. SMTP is meestal de gemakkelijkste optie om een ​​diagnose te stellen en te beveiligen.
+
+```php
+$mail_settings['admin_backend'] = 'smtp';
+
+$smtp_settings['host'] = 'mail.example.org';
+$smtp_settings['port'] = 587;
+$smtp_settings['auth'] = true;
+$smtp_settings['secure'] = 'tls';
+$smtp_settings['username'] = 'mrbs@example.org';
+$smtp_settings['password'] = 'replace-this-password';
+```
+
+Publiceer geen e-mailreferenties.
+
+## Configureer afzender en ontvangers
+
+Stel een geldig afzenderadres in en bepaal welke rollen berichten ontvangen:
+
+```php
+$mail_settings['from'] = 'mrbs@example.org';
+$mail_settings['recipients'] = 'facilities@example.org';
+
+$mail_settings['admin_on_bookings'] = true;
+$mail_settings['area_admin_on_bookings'] = true;
+$mail_settings['room_admin_on_bookings'] = true;
+$mail_settings['booker'] = true;
+```
+
+U kunt zelfstandig berichten inschakelen voor nieuwe, gewijzigde en verwijderde boekingen.
+
+## Inhoud bericht
+
+Berichten kunnen het volgende bevatten:
+
+- boekingsgegevens;
+- HTML-opmaak; En
+- een iCalendar-bijlage.
+
+Denk aan privacy voordat u volledige details vermeldt. E-mail verlaat de toegangscontrolegrens van de applicatie.
+
+## Transportbeveiliging
+
+Houd peer- en hostnaamverificatie ingeschakeld voor SMTP TLS:
+
+```php
+$smtp_settings['ssl_verify_peer'] = true;
+$smtp_settings['ssl_verify_peer_name'] = true;
+$smtp_settings['ssl_allow_self_signed'] = false;
+```
+
+Installeer de juiste certificeringsinstantie in plaats van verificatie uit te schakelen.
+
+## Testmeldingen
+
+Een proefboeking maken, wijzigen en verwijderen. Rekening:
+
+- afzender- en antwoordadressen;
+- bedoeld aan en CC-ontvangers;
+- levering van gebieds- en kamerbeheerders;
+- HTML en weergave van platte tekst;
+- iCalendar-bijlagegedrag; En
+- mail-server logt wanneer een bericht niet aankomt.
+
+Schakel `$mail_settings['debug']` alleen tijdelijk in en zorg ervoor dat de foutopsporingsuitvoer de inloggegevens niet aan gebruikers kan onthullen.
