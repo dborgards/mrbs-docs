@@ -1,0 +1,71 @@
+# E-mailové upozornenia
+
+MRBS môže upozorniť administrátorov, kontakty miestností, tvorcov rezervácií a iných príjemcov pri zmene rezervácie.
+
+## Vyberte backend
+
+MRBS 1.12.2 podporuje backendy PHP mail, Sendmail, qmail a SMTP. SMTP je zvyčajne najjednoduchšia možnosť diagnostiky a zabezpečenia.
+
+```php
+$mail_settings['admin_backend'] = 'smtp';
+
+$smtp_settings['host'] = 'mail.example.org';
+$smtp_settings['port'] = 587;
+$smtp_settings['auth'] = true;
+$smtp_settings['secure'] = 'tls';
+$smtp_settings['username'] = 'mrbs@example.org';
+$smtp_settings['password'] = 'replace-this-password';
+```
+
+Nezverejňujte poštové poverenia.
+
+## Nakonfigurujte odosielateľa a príjemcov
+
+Nastavte platnú adresu odosielateľa a rozhodnite sa, ktoré role budú prijímať správy:
+
+```php
+$mail_settings['from'] = 'mrbs@example.org';
+$mail_settings['recipients'] = 'facilities@example.org';
+
+$mail_settings['admin_on_bookings'] = true;
+$mail_settings['area_admin_on_bookings'] = true;
+$mail_settings['room_admin_on_bookings'] = true;
+$mail_settings['booker'] = true;
+```
+
+Môžete nezávisle povoliť správy pre nové, zmenené a odstránené rezervácie.
+
+## Obsah správy
+
+Správy môžu zahŕňať:
+
+- podrobnosti o rezervácii;
+- HTML formátovanie; a
+- prílohu iCalendar.
+
+Pred uvedením úplných podrobností zvážte súkromie. E-mail opúšťa hranicu riadenia prístupu aplikácie.
+
+## Zabezpečenie dopravy
+
+Ponechajte overenie partnera a názvu hostiteľa povolené pre SMTP TLS:
+
+```php
+$smtp_settings['ssl_verify_peer'] = true;
+$smtp_settings['ssl_verify_peer_name'] = true;
+$smtp_settings['ssl_allow_self_signed'] = false;
+```
+
+Namiesto zakázania overovania nainštalujte správnu certifikačnú autoritu.
+
+## Testovacie upozornenia
+
+Vytvorte, zmeňte a odstráňte testovaciu rezerváciu. Skontrolujte:
+
+- adresy odosielateľa a odpovede;
+- určený príjemcom a príjemcom kópie;
+- dodanie správcu oblasti a miestnosti;
+- HTML a vykresľovanie obyčajného textu;
+- Správanie príloh iCalendar; a
+- mail-server protokoluje, keď správa nedorazí.
+
+Povoľte `$mail_settings['debug']` iba dočasne a zabezpečte, aby výstup ladenia nesprístupnil používateľom poverenia.

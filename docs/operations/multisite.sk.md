@@ -1,0 +1,46 @@
+# Multisite
+
+Režim viacerých lokalít umožňuje, aby jedna inštalácia kódu MRBS slúžila niekoľkým logicky samostatným stránkam.
+
+```php
+$multisite = true;
+```
+
+Každá lokalita má konfiguračný adresár:
+
+```text
+sites/
+└── example/
+    └── config.inc.php
+```
+
+Stránky sa vyberajú pomocou reťazca dopytu:
+
+```text
+https://rooms.example.org/?site=example
+```
+
+## Model izolácie
+
+Každá lokalita by mala používať svoju vlastnú predponu tabuľky minimálne:
+
+```php
+$db_tbl_prefix = 'example_';
+```
+
+Konfigurácia lokality môže tiež prepísať tému, overenie, poštu a ďalšie nastavenia.
+
+!!! warning
+
+    Multisite je kód zdieľanej aplikácie, nie silná izolácia nájomníkov. Chyba konfigurácie alebo zraniteľnosť aplikácie môže ovplyvniť viac ako jednu lokalitu. Ak sa vyžaduje silnejšia izolácia, použite samostatné nasadenia.
+
+## Prevádzkové úvahy
+
+- Zálohujte tabuľky a konfiguráciu každej lokality.
+- Aplikujte inovácie na všetky lokality spoločne, pretože zdieľajú kód.
+- Otestujte autentifikáciu samostatne pre každú lokalitu.
+- Zabezpečte, aby si vygenerované odkazy zachovali výber lokality.
+- Overte režim kiosku a verejné hlásenia v každom kontexte lokality.
+- Predpony tabuľky dokumentov, aby sa zabránilo náhodnej údržbe medzi lokalitami.
+
+Overenie viacerých lokalít WordPress nie je podporované integráciou MRBS 1.12.2.
