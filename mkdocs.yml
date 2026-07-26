@@ -1,6 +1,6 @@
 site_name: MRBS Manual
 site_description: Installation, administration, and user documentation for MRBS 1.12.2
-site_url: https://meeting-room-booking-system.github.io/mrbs-code/
+site_url: https://docs.mrbs.onl/
 repo_url: https://github.com/meeting-room-booking-system/mrbs-code
 repo_name: meeting-room-booking-system/mrbs-code
 edit_uri: edit/main/docs/
