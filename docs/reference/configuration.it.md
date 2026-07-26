@@ -1,0 +1,73 @@
+# Riferimento alla configurazione
+
+Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in MRBS 1.12.2. I valori predefiniti autorevoli e i commenti dettagliati rimangono in `web/systemdefaults.inc.php` e `web/areadefaults.inc.php` dalla versione 1.12.2.
+
+## Impostazioni principali
+
+| Compito | Collocamento |
+| --- | --- |
+| Imposta il fuso orario di installazione | `$timezone` |
+| Seleziona MySQL o PostgreSQL | `$dbsys` |
+| Configurare l'accesso al database | `$db_host`, `$db_port`, `$db_database`, `$db_login`, `$db_password` |
+| Modifica il prefisso della tabella | `$db_tbl_prefix` |
+| Imposta il comportamento dell'URL di base | `$url_base` e relative impostazioni URL |
+| Abilita multisito | `$multisite` |
+
+## Calendario e visualizzazione
+
+| Compito | Collocamento |
+| --- | --- |
+| Visualizzazione predefinita | `$default_view` |
+| Inizio settimana | `$weekstarts` |
+| Giorni feriali lavorativi | `$weekdays` |
+| Mini calendari | `$display_mincals` |
+| Cronologia | `$show_timeline` |
+| Formati di data e ora | `$datetime_formats` |
+| Modalità chiosco | `$kiosk_mode_enabled` |
+
+## Autenticazione e accesso
+
+| Compito | Collocamento |
+| --- | --- |
+| Seleziona l'autenticazione | `$auth["type"]` |
+| Seleziona il metodo della sessione | `$auth["session"]` |
+| Nega l'accesso senza disconnessione | `$auth['deny_public_access']` |
+| Limita la prenotazione agli amministratori | `$auth['only_admin_can_book']` |
+| Richiedere agli amministratori di rispettare la politica | `$auth['admin_must_obey_policies']` |
+| Configura LDAP | `$ldap_*` impostazioni |
+| Configura SAML | `$auth['saml']` impostazioni |
+
+## E-mail
+
+| Compito | Collocamento |
+| --- | --- |
+| Seleziona il back-end | `$mail_settings['admin_backend']` |
+| Mittente | `$mail_settings['from']` |
+| Destinatari predefiniti | `$mail_settings['recipients']` |
+| Prenotazione eventi | `$mail_settings['on_new']`, `on_change`, `on_delete` |
+| SMTP connessione | `$smtp_settings` |
+| Allega iCalendar | `$mail_settings['icalendar']` |
+
+## Rapporti ed esportazione
+
+| Compito | Collocamento |
+| --- | --- |
+| Intervallo di report predefinito | `$default_report_days` |
+| Separatori e codifica CSV | `$csv_*` impostazioni |
+| Chiavi di rapporto pubbliche | `$report_keys_enabled`, `$report_keys` |
+| Lista consentita per aree/stanze pubbliche | `$report_open_areas`, `$report_open_rooms` |
+
+## Impostazioni predefinite dell'area
+
+`web/areadefaults.inc.php` contiene le impostazioni predefinite della nuova area per:
+
+- modalità ora o periodo;
+- delibera e orari di apertura;
+- limiti di anticipo e durata;
+- limiti di utilizzo;
+- riservatezza;
+- approvazione, promemoria e conferma;
+- registrazione; E
+- tipologie di prenotazione.
+
+Configura le aree esistenti tramite l'interfaccia web.
