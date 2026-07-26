@@ -1,0 +1,158 @@
+# Tekst i tłumaczenia
+
+MRBS oddziela słownictwo dotyczące aplikacji, sformułowania specyficzne dla witryny, strony pomocy i ten podręcznik MkDocs. Wybierz odpowiednią warstwę, aby możliwe było zarządzanie aktualizacjami.
+
+| Zadanie | Prawidłowa lokalizacja |
+| --- | --- |
+| Zmień nazwę etykiety dla jednej instalacji | `$vocab_override` w `config.inc.php` |
+| Dodaj lub ulepsz MRBS język interfejsu użytkownika | `web/lang/lang.<language>` |
+| Przetłumacz lub dostosuj stronę pomocy w aplikacji | `web/site_faq/site_faq_<language>.html` |
+| Przetłumacz tę instrukcję | Poniżej plik z rozszerzeniem językowym `docs/` |
+
+## Zastąp sformułowanie dla jednej witryny
+
+Nie edytuj dostarczonego pliku językowego jedynie w celu zmiany nazwy „Pokoju” lub tytułu witryny. Znajdź token w `web/lang/lang.en`, a następnie zastąp go:
+
+```php
+$vocab_override['en']['mrbs'] = 'Resource Booking';
+$vocab_override['de']['mrbs'] = 'Ressourcenbuchung';
+$vocab_override['fr']['mrbs'] = 'Réservation de ressources';
+$vocab_override['es']['mrbs'] = 'Reserva de recursos';
+```
+
+Kolejność indeksu jest zawsze zgodna z językiem, a następnie tokenem: `$vocab_override[LANG][TOKEN]`.
+
+Przydatne tokeny zdefiniowane w witrynie obejmują:
+
+```php
+$vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
+$vocab_override['en']['entry.catering'] = 'Catering';
+$vocab_override['en']['entry.description.placeholder'] =
+    'Add information for the room team';
+$vocab_override['en']['users.zip_code.oninvalid'] =
+    'Enter a valid ZIP code';
+$vocab_override['en']['type.C'] = 'Customer booking';
+```
+
+Tokeny pól niestandardowych opisano w [Pola niestandardowe](custom-fields.md). W opisach typów rezerwacji stosuje się `type.X`, gdzie `X` to skonfigurowany kod typu.
+
+Zastąpienia przetrwają aktualizację, ponieważ znajdują się w konfiguracji lokacji. Sprawdź ponownie ich znaczenie, jeśli wydanie zmienia oryginalny token lub jego kontekst.
+
+## Zachowaj znaczniki podstawień
+
+Ciągi językowe mogą zawierać znaczniki `printf`, takie jak `%s`, `%d`, lub formy pozycyjne, takie jak `%1$d`. Zachowaj każdy znacznik i jego typ. Tłumaczenie może zmienić kolejność argumentów tylko w formie pozycyjnej.
+
+Zachowaj także celowe fragmenty HTML, semantykę interpunkcyjną i otaczające je spacje. Ciągi testowe z liczbą zero, jeden i wiele, jeśli ma to zastosowanie.
+
+## Wybierz język środowiska wykonawczego
+
+Domyślnie MRBS wybiera język z przeglądarki:
+
+```php
+$disable_automatic_language_changing = false;
+```
+
+Aby wymusić jeden język:
+
+```php
+$disable_automatic_language_changing = true;
+$default_language_tokens = 'de';
+```
+
+Token musi pasować do dostępnego pliku `web/lang/lang.*`. Wybór ustawień regionalnych dla dat i godzin można zastąpić oddzielnie:
+
+```php
+$override_locale = 'de-DE';
+$cli_language = 'de';
+```
+
+`$override_locale` musi być także obsługiwane przez system operacyjny serwera. `$cli_language` steruje poleceniami uruchamianymi poza przeglądarką. Na potrzeby diagnozy `$language_debug = true` zapisuje informacje o języku i ustawieniach regionalnych w dzienniku błędów; wyłącz go ponownie po rozwiązaniu problemu.
+
+## Dodaj lub utrzymaj język aplikacji
+
+Plik w języku angielskim jest plikiem referencyjnym i rezerwowym. Aby utworzyć język, którego wykryty token to `xx`:
+
+```console
+cp web/lang/lang.en web/lang/lang.xx
+```
+
+Następnie:
+
+1. Zachowaj linię otwierającą PHP i każdy klawisz `$vocab`.
+2. Tłumacz wartości ciągów, a nie nazwy tokenów.
+3. Zapisz plik w formacie UTF-8.
+4. Nie używaj jednostek HTML z wyjątkiem `&nbsp;`; napisz bezpośrednio znaki UTF-8.
+5. Zachowaj znaczniki podstawień i zamierzone znaczniki.
+6. Sprawdź składnię PHP.
+
+```console
+php -l web/lang/lang.xx
+```
+
+MRBS najpierw ładuje odwołanie do języka angielskiego, a następnie wybrany język, więc brakujące tokeny wracają do języka angielskiego.
+
+### Sprawdź kompletność
+
+`checklang.php` porównuje pliki językowe z `lang.en`. W przypadku instancji programistycznej umieść ją lub zachowaj w katalogu internetowym MRBS i otwórz:
+
+```text
+https://example.invalid/mrbs/checklang.php?lang[]=xx
+```
+
+Bez wyboru języka oferuje wszystkie zainstalowane pliki językowe. Opcjonalna funkcja aktualizacji zapisuje pliki i dlatego wymaga dostępu do zapisu; unikaj tego podczas produkcji i przeglądaj wygenerowane zmiany. Po zakończeniu sprawdzania ogranicz lub usuń to narzędzie programistyczne z wdrożenia publicznego.
+
+Sprawdzanie składni i `checklang.php` wychwytują różne problemy: użyj obu.
+
+## Przetłumacz stronę pomocy w aplikacji
+
+Tekst pomocy nie pochodzi z numeru `$vocab`. Jest przechowywany oddzielnie:
+
+```text
+web/site_faq/site_faq.html
+web/site_faq/site_faq_de.html
+web/site_faq/site_faq_fr.html
+web/site_faq/site_faq_es.html
+```
+
+Wybierz przyrostek bez podkreślenia:
+
+```php
+$faqfilelang = 'de';
+```
+
+Starsze wartości, takie jak `'_de'`, są akceptowane ze względu na zgodność, ale są przestarzałe. Ustawienie jest niezależne od języka przeglądarki, więc sprawdź, czy wybrane często zadawane pytania odpowiadają docelowej grupie odbiorców. Lokalne zmiany w dostarczonych plikach FAQ muszą zostać zarejestrowane i ponownie zastosowane lub scalone podczas aktualizacji.
+
+## Przetłumacz tę instrukcję
+
+Witryna internetowa z dokumentacją wykorzystuje pliki sufiksów:
+
+```text
+docs/admin-guide/custom-fields.md
+docs/admin-guide/custom-fields.de.md
+docs/admin-guide/custom-fields.fr.md
+docs/admin-guide/custom-fields.es.md
+```
+
+Angielski jest dokumentacją zastępczą. Pliki te nie mają wpływu na interfejs użytkownika aplikacji MRBS ani na jej stronę Pomocy.
+
+## Przepływ pracy zapewniający bezpieczną aktualizację
+
+1. Umieść sformułowania dotyczące tylko witryny w `$vocab_override`.
+2. Zachowaj listę lokalnie obsługiwanych plików językowych i często zadawanych pytań.
+3. Porównaj nowy `lang.en` z poprzednią wersją pod kątem dodanych lub zmienionych tokenów.
+4. Uruchom `php -l` na każdym zmienionym pliku językowym.
+5. Uruchom `checklang.php` w instancji programistycznej z ograniczeniami.
+6. Przejrzyj zmiany w często zadawanych pytaniach osobno.
+7. Przed wdrożeniem przetestuj wszystkie aktywne języki.
+
+## Lista kontrolna weryfikacji
+
+- Wykrywanie przeglądarki i wymuszenie domyślnego wyboru oczekiwanego języka.
+- Brakujące tokeny wracają do zrozumiałego języka angielskiego.
+- Nawigacja, formularze, błędy, zatwierdzenia i strony administracyjne renderują się poprawnie.
+- `%s`, `%d` i znaczniki pozycyjne otrzymują właściwe wartości.
+- Daty, godziny, dni tygodnia i strefy czasowe korzystają z zamierzonych ustawień regionalnych.
+- Tematy i treści wiadomości e-mail, raporty, eksporty i zadania wiersza poleceń używają zamierzonego języka.
+- Pola niestandardowe, typy rezerwacji, symbole zastępcze i komunikaty weryfikacyjne są tłumaczone.
+- Strona Pomoc korzysta z oczekiwanego pliku `site_faq`.
+- Dzienniki nie zawierają trwałego debugowania języka ani poufnych wartości formularzy.
