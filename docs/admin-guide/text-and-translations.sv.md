@@ -1,0 +1,158 @@
+# Text och översättningar
+
+MRBS separerar programvokabulär, platsspecifika formuleringar, hjälpsidor och denna MkDocs-manual. Välj rätt lager så att uppgraderingar förblir hanterbara.
+
+| Uppgift | Rätt plats |
+| --- | --- |
+| Byt namn på en etikett för en installation | `$vocab_override` i `config.inc.php` |
+| Lägg till eller förbättra ett MRBS UI-språk | `web/lang/lang.<language>` |
+| Översätt eller anpassa hjälpsidan i applikationen | `web/site_faq/site_faq_<language>.html` |
+| Översätt den här manualen | En fil med språksuffix nedan `docs/` |
+
+## Åsidosätt ordalydelsen för en webbplats
+
+Redigera inte en skickad språkfil bara för att byta namn på "Rum" eller ändra webbplatsens titel. Hitta token i `web/lang/lang.en` och åsidosätt den sedan:
+
+```php
+$vocab_override['en']['mrbs'] = 'Resource Booking';
+$vocab_override['de']['mrbs'] = 'Ressourcenbuchung';
+$vocab_override['fr']['mrbs'] = 'Réservation de ressources';
+$vocab_override['es']['mrbs'] = 'Reserva de recursos';
+```
+
+Indexordningen är alltid språk, sedan token: `$vocab_override[LANG][TOKEN]`.
+
+Användbara platsdefinierade tokens inkluderar:
+
+```php
+$vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
+$vocab_override['en']['entry.catering'] = 'Catering';
+$vocab_override['en']['entry.description.placeholder'] =
+    'Add information for the room team';
+$vocab_override['en']['users.zip_code.oninvalid'] =
+    'Enter a valid ZIP code';
+$vocab_override['en']['type.C'] = 'Customer booking';
+```
+
+Custom-field tokens beskrivs i [Anpassade fält](custom-fields.md). Beskrivningar av bokningstyp använder `type.X`, där `X` är den konfigurerade typkoden.
+
+Åsidosättningar överlever en uppgradering eftersom de lever i webbplatsens konfiguration. Kontrollera deras innebörd igen om en utgåva ändrar den ursprungliga token eller dess sammanhang.
+
+## Bevara ersättningsmarkörer
+
+Språksträngar kan innehålla `printf`-markörer som `%s`, `%d` eller positionsformer som `%1$d`. Bevara varje markör och dess typ. En översättning kan endast ordna om argument med positionsformen.
+
+Bevara även avsiktliga HTML-fragment, skiljeteckensemantik och omgivande utrymmen. Teststrängar med noll, ett och många där tillämpligt.
+
+## Välj körtidsspråk
+
+Som standard väljer MRBS ett språk från webbläsaren:
+
+```php
+$disable_automatic_language_changing = false;
+```
+
+För att tvinga fram ett språk:
+
+```php
+$disable_automatic_language_changing = true;
+$default_language_tokens = 'de';
+```
+
+Token måste matcha en tillgänglig `web/lang/lang.*`-fil. Val av språk för datum och tider kan åsidosättas separat:
+
+```php
+$override_locale = 'de-DE';
+$cli_language = 'de';
+```
+
+`$override_locale` måste också stödjas av serverns operativsystem. `$cli_language` kontrollerar kommandon som körs utanför webbläsaren. För diagnos skriver `$language_debug = true` språk- och lokalinformation till felloggen; inaktivera den igen efter felsökning.
+
+## Lägg till eller underhåll ett applikationsspråk
+
+Den engelska filen är referens och reserv. Så här skapar du ett språk vars identifierade token är `xx`:
+
+```console
+cp web/lang/lang.en web/lang/lang.xx
+```
+
+Sedan:
+
+1. Behåll öppningslinjen PHP och varje `$vocab`-nyckel.
+2. Översätt strängvärden, inte tokennamn.
+3. Spara filen som UTF-8.
+4. Använd inte HTML-entiteter förutom `&nbsp;`; skriv UTF-8-tecken direkt.
+5. Bevara ersättningsmarkörer och avsiktlig markering.
+6. Validera syntaxen PHP.
+
+```console
+php -l web/lang/lang.xx
+```
+
+MRBS laddar först den engelska referensen och sedan det valda språket, så saknade tokens faller tillbaka till engelska.
+
+### Kontrollera fullständigheten
+
+`checklang.php` jämför språkfiler med `lang.en`. För en utvecklingsinstans, placera eller behåll den i webbkatalogen MRBS och öppna:
+
+```text
+https://example.invalid/mrbs/checklang.php?lang[]=xx
+```
+
+Utan språkval erbjuder den alla installerade språkfiler. Den valfria uppdateringsfunktionen skriver filer och kräver därför skrivåtkomst; undvika det vid produktion och granska genererade förändringar. Begränsa eller ta bort detta utvecklingsverktyg från en offentlig distribution när kontrollen är klar.
+
+Syntaxkontroll och `checklang.php` fångar olika problem: använd båda.
+
+## Översätt hjälpsidan i applikationen
+
+Hjälptexten kommer inte från `$vocab`. Den lagras separat:
+
+```text
+web/site_faq/site_faq.html
+web/site_faq/site_faq_de.html
+web/site_faq/site_faq_fr.html
+web/site_faq/site_faq_es.html
+```
+
+Välj suffixet utan understreck:
+
+```php
+$faqfilelang = 'de';
+```
+
+Äldre värden som `'_de'` accepteras för kompatibilitet men fasas ut. Inställningen är oberoende av webbläsarens språk, så testa att vald FAQ matchar den avsedda målgruppen. Lokala redigeringar av skickade FAQ-filer måste registreras och tillämpas igen eller slås samman under en uppgradering.
+
+## Översätt den här manualen
+
+Dokumentationswebbplatsen använder suffixfiler:
+
+```text
+docs/admin-guide/custom-fields.md
+docs/admin-guide/custom-fields.de.md
+docs/admin-guide/custom-fields.fr.md
+docs/admin-guide/custom-fields.es.md
+```
+
+Engelska är dokumentationens reserv. Dessa filer påverkar inte applikationens MRBS eller dess hjälpsida.
+
+## Uppgraderingssäkert arbetsflöde
+
+1. Sätt endast webbplatsens ordalydelse i `$vocab_override`.
+2. Håll en lista över lokalt underhållna språk- och FAQ-filer.
+3. Jämför en ny `lang.en` med den tidigare versionen för tillagda eller ändrade tokens.
+4. Kör `php -l` på varje ändrad språkfil.
+5. Kör `checklang.php` på en begränsad utvecklingsinstans.
+6. Granska ändringar av vanliga frågor separat.
+7. Testa alla aktiva språk före implementering.
+
+## Verifieringschecklista
+
+- Webbläsardetektering och påtvingad standard väljer det förväntade språket.
+- Saknade tokens faller tillbaka till begriplig engelska.
+- Navigering, formulär, fel, godkännanden och administrationssidor återges korrekt.
+- `%s`, `%d` och positionsmarkörer får rätt värden.
+- Datum, tider, veckodagar och tidszoner använder det avsedda språket.
+- E-postämnen och texter, rapporter, exporter och kommandoradsjobb använder det avsedda språket.
+- Anpassade fält, bokningstyper, platshållare och valideringsmeddelanden översätts.
+- Hjälpsidan använder den förväntade `site_faq`-filen.
+- Loggar innehåller inga ihållande språkfelsökning eller känsliga formulärvärden.
