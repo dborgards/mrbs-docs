@@ -1,0 +1,71 @@
+# E-posta bildirimleri
+
+MRBS rezervasyonlar değiştiğinde yöneticilere, oda kişilerine, rezervasyon oluşturuculara ve diğer alıcılara bildirimde bulunabilir.
+
+## Bir arka uç seçin
+
+MRBS 1.12.2, PHP posta, Sendmail, qmail ve SMTP arka uçlarını destekler. SMTP genellikle teşhis ve güvenlik için en kolay seçenektir.
+
+```php
+$mail_settings['admin_backend'] = 'smtp';
+
+$smtp_settings['host'] = 'mail.example.org';
+$smtp_settings['port'] = 587;
+$smtp_settings['auth'] = true;
+$smtp_settings['secure'] = 'tls';
+$smtp_settings['username'] = 'mrbs@example.org';
+$smtp_settings['password'] = 'replace-this-password';
+```
+
+Posta kimlik bilgilerini yayınlamayın.
+
+## Göndereni ve alıcıları yapılandırma
+
+Geçerli bir gönderen adresi belirleyin ve hangi rollerin mesajları alacağına karar verin:
+
+```php
+$mail_settings['from'] = 'mrbs@example.org';
+$mail_settings['recipients'] = 'facilities@example.org';
+
+$mail_settings['admin_on_bookings'] = true;
+$mail_settings['area_admin_on_bookings'] = true;
+$mail_settings['room_admin_on_bookings'] = true;
+$mail_settings['booker'] = true;
+```
+
+Yeni, değiştirilmiş ve silinmiş rezervasyonlar için mesajları bağımsız olarak etkinleştirebilirsiniz.
+
+## Mesaj içeriği
+
+Mesajlar şunları içerebilir:
+
+- rezervasyon detayları;
+- HTML biçimlendirmesi; Ve
+- bir iCalendar eki.
+
+Tüm ayrıntıları eklemeden önce gizliliği göz önünde bulundurun. E-posta, uygulamanın erişim kontrolü sınırlarını terk eder.
+
+## Taşıma güvenliği
+
+SMTP TLS için eş ve ana bilgisayar adı doğrulamasını etkin tutun:
+
+```php
+$smtp_settings['ssl_verify_peer'] = true;
+$smtp_settings['ssl_verify_peer_name'] = true;
+$smtp_settings['ssl_allow_self_signed'] = false;
+```
+
+Doğrulamayı devre dışı bırakmak yerine doğru sertifika yetkilisini yükleyin.
+
+## Test bildirimleri
+
+Test rezervasyonunu oluşturun, değiştirin ve silin. Kontrol etmek:
+
+- gönderen ve yanıt adresleri;
+- amaçlanan Kime ve Bilgi alıcıları;
+- alan ve oda yöneticisi teslimatı;
+- HTML ve düz metin oluşturma;
+- iCalendar ekleme davranışı; Ve
+- posta sunucusu bir mesaj gelmediğinde günlüğe kaydeder.
+
+`$mail_settings['debug']` seçeneğini yalnızca geçici olarak etkinleştirin ve hata ayıklama çıktısının kimlik bilgilerini kullanıcılara gösteremeyeceğinden emin olun.
