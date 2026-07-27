@@ -15,22 +15,22 @@ Als u een andere authenticatie-backend hebt geselecteerd, definieer dan de behee
 Een **gebied** groepeert kamers die een locatie, dienstregeling of boekingsbeleid delen. Voorbeelden hiervan zijn een gebouw, kantoor, campus of verzameling apparatuur.
 
 1. Meld u aan als beheerder.
-2. Open **Kamers**.
+2. Open **Ruimtes**.
 3. Voeg een gebied toe.
 4. Stel de tijdzone, openingstijden, tijdresolutie en boekingsbeleid in.
 5. Bewaar het gebied.
 
 Gebiedsinstellingen die in de database zijn opgeslagen, zijn van toepassing op dat gebied. Wijzigingen in `areadefaults.inc.php` of gelijkwaardige overschrijvingen hebben alleen invloed op gebieden die later zijn gemaakt.
 
-## Maak een kamer
+## Maak een ruimte
 
 Elke boekbare bron wordt weergegeven als een ruimte.
 
 1. Open het gebied vanaf **Kamers**.
-2. Voeg een kamer toe.
+2. Voeg een ruimte toe.
 3. Geef het een duidelijke naam en beschrijving.
 4. Voeg indien nodig contactgegevens of een beheerdersadres toe.
-5. Bewaar de kamer.
+5. Bewaar de ruimte.
 
 Kamers kunnen meer vertegenwoordigen dan fysieke vergaderruimten, bijvoorbeeld voertuigen, apparatuur, bureaus of onderwijsruimtes.
 

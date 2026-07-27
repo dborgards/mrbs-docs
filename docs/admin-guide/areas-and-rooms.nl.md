@@ -1,4 +1,4 @@
-# Gebieden en kamers
+# Gebouwen en ruimtes
 
 Gebieden en kamers vormen de kern van een MRBS installatie.
 
@@ -14,7 +14,7 @@ Gebruik een gebied voor resources die hetzelfde planningsgedrag hebben. Goede ge
 
 Gebruik kamers voor de individuele hulpbronnen die mensen reserveren.
 
-## Gebiedsinstellingen
+## Gebouwinstellingen
 
 Gebiedsbeheer beheert instellingen zoals:
 
@@ -35,7 +35,7 @@ Instellingen die voor een bestaand gebied zijn opgeslagen, worden in de database
 
     `areadefaults.inc.php` levert standaardwaarden voor **nieuw** gebieden. Als u dit wijzigt, worden bestaande gebieden niet bijgewerkt. Bewerk bestaande gebieden via **Kamers**.
 
-## Kamerinstellingen
+## Ruimte-instellingen
 
 Geef elke kamer een unieke, herkenbare naam. Beschrijvingen kunnen capaciteit, uitrusting, toegankelijkheid of locatie-instructies omvatten.
 
@@ -47,7 +47,7 @@ De periodemodus vervangt kloktijden door benoemde slots, zoals lessen of dienste
 
 Wijzigingen in een live dienstregeling kunnen van invloed zijn op de manier waarop bestaande boekingen worden weergegeven. Plan en test belangrijke periodewijzigingen voordat u ze in productie toepast.
 
-## Aangepaste kamervelden
+## Aangepaste ruimtevelden
 
 MRBS kan extra databasekolommen op kamers weergeven. Aangepaste velden vereisen een schemawijziging en configuratie voor labels of selectieopties.
 
