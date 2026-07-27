@@ -115,7 +115,7 @@ Viz [vydání #4011](https://github.com/meeting-room-booking-system/mrbs-code/is
 
 ### Proč tvůrce rezervace nevidí Upravit nebo Smazat?
 
-Podívejte se na zásady rezervace stávající oblasti prostřednictvím **Rooms**. Předběžné/budoucí limity úprav a pravidla pro minulé rezervace mohou tyto akce odstranit i od tvůrce. Potvrďte také přihlášenou identitu, vlastnictví, stav správce a zda se jedná o jeden výskyt nebo sérii.
+Podívejte se na zásady rezervace stávající oblasti prostřednictvím **Místnosti**. Předběžné/budoucí limity úprav a pravidla pro minulé rezervace mohou tyto akce odstranit i od tvůrce. Potvrďte také přihlášenou identitu, vlastnictví, stav správce a zda se jedná o jeden výskyt nebo sérii.
 
 Změna `areadefaults.inc.php` neaktualizuje existující oblast. Viz [vydání #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) a [Zásady rezervace](../admin-guide/booking-policies.md).
 

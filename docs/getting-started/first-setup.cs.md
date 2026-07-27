@@ -15,10 +15,10 @@ Pokud jste vybrali jiný autentizační backend, definujte jeho mapování admin
 **oblast** seskupuje pokoje, které sdílejí umístění, rozvrh nebo zásady rezervace. Mezi příklady patří budova, kancelář, kampus nebo sbírka zařízení.
 
 1. Přihlaste se jako správce.
-2. Otevřete **Pokoje**.
+2. Otevřete **Místnosti**.
 3. Přidejte oblast.
 4. Nastavte jeho časové pásmo, otevírací dobu, časové rozlišení a zásady rezervace.
-5. Zachraňte oblast.
+5. Uložte oblast.
 
 Nastavení oblasti uložené v databázi platí pro tuto oblast. Změny `areadefaults.inc.php` nebo ekvivalentní přepsání ovlivní pouze oblasti vytvořené později.
 
@@ -27,7 +27,7 @@ Nastavení oblasti uložené v databázi platí pro tuto oblast. Změny `areadef
 Každý rezervovatelný zdroj je reprezentován jako místnost.
 
 1. Otevřete oblast z **Pokoje**.
-2. Přidat pokoj.
+2. Přidejte místnost.
 3. Dejte mu jasný název a popis.
 4. V případě potřeby přidejte kontaktní údaje nebo adresu správce.
 5. Uložte místnost.
