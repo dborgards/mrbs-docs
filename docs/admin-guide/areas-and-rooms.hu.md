@@ -1,4 +1,4 @@
-# Területek és szobák
+# Helyek és tárgyalók
 
 A MRBS telepítés magja a területek és helyiségek.
 
@@ -14,7 +14,7 @@ Használjon területet olyan erőforrásokhoz, amelyek megosztják az ütemezés
 
 Használja ki a szobákat az emberek által fenntartott egyéni erőforrásokhoz.
 
-## Területbeállítások
+## Helybeállítások
 
 A terület adminisztrációja olyan beállításokat vezérel, mint például:
 
@@ -33,9 +33,9 @@ A meglévő területre mentett beállítások az adatbázisban tárolódnak.
 
 !!! important
 
-    `areadefaults.inc.php` alapértékeket biztosít a **új** területekhez. A módosítás nem frissíti a meglévő területeket. Szerkessze a meglévő területeket a **Rooms** segítségével.
+    `areadefaults.inc.php` alapértékeket biztosít a **új** területekhez. A módosítás nem frissíti a meglévő területeket. Szerkessze a meglévő területeket a **Tárgyalók** segítségével.
 
-## Szobabeállítások
+## Tárgyalóbeállítások
 
 Adjon minden helyiségnek egyedi, felismerhető nevet. A leírások tartalmazhatnak kapacitásra, felszerelésre, hozzáférhetőségre vagy helyre vonatkozó utasításokat.
 
@@ -47,7 +47,7 @@ A periódus mód az óraidőket elnevezett időközökkel helyettesíti, példá
 
 Az élő menetrend módosításai hatással lehetnek a meglévő foglalások megjelenítésére. Tervezze meg és tesztelje a jelentős időszaki változásokat, mielőtt azokat a termelésben alkalmazná.
 
-## Egyedi szobamezők
+## Egyéni tárgyalómezők
 
 A MRBS további adatbázis-oszlopokat jeleníthet meg a szobákban. Az egyéni mezők sémamódosítást és konfigurálást igényelnek a címkékhez vagy a kiválasztási lehetőségekhez.
 

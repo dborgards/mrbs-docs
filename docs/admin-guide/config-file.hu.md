@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Az adatbázisban már tárolt területértékek szerkesztése a **Rooms** oldalon keresztül történik. A `areadefaults.inc.php` módosítása vagy a `config.inc.php` felülírása nem írja át a meglévő területeket.
+    Az adatbázisban már tárolt területértékek szerkesztése a **Tárgyalók** oldalon keresztül történik. A `areadefaults.inc.php` módosítása vagy a `config.inc.php` felülírása nem írja át a meglévő területeket.
 
 ## PHP szintaxis
 

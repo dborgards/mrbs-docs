@@ -15,10 +15,10 @@ Ha másik hitelesítési háttérrendszert választott, a folytatás előtt hat�
 A **terület** olyan szobákat csoportosít, amelyeknek közös a helye, menetrendje vagy foglalási szabályzata. Ilyen például az épület, az iroda, az egyetem vagy a felszerelések gyűjteménye.
 
 1. Jelentkezzen be rendszergazdaként.
-2. Nyitva **Szobák**.
+2. Nyissa meg a **Tárgyalók** oldalt.
 3. Adjon hozzá egy területet.
 4. Állítsa be az időzónát, a nyitvatartási időt, az időfelbontást és a foglalási szabályzatot.
-5. Mentsd meg a területet.
+5. Mentse a helyet.
 
 Az adatbázisban tárolt területbeállítások erre a területre vonatkoznak. A `areadefaults.inc.php` módosításai vagy az ezzel egyenértékű felülírások csak a később létrehozott területeket érintik.
 
@@ -26,11 +26,11 @@ Az adatbázisban tárolt területbeállítások erre a területre vonatkoznak. A
 
 Minden foglalható erőforrás szobaként jelenik meg.
 
-1. Nyissa meg a területet innen: **Rooms**.
+1. Nyissa meg a területet innen: **Tárgyalók**.
 2. Adjon hozzá egy szobát.
 3. Adjon világos nevet és leírást.
 4. Adja meg az elérhetőségeket vagy a rendszergazda címét, ha szükséges.
-5. Mentsd meg a szobát.
+5. Mentse a tárgyalót.
 
 A helyiségek nem csak fizikai tárgyalótermeket képviselhetnek – például járművek, felszerelések, asztalok vagy oktatási terek.
 

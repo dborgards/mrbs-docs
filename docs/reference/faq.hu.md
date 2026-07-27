@@ -115,7 +115,7 @@ Lásd: [4011. szám](https://github.com/meeting-room-booking-system/mrbs-code/is
 
 ### Miért nem látja a foglalás készítője a Szerkesztés vagy a Törlés lehetőséget?
 
-Tekintse meg a meglévő terület foglalási szabályzatát a **Rooms** címen. Az előzetes/jövőbeni szerkesztési korlátok és a korábbi foglalásokra vonatkozó szabályok még az alkotótól is eltávolíthatják ezeket a műveleteket. Ezenkívül erősítse meg a bejelentkezett személyazonosságot, a tulajdonjogot, a rendszergazdai állapotot, valamint azt, hogy az elem egy előfordulás vagy sorozat.
+Tekintse meg a meglévő terület foglalási szabályzatát a **Tárgyalók** címen. Az előzetes/jövőbeni szerkesztési korlátok és a korábbi foglalásokra vonatkozó szabályok még az alkotótól is eltávolíthatják ezeket a műveleteket. Ezenkívül erősítse meg a bejelentkezett személyazonosságot, a tulajdonjogot, a rendszergazdai állapotot, valamint azt, hogy az elem egy előfordulás vagy sorozat.
 
 A `areadefaults.inc.php` módosítása nem frissít egy meglévő területet. Lásd: [3994. szám](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) és [Foglalási szabályzat](../admin-guide/booking-policies.md).
 
