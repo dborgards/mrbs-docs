@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Tahap akses
 
-MRBS mengenali pengguna yang tidak dikenali, pengguna yang disahkan dan pentadbir. Pengesahan mewujudkan identiti; konfigurasi atau bahagian belakang yang dipilih menentukan tahap akses.
+MRBS mengenali pengguna yang tidak dikenali, pengguna yang disahkan dan pentadbir. Pengesahan mewujudkan identiti; konfigurasi atau kaedah pengesahan yang dipilih menentukan tahap akses.
 
 ## Kaedah yang tersedia dalam 1.12.2
 
@@ -27,13 +27,13 @@ MRBS mengenali pengguna yang tidak dikenali, pengguna yang disahkan dan pentadbi
 | `cas` | Organisasi menggunakan perkhidmatan log masuk tunggal CAS |
 | `saml` | Pembekal identiti SAML tersedia melalui SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS harus menggunakan identiti tapak sedia ada |
-| `config` | Senarai pengguna kecil yang dikonfigurasikan secara tempatan sudah memadai |
+| `config` | Senarai pengguna kecil yang ditetapkan secara tempatan sudah memadai |
 | `ext` | Program luaran yang dipercayai menjalankan pengesahan |
 | `none` | Tiada pengesahan kelayakan diperlukan |
 
 !!! warning
 
-    Jangan pilih kaedah pengesahan hanya kerana ia mudah didayakan. Pertimbangkan pemilikan kata laluan, kitaran hayat akaun, keselamatan pengangkutan, pemetaan pentadbir dan prosedur pemulihan.
+    Jangan pilih kaedah pengesahan hanya kerana ia mudah didayakan. Pertimbangkan pemilikan kata laluan, kitaran hayat akaun, keselamatan sambungan, pemetaan pentadbir dan prosedur pemulihan.
 
 ## Panduan membuat keputusan
 

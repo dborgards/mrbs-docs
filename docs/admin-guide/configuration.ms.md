@@ -1,6 +1,6 @@
 # Konfigurasi
 
-MRBS memuatkan lalai daripada aplikasi, kemudian menggunakan penggantian khusus pemasangan.
+MRBS memuatkan tetapan lalai aplikasi terlebih dahulu, kemudian menggunakan penggantian khusus untuk pemasangan tersebut.
 
 ## Fail konfigurasi
 

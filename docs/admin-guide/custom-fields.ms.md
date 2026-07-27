@@ -102,7 +102,7 @@ Untuk tatasusunan bersekutu, MRBS menyimpan kunci (`c`) dan memaparkan, mencari 
 
 Elakkan kekunci yang hanya terdiri daripada digit: PHP menukar kunci rentetan seperti integer kepada integer, jadi MRBS boleh mentafsir tatasusunan sebagai diindeks. Sertakan pilihan kosong apabila pilihan wajib mesti dimulakan tanpa dipilih.
 
-`$select_options` disokong untuk medan `entry.name`, `entry.description`, medan `entry` tersuai dan medan `users` tersuai. Kapsyen pilihan yang dikonfigurasikan ialah rentetan seluruh tapak; label medan itu sendiri boleh diterjemahkan dengan `$vocab_override`.
+`$select_options` disokong untuk medan `entry.name`, `entry.description`, medan `entry` tersuai dan medan `users` tersuai. Kapsyen pilihan yang ditetapkan ialah rentetan seluruh tapak; label medan itu sendiri boleh diterjemahkan dengan `$vocab_override`.
 
 ### Cadangan dengan input percuma
 
@@ -141,7 +141,7 @@ $is_private_field['entry.internal_notes'] = true;
 $is_private_field['users.phone'] = true;
 ```
 
-Ini melindungi nilai hanya apabila tempahan peribadi didayakan dan dikonfigurasikan. Uji setiap peranan yang berkaitan; jangan gunakan privasi UI sebagai pengganti untuk meminimumkan data sensitif.
+Ini melindungi nilai hanya apabila tempahan peribadi didayakan dan ditetapkan. Uji setiap peranan yang berkaitan; jangan gunakan privasi UI sebagai pengganti untuk meminimumkan data sensitif.
 
 Pengesahan corak pada masa ini terhad kepada medan teks `users` tersuai:
 
@@ -213,7 +213,7 @@ Kapsyen pilihan dalam contoh ini kekal sama dalam setiap bahasa UI. Jika kapsyen
 
 ## Tukar, alih keluar dan tingkatkan
 
-Sebelum memendekkan lajur atau menukar jenisnya, periksa nilai sedia ada dan uji penukaran. Sebelum mengalih keluar medan, alih keluar rujukan konfigurasinya, gunakan perubahan itu, sahkan aplikasi berfungsi, dan kemudian lepaskan lajur melalui proses perubahan pangkalan data biasa. Untuk medan tempahan, tukar `entry` dan `repeat`.
+Sebelum memendekkan lajur atau menukar jenisnya, periksa nilai sedia ada dan uji penukaran. Sebelum mengalih keluar medan, padamkan rujukan konfigurasinya, laksanakan perubahan itu, sahkan aplikasi berfungsi, kemudian padamkan lajur melalui proses perubahan pangkalan data biasa. Untuk medan tempahan, tukar kedua-dua `entry` dan `repeat`.
 
 Rekod setiap lajur tersuai dalam dokumentasi operasi tapak dan semak semula selepas setiap peningkatan MRBS. Skrip skema standard MRBS tidak memiliki lajur ini.
 
@@ -224,7 +224,7 @@ Rekod setiap lajur tersuai dalam dokumentasi operasi tapak dan semak semula sele
 - Siri berulang dan satu kejadian boleh diedit dengan betul.
 - Lalai pangkalan data digunakan pada rekod baharu.
 - Tingkah laku yang diperlukan, peribadi, pilih, senarai data dan pengesahan berfungsi mengikut peranan dan kawasan.
-- Label muncul dalam setiap bahasa yang dikonfigurasikan.
+- Label muncul dalam setiap bahasa yang ditetapkan.
 - Carian, laporan, e-mel, eksport kalendar dan import/eksport menunjukkan nilai selamat.
 - Pentadbiran bilik dan pengguna hanya memaparkan medan yang dimaksudkan.
 - Prosedur sandaran dan pulihkan termasuk skema lanjutan.

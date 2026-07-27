@@ -1,12 +1,12 @@
 # Soalan lazim
 
-Soalan Lazim ini memendekkan soalan berulang daripada isu sokongan MRBS terbuka dan tertutup. Jawapan telah disemak dengan MRBS 1.12.2; penyelesaian lama tidak disertakan hanya kerana ia pernah muncul dalam isu.
+Soalan lazim ini merangkum pertanyaan berulang daripada isu sokongan MRBS yang masih terbuka dan yang telah ditutup. Jawapannya telah disemak berdasarkan MRBS 1.12.2; penyelesaian lama tidak dimasukkan semata-mata kerana pernah disebut dalam sesuatu isu.
 
 ## Cara Soalan Lazim ini dipilih
 
 Semakan meliputi isu yang mengandungi sekurang-kurangnya satu daripada label ini: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, dan `custom view help`.
 
-Pada 26 Julai 2026, label `support request` sahaja mengandungi 3,076 keluaran: 1,590 terbuka dan 1,486 ditutup. Kebanyakan adalah kes sejarah yang diimport, penyesuaian sekali sahaja, permintaan ciri atau soalan tanpa jawapan yang disahkan. Hanya soalan berulang dengan jawapan yang masih berguna untuk 1.12.2 disertakan di bawah. Pautan isu memberikan asal, bukan pengganti untuk rujukan konfigurasi semasa.
+Pada 26 Julai 2026, label `support request` sahaja merangkumi 3,076 isu: 1,590 terbuka dan 1,486 ditutup. Kebanyakannya ialah kes lama yang diimport, penyesuaian sekali sahaja, permintaan ciri atau soalan tanpa jawapan yang disahkan. Di bawah hanya disenaraikan soalan berulang yang jawapannya masih berguna untuk 1.12.2. Pautan isu menunjukkan sumber maklumat dan bukan pengganti rujukan konfigurasi semasa.
 
 ## Pemasangan dan diagnosis
 
@@ -30,7 +30,7 @@ Pastikan `$db_database`, `$db_login` dan `$db_password` konsisten dengan nilai p
 
 ### Mengapa perubahan konfigurasi tidak mempunyai kesan?
 
-Semak sama ada anda telah mengedit `config.inc.php` yang dimuatkan oleh penggunaan dan tapak ini. Nilai yang diberikan kemudian menggantikan nilai yang lebih awal. Tetapan disimpan untuk kawasan sedia ada secara langsung dalam pangkalan data; menukar `areadefaults.inc.php` menukar lalai untuk kawasan baharu sahaja. Dalam mod berbilang tapak, sahkan tapak yang dipilih dan konfigurasinya. Akhir sekali, kosongkan atau mulakan semula PHP caching opcode jika berkenaan.
+Pastikan anda mengedit `config.inc.php` yang benar-benar dimuatkan oleh pemasangan dan tapak ini. Nilai yang ditetapkan kemudian menggantikan nilai sebelumnya. Tetapan kawasan sedia ada disimpan dalam pangkalan data; perubahan pada `areadefaults.inc.php` hanya menukar nilai lalai kawasan baharu. Dalam mod berbilang tapak, semak tapak yang dipilih serta konfigurasinya. Jika perlu, kosongkan atau mulakan semula cache opcode PHP.
 
 Lihat [config.inc.php secara mendalam](../admin-guide/config-file.md) dan [Menyelesaikan masalah](../operations/troubleshooting.md).
 
@@ -44,17 +44,17 @@ Set:
 $auth['deny_public_access'] = true;
 ```
 
-Uji paparan yang dilog keluar dalam tetingkap penyemak imbas peribadi. Tetapan ini menyekat akses kalendar awam; ia tidak memilih atau mengkonfigurasi bahagian belakang pengesahan. Lihat [isu #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) dan [Pengguna dan kebenaran](../admin-guide/users-and-permissions.md).
+Uji paparan yang dilog keluar dalam tetingkap penyemak imbas peribadi. Tetapan ini menyekat akses kalendar awam; ia tidak memilih atau mengkonfigurasi kaedah pengesahan. Lihat [isu #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) dan [Pengguna dan kebenaran](../admin-guide/users-and-permissions.md).
 
 ### Mengapakah MRBS mengatakan bahawa sambungan PHP LDAP tiada?
 
-Pasang atau dayakan sambungan LDAP untuk masa jalan PHP yang digunakan oleh pelayan web, kemudian mulakan semula masa jalan itu. Baris arahan PHP dan pelayan web PHP boleh memuatkan fail `php.ini` berbeza, jadi sahkan masa jalan web dan bukannya bergantung hanya pada `php -m`. Nama pakej yang tepat dan arahan mulakan semula bergantung pada sistem pengendalian dan pemasangan PHP.
+Pasang atau dayakan sambungan LDAP dalam persekitaran PHP yang digunakan oleh pelayan web, kemudian mulakan semula perkhidmatan tersebut. PHP baris arahan dan PHP pelayan web boleh memuatkan fail `php.ini` yang berbeza, jadi semak persekitaran web dan jangan bergantung pada `php -m` sahaja. Nama pakej dan arahan mula semula bergantung pada sistem pengendalian serta cara PHP dipasang.
 
-Lihat [isu #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) dan [LDAP pengesahan](../authentication/ldap.md).
+Lihat [isu #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) dan [Pengesahan LDAP](../authentication/ldap.md).
 
 ### Bagaimanakah cara saya mencari DN asas LDAP dan DN pengguna yang betul?
 
-Jangan simpulkan pepohon direktori daripada nama organisasi. Soalnya dengan pelanggan LDAP seperti `ldapsearch`, menggunakan pelayan yang sama, mod TLS, DN asas, identiti carian dan atribut nama pengguna yang akan digunakan MRBS. Direktori Aktif biasanya menggunakan `sAMAccountName`; OpenLDAP biasanya menggunakan `uid`, tetapi skema direktori adalah berwibawa.
+Jangan membuat andaian tentang pepohon direktori berdasarkan nama organisasi. Buat pertanyaan dengan klien LDAP seperti `ldapsearch`, menggunakan pelayan, mod TLS, DN asas, identiti carian dan atribut nama pengguna yang sama seperti MRBS. Active Directory biasanya menggunakan `sAMAccountName`, manakala OpenLDAP lazimnya menggunakan `uid`; skema direktori tetap menjadi rujukan berwibawa.
 
 Uji identiti carian secara berasingan daripada bind pengguna akhir dan jangan sekali-kali menerbitkan kata laluan bind. DN yang salah ialah punca dalam [isu #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
 
@@ -62,7 +62,7 @@ Uji identiti carian secara berasingan daripada bind pengguna akhir dan jangan se
 
 Gunakan `$ldap_filter` untuk memutuskan pengguna direktori yang boleh mengakses MRBS. Untuk susun atur Active Directory yang mana keahlian disimpan pada objek pengguna, penapis boleh sepadan dengan `memberof`. Untuk reka letak gaya OpenLDAP di mana keahlian disimpan pada objek kumpulan, konfigurasikan `$ldap_filter_base_dn`, `$ldap_filter_user_attr` dan `$ldap_filter` yang sesuai.
 
-Gunakan nama DN dan atribut yang tepat daripada direktori, uji akaun yang dibenarkan dan ditolak, dan sahkan cara kumpulan bersarang berkelakuan. Penapis akses ini berasingan daripada `$ldap_admin_group_dn`, yang mengenal pasti MRBS pentadbir. Lihat [isu #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) dan [LDAP pengesahan](../authentication/ldap.md).
+Gunakan nama DN dan atribut yang tepat daripada direktori, uji akaun yang dibenarkan dan ditolak, dan sahkan cara kumpulan bersarang berkelakuan. Penapis akses ini berasingan daripada `$ldap_admin_group_dn`, yang mengenal pasti MRBS pentadbir. Lihat [isu #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) dan [Pengesahan LDAP](../authentication/ldap.md).
 
 ### LDAP log masuk berfungsi; kenapa pengguna bukan pentadbir MRBS?
 
@@ -89,7 +89,7 @@ Berikan identiti carian hanya kebenaran baca yang diperlukan. Simpan kata laluan
 
 ### Bolehkah MRBS mencari lebih daripada satu direktori LDAP?
 
-ya. Banyak tetapan LDAP, termasuk `$ldap_host`, `$ldap_port`, `$ldap_base_dn` dan atribut carian, boleh menjadi tatasusunan. Jika satu parameter LDAP mampu tatasusunan ialah tatasusunan, setiap parameter mampu tatasusunan mesti mempunyai bilangan elemen yang sama, satu bagi setiap direktori.
+Ya. Banyak tetapan LDAP, termasuk `$ldap_host`, `$ldap_port`, `$ldap_base_dn` dan atribut carian, boleh menjadi tatasusunan. Jika satu parameter LDAP mampu tatasusunan ialah tatasusunan, setiap parameter mampu tatasusunan mesti mempunyai bilangan elemen yang sama, satu bagi setiap direktori.
 
 Uji log masuk, carian atribut, penapis akses dan pemetaan pentadbir untuk setiap direktori. Lihat [isu #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) dan bahagian LDAP dalam `systemdefaults.inc.php`.
 
@@ -109,7 +109,7 @@ Jika pendaftaran didayakan, kapasiti acaranya mengawal pendaftaran untuk acara i
 
 ### Bolehkah satu kawasan menggunakan slot 30 minit pada waktu pagi dan slot 15 minit kemudian?
 
-Bukan melalui konfigurasi kawasan standard. Kawasan mempunyai resolusi satu masa. Gunakan resolusi terkecil yang diperlukan untuk sepanjang hari, atau buat kawasan berasingan apabila sumber dan model pengendalian membenarkannya. Resolusi bergantung masa memerlukan penyesuaian kod yang dikekalkan.
+Bukan melalui konfigurasi kawasan standard. Setiap kawasan mempunyai satu resolusi masa. Gunakan resolusi terkecil yang diperlukan sepanjang hari, atau wujudkan kawasan berasingan jika sumber dan cara operasi mengizinkannya. Resolusi yang berubah mengikut waktu memerlukan penyesuaian kod yang perlu disenggara.
 
 Lihat [isu #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
@@ -144,7 +144,7 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Untuk pilihan pertama, tetapkan `$mail_settings['recipients']`. Untuk pentadbir kawasan dan bilik, kekalkan alamat e-mel mereka di MRBS. LDAP pengguna memerlukan atribut e-mel yang boleh dibaca dan dipetakan dengan betul apabila penempah dimaklumkan. Kemudian uji buat, edit dan padam acara secara berasingan.
+Untuk pilihan pertama, tetapkan `$mail_settings['recipients']`. Pastikan alamat e-mel pentadbir kawasan dan bilik sentiasa dikemas kini dalam MRBS. Apabila penempah perlu dimaklumkan, pengguna LDAP mesti mempunyai atribut e-mel yang boleh dibaca dan dipetakan dengan betul. Kemudian uji operasi cipta, ubah dan padam secara berasingan.
 
 Lihat [isu #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) dan [Pemberitahuan e-mel](../admin-guide/email.md).
 
@@ -176,7 +176,7 @@ Lihat [isu #2432](https://github.com/meeting-room-booking-system/mrbs-code/issue
 
 ## Laporan, berbilang tapak dan penyesuaian
 
-### Bagaimanakah kerja berjadual boleh mengeksport laporan atau data iCalendar?
+### Bagaimanakah tugas berjadual boleh mengeksport laporan atau data iCalendar?
 
 Laporan GET yang tidak disahkan dilumpuhkan secara lalai. Jika maklumat itu mungkin didedahkan dengan cara ini, dayakannya dengan sengaja dan hadkannya dengan:
 
@@ -188,7 +188,7 @@ $report_open_areas = [1];
 $report_open_rooms = [];
 ```
 
-Gunakan kunci yang tidak boleh digunakan, senarai dibenarkan kawasan/bilik sempit, HTTPS dan penjadual yang dilindungi. Uji output yang tepat semasa log keluar. URL laporan secara berkesan adalah bukti kelayakan dan boleh bocor melalui log atau sejarah.
+Gunakan kunci yang sukar diteka, senarai sempit kawasan dan bilik yang dibenarkan, HTTPS serta penjadual yang dilindungi. Uji output sebenar semasa log keluar. URL laporan pada hakikatnya ialah bukti kelayakan dan boleh bocor melalui log atau sejarah pelayaran.
 
 Lihat [isu #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) dan [Carian dan laporan](../user-guide/search-and-reports.md).
 

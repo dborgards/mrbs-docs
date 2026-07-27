@@ -1,6 +1,6 @@
-# Lokasi dan bilik
+# Kawasan dan bilik
 
-Kawasan dan bilik adalah teras pemasangan MRBS.
+Kawasan dan bilik merupakan unsur teras dalam pemasangan MRBS.
 
 ## Rancang hierarki
 

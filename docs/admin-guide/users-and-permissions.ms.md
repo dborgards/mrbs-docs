@@ -20,7 +20,7 @@ Pentadbir boleh membuat pengguna, menukar tahap akses, menetapkan semula kata la
 
 Dengan LDAP, SAML, WordPress, Joomla atau penyedia luaran lain, bukti kelayakan diurus di luar MRBS. MRBS masih memerlukan cara untuk mengenal pasti pentadbir, biasanya melalui konfigurasi, kumpulan luaran, peranan atau atribut.
 
-Jangan cipta bukti kelayakan tempatan pendua apabila penyedia luar adalah sumber kebenaran.
+Jangan cipta bukti kelayakan tempatan yang pendua apabila penyedia luaran ialah sumber identiti yang berwibawa.
 
 ## Pentadbir kawasan dan bilik
 

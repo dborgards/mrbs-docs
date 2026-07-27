@@ -35,7 +35,7 @@ Warna tempahan biasanya mewakili jenis tempahan. MRBS mentakrifkan jenis dalaman
 
 Pentadbir boleh mendayakan paparan berorientasikan kiosk untuk skrin kongsi atau panel bilik. Mod kiosk dimuat semula secara automatik dan boleh mendedahkan kod QR untuk membuka antara muka biasa.
 
-Jangan anggap mod kios sebagai sempadan pengesahan. Maklumat awam dan tingkah laku keluar mesti dikonfigurasikan dengan sewajarnya untuk persekitaran.
+Jangan anggap mod kios sebagai sempadan pengesahan. Maklumat awam dan tingkah laku keluar mesti ditetapkan dengan sewajarnya untuk persekitaran.
 
 ## Langkah seterusnya
 

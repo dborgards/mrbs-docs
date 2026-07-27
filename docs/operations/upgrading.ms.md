@@ -29,7 +29,7 @@ khususnya:
 
 MRBS naik taraf menyokong skema sejarah secara automatik apabila aplikasi mula dijalankan. Ia mungkin meminta bukti kelayakan pangkalan data dengan hak untuk mengubah jadual.
 
-Gunakan akaun peningkatan khusus jika akaun masa jalan biasa tidak boleh menukar skema.
+Gunakan akaun peningkatan khusus jika akaun aplikasi biasa tidak boleh menukar skema.
 
 ## Pengesahan
 

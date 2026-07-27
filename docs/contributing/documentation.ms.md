@@ -23,7 +23,7 @@ Sebelum membuka permintaan tarik:
 mkdocs build --strict
 ```
 
-Laporan binaan yang ketat kehilangan entri navigasi, pautan tidak sah yang dikesan oleh MkDocs dan amaran konfigurasi.
+Binaan ketat melaporkan entri navigasi yang hilang, pautan tidak sah yang dikesan oleh MkDocs dan amaran konfigurasi.
 
 ## Prinsip penulisan
 

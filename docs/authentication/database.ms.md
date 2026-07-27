@@ -33,7 +33,7 @@ $auth['db']['protected_fields'] = array(
 
 ## Tetapan semula kata laluan
 
-Tetapan semula kata laluan bergantung pada alamat e-mel pengguna yang sah dan mel keluar yang dikonfigurasikan dengan betul. Kunci tetapan semula mempunyai jangka hayat yang terhad:
+Tetapan semula kata laluan bergantung pada alamat e-mel pengguna yang sah dan mel keluar yang ditetapkan dengan betul. Kunci tetapan semula mempunyai jangka hayat yang terhad:
 
 ```php
 $auth['db']['reset_key_expiry'] = 60 * 60 * 24;

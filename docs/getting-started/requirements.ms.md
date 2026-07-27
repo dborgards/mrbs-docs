@@ -46,10 +46,10 @@ Pelayan web mungkin menggunakan pemasangan PHP yang berbeza. Selepas persediaan,
 Buat:
 
 - pangkalan data kosong untuk MRBS;
-- akaun pangkalan data MRBS boleh digunakan pada masa jalan; dan
+- akaun pangkalan data yang boleh digunakan oleh aplikasi MRBS; dan
 - kelayakan dengan hak menukar skema untuk pemasangan dan peningkatan.
 
-Akaun peningkatan boleh diasingkan daripada akaun masa jalan yang mempunyai keistimewaan yang lebih rendah. Sentiasa sandarkan pangkalan data sebelum naik taraf.
+Akaun peningkatan boleh diasingkan daripada akaun aplikasi yang mempunyai keistimewaan yang lebih rendah. Sentiasa sandarkan pangkalan data sebelum naik taraf.
 
 ## Sebelum meneruskan
 

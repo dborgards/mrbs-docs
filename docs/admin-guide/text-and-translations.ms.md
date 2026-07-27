@@ -34,7 +34,7 @@ $vocab_override['en']['users.zip_code.oninvalid'] =
 $vocab_override['en']['type.C'] = 'Customer booking';
 ```
 
-Token medan tersuai diterangkan dalam [Medan tersuai](custom-fields.md). Penerangan jenis tempahan menggunakan `type.X`, dengan `X` ialah kod jenis yang dikonfigurasikan.
+Token medan tersuai diterangkan dalam [Medan tersuai](custom-fields.md). Penerangan jenis tempahan menggunakan `type.X`, dengan `X` ialah kod jenis yang ditetapkan.
 
 Gantikan bertahan dalam peningkatan kerana ia hidup dalam konfigurasi tapak. Semak semula maknanya jika keluaran mengubah token asal atau konteksnya.
 
@@ -44,7 +44,7 @@ Rentetan bahasa boleh mengandungi `printf` penanda seperti `%s`, `%d` atau bentu
 
 Juga simpan serpihan HTML yang disengajakan, semantik tanda baca dan ruang sekeliling. Uji rentetan dengan kiraan sifar, satu dan banyak jika berkenaan.
 
-## Pilih bahasa masa jalan
+## Pilih bahasa antara muka
 
 Secara lalai, MRBS memilih bahasa daripada penyemak imbas:
 

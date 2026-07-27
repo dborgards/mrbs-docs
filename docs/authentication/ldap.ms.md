@@ -1,6 +1,6 @@
-# LDAP pengesahan
+# Pengesahan LDAP
 
-LDAP pengesahan mengesahkan MRBS pengguna terhadap direktori LDAP seperti OpenLDAP atau Microsoft Active Directory.
+Pengesahan LDAP mengesahkan MRBS pengguna terhadap direktori LDAP seperti OpenLDAP atau Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";
@@ -11,9 +11,9 @@ Sambungan PHP LDAP mesti dipasang.
 
 ## Tetapan sambungan
 
-Konfigurasikan pelayan direktori, versi protokol, keselamatan pengangkutan, nama terbilang asas dan penapis carian dalam `config.inc.php`. Salin tetapan LDAP yang berkaitan daripada `systemdefaults.inc.php` sebelum menukarnya.
+Konfigurasikan pelayan direktori, versi protokol, keselamatan sambungan, nama terbilang asas dan penapis carian dalam `config.inc.php`. Salin tetapan LDAP yang berkaitan daripada `systemdefaults.inc.php` sebelum menukarnya.
 
-Lebih suka pengangkutan yang disulitkan:
+Lebih suka sambungan yang disulitkan:
 
 - LDAPS jika disokong; atau
 - LDAP dengan StartTLS.
@@ -22,7 +22,7 @@ Pasang dan sahkan rantaian sijil pelayan direktori. Jangan lumpuhkan pengesahan 
 
 ## Carian pengguna
 
-Nama log masuk terletak menggunakan atribut dan penapis pengguna yang dikonfigurasikan. Reka letak direktori berbeza, jadi uji dengan:
+Nama log masuk terletak menggunakan atribut dan penapis pengguna yang ditetapkan. Reka letak direktori berbeza, jadi uji dengan:
 
 - pengguna biasa;
 - seorang pentadbir;
@@ -50,4 +50,4 @@ Nama atribut dan format yang dikembalikan berbeza antara pelaksanaan LDAP.
 
 LDAP pilihan nyahpepijat boleh mendedahkan butiran direktori. Dayakannya hanya untuk ujian terhad, hadkan akses kepada output dan lumpuhkannya serta-merta selepas itu.
 
-Apabila log masuk gagal, semak pengangkutan dan sijil sebelum menukar penapis carian atau bukti kelayakan.
+Apabila log masuk gagal, semak sambungan dan sijil sebelum menukar penapis carian atau bukti kelayakan.

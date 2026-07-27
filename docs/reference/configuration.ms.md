@@ -41,7 +41,7 @@ Halaman ini memetakan tugas biasa kepada kumpulan tetapan yang berkaitan dalam M
 
 | Tugasan | Tetapan |
 | --- | --- |
-| Pilih hujung belakang | `$mail_settings['admin_backend']` |
+| Pilih kaedah penghantaran | `$mail_settings['admin_backend']` |
 | penghantar | `$mail_settings['from']` |
 | Penerima lalai | `$mail_settings['recipients']` |
 | Tempahan acara | `$mail_settings['on_new']`, `on_change`, `on_delete` |

@@ -7,7 +7,7 @@ Manual ini menyusun semula dokumentasi yang dihantar dengan MRBS 1.12.2. Fail as
 | `README` | Gambaran keseluruhan projek dan keperluan asas |
 | `INSTALL` | Pemasangan, konfigurasi, medan tersuai, bahasa, noktah dan berbilang tapak |
 | `UPGRADE` | Arahan naik taraf sejarah |
-| `AUTHENTICATION` | Konsep pengesahan dan tetapan khusus hujung belakang |
+| `AUTHENTICATION` | Konsep pengesahan dan tetapan khusus kaedah penghantaran |
 | `LANGUAGE` | Penyelenggaraan fail terjemahan |
 | `NEWS` | Sejarah keluaran lengkap |
 | `README.sqlapi` | Maklumat abstraksi pangkalan data |

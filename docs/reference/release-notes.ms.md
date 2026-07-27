@@ -1,4 +1,4 @@
-# MRBS 1.12.2 nota keluaran
+# Nota keluaran untuk MRBS 1.12.2
 
 MRBS 1.12.2 dikeluarkan pada 26 Mei 2026. Manual ini ditulis untuk keluaran itu.
 

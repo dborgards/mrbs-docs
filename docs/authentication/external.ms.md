@@ -45,7 +45,7 @@ Penyepaduan Wix menggunakan kunci API tapak dan lencana atau maklumat profil. Ja
 
 ## Program luar
 
-Kaedah `ext` menghantar kerja pengesahan kepada boleh laku yang dikonfigurasikan. Anggap program dan setiap hujah sebagai sensitif keselamatan. Elakkan interpolasi shell, hadkan kebenaran sistem fail dan jangan sekali-kali log kata laluan.
+Kaedah `ext` menghantar kerja pengesahan kepada boleh laku yang ditetapkan. Anggap program dan setiap hujah sebagai sensitif keselamatan. Elakkan interpolasi shell, hadkan kebenaran sistem fail dan jangan sekali-kali log kata laluan.
 
 ## Senarai semak pelancaran
 

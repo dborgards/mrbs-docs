@@ -4,7 +4,7 @@ Pemasangan MRBS mempunyai tiga bahagian: fail aplikasi, jadual pangkalan data da
 
 ## 1. Pasang fail aplikasi
 
-Muat turun keluaran MRBS 1.12.2 dan buka bungkusannya di luar akar web. Terbitkan kandungan direktori `web/`nya di URL di mana MRBS sepatutnya tersedia.
+Muat turun keluaran MRBS 1.12.2 dan buka bungkusannya di luar direktori awam pelayan web. Terbitkan kandungan direktori `web/`nya di URL di mana MRBS sepatutnya tersedia.
 
 Contohnya:
 
@@ -39,7 +39,7 @@ Konfigurasikan pelayan web supaya `/var/www/mrbs` ialah akar dokumen aplikasi at
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Semak `grant.pg.sql` jika akaun pangkalan data masa jalan memerlukan kebenaran eksplisit.
+    Semak `grant.pg.sql` jika akaun pangkalan data aplikasi memerlukan kebenaran eksplisit.
 
 Skrip skema menggunakan awalan jadual `mrbs_`. Jika anda menukar `$db_tbl_prefix`, gunakan awalan yang sama secara konsisten pada skema.
 
@@ -75,7 +75,7 @@ Pastikan `config.inc.php` hanya boleh dibaca oleh akaun pelayan web dan pentadbi
 
 ## 4. Buka MRBS
 
-Lawati URL yang dikonfigurasikan, sebagai contoh:
+Lawati URL yang ditetapkan, sebagai contoh:
 
 ```text
 https://rooms.example.org/

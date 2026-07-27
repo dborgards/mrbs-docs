@@ -1,6 +1,6 @@
 # Berbilang tapak
 
-Mod berbilang tapak membenarkan satu pemasangan kod MRBS menyediakan beberapa tapak yang berasingan secara logik.
+Mod berbilang tapak membolehkan satu pemasangan kod MRBS menyediakan beberapa tapak yang terpisah secara logik.
 
 ```php
 $multisite = true;

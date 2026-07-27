@@ -194,7 +194,7 @@ Uji tempahan berulang, berbilang hari dan pentadbir di sempadan dasar.
 
 ## E-mel
 
-Pilih bahagian belakang dan konfigurasikan pengirim, penerima, acara dan pengangkutan:
+Pilih kaedah penghantaran dan konfigurasikan pengirim, penerima, acara serta sambungan:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ Perubahan pangkalan data mesti diselesaikan terlebih dahulu. Lajur tersuai `entr
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Fail yang disertakan harus mengembalikan atau menetapkan nilai yang dijangkakan sahaja dan boleh dibaca oleh masa jalan PHP. Simpan di luar akar web.
+Fail yang disertakan harus mengembalikan atau menetapkan nilai yang dijangkakan sahaja dan boleh dibaca oleh persekitaran PHP. Simpan di luar direktori awam pelayan web.
 
 Pembolehubah persekitaran juga boleh dibaca secara eksplisit:
 

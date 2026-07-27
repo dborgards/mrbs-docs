@@ -1,6 +1,6 @@
 # Carian dan laporan
 
-Carian membantu pengguna mencari tempahan. Laporan memberikan hasil berstruktur untuk julat tarikh dan boleh dieksport.
+Carian membantu pengguna menemukan tempahan. Laporan menyediakan hasil berstruktur bagi suatu julat tarikh dan boleh dieksport.
 
 ## Cari
 

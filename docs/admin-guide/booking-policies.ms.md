@@ -1,6 +1,6 @@
 # Polisi tempahan
 
-Dasar tempahan dikonfigurasikan terutamanya bagi setiap kawasan. Gunakannya untuk menyatakan peraturan operasi dan bukannya bergantung pada pengguna untuk mengingatinya.
+Dasar tempahan ditetapkan terutamanya bagi setiap kawasan. Gunakannya untuk menyatakan peraturan operasi dan bukannya bergantung pada pengguna untuk mengingatinya.
 
 ## Sempadan masa
 

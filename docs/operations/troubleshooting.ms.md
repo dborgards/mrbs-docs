@@ -25,11 +25,11 @@ Jangan tampal bukti kelayakan pengeluaran ke dalam isu.
 
 Tentukan sama ada kegagalan dalam pengendalian sesi atau pengesahan kelayakan. Kemudian semak:
 
-- yang dikonfigurasikan `$auth["session"]` dan `$auth["type"]`;
+- yang ditetapkan `$auth["session"]` dan `$auth["type"]`;
 - ketersediaan pembekal identiti dan TLS;
 - penapis, peranan, kumpulan atau atribut pengguna;
 - akaun dilumpuhkan atau tamat tempoh; dan
-- PHP sambungan diperlukan oleh bahagian belakang.
+- sambungan PHP yang diperlukan oleh kaedah pengesahan.
 
 Simpan prosedur pemulihan yang berasingan untuk akses pentadbir.
 
@@ -39,7 +39,7 @@ Sahkan zon waktu bilik, zon waktu kawasan, global `$timezone`, PHP zon waktu dan
 
 ## E-mel tidak sampai
 
-Sahkan acara yang didayakan dan peranan penerima, kemudian semak alamat pengirim, hujung belakang, SMTP pengangkutan, pengesahan, TLS dan log pelayan mel. Uji buat, tukar dan padam secara berasingan.
+Sahkan acara dan jenis penerima yang didayakan, kemudian semak alamat pengirim, kaedah penghantaran, sambungan SMTP, pengesahan, TLS dan log pelayan mel. Uji operasi cipta, ubah dan padam secara berasingan.
 
 ## Perubahan konfigurasi tidak mempunyai kesan
 
@@ -48,7 +48,7 @@ Penyebab biasa termasuk:
 - mengedit fail lalai dan bukannya `config.inc.php`;
 - menukar lalai kawasan apabila kawasan sedia ada mempunyai tetapan pangkalan data;
 - mengedit penempatan atau tapak yang berbeza dalam mod berbilang tapak;
-- PHP caching opcode; dan
+- cache opcode PHP; dan
 - tugasan konfigurasi kemudian mengatasi tugasan sebelumnya.
 
 ## Kumpulkan diagnostik yang berguna

@@ -8,7 +8,7 @@ Kaedah pengesahan lalai ialah `db`. Pada pemasangan baharu MRBS meminta anda mem
 
 Gunakan akaun unik dengan kata laluan yang kukuh. Buat akaun bukan pentadbir yang berasingan untuk tempahan biasa dan bukannya menggunakan akaun pentadbir untuk kerja harian.
 
-Jika anda memilih bahagian belakang pengesahan yang lain, tentukan pemetaan pentadbirnya sebelum meneruskan. Lihat [Pengesahan](../authentication/index.md).
+Jika anda memilih kaedah pengesahan yang lain, tentukan pemetaan pentadbirnya sebelum meneruskan. Lihat [Pengesahan](../authentication/index.md).
 
 ## Buat kawasan
 
@@ -42,7 +42,7 @@ Buka paparan kalendar, pilih slot masa yang tersedia dan buat tempahan ujian sin
 - satu lagi tempahan bertindih ditolak;
 - pencipta boleh mengedit atau memadam tempahan;
 - pentadbir boleh menguruskannya; dan
-- penerima e-mel yang dikonfigurasikan menerima mesej.
+- penerima e-mel yang ditetapkan menerima mesej.
 
 Padamkan tempahan ujian apabila pengesahan selesai.
 

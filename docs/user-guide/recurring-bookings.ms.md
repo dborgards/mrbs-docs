@@ -12,7 +12,7 @@ Apabila pengulangan tersedia:
 4. Tetapkan tarikh tamat siri.
 5. Semak tarikh yang dijana dan simpan.
 
-Corak tepat yang ditawarkan bergantung pada mod kalendar yang dikonfigurasikan.
+Corak tepat yang ditawarkan bergantung pada mod kalendar yang ditetapkan.
 
 ## Jawatan bulanan
 
@@ -29,7 +29,7 @@ Setiap kejadian yang dijana disemak. Satu siri boleh gagal apabila:
 
 - satu atau lebih tarikh bercanggah dengan tempahan sedia ada;
 - kejadian melanggar dasar kawasan;
-- siri tersebut melebihi bilangan entri maksimum yang dikonfigurasikan; atau
+- siri tersebut melebihi bilangan entri maksimum yang ditetapkan; atau
 - tarikh tamat yang diminta adalah di luar tetingkap tempahan yang dibenarkan.
 
 MRBS 1.12.2 lalai kepada maksimum 366 entri yang dijana. Pentadbir boleh menukar `$max_rep_entrys`, tetapi harus mengekalkan had praktikal untuk mengelakkan siri besar yang tidak disengajakan.

@@ -114,7 +114,7 @@ plugins:
           name: Bahasa Melayu
           build: true
           nav_translations:
-            "Home": "Rumah"
+            "Home": "Laman utama"
             "Getting started": "Bermula"
             "Requirements": "Keperluan"
             "Installation": "Pemasangan"
@@ -125,7 +125,7 @@ plugins:
             "Recurring bookings": "Tempahan berulang"
             "Search and reports": "Carian dan laporan"
             "Administrator guide": "Panduan pentadbir"
-            "Areas and rooms": "Lokasi dan bilik"
+            "Areas and rooms": "Kawasan dan bilik"
             "Users and permissions": "Pengguna dan kebenaran"
             "Configuration": "Konfigurasi"
             "config.inc.php in depth": "config.inc.php secara mendalam"
@@ -136,9 +136,9 @@ plugins:
             "Authentication": "Pengesahan"
             "Choose a method": "Pilih kaedah"
             "Database authentication": "Pengesahan pangkalan data"
-            "LDAP authentication": "LDAP pengesahan"
+            "LDAP authentication": "Pengesahan LDAP"
             "External identity providers": "Pembekal identiti luaran"
-            "Operations": "operasi"
+            "Operations": "Operasi"
             "Security": "Keselamatan"
             "Upgrading": "Menaik taraf"
             "Multisite": "Berbilang tapak"

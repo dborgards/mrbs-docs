@@ -8,7 +8,7 @@ MRBS 1.12.2 mengandungi pembetulan keselamatan, termasuk perlindungan terhadap u
 
 Simpan PHP, pangkalan data, pelayan web dan sistem pengendalian dalam kitaran hayat vendor yang disokong.
 
-## Lindungi konfigurasi dan pengangkutan
+## Lindungi konfigurasi dan penghantaran data
 
 - Layan MRBS melebihi HTTPS.
 - Hadkan akses kepada `config.inc.php`.
@@ -18,7 +18,7 @@ Simpan PHP, pangkalan data, pelayan web dan sistem pengendalian dalam kitaran ha
 
 ## Keistimewaan pangkalan data
 
-Gunakan akaun pangkalan data masa jalan khusus. Berikan hanya keistimewaan yang diperlukan oleh permohonan itu. Gunakan akaun pengubah skema yang berasingan untuk naik taraf yang praktikal dari segi operasi.
+Gunakan akaun pangkalan data aplikasi khusus. Berikan hanya keistimewaan yang diperlukan oleh permohonan itu. Gunakan akaun pengubah skema yang berasingan untuk naik taraf yang praktikal dari segi operasi.
 
 Sandaran mengandungi data tempahan dan pengguna serta memerlukan perlindungan yang sama seperti pangkalan data pengeluaran.
 

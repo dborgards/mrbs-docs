@@ -2,9 +2,9 @@
 
 MRBS boleh memberitahu pentadbir, kenalan bilik, pencipta tempahan dan penerima lain apabila tempahan berubah.
 
-## Pilih bahagian belakang
+## Pilih kaedah penghantaran
 
-MRBS 1.12.2 menyokong PHP mel, Sendmail, qmail dan SMTP hujung belakang. SMTP biasanya merupakan pilihan paling mudah untuk didiagnosis dan selamat.
+MRBS 1.12.2 menyokong PHP mel, Sendmail, qmail dan SMTP kaedah penghantaran. SMTP biasanya merupakan pilihan paling mudah untuk didiagnosis dan selamat.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -45,7 +45,7 @@ Mesej boleh termasuk:
 
 Pertimbangkan privasi sebelum memasukkan butiran penuh. E-mel meninggalkan sempadan kawalan akses aplikasi.
 
-## Keselamatan pengangkutan
+## Keselamatan sambungan
 
 Pastikan pengesahan rakan sebaya dan nama hos didayakan untuk SMTP TLS:
 

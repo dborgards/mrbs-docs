@@ -70,9 +70,9 @@ MRBS ialah aplikasi berasaskan web percuma untuk menempah bilik mesyuarat dan su
 
 - Paparan kalendar hari, minggu, bulan dan tahun
 - Tempahan berulang yang fleksibel
-- Pencegahan konflik dan dasar tempahan boleh dikonfigurasikan
+- Pencegahan konflik dan dasar tempahan boleh ditetapkan
 - MySQL dan PostgreSQL sokongan
-- Berbilang bahagian belakang pengesahan dan tahap akses
+- Berbilang kaedah pengesahan dan tahap akses
 - Pemberitahuan e-mel, laporan dan eksport kalendar
 - Berbilang bahasa dan konfigurasi setiap kawasan
 

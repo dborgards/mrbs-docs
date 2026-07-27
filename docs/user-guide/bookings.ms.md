@@ -39,7 +39,7 @@ Memadamkan tempahan berulang mungkin menawarkan pilihan antara satu kejadian dan
 
 Apabila tempahan peribadi didayakan, butiran boleh disembunyikan daripada pengguna yang bukan pencipta mahupun pentadbir. Kalendar masih boleh menunjukkan bahawa masa telah diisi.
 
-Tingkah laku privasi dikonfigurasikan setiap kawasan dan boleh menjadi mandatori, pilihan atau ditindih untuk pengguna tertentu.
+Tingkah laku privasi ditetapkan setiap kawasan dan boleh menjadi mandatori, pilihan atau ditindih untuk pengguna tertentu.
 
 ## Kelulusan dan pengesahan
 
@@ -49,4 +49,4 @@ Pengesahan adalah ciri yang berasingan. Bergantung pada konfigurasi, pengguna mu
 
 ## Pendaftaran
 
-Apabila pendaftaran didayakan, tempahan boleh menerima peserta sehingga had yang dikonfigurasikan dan dalam tetingkap pendaftaran pilihan. Pencipta tempahan dan pentadbir mengawal sama ada pendaftaran kelihatan dan siapa yang boleh mendaftarkan pengguna lain.
+Apabila pendaftaran didayakan, tempahan boleh menerima peserta sehingga had yang ditetapkan dan dalam tetingkap pendaftaran pilihan. Pencipta tempahan dan pentadbir mengawal sama ada pendaftaran kelihatan dan siapa yang boleh mendaftarkan pengguna lain.
