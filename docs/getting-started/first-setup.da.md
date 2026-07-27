@@ -15,7 +15,7 @@ Hvis du valgte en anden godkendelsesbackend, skal du definere dens administrator
 Et **område** grupperer værelser, der deler en placering, tidsplan eller reservationspolitik. Eksempler omfatter en bygning, kontor, campus eller samling af udstyr.
 
 1. Log ind som administrator.
-2. Åbn **Værelser**.
+2. Åbn **Rum**.
 3. Tilføj et område.
 4. Indstil dens tidszone, åbningstider, tidsopløsning og bookingpolitik.
 5. Gem området.
@@ -26,11 +26,11 @@ Områdeindstillinger, der er gemt i databasen, gælder for dette område. Ændri
 
 Hver reserveret ressource er repræsenteret som et rum.
 
-1. Åbn området fra **Rooms**.
-2. Tilføj et værelse.
+1. Åbn området fra **Rum**.
+2. Tilføj et rum.
 3. Giv det et klart navn og beskrivelse.
 4. Tilføj kontaktoplysninger eller en administratoradresse, hvis det kræves.
-5. Red rummet.
+5. Gem rummet.
 
 Lokaler kan repræsentere mere end fysiske mødelokaler – for eksempel køretøjer, udstyr, skriveborde eller undervisningslokaler.
 

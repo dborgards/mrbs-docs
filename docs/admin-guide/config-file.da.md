@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Områdeværdier, der allerede er gemt i databasen, redigeres gennem **Rooms**. Ændring af `areadefaults.inc.php` eller en tilsidesættelse i `config.inc.php` omskriver ikke eksisterende områder.
+    Områdeværdier, der allerede er gemt i databasen, redigeres gennem **Rum**. Ændring af `areadefaults.inc.php` eller en tilsidesættelse i `config.inc.php` omskriver ikke eksisterende områder.
 
 ## PHP syntaks
 

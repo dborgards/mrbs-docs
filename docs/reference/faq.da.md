@@ -115,7 +115,7 @@ Se [nummer #4011](https://github.com/meeting-room-booking-system/mrbs-code/issue
 
 ### Hvorfor kan en bookingskaber ikke se Rediger eller Slet?
 
-Tjek det eksisterende områdes bookingpolitik gennem **Rooms**. Forudgående/fremtidige redigeringsgrænser og regler for tidligere reservationer kan fjerne disse handlinger selv fra skaberen. Bekræft også den indloggede identitet, ejerskab, administratorstatus og om elementet er en forekomst eller en serie.
+Tjek det eksisterende områdes bookingpolitik gennem **Rum**. Forudgående/fremtidige redigeringsgrænser og regler for tidligere reservationer kan fjerne disse handlinger selv fra skaberen. Bekræft også den indloggede identitet, ejerskab, administratorstatus og om elementet er en forekomst eller en serie.
 
 Ændring af `areadefaults.inc.php` opdaterer ikke et eksisterende område. Se [nummer #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) og [Bestillingspolitikker](../admin-guide/booking-policies.md).
 
