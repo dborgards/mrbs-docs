@@ -29,7 +29,7 @@ Især:
 
 MRBS opgraderer automatisk understøttede ældre skemaer, første gang applikationen køres. Det kan kræve en databasekonto med ret til at ændre tabeller.
 
-Brug en dedikeret opgraderingskonto, hvis den normale runtime-konto ikke kan ændre skemaet.
+Brug en dedikeret opgraderingskonto, hvis applikationens normale databasekonto ikke kan ændre skemaet.
 
 ## Verifikation
 
