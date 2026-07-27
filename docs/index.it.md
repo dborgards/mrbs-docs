@@ -72,7 +72,7 @@ MRBS è un'applicazione gratuita basata sul Web per la prenotazione di sale riun
 - Prenotazioni ricorrenti flessibili
 - Prevenzione dei conflitti e politiche di prenotazione configurabili
 - MySQL e PostgreSQL supporto
-- Backend di autenticazione multipli e livelli di accesso
+- Più metodi di autenticazione e livelli di accesso
 - Notifiche e-mail, report ed esportazione del calendario
 - Più lingue e configurazione per area
 
