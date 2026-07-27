@@ -1,6 +1,6 @@
 # Konfigurációs hivatkozás
 
-Ez az oldal a gyakori feladatokat leképezi a MRBS 1.12.2 megfelelő beállítási csoportjára. A mérvadó alapértelmezett beállítások és a részletes megjegyzések a `web/systemdefaults.inc.php` és a `web/areadefaults.inc.php` számokban maradnak az 1.12.2-es kiadástól kezdve.
+Ez az oldal a gyakori feladatokat az MRBS 1.12.2 megfelelő beállításcsoportjaihoz rendeli. A mérvadó alapértékeket és részletes megjegyzéseket az 1.12.2-es kiadás `web/systemdefaults.inc.php` és `web/areadefaults.inc.php` fájljai tartalmazzák.
 
 ## Alapbeállítások
 
@@ -41,7 +41,7 @@ Ez az oldal a gyakori feladatokat leképezi a MRBS 1.12.2 megfelelő beállítá
 
 | Feladat | Beállítás |
 | --- | --- |
-| Háttér kiválasztása | `$mail_settings['admin_backend']` |
+| Levélküldési mód kiválasztása | `$mail_settings['admin_backend']` |
 | Feladó | `$mail_settings['from']` |
 | Alapértelmezett címzettek | `$mail_settings['recipients']` |
 | Foglalási események | `$mail_settings['on_new']`, `on_change`, `on_delete` |

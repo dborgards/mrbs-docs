@@ -1,10 +1,10 @@
-# `config.inc.php` mélységben
+# A `config.inc.php` részletesen
 
-A `web/config.inc.php` a MRBS telepítés tulajdonában lévő konfigurációs fájl. Helyspecifikus viselkedést tartalmaz, és általában titkokat tartalmaz. Kezelje éles konfigurációként, ne pedig alkalmazás forrásfájljaként.
+A `web/config.inc.php` az MRBS-telepítés saját konfigurációs fájlja. Webhelyspecifikus működést határoz meg, és általában bizalmas adatokat is tartalmaz. Éles konfigurációként, ne az alkalmazás forrásfájljaként kezelje.
 
 ## Hozd létre a fájlt
 
-MRBS szállít `web/config.inc.php-sample`, de szándékosan nem szállít aktív `config.inc.php`-t.
+Az MRBS tartalmazza a `web/config.inc.php-sample` mintát, de szándékosan nem tartalmaz aktív `config.inc.php` fájlt.
 
 ```console
 cd /var/www/mrbs
@@ -37,9 +37,9 @@ flowchart LR
 
     Az adatbázisban már tárolt területértékek szerkesztése a **Tárgyalók** oldalon keresztül történik. A `areadefaults.inc.php` módosítása vagy a `config.inc.php` felülírása nem írja át a meglévő területeket.
 
-## PHP szintaxis
+## PHP-szintaxis
 
-A konfiguráció végrehajtható: PHP. Minden állítás pontosvesszővel végződik. A karakterláncok egyszeres vagy dupla idézőjeleket használhatnak:
+A konfiguráció végrehajtható PHP-kód. Minden utasítás pontosvesszővel végződik. A karakterláncok egyszeres vagy dupla idézőjeleket használhatnak:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -121,7 +121,7 @@ Az állandó kapcsolatok alapértelmezés szerint le vannak tiltva. Csak akkor e
 
 ## URL és fordított proxybeállítások
 
-A MRBS általában a kérésből származik az URL-címe. Ha egy fordított proxy, elérési út előtag vagy szokatlan virtuális gazdagép beállítása ezt megbízhatatlanná teszi, másolja ki a vonatkozó URL-beállításokat a `systemdefaults.inc.php` címről, és állítson be egy kifejezett nyilvános bázist.
+Az MRBS általában a kérés adataiból állapítja meg az URL-jét. Ha egy fordított proxy, útvonal-előtag vagy szokatlan virtuálisgép-beállítás ezt megbízhatatlanná teszi, másolja át a szükséges URL-beállításokat a `systemdefaults.inc.php` fájlból, és adja meg kifejezetten a nyilvános alap-URL-t.
 
 A külső URL-nek a felhasználók által látott sémát és gazdagépet kell használnia. Konfigurálja a proxyt úgy, hogy megbízható sémát és gazdagépadatokat adjon át, és utasítsa el a nem megbízható állomásfejléceket.
 
@@ -194,7 +194,7 @@ Tesztelje az ismétlődő, többnapos és rendszergazdai foglalásokat a szabál
 
 ## E-mail
 
-Válasszon háttérrendszert, és konfigurálja a feladót, a címzetteket, az eseményeket és a szállítást:
+Válasszon levélküldési módot, majd állítsa be a feladót, a címzetteket, az eseményeket és az átvitelt:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -263,7 +263,7 @@ A környezeti változók explicit módon is olvashatók:
 $db_password = getenv('MRBS_DB_PASSWORD');
 ```
 
-Üres titok csendes elfogadása helyett ellenőrizze, hogy létezik-e egy szükséges érték.
+Ellenőrizze, hogy a kötelező érték létezik-e, és ne fogadjon el észrevétlenül üres bizalmas értéket.
 
 ## Több webhely
 
@@ -291,7 +291,7 @@ $auth['log_credentials'] = false;
 Minden MRBS frissítés esetén:
 
 1. Készítsen biztonsági másolatot az aktív konfigurációról.
-2. Kezdje az új kiadás `config.inc.php-sample` számától.
+2. Induljon ki az új kiadás `config.inc.php-sample` fájljából.
 3. Hasonlítsa össze a régi felülírásokat az új alapértelmezettekkel.
 4. Csak szándékos beállítások átvitele.
 5. Távolítsa el a kompatibilitási ellenőrzések által jelentett elavult változókat.

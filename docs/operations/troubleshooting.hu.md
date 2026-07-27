@@ -29,17 +29,17 @@ Határozza meg, hogy a hiba a munkamenet kezelésében vagy a hitelesítő adato
 - személyazonosság-szolgáltató elérhetősége és TLS;
 - felhasználói szűrők, szerepkörök, csoportok vagy attribútumok;
 - letiltott vagy lejárt fiókok; és
-- PHP kiterjesztések, amelyeket a háttérprogram igényel.
+- a hitelesítési módhoz szükséges PHP-bővítmények.
 
 Tartson külön helyreállítási eljárást a rendszergazdai hozzáféréshez.
 
-## Az idők rosszak
+## Hibás időpontok jelennek meg
 
 Ellenőrizze a szoba időzónáját, a terület időzónáját, a globális `$timezone`, PHP időzónát és a nyári időszámításra való átállást. Használja a szobák időzónáját, nem feltétlenül a szervert vagy a rendszergazdát.
 
 ## Az e-mail nem érkezik meg
 
-Ellenőrizze az engedélyezett esemény- és címzett szerepkört, majd ellenőrizze a feladó címét, a háttérrendszert, a SMTP szállítást, a hitelesítést, a TLS és a levelezőszerver naplóit. Külön tesztelje a létrehozást, módosítást és törlést.
+Ellenőrizze, hogy az érintett eseményhez és címzetti szerepkörhöz engedélyezve van-e az értesítés. Ezután ellenőrizze a feladó címét, a levélküldési módot, az SMTP-kapcsolatot, a hitelesítést, a TLS-t és a levelezőszerver naplóit. Külön tesztelje a létrehozást, módosítást és törlést.
 
 ## A konfiguráció módosításának nincs hatása
 
@@ -53,4 +53,4 @@ A gyakori okok a következők:
 
 ## Gyűjtsön hasznos diagnosztikát
 
-Jegyezze fel a MRBS verziót, a PHP verziót, az adatbázis típusát, a vonatkozó kiterjesztések listáját, a pontos hibát, az érintett oldalt és a minimális reprodukciót. Törölje a hitelesítési adatokat, a munkamenet-azonosítókat, az e-mail-címeket és a privát foglalási adatokat.
+Jegyezze fel az MRBS verziót, a PHP verziót, az adatbázis típusát, a vonatkozó kiterjesztések listáját, a pontos hibát, az érintett oldalt és a minimális reprodukciót. Törölje a hitelesítési adatokat, a munkamenet-azonosítókat, az e-mail-címeket és a privát foglalási adatokat.

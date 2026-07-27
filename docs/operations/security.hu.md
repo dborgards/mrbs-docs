@@ -4,15 +4,15 @@ A biztonság a webszervertől, PHP, adatbázistól, MRBS konfigurációtól és 
 
 ## Tartsa naprakészen a szoftvert
 
-MRBS Az 1.12.2 biztonsági javításokat tartalmaz, beleértve a nyílt átirányítások és a szerveroldali kéréshamisítás elleni védelmet. Figyelje a későbbi kiadásokat és biztonsági tanácsokat, ahelyett, hogy az 1.12.2-t állandóan aktuálisként kezelné.
+Az MRBS 1.12.2 biztonsági javításokat tartalmaz, többek között a nyílt átirányítások és a szerveroldali kéréshamisítás elleni védelmet. Kövesse az újabb kiadásokat és biztonsági közleményeket; az 1.12.2 nem marad korlátlan ideig naprakész.
 
 Tartsa a PHP, az adatbázist, a webszervert és az operációs rendszert a támogatott szállítói életciklusokon belül.
 
-## Védje a konfigurációt és a szállítást
+## Védje a konfigurációt és az adatátvitelt
 
 - MRBS a HTTPS számon keresztül.
 - Hozzáférés korlátozása a következőre: `config.inc.php`.
-- Tartsa távol az adatbázis, a SMTP, a LDAP és az API hitelesítő adatokat a forrás ellenőrzésétől.
+- Tartsa távol az adatbázis, az SMTP, az LDAP és az API hitelesítő adatokat a forrás ellenőrzésétől.
 - Ellenőrizze a TLS társ- és gazdagépneveket.
 - Forgassa el a hitelesítő adatokat a feltételezett expozíció után.
 

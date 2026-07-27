@@ -1,6 +1,6 @@
 # Naptár és navigáció
 
-A MRBS a foglalásokat terület és szoba szerint mutatja be. Használja a naptárnézeteket a dátumok közötti váltáshoz, a rendelkezésre állás összehasonlításához és a foglalási adatok megnyitásához.
+Az MRBS a foglalásokat terület és szoba szerint mutatja be. Használja a naptárnézeteket a dátumok közötti váltáshoz, a rendelkezésre állás összehasonlításához és a foglalási adatok megnyitásához.
 
 ## Válasszon területet és szobát
 
@@ -19,7 +19,7 @@ A telepítés emlékezhet a böngészőben utoljára kiválasztott területre, h
 
 Használja a dátumvezérlőket és a mininaptárakat, hogy másik dátumra váltson. A pontos vezérlők a kiválasztott témától és a rendszergazdai beállításoktól függenek.
 
-## Foglalás elolvasása
+## Foglalás megtekintése
 
 Válasszon ki egy foglalást a részletek megtekintéséhez. Az, hogy mit láthat, a következőktől függ:
 
@@ -29,7 +29,7 @@ Válasszon ki egy foglalást a részletek megtekintéséhez. Az, hogy mit látha
 - a területpolitika; és
 - telepítésspecifikus egyéni mezők.
 
-A foglalási színek általában foglalási típusokat jelölnek. A MRBS alapértelmezés szerint meghatározza a belső és külső típusokat, de a rendszergazdák módosíthatják a címkéket és a színeket is.
+A foglalási színek általában foglalási típusokat jelölnek. Az MRBS alapértelmezés szerint meghatározza a belső és külső típusokat, de a rendszergazdák módosíthatják a címkéket és a színeket is.
 
 ## Kioszk mód
 

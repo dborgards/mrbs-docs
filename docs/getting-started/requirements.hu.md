@@ -1,6 +1,6 @@
 # Követelmények
 
-A MRBS 1.12.2 egy PHP alkalmazás, amelyet a MySQL, a MariaDB vagy a PostgreSQL támogat. A fájlok telepítése előtt készítse elő az alkalmazáskiszolgálót és az adatbázist.
+Az MRBS 1.12.2 egy PHP alkalmazás, amelyet a MySQL, a MariaDB vagy a PostgreSQL támogat. A fájlok telepítése előtt készítse elő az alkalmazáskiszolgálót és az adatbázist.
 
 ## Támogatott platform
 
@@ -12,13 +12,13 @@ A MRBS 1.12.2 egy PHP alkalmazás, amelyet a MySQL, a MariaDB vagy a PostgreSQL 
 | PostgreSQL | 8.2 | Jelenleg támogatott PostgreSQL kiadás |
 | Böngésző | Modern böngésző | JavaScript engedélyezve |
 
-A MRBS bármely, a PHP által támogatott webszerveren futhat. Gyakori választás az Apache, az nginx PHP-FPM-mel és az IIS.
+Az MRBS bármely, a PHP által támogatott webszerveren futhat. Gyakori választás az Apache, az nginx PHP-FPM-mel és az IIS.
 
 !!! note "Verzió hatóköre"
 
-    Ezeket a követelményeket a MRBS 1.12.2. Az operációs rendszer és az adatbázis szállítója újabb támogatott verziókat írhat elő.
+    Ezeket a követelményeket az MRBS 1.12.2. Az operációs rendszer és az adatbázis szállítója újabb támogatott verziókat írhat elő.
 
-## PHP kiterjesztések
+## PHP-bővítmények
 
 Telepítse a használni kívánt adatbázis bővítményét az alábbi szükséges és ajánlott bővítményekkel együtt.
 
@@ -39,14 +39,14 @@ php --version
 php --modules
 ```
 
-A webszerver eltérő PHP telepítést használhat. A beállítás után a rendszergazda megnyithatja a **Súgót** a MRBS oldalon, hogy megtekinthesse a PHP verziót és a webalkalmazás által használt bővítményeket.
+A webszerver eltérő PHP telepítést használhat. A beállítás után a rendszergazda megnyithatja a **Súgót** az MRBS oldalon, hogy megtekinthesse a PHP verziót és a webalkalmazás által használt bővítményeket.
 
 ## Adatbázis hozzáférés
 
 Létrehozás:
 
-- egy üres adatbázis a MRBS számára;
-- a MRBS adatbázis-fiók futás közben használható; és
+- egy üres adatbázis az MRBS számára;
+- az MRBS adatbázis-fiók futás közben használható; és
 - hitelesítő adatok sémamódosítási jogokkal a telepítéshez és a frissítésekhez.
 
 A frissítési fiók elkülönülhet az alacsonyabb jogosultságokkal rendelkező futásidejű fióktól. Frissítés előtt mindig készítsen biztonsági másolatot az adatbázisról.
@@ -58,7 +58,7 @@ Tudnia kell:
 - a lefoglalt szobák időzónája;
 - hogy a MySQL/MariaDB vagy a PostgreSQL címet fogja-e használni;
 - az adatbázis gazdagép, név, felhasználónév és jelszó;
-- az a nyilvános URL, amelyen a MRBS kiszolgálásra kerül; és
+- az a nyilvános URL, amelyen az MRBS kiszolgálásra kerül; és
 - amelyet használni szándékozik [hitelesítési módszer](../authentication/index.md).
 
 Folytassa a következővel: [Telepítés](installation.md).

@@ -1,6 +1,6 @@
 # Felhasználók és engedélyek
 
-A MRBS három hozzáférési szintet használ:
+Az MRBS három hozzáférési szintet használ:
 
 | Szint | Jelentése | Tipikus képességek |
 | --- | --- | --- |
@@ -12,15 +12,15 @@ A pontos engedélyek a hitelesítés, a munkamenet és a foglalási szabályzat 
 
 ## Adatbázis felhasználók
 
-Az alapértelmezett `db` hitelesítési módszerrel a felhasználók és a hozzáférési szintek a MRBS adatbázisban tárolódnak, és a felhasználói adminisztrációs felületen keresztül kezelhetők.
+Az alapértelmezett `db` hitelesítési módszerrel a felhasználók és a hozzáférési szintek az MRBS adatbázisban tárolódnak, és a felhasználói adminisztrációs felületen keresztül kezelhetők.
 
 A rendszergazdák felhasználókat hozhatnak létre, módosíthatják a hozzáférési szinteket, visszaállíthatják a jelszavakat és kezelhetik a védett profilmezőket.
 
 ## Külső felhasználók
 
-A LDAP, SAML, WordPress, Joomla vagy más külső szolgáltató esetén a hitelesítési adatok kezelése a MRBS címen kívül történik. A MRBS-nek továbbra is szüksége van egy módra a rendszergazdák azonosítására, általában konfiguráció, külső csoportok, szerepkörök vagy attribútumok segítségével.
+Az LDAP, SAML, WordPress, Joomla vagy más külső szolgáltató esetén a hitelesítési adatok kezelése az MRBS címen kívül történik. Az MRBS-nek továbbra is szüksége van egy módra a rendszergazdák azonosítására, általában konfiguráció, külső csoportok, szerepkörök vagy attribútumok segítségével.
 
-Ne hozzon létre ismétlődő helyi hitelesítő adatokat, ha a külső szolgáltató az igazság forrása.
+Ne hozzon létre párhuzamos helyi hitelesítő adatokat, ha a külső szolgáltató a felhasználói adatok irányadó forrása.
 
 ## Terület- és szobaadminisztrátorok
 

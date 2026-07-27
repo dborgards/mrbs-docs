@@ -41,6 +41,6 @@ A webhely konfigurációja felülírhatja a témát, a hitelesítést, a levelez
 - Minden webhelyhez külön tesztelje a hitelesítést.
 - Győződjön meg arról, hogy a generált linkek megtartják a kiválasztott webhelyet.
 - Ellenőrizze a kioszk módot és a nyilvános jelentéseket az egyes webhelyek kontextusában.
-- A dokumentumtábla előtagjai a véletlen, több telephelyen végzett karbantartás elkerülése érdekében.
+- Dokumentálja a táblaelőtagokat, hogy a karbantartás véletlenül se érintsen más webhelyet.
 
-A WordPress többhelyes hitelesítését a MRBS 1.12.2-es integráció nem támogatja.
+A WordPress többhelyes hitelesítését az MRBS 1.12.2-es integráció nem támogatja.

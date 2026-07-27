@@ -13,7 +13,7 @@ Töltse ki a foglalási űrlapot:
 - leírás és az egyéni mezők; és
 - adatvédelmi, megerősítési vagy regisztrációs lehetőségek, ha engedélyezve van.
 
-Mentse el a foglalást. A MRBS ellenőrzi a kérelmet a meglévő foglalásokkal és a terület foglalási szabályzatával, mielőtt az adatbázisba írná.
+Mentse el a foglalást. Az MRBS ellenőrzi a kérelmet a meglévő foglalásokkal és a terület foglalási szabályzatával, mielőtt az adatbázisba írná.
 
 !!! tip
 
@@ -23,7 +23,7 @@ Mentse el a foglalást. A MRBS ellenőrzi a kérelmet a meglévő foglalásokkal
 
 Nyissa meg a foglalást, és válassza ki a szerkesztési műveletet. Egy normál felhasználó általában szerkesztheti saját foglalásait; a rendszergazdák kezelhetik más felhasználók foglalásait, hacsak a webhely szabályzata nem korlátozza őket.
 
-A szoba, a dátum vagy az időtartam módosítása azt eredményezi, hogy a MRBS ismét ellenőrzi az ütközéseket és a szabályzatot.
+A szoba, a dátum vagy az időtartam módosítása azt eredményezi, hogy az MRBS ismét ellenőrzi az ütközéseket és a szabályzatot.
 
 ## Foglalás törlése
 

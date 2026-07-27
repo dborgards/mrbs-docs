@@ -1,17 +1,17 @@
 # Egyéni mezők
 
-MRBS 1.12.2 további adatbázis-oszlopokat tud felfedezni, és ezeket mezőként használhatja a foglalásokhoz, szobákhoz és felhasználókhoz. Az egyéni mezők ezért sémabővítmények, nem pedig az oszlopokat automatikusan létrehozó beállítások.
+Az MRBS 1.12.2 felismeri a további adatbázis-oszlopokat, és foglalások, szobák vagy felhasználók mezőiként használhatja őket. Az egyéni mezők tehát a séma bővítései, nem pedig az oszlopokat automatikusan létrehozó beállítások.
 
 !!! warning "Először vissza"
 
-    Készítsen biztonsági másolatot az adatbázisról, és tesztelje a változást egy nem éles példányon. A MRBS frissítések nem hoznak létre, nem helyeznek át vagy távolítanak el helyspecifikus oszlopokat.
+    Készítsen biztonsági másolatot az adatbázisról, és tesztelje a változást egy nem éles példányon. Az MRBS frissítések nem hoznak létre, nem helyeznek át vagy távolítanak el helyspecifikus oszlopokat.
 
 ## Ahol az egyéni mezők támogatottak
 
 | Adatbázis táblázat | Cél | Fontos szabály |
 | --- | --- | --- |
 | `entry` | Extra adatok egyedi foglaláshoz | Adja hozzá az azonos oszlopot a következőhöz: `repeat` |
-| `repeat` | Sablonadatok egy ismétlődő foglaláshoz | A név, a típus, a hossz, a érvénytelenség és az alapértelmezett azonosság a következővel: `entry` |
+| `repeat` | Ismétlődő foglalás sablonadatai | A név, a típus, a hossz, a NULL-érték engedélyezése és az alapértelmezett érték egyezzen meg az `entry` oszlopéval |
 | `room` | Extra szoba vagy erőforrás tulajdonságok | Szobaadatokkal megjelenítve és szerkesztve |
 | `users` | Extra felhasználói profil adatok | Csak adatbázis-hitelesítéssel használható |
 
@@ -30,7 +30,7 @@ Az oszlop nevében csak betűket, számokat és aláhúzásjeleket használjon. 
 | `INT` | Egész szám bevitele |
 | `SMALLINT` / `TINYINT` | Jelölőnégyzet, logikai értékként értelmezve |
 
-Használja a `SMALLINT` logikai egyéni mezőket a PostgreSQL és `TINYINT` a MySQL címen. Más oszloptípusokat nem támogat az automatikus egyéni mezőkezelés.
+Logikai egyéni mezőkhöz PostgreSQL-ben `SMALLINT`, MySQL-ben `TINYINT` típust használjon. Az automatikus egyénimező-kezelés más oszloptípusokat nem támogat.
 
 ## Adjon hozzá egy mezőt a sémához
 
@@ -66,11 +66,11 @@ Mindkét utasítás működik a következőkkel: MySQL és PostgreSQL. A foglal�
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-A MRBS 1.12.2-es verzióban új sor létrehozásakor az adatbázis alapértelmezett értéke kerül felhasználásra. Az alapértelmezett értékeket tudatosan válassza ki, különösen a kötelező mezők és jelölőnégyzetek esetében.
+Az MRBS 1.12.2-es verzióban új sor létrehozásakor az adatbázis alapértelmezett értéke kerül felhasználásra. Az alapértelmezett értékeket tudatosan válassza ki, különösen a kötelező mezők és jelölőnégyzetek esetében.
 
 ## Adjon a mezőnek lefordított címkét
 
-Felülírás nélkül a MRBS az oszlopnévből származtatja a címkét. Határozzon meg egy címkét aktív nyelvenként az `config.inc.php`-ben:
+Felülírás nélkül az MRBS az oszlopnévből származtatja a címkét. Határozzon meg egy címkét aktív nyelvenként az `config.inc.php`-ben:
 
 ```php
 $vocab_override['en']['entry.catering'] = 'Catering';
@@ -98,9 +98,9 @@ $select_options['entry.catering'] = array(
 );
 ```
 
-Egy asszociatív tömb esetén a MRBS tárolja a kulcsot (`c`), és megjeleníti, megkeresi és jelenti az értéket (`Coffee`). Ez lehetővé teszi a megfogalmazás megváltoztatását a tárolt adatok átírása nélkül.
+Egy asszociatív tömb esetén az MRBS tárolja a kulcsot (`c`), és megjeleníti, megkeresi és jelenti az értéket (`Coffee`). Ez lehetővé teszi a megfogalmazás megváltoztatását a tárolt adatok átírása nélkül.
 
-Kerülje a csak számjegyekből álló kulcsokat: a PHP az egész számokhoz hasonló karakterlánckulcsokat egész számokká alakítja, így a MRBS indexeltként értelmezheti a tömböt. Ha a kötelező kijelölést kijelöletlenül kell kezdeni, adjon meg egy üres lehetőséget.
+Kerülje a csak számjegyekből álló kulcsokat: a PHP az egész számokhoz hasonló karakterlánckulcsokat egész számokká alakítja, így az MRBS indexeltként értelmezheti a tömböt. Ha a kötelező kijelölést kijelöletlenül kell kezdeni, adjon meg egy üres lehetőséget.
 
 A `$select_options` az `entry.name`, `entry.description`, egyéni `entry` és egyéni `users` mezők esetén támogatott. A konfigurált opciófeliratok az egész webhelyre kiterjedő karakterláncok; maga a mezőcímke a következővel fordítható: `$vocab_override`.
 
@@ -158,7 +158,7 @@ $vocab_override['en']['entry.catering.placeholder'] =
     'State allergies or special requirements';
 ```
 
-Az ügyféloldali minták javítják a visszajelzést, de nem teszik a mezőt biztonságos hellyé a titkok vagy a megbízhatatlan jelölések számára.
+A kliensoldali mintaellenőrzés javítja a visszajelzést, de nem teszi a mezőt biztonságos hellyé titkok vagy nem megbízható tartalom számára.
 
 ## A mezők sorrendjének szabályozása
 
@@ -185,7 +185,7 @@ $report_search_field_order = array(
 
 ## Teljes példa
 
-Miután mindkét foglalási asztalhoz hozzáadta a `catering` számot:
+Miután mindkét foglalási táblához hozzáadta a `catering` oszlopot:
 
 ```php
 $vocab_override['en']['entry.catering'] = 'Catering';

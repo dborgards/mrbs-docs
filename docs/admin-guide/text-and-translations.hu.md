@@ -1,6 +1,6 @@
 # Szöveg és fordítások
 
-A MRBS különválasztja az alkalmazás szókincsét, a webhely-specifikus megfogalmazásokat, a súgóoldalakat és ezt az MkDocs kézikönyvet. Válassza ki a megfelelő réteget, hogy a frissítések kezelhetők maradjanak.
+Az MRBS különválasztja az alkalmazás szókincsét, a webhely-specifikus megfogalmazásokat, a súgóoldalakat és ezt az MkDocs kézikönyvet. Válassza ki a megfelelő réteget, hogy a frissítések kezelhetők maradjanak.
 
 | Feladat | Helyes hely |
 | --- | --- |
@@ -11,7 +11,7 @@ A MRBS különválasztja az alkalmazás szókincsét, a webhely-specifikus megfo
 
 ## Egy webhely megfogalmazásának felülbírálása
 
-Ne szerkessze a szállított nyelvi fájlt pusztán a „Szoba” átnevezése vagy a webhely címének megváltoztatása érdekében. Keresse meg a tokent a `web/lang/lang.en` helyen, majd írja felül:
+Ne szerkessze a mellékelt nyelvi fájlt pusztán a „Szoba” felirat vagy a webhely címének módosításához. Keresse meg a kulcsot a `web/lang/lang.en` fájlban, majd írja felül az értékét:
 
 ```php
 $vocab_override['en']['mrbs'] = 'Resource Booking';
@@ -20,7 +20,7 @@ $vocab_override['fr']['mrbs'] = 'Réservation de ressources';
 $vocab_override['es']['mrbs'] = 'Reserva de recursos';
 ```
 
-Az index sorrendje mindig a nyelv, majd a token: `$vocab_override[LANG][TOKEN]`.
+Az indexek sorrendje mindig a nyelv, majd a szövegkulcs: `$vocab_override[LANG][TOKEN]`.
 
 A hasznos webhely által meghatározott tokenek a következők:
 
@@ -38,15 +38,15 @@ Az egyéni mezők tokenjeit a [Egyéni mezők](custom-fields.md) ismerteti. A fo
 
 A felülbírálások túlélik a frissítést, mert a webhelykonfigurációban élnek. Ellenőrizze újra a jelentésüket, ha egy kiadás megváltoztatja az eredeti tokent vagy annak kontextusát.
 
-## Őrizze meg a helyettesítő markereket
+## Őrizze meg a formázási helyőrzőket
 
 A nyelvi karakterláncok tartalmazhatnak `printf` jelölőket, például `%s`, `%d`, vagy pozícióformákat, például `%1$d`. Őrizzen meg minden markert és típusát. A fordítás csak a pozíciós formával rendezheti át az argumentumokat.
 
-Ezenkívül őrizze meg a szándékos HTML-töredékeket, az írásjelek szemantikáját és a környező szóközöket. Tesztkarakterláncok nulla, egy és adott esetben sok számmal.
+Őrizze meg a szándékos HTML-részleteket, az írásjelek jelentését és a környező szóközöket is. A mennyiséget tartalmazó szövegeket szükség esetén nulla, egy és több értékkel is tesztelje.
 
-## Válassza ki a futásidejű nyelvet
+## Válassza ki a felület nyelvét
 
-Alapértelmezés szerint a MRBS kiválaszt egy nyelvet a böngészőből:
+Alapértelmezés szerint az MRBS kiválaszt egy nyelvet a böngészőből:
 
 ```php
 $disable_automatic_language_changing = false;
@@ -93,7 +93,7 @@ Az MRBS először az angol hivatkozást, majd a kiválasztott nyelvet tölti be,
 
 ### Ellenőrizze a teljességet
 
-`checklang.php` összehasonlítja a nyelvi fájlokat a `lang.en` fájllal. Fejlesztési példány esetén helyezze el vagy tartsa meg a MRBS webkönyvtárban, és nyissa meg:
+`checklang.php` összehasonlítja a nyelvi fájlokat a `lang.en` fájllal. Fejlesztési példány esetén helyezze el vagy tartsa meg az MRBS webkönyvtárban, és nyissa meg:
 
 ```text
 https://example.invalid/mrbs/checklang.php?lang[]=xx
@@ -133,7 +133,7 @@ docs/admin-guide/custom-fields.fr.md
 docs/admin-guide/custom-fields.es.md
 ```
 
-Az angol a tartalék dokumentáció. Ezek a fájlok nem érintik a MRBS alkalmazás felhasználói felületét vagy annak súgóját.
+Az angol a dokumentáció tartaléknyelve. Ezek a fájlok nem befolyásolják az MRBS alkalmazás felhasználói felületét vagy beépített súgóoldalát.
 
 ## Frissítésbiztos munkafolyamat
 

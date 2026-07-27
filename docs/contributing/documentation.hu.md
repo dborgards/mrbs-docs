@@ -28,7 +28,7 @@ A szigorú összeállítás hiányzó navigációs bejegyzéseket, az MkDocs ál
 ## Az írás alapelvei
 
 - Írjon konkrét feladatra és közönségre.
-- Adja meg a MRBS verziót, ha a viselkedés kiadás-specifikus.
+- Adja meg az MRBS verziót, ha a viselkedés kiadás-specifikus.
 - Inkább a tesztelt példákat részesítse előnyben a kimerítő listákkal szemben.
 - Soha ne adjon meg valós hitelesítő adatokat vagy privát foglalási adatokat.
 - Kapcsolja össze a kapcsolódó feladatokat a nagy szakaszok megkettőzése helyett.
@@ -49,4 +49,4 @@ Ha a fordítás hiányzik, a webhely angol nyelvű lesz. A fordításnak meg kel
 
 ## Hatály
 
-Ez a dokumentációs fa a MRBS 1.12.2. A későbbi kiadást leíró módosításoknak frissíteni kell a látható verzió hatókörét, vagy azokat az adott kiadás dokumentációjában kell kidolgozni.
+Ez a dokumentációs fa az MRBS 1.12.2. A későbbi kiadást leíró módosításoknak frissíteni kell a látható verzió hatókörét, vagy azokat az adott kiadás dokumentációjában kell kidolgozni.

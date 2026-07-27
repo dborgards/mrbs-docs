@@ -1,6 +1,6 @@
 # Helyek és tárgyalók
 
-A MRBS telepítés magja a területek és helyiségek.
+Az MRBS telepítés magja a területek és helyiségek.
 
 ## Tervezze meg a hierarchiát
 
@@ -49,6 +49,6 @@ Az élő menetrend módosításai hatással lehetnek a meglévő foglalások meg
 
 ## Egyéni tárgyalómezők
 
-A MRBS további adatbázis-oszlopokat jeleníthet meg a szobákban. Az egyéni mezők sémamódosítást és konfigurálást igényelnek a címkékhez vagy a kiválasztási lehetőségekhez.
+Az MRBS további adatbázis-oszlopokat jeleníthet meg a szobákban. Az egyéni mezők sémamódosítást és konfigurálást igényelnek a címkékhez vagy a kiválasztási lehetőségekhez.
 
-Először készítsen biztonsági másolatot az adatbázisról, és kövesse az eredeti `INSTALL` dokumentumban szereplő egyéni mezőre vonatkozó szabályokat a MRBS 1.12.2.
+Először készítsen biztonsági másolatot az adatbázisról, és kövesse az eredeti `INSTALL` dokumentumban szereplő egyéni mezőre vonatkozó szabályokat az MRBS 1.12.2.

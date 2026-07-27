@@ -19,7 +19,7 @@ A jelentések a következők szerint szűrhetők:
 - leírás vagy egyéb foglalási mezők; és
 - egyéni mezők hozzáadva az adatbázishoz.
 
-Az alapértelmezett jelentési időszak 60 nap a MRBS 1.12.2-ben.
+Az alapértelmezett jelentési időszak 60 nap az MRBS 1.12.2-ben.
 
 ## Exportálás
 
@@ -27,7 +27,7 @@ A jelentéstől és a telepítés konfigurációjától függően az eredmények
 
 A naptárbejegyzések iCalendar-adatként is exportálhatók. Ez a naptárkliensekkel és más ütemezési rendszerekkel való cserére szolgál.
 
-## Nyilvános beszámolók
+## Nyilvános jelentések
 
 Az adminisztrátorok normál hitelesítés nélkül is megjeleníthetik a kiválasztott jelentéseket jelentéskulcsok és engedélyezési listák használatával. Ez alapértelmezés szerint le van tiltva.
 

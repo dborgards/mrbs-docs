@@ -33,7 +33,7 @@ Rendeljen egy megváltoztathatatlan, egyedi identitást az MRBS felhasználóné
 
 Ezek a módszerek betöltik a környező CMS-t, és újra felhasználják annak fiókjait és szerepköreit. Konfigurálja a relatív telepítési útvonalat, és kifejezetten leképezi a felhasználói és rendszergazdai szerepköröket.
 
-A CMS frissítései hatással lehetnek az integrációs viselkedésre. Minden CMS-frissítés után tesztelje a MRBS bejelentkezést.
+A CMS frissítései hatással lehetnek az integrációs viselkedésre. Minden CMS-frissítés után tesztelje az MRBS bejelentkezést.
 
 ## Wix
 

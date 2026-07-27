@@ -14,12 +14,12 @@ Amikor elérhető az ismétlődés:
 
 A kínált pontos minták a konfigurált naptár módtól függenek.
 
-## Havi pozíciók
+## Havi hétköznap-pozíciók
 
-A MRBS különbséget tesz a számozott hétköznapok és a hónap utolsó hétköznapjai között.
+Az MRBS különbséget tesz a számozott hétköznapok és a hónap utolsó hétköznapjai között.
 
-- A **Ötödik hétfő** csak öt hétfőt tartalmazó hónapokban hoz létre előfordulást.
-- **Múlt hétfő** a negyedik hétfőt használja, amikor egy hónapban csak négy van.
+- Az **ötödik hétfő** csak azokban a hónapokban hoz létre előfordulást, amelyekben öt hétfő van.
+- Az **utolsó hétfő** a negyedik hétfőt használja, ha a hónapban csak négy hétfő van.
 
 Ugyanez a különbségtétel vonatkozik a hónap végétől visszafelé történő számolásra is.
 
@@ -28,15 +28,15 @@ Ugyanez a különbségtétel vonatkozik a hónap végétől visszafelé történ
 Minden generált előfordulást ellenőriznek. Egy sorozat meghiúsulhat, ha:
 
 - egy vagy több dátum ütközik egy meglévő foglalással;
-- egy esemény területpolitikát sért;
+- egy előfordulás sérti a terület foglalási szabályzatát;
 - a sorozat meghaladja a bejegyzések konfigurált maximális számát; vagy
 - a kért befejezési dátum kívül esik a megengedett foglalási ablakon.
 
-MRBS Az 1.12.2 alapértelmezés szerint legfeljebb 366 generált bejegyzést tartalmaz. Az adminisztrátorok módosíthatják az `$max_rep_entrys` számot, de be kell tartaniuk a gyakorlati korlátokat a véletlen nagy sorozatok elkerülése érdekében.
+Az MRBS 1.12.2 alapértelmezés szerint legfeljebb 366 foglalást hoz létre egy sorozatban. A rendszergazdák módosíthatják az `$max_rep_entrys` beállítást, de célszerű gyakorlati korlátot hagyni a véletlenül létrehozott nagy sorozatok elkerülésére.
 
 ## Sorozat módosítása vagy törlése
 
-Ismételt foglalás szerkesztésekor vagy törlésekor a MRBS különbséget tesz egyetlen előfordulás és a sorozat között.
+Ismételt foglalás szerkesztésekor vagy törlésekor az MRBS különbséget tesz egyetlen előfordulás és a sorozat között.
 
 Egyetlen előfordulású módosítást használjon kivételekhez, például áthelyezett értekezletekhez. Változtassa meg a sorozatot, ha maga az ütemezés megváltozott.
 

@@ -1,6 +1,6 @@
 # Adatbázis hitelesítés
 
-Az alapértelmezett `db` metódus a MRBS adatbázisban tárolja a felhasználókat, a jelszókivonatokat, a profilmezőket és a hozzáférési szinteket.
+Az alapértelmezett `db` metódus az MRBS adatbázisban tárolja a felhasználókat, a jelszókivonatokat, a profilmezőket és a hozzáférési szinteket.
 
 ```php
 $auth["type"] = "db";
@@ -9,7 +9,7 @@ $auth["session"] = "php";
 
 ## Kezdeti rendszergazda
 
-Üres telepítés esetén a MRBS kéri az első rendszergazdai fiókot. Ezt követően a rendszergazdák a webes felületen keresztül kezelik a felhasználókat.
+Üres telepítés esetén az MRBS kéri az első rendszergazdai fiókot. Ezt követően a rendszergazdák a webes felületen keresztül kezelik a felhasználókat.
 
 ## Felhasználói adminisztráció
 
@@ -43,7 +43,7 @@ Tesztelje a teljes visszaállítási folyamatot, mielőtt ráhagyná a fiók-hel
 
 ## Felhasználó törlése
 
-A MRBS megakadályozhatja a foglalások által hivatkozott felhasználók törlését:
+Az MRBS megakadályozhatja a foglalások által hivatkozott felhasználók törlését:
 
 ```php
 $auth['db']['prevent_deletion_of_users_in_bookings'] = true;

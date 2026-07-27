@@ -1,6 +1,6 @@
 # Konfiguráció
 
-A MRBS betölti az alapértelmezett értékeket az alkalmazásból, majd telepítésspecifikus felülírásokat alkalmaz.
+Az MRBS betölti az alapértelmezett értékeket az alkalmazásból, majd telepítésspecifikus felülírásokat alkalmaz.
 
 ## Konfigurációs fájlok
 

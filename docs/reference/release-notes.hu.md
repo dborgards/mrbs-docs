@@ -1,6 +1,6 @@
 # MRBS 1.12.2 kiadási megjegyzések
 
-MRBS Az 1.12.2 2026. május 26-án jelent meg. Ez a kézikönyv ehhez a kiadáshoz készült.
+Az MRBS 1.12.2 2026. május 26-án jelent meg. Ez a kézikönyv ehhez a kiadáshoz készült.
 
 ## Biztonság
 
@@ -33,8 +33,8 @@ A kiadás hozzáadja vagy javítja:
 - foglalási szabályzat kezelése adminisztrátorok számára; és
 - kioszk viselkedése több helyszínes telepítéseknél.
 
-A teljes változástörténetért olvassa el a `NEWS` fájlt, amelyet a MRBS 1.12.2.
+A teljes változástörténetért olvassa el az MRBS 1.12.2-höz mellékelt `NEWS` fájlt.
 
 !!! note
 
-    A kiadási megjegyzések összefoglalják a változásokat; nem helyettesítik a [frissítési eljárás](../operations/upgrading.md) számot vagy a helyi konfiguráció áttekintését.
+    A kiadási megjegyzések összefoglalják a változásokat; nem helyettesítik a [frissítési eljárást](../operations/upgrading.md) vagy a helyi konfiguráció áttekintését.

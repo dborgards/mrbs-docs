@@ -15,7 +15,7 @@ A területek meghatározhatják:
 
 ## Felhasználási korlátok
 
-A MRBS korlátozhatja a felhasználó foglalásainak számát vagy teljes lefoglalt idejét egy nap, hét, hónap, év vagy az összes jövőbeli foglalás során.
+Az MRBS korlátozhatja a felhasználó foglalásainak számát vagy teljes lefoglalt idejét egy nap, hét, hónap, év vagy az összes jövőbeli foglalás során.
 
 Területi és globális korlátok léteznek. Dokumentálja az eredményül kapott házirendet a felhasználók számára, különösen akkor, ha egyszerre több korlátozás vonatkozik.
 
@@ -29,11 +29,11 @@ Ha a jóváhagyás engedélyezve van, a felelős adminisztrátorok felülvizsgá
 
 ## Rendszergazda viselkedése
 
-A rendszergazdák hagyományosan megkerülnek bizonyos irányelveket. MRBS Az 1.12.2 olyan konfigurációt tartalmaz, amely megköveteli az adminisztrátoroktól, hogy tartsák be a foglalási szabályzatot.
+A rendszergazdák hagyományosan megkerülhetnek bizonyos szabályokat. Az MRBS 1.12.2 olyan beállítást is tartalmaz, amely a rendszergazdáktól is megköveteli a foglalási szabályzat betartását.
 
 Használja ezt, ha a házirend valódi működési vagy biztonsági korlátozást jelent, nem pedig kényelmi szabályt.
 
-## Politikai mentességek
+## Kivételek a szabályzat alól
 
 Bizonyos foglalási típusok mentesülhetnek a kiválasztott limitek alól. Szűkítse meg a kivételeket, és dokumentálja, hogy miért léteznek.
 

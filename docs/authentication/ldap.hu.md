@@ -1,6 +1,6 @@
 # LDAP hitelesítés
 
-A LDAP hitelesítés ellenőrzi a MRBS felhasználókat egy LDAP címtárhoz, például OpenLDAP vagy Microsoft Active Directoryhoz.
+Az LDAP-hitelesítés LDAP-címtárban, például OpenLDAP-ban vagy Microsoft Active Directoryban ellenőrzi az MRBS felhasználóit.
 
 ```php
 $auth["type"] = "ldap";
@@ -11,7 +11,7 @@ A PHP LDAP bővítményt telepíteni kell.
 
 ## Csatlakozási beállítások
 
-Konfigurálja a címtárszervereket, a protokoll verzióját, a szállítási biztonságot, az alap megkülönböztető nevet és a keresési szűrőket a `config.inc.php` helyen. Másolja át a megfelelő LDAP beállításokat a `systemdefaults.inc.php` mappából, mielőtt módosítaná azokat.
+Állítsa be a címtárszervereket, a protokollverziót, az átvitel biztonságát, az alap-DN-t és a keresési szűrőket a `config.inc.php` fájlban. Módosítás előtt másolja át a szükséges LDAP-beállításokat a `systemdefaults.inc.php` fájlból.
 
 Titkosított átvitel előnyben részesítése:
 
@@ -32,7 +32,7 @@ A bejelentkezési név a konfigurált felhasználói attribútum és szűrő has
 
 ## Csoportok és rendszergazdák
 
-A MRBS címtárattribútumokat és csoporttagságot használhat a felhasználók azonosítására vagy leírására. Győződjön meg arról, hogy a beágyazott csoport viselkedése megegyezik a címtárával, és dokumentálja, hogy mely csoportok biztosítják a MRBS adminisztrációt.
+Az MRBS címtárattribútumokat és csoporttagságot használhat a felhasználók azonosítására vagy leírására. Győződjön meg arról, hogy a beágyazott csoport viselkedése megegyezik a címtárával, és dokumentálja, hogy mely csoportok biztosítják az MRBS adminisztrációt.
 
 ## Attribútumleképezés
 
@@ -48,6 +48,6 @@ Az attribútumnevek és a visszaadott formátumok az LDAP megvalósítások köz
 
 ## Biztonságos hibaelhárítás
 
-LDAP a hibakeresési opciók felfedhetik a könyvtár részleteit. Csak korlátozott tesztre engedélyezze őket, korlátozza a kimenethez való hozzáférést, majd azonnal tiltsa le őket.
+Az LDAP hibakeresési beállításai címtáradatokat fedhetnek fel. Csak korlátozott teszt idejére engedélyezze őket, korlátozza a kimenet elérését, majd azonnal kapcsolja ki őket.
 
-Ha a bejelentkezés sikertelen, ellenőrizze a szállítást és a tanúsítványokat, mielőtt megváltoztatná a keresési szűrőket vagy a hitelesítő adatokat.
+Ha a bejelentkezés sikertelen, a keresési szűrők vagy hitelesítő adatok módosítása előtt ellenőrizze az átvitelt és a tanúsítványokat.

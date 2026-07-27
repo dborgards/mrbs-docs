@@ -1,10 +1,10 @@
 # Telepítés
 
-A MRBS telepítés három részből áll: alkalmazásfájlokból, adatbázistáblákból és helykonfigurációból.
+Az MRBS telepítés három részből áll: alkalmazásfájlokból, adatbázistáblákból és helykonfigurációból.
 
 ## 1. Telepítse az alkalmazásfájlokat
 
-Töltse le a MRBS 1.12.2-es kiadást, és csomagolja ki a webgyökéren kívül. Tegye közzé a `web/` könyvtár tartalmát azon az URL-címen, ahol az MRBS elérhetőnek kell lennie.
+Töltse le az MRBS 1.12.2-es kiadást, és csomagolja ki a webgyökéren kívül. Tegye közzé a `web/` könyvtár tartalmát azon az URL-címen, ahol az MRBS elérhetőnek kell lennie.
 
 Például:
 
@@ -73,7 +73,7 @@ $dbsys = "pgsql";
 
 A `config.inc.php` csak a webszerver-fiók és a megbízható rendszergazdák számára legyen olvasható, mert hitelesítő adatokat tartalmaz.
 
-## 4. Nyissa meg a MRBS számot
+## 4. Nyissa meg az MRBS-t
 
 Látogassa meg a beállított URL-t, például:
 
@@ -81,7 +81,7 @@ Látogassa meg a beállított URL-t, például:
 https://rooms.example.org/
 ```
 
-Az alapértelmezett `db` hitelesítési módszerrel a MRBS kéri az első rendszergazda létrehozását. Folytassa a következővel: [Első beállítás](first-setup.md).
+Az alapértelmezett `db` hitelesítési módszerrel az MRBS kéri az első rendszergazda létrehozását. Folytassa a következővel: [Első beállítás](first-setup.md).
 
 ## Konfiguráció tulajdonjoga
 

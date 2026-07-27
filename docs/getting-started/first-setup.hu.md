@@ -1,14 +1,14 @@
 # Első beállítás
 
-Hajtsa végre ezeket a lépéseket, mielőtt megnyitná a MRBS számot a normál felhasználók számára.
+Hajtsa végre ezeket a lépéseket, mielőtt megnyitná az MRBS-t a felhasználók számára.
 
 ## Hozza létre az első rendszergazdát
 
-Az alapértelmezett hitelesítési módszer a `db`. Új telepítéskor a MRBS kéri, hogy hozza létre az első rendszergazdai fiókot.
+Az alapértelmezett hitelesítési módszer a `db`. Új telepítéskor az MRBS kéri, hogy hozza létre az első rendszergazdai fiókot.
 
 Használjon egyedi fiókot erős jelszóval. Hozzon létre külön, nem rendszergazdai fiókokat a normál foglalásokhoz ahelyett, hogy a rendszergazdai fiókot használná a napi munkához.
 
-Ha másik hitelesítési háttérrendszert választott, a folytatás előtt határozza meg annak rendszergazdai leképezését. Lásd: [Hitelesítés](../authentication/index.md).
+Ha más hitelesítési módot választott, a folytatás előtt állítsa be a rendszergazdák leképezését. Lásd: [Hitelesítés](../authentication/index.md).
 
 ## Hozzon létre egy területet
 

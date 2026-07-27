@@ -1,10 +1,10 @@
 # E-mail értesítések
 
-A MRBS értesítheti az adminisztrátorokat, a szobák kapcsolattartóit, a foglalás készítőit és más címzetteket, ha a foglalás megváltozik.
+Az MRBS értesítheti az adminisztrátorokat, a szobák kapcsolattartóit, a foglalás készítőit és más címzetteket, ha a foglalás megváltozik.
 
-## Válasszon hátteret
+## Válasszon levélküldési módot
 
-A MRBS 1.12.2 támogatja az PHP mail, Sendmail, qmail és SMTP háttérprogramokat. A SMTP általában a legegyszerűbb lehetőség a diagnosztizálásra és a biztonságra.
+Az MRBS 1.12.2 a PHP mail funkcióját, a Sendmailt, a qmailt és az SMTP-t támogatja. Az SMTP általában a legkönnyebben diagnosztizálható és biztonságossá tehető megoldás.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -45,9 +45,9 @@ Az üzenetek a következőket tartalmazhatják:
 
 Vegye figyelembe a magánélet védelmét, mielőtt a részleteket megadná. Az e-mail elhagyja az alkalmazás hozzáférés-vezérlési határát.
 
-## Szállítás biztonsága
+## Az átvitel biztonsága
 
-Tartsa engedélyezve a társ- és gazdagépnév-ellenőrzést a SMTP TLS számára:
+Tartsa engedélyezve a társ- és gazdagépnév-ellenőrzést az SMTP TLS számára:
 
 ```php
 $smtp_settings['ssl_verify_peer'] = true;
@@ -63,7 +63,7 @@ Tesztfoglalás létrehozása, módosítása és törlése. Ellenőrizze:
 
 - feladó és válaszcímek;
 - címzetteknek és másolat címzetteknek;
-- terület- és szobaadminisztrátor kiszállítás;
+- kézbesítés a terület- és szobaadminisztrátoroknak;
 - HTML és egyszerű szöveges megjelenítés;
 - iCalendar csatolási viselkedés; és
 - mail-server naplózza, ha egy üzenet nem érkezik meg.

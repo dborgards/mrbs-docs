@@ -4,9 +4,9 @@ hide:
   - toc
 ---
 
-# Tárgyalótermek, papírnyom nélkül
+# Tárgyalótermek foglalása, papírmunka nélkül
 
-A MRBS egy ingyenes, webalapú alkalmazás tárgyalók és egyéb megosztott erőforrások lefoglalására. Ez a kézikönyv a következőre vonatkozik: **MRBS 1.12.2**.
+Az MRBS egy ingyenes, webalapú alkalmazás tárgyalók és egyéb megosztott erőforrások lefoglalására. Ez a kézikönyv a következőre vonatkozik: **MRBS 1.12.2**.
 
 <div class="grid cards" markdown>
 
@@ -48,15 +48,15 @@ A MRBS egy ingyenes, webalapú alkalmazás tárgyalók és egyéb megosztott er�
 
 === "Új telepítés"
 
-    1. Ellenőrizze a [követelményeknek](getting-started/requirements.md) számot.
+    1. Ellenőrizze a [követelményeket](getting-started/requirements.md).
     2. Kövesse a következőt: [telepítési útmutató](getting-started/installation.md).
-    3. Töltse ki a [első beállítás](getting-started/first-setup.md) számot.
+    3. Végezze el az [első beállítást](getting-started/first-setup.md).
 
 === "Meglévő telepítés"
 
-    1. Olvassa el a [frissítési útmutató](operations/upgrading.md) számot.
+    1. Olvassa el a [frissítési útmutatót](operations/upgrading.md).
     2. Készítsen biztonsági másolatot az adatbázisról és a konfigurációról.
-    3. Tekintse át a [1.12.2 kiadási megjegyzések](reference/release-notes.md) számot.
+    3. Tekintse át az [1.12.2 kiadási megjegyzéseit](reference/release-notes.md).
 
 === "Valamit konfigurálni kell"
 
@@ -64,9 +64,9 @@ A MRBS egy ingyenes, webalapú alkalmazás tárgyalók és egyéb megosztott er�
 
 !!! info "Kiadás-specifikus dokumentáció"
 
-    Ez a kézikönyv a MRBS 1.12.2. A beállítások és a viselkedés a fejlesztési ágban vagy a régebbi kiadásokban eltérhetnek.
+    Ez a kézikönyv az MRBS 1.12.2. A beállítások és a viselkedés a fejlesztési ágban vagy a régebbi kiadásokban eltérhetnek.
 
-## Mit biztosít a MRBS
+## Mit kínál az MRBS
 
 - Napi, heti, havi és éves naptárnézet
 - Rugalmas, ismétlődő foglalás
@@ -76,4 +76,4 @@ A MRBS egy ingyenes, webalapú alkalmazás tárgyalók és egyéb megosztott er�
 - E-mail értesítések, jelentések és naptárexportálás
 - Több nyelv és területenkénti konfiguráció
 
-A MRBS a GNU General Public License alatt kerül terjesztésre. A forráskód, a letöltések és a problémakövetés a következő címen érhető el: [MRBS projekt a GitHubon](https://github.com/meeting-room-booking-system/mrbs-code).
+Az MRBS a GNU General Public License alatt kerül terjesztésre. A forráskód, a letöltések és a problémakövetés a következő címen érhető el: [MRBS projekt a GitHubon](https://github.com/meeting-room-booking-system/mrbs-code).

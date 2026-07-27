@@ -2,7 +2,7 @@
 
 A hitelesítés két külön kérdésre ad választ:
 
-1. **Session metódus:** hogyan szerzi meg és emlékszik meg a MRBS a felhasználói azonosságot.
+1. **Munkamenet-módszer:** hogyan veszi át és őrzi meg az MRBS a felhasználó személyazonosságát.
 2. **Hitelesítési módszer:** hogyan MRBS ellenőrzi a hitelesítő adatokat.
 
 Az alapértelmezett értékek a PHP szekciók és az adatbázis-hitelesítés:
@@ -14,13 +14,13 @@ $auth["type"] = "db";
 
 ## Hozzáférési szintek
 
-MRBS felismeri az ismeretlen felhasználókat, hitelesített felhasználókat és rendszergazdákat. A hitelesítés azonosítja a személyazonosságot; konfiguráció vagy a kiválasztott háttér határozza meg a hozzáférési szintet.
+Az MRBS megkülönbözteti a nem hitelesített felhasználókat, a hitelesített felhasználókat és a rendszergazdákat. A hitelesítés igazolja a személyazonosságot; a konfiguráció vagy a kiválasztott hitelesítési mód határozza meg a hozzáférési szintet.
 
 ## Elérhető módszerek az 1.12.2
 
 | Módszer | Használja mikor |
 | --- | --- |
-| `db` | A MRBS saját felhasználóit és jelszavait kell kezelnie |
+| `db` | Az MRBS kezelje a saját felhasználóit és jelszavait |
 | `db_ext` | A felhasználók egy másik SQL adatbázisban vannak tárolva |
 | `ldap` | A szervezet rendelkezik LDAP vagy Active Directory-val |
 | `imap`, `imap_php`, `pop3`, `smtp` | A levelezőszerver ellenőrzi a hitelesítő adatokat |
@@ -33,15 +33,15 @@ MRBS felismeri az ismeretlen felhasználókat, hitelesített felhasználókat é
 
 !!! warning
 
-    Ne csak azért válasszon hitelesítési módot, mert könnyen engedélyezhető. Fontolja meg a jelszó tulajdonjogát, a fiók életciklusát, a szállítási biztonságot, a rendszergazdai leképezést és a helyreállítási eljárásokat.
+    Ne csak azért válasszon hitelesítési módot, mert könnyű bekapcsolni. Vegye figyelembe a jelszavak kezelését, a fiókok életciklusát, az átvitel biztonságát, a rendszergazdák leképezését és a helyreállítási eljárásokat.
 
 ## Döntési útmutató
 
 - Önálló telepítés esetén kezdje a következővel: [adatbázis hitelesítés](database.md).
-- Felügyelt szervezeti címtárhoz használja a [LDAP](ldap.md) számot.
+- Felügyelt szervezeti címtárhoz használja az [LDAP-hitelesítést](ldap.md).
 - A létrehozott egyszeri bejelentkezésről lásd: [külső identitásszolgáltatók](external.md).
 - Kerülje a `config` jelet nagyméretű vagy internetkapcsolatos telepítéseknél.
-- Csak akkor használja a `none` számot, ha a foglalási műveletek szándékosan nincsenek korlátozva, és más vezérlők megfelelő határt biztosítanak.
+- Csak akkor használja a `none` módot, ha a foglalási műveletek szándékosan nincsenek korlátozva, és más vezérlők megfelelő védelmet biztosítanak.
 
 ## Tesztelje a közzététel előtt
 

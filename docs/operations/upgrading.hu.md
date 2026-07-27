@@ -1,6 +1,6 @@
 # Frissítés
 
-Tervezze meg a MRBS frissítést alkalmazás- és adatbázismódosításként.
+Tervezze meg az MRBS frissítést alkalmazás- és adatbázismódosításként.
 
 ## A frissítés előtt
 
@@ -27,7 +27,7 @@ Különösen:
 
 ## Adatbázis frissítés
 
-A MRBS automatikusan frissíti a támogatott előzménysémákat az alkalmazás első futtatásakor. Kérhet adatbázis hitelesítő adatokat a táblák módosításának jogával.
+Az MRBS automatikusan frissíti a támogatott előzménysémákat az alkalmazás első futtatásakor. Kérhet adatbázis hitelesítő adatokat a táblák módosításának jogával.
 
 Használjon dedikált frissítési fiókot, ha a normál futásidejű fiók nem tudja megváltoztatni a sémát.
 
