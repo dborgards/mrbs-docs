@@ -18,7 +18,7 @@ Jika anda memilih bahagian belakang pengesahan yang lain, tentukan pemetaan pent
 2. Buka **Bilik**.
 3. Tambah kawasan.
 4. Tetapkan zon waktu, waktu buka, peleraian masa dan dasar tempahannya.
-5. Selamatkan kawasan itu.
+5. Simpan lokasi tersebut.
 
 Tetapan kawasan yang disimpan dalam pangkalan data digunakan untuk kawasan itu. Perubahan kepada `areadefaults.inc.php` atau penggantian yang setara hanya mempengaruhi kawasan yang dibuat kemudian.
 

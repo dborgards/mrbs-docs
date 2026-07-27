@@ -1,4 +1,4 @@
-# Kawasan dan bilik
+# Lokasi dan bilik
 
 Kawasan dan bilik adalah teras pemasangan MRBS.
 
@@ -14,7 +14,7 @@ Gunakan kawasan untuk sumber yang berkongsi tingkah laku penjadualan. Sempadan k
 
 Gunakan bilik untuk sumber individu yang dikhaskan oleh orang ramai.
 
-## Tetapan kawasan
+## Tetapan lokasi
 
 Pentadbiran kawasan mengawal tetapan seperti:
 

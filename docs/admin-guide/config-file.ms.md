@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Nilai kawasan yang telah disimpan dalam pangkalan data diedit melalui **Rooms**. Menukar `areadefaults.inc.php` atau menimpa dalam `config.inc.php` tidak menulis semula kawasan sedia ada.
+    Nilai kawasan yang telah disimpan dalam pangkalan data diedit melalui **Bilik**. Menukar `areadefaults.inc.php` atau menimpa dalam `config.inc.php` tidak menulis semula kawasan sedia ada.
 
 ## PHP sintaks
 
