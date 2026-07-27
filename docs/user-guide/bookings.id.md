@@ -8,7 +8,7 @@ Lengkapi formulir pemesanan:
 
 - judul atau uraian singkat;
 - tanggal dan waktu mulai dan berakhir;
-- kamar;
+- ruangan;
 - jenis pemesanan;
 - deskripsi dan bidang khusus apa pun; dan
 - opsi privasi, konfirmasi, atau pendaftaran saat diaktifkan.
@@ -17,7 +17,7 @@ Simpan pemesanan. MRBS memeriksa permintaan terhadap pemesanan yang ada dan kebi
 
 !!! tip
 
-    Jika beberapa pengguna mencoba memesan kamar dan waktu yang sama, pemesanan valid pertama yang disimpan akan menang. Permintaan yang bertentangan kemudian ditolak.
+    Jika beberapa pengguna mencoba memesan ruangan dan waktu yang sama, pemesanan valid pertama yang disimpan akan menang. Permintaan yang bertentangan kemudian ditolak.
 
 ## Edit pemesanan
 

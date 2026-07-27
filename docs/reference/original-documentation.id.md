@@ -7,7 +7,7 @@ Manual ini mengatur ulang dokumentasi yang dikirimkan bersama MRBS 1.12.2. File 
 | `README` | Ikhtisar proyek dan persyaratan dasar |
 | `INSTALL` | Instalasi, konfigurasi, bidang khusus, bahasa, titik, dan multisitus |
 | `UPGRADE` | Petunjuk peningkatan historis |
-| `AUTHENTICATION` | Konsep autentikasi dan pengaturan khusus backend |
+| `AUTHENTICATION` | Konsep autentikasi dan pengaturan khusus tiap metode |
 | `LANGUAGE` | Pemeliharaan file terjemahan |
 | `NEWS` | Riwayat rilis lengkap |
 | `README.sqlapi` | Informasi abstraksi database |
@@ -17,6 +17,6 @@ Manual ini mengatur ulang dokumentasi yang dikirimkan bersama MRBS 1.12.2. File 
 
 Telusuri file sumber persisnya untuk rilis di [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.12.2).
 
-## Sumber kebenaran
+## Sumber acuan
 
 Ketika manual ini dan kode 1.12.2 tidak sesuai, kode dan komentar yang dikirimkan bersama rilis menentukan perilaku sebenarnya. Silakan laporkan ketidaksesuaian dokumentasi agar keduanya dapat diselaraskan.

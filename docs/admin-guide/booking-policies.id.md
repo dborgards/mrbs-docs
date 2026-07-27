@@ -21,7 +21,7 @@ Batasan ada pada lingkup area dan global. Dokumentasikan kebijakan yang dihasilk
 
 ## Pemesanan simultan
 
-Secara default, ruangan tidak boleh berisi pemesanan yang tumpang tindih. Kebijakan tambahan dapat mencegah pengguna melakukan pemesanan secara bersamaan di seluruh kamar atau area.
+Secara default, ruangan tidak boleh berisi pemesanan yang tumpang tindih. Kebijakan tambahan dapat mencegah pengguna melakukan pemesanan secara bersamaan di seluruh ruangan atau area.
 
 ## Persetujuan
 

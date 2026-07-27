@@ -1,10 +1,10 @@
 # Pemberitahuan email
 
-MRBS dapat memberi tahu administrator, kontak kamar, pembuat pemesanan, dan penerima lainnya ketika pemesanan berubah.
+MRBS dapat memberi tahu administrator, kontak ruangan, pembuat pemesanan, dan penerima lainnya ketika pemesanan berubah.
 
-## Pilih ujung belakang
+## Pilih metode pengiriman
 
-MRBS 1.12.2 mendukung PHP mail, Sendmail, qmail, dan SMTP backend. SMTP biasanya merupakan pilihan termudah untuk didiagnosis dan diamankan.
+MRBS 1.12.2 mendukung fungsi mail PHP, Sendmail, qmail, dan SMTP. SMTP biasanya merupakan pilihan yang paling mudah didiagnosis dan diamankan.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -45,7 +45,7 @@ Pesan dapat mencakup:
 
 Pertimbangkan privasi sebelum memasukkan detail lengkap. Email meninggalkan batas kontrol akses aplikasi.
 
-## Keamanan transportasi
+## Keamanan transmisi
 
 Tetap aktifkan verifikasi rekan dan nama host untuk SMTP TLS:
 

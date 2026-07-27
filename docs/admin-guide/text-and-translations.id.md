@@ -38,13 +38,13 @@ Token bidang khusus dijelaskan di [Bidang khusus](custom-fields.md). Deskripsi j
 
 Penggantian dapat bertahan dalam pemutakhiran karena berada dalam konfigurasi situs. Periksa kembali maknanya jika rilis mengubah token asli atau konteksnya.
 
-## Pertahankan penanda substitusi
+## Pertahankan penanda format
 
 String bahasa dapat berisi penanda `printf` seperti `%s`, `%d`, atau bentuk posisi seperti `%1$d`. Pertahankan setiap penanda dan jenisnya. Terjemahan hanya boleh menyusun ulang argumen dengan bentuk posisional.
 
 Pertahankan juga fragmen HTML yang disengaja, semantik tanda baca, dan spasi di sekitarnya. Uji string dengan jumlah nol, satu, dan banyak jika memungkinkan.
 
-## Pilih bahasa waktu proses
+## Pilih bahasa antarmuka
 
 Secara default, MRBS memilih bahasa dari browser:
 
@@ -133,7 +133,7 @@ docs/admin-guide/custom-fields.fr.md
 docs/admin-guide/custom-fields.es.md
 ```
 
-Bahasa Inggris adalah cadangan dokumentasi. File-file ini tidak mempengaruhi UI aplikasi MRBS atau halaman Bantuannya.
+Bahasa Inggris menjadi bahasa cadangan dokumentasi. File-file ini tidak memengaruhi antarmuka aplikasi MRBS maupun halaman Bantuan di dalam aplikasi.
 
 ## Alur kerja yang aman untuk ditingkatkan
 

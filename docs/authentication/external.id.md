@@ -45,7 +45,7 @@ Integrasi Wix menggunakan kunci API situs dan lencana atau informasi profil. Jau
 
 ## Program eksternal
 
-Metode `ext` meneruskan pekerjaan otentikasi ke executable yang dikonfigurasi. Perlakukan program dan setiap argumen sebagai hal yang sensitif terhadap keamanan. Hindari interpolasi shell, batasi izin sistem file, dan jangan pernah mencatat kata sandi.
+Metode `ext` meneruskan pekerjaan autentikasi ke executable yang dikonfigurasi. Perlakukan program dan setiap argumen sebagai hal yang sensitif terhadap keamanan. Hindari interpolasi shell, batasi izin sistem file, dan jangan pernah mencatat kata sandi.
 
 ## Daftar periksa peluncuran
 

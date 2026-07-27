@@ -18,7 +18,7 @@ MRBS dapat berjalan di server web mana pun yang didukung oleh PHP. Apache, nginx
 
     Ini adalah persyaratan yang dipublikasikan dengan MRBS 1.12.2. Vendor sistem operasi dan database Anda mungkin menerapkan versi baru yang didukung.
 
-## PHP ekstensi
+## Ekstensi PHP
 
 Instal ekstensi untuk database yang ingin Anda gunakan, bersama dengan ekstensi yang diperlukan dan direkomendasikan di bawah.
 
@@ -30,7 +30,7 @@ Instal ekstensi untuk database yang ingin Anda gunakan, bersama dengan ekstensi 
 | `intl` | Direkomendasikan | Pemformatan dan penyusunan yang sadar lokal |
 | `mbstring` | Direkomendasikan | Penanganan string multibyte |
 
-Fitur lain mungkin memerlukan ekstensi tambahan. LDAP kebutuhan otentikasi `ldap`; Otentikasi IMAP memerlukan `imap`; dan beberapa integrasi memiliki persyaratannya sendiri.
+Fitur lain mungkin memerlukan ekstensi tambahan. Autentikasi LDAP memerlukan `ldap`, autentikasi IMAP memerlukan `imap`, dan beberapa integrasi memiliki persyaratannya sendiri.
 
 Periksa instalasi baris perintah PHP yang aktif dengan:
 
@@ -46,19 +46,19 @@ Server web mungkin menggunakan instalasi PHP yang berbeda. Setelah pengaturan, a
 Membuat:
 
 - database kosong untuk MRBS;
-- akun database MRBS dapat digunakan saat runtime; Dan
+- akun basis data yang digunakan MRBS saat beroperasi; dan
 - kredensial dengan hak mengubah skema untuk instalasi dan peningkatan.
 
-Akun pemutakhiran dapat terpisah dari akun runtime dengan hak istimewa lebih rendah. Selalu buat cadangan database sebelum melakukan upgrade.
+Akun peningkatan dapat dipisahkan dari akun operasi yang memiliki hak istimewa lebih rendah. Selalu cadangkan basis data sebelum melakukan peningkatan.
 
 ## Sebelum melanjutkan
 
 Kamu harus tahu:
 
-- zona waktu kamar yang dipesan;
+- zona waktu ruangan yang dipesan;
 - apakah Anda akan menggunakan MySQL/MariaDB atau PostgreSQL;
 - host database, nama, nama pengguna, dan kata sandi;
-- URL publik tempat MRBS akan ditayangkan; Dan
-- [metode otentikasi](../authentication/index.md) mana yang ingin Anda gunakan.
+- URL publik tempat MRBS akan disajikan; dan
+- [metode autentikasi](../authentication/index.md) mana yang ingin Anda gunakan.
 
 Lanjutkan dengan [Instalasi](installation.md).

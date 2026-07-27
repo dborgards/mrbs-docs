@@ -37,9 +37,9 @@ flowchart LR
 
     Nilai area yang sudah disimpan dalam database diedit melalui **Ruangan**. Mengubah `areadefaults.inc.php` atau menimpa `config.inc.php` tidak menulis ulang area yang sudah ada.
 
-## PHP sintaksis
+## Sintaks PHP
 
-Konfigurasi dapat dieksekusi PHP. Setiap pernyataan diakhiri dengan titik koma. String dapat menggunakan tanda kutip tunggal atau ganda:
+Konfigurasi merupakan kode PHP yang dapat dijalankan. Setiap pernyataan diakhiri dengan titik koma. String dapat menggunakan tanda kutip tunggal atau ganda:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -131,12 +131,12 @@ Setelah mengubah perilaku URL, uji:
 - tautan di email;
 - URL iCalendar;
 - tautan keluar kios;
-- tautan multisitus; Dan
+- tautan multisitus; dan
 - HTTP-ke-HTTPS pengalihan.
 
-## Otentikasi dan sesi
+## Autentikasi dan sesi
 
-Otentikasi memverifikasi identitas; metode sesi memperoleh dan menyimpannya.
+Autentikasi memverifikasi identitas; metode sesi memperoleh dan menyimpannya.
 
 ```php
 $auth["type"] = "db";
@@ -150,7 +150,7 @@ $auth["type"] = "ldap";
 $auth["session"] = "php";
 ```
 
-Jangan menyalin contoh pengguna atau kata sandi ke dalam produksi. Akses administrator peta secara eksplisit dan menguji pengguna normal serta administrator. Lihat [Otentikasi](../authentication/index.md).
+Jangan menyalin contoh pengguna atau kata sandi ke dalam produksi. Akses administrator peta secara eksplisit dan menguji pengguna normal serta administrator. Lihat [Autentikasi](../authentication/index.md).
 
 ## Kontrol akses
 
@@ -194,7 +194,7 @@ Uji pemesanan berulang, beberapa hari, dan administrator pada batas kebijakan.
 
 ## E-mail
 
-Pilih backend dan konfigurasikan pengirim, penerima, acara, dan transportasi:
+Pilih metode pengiriman, lalu konfigurasikan pengirim, penerima, peristiwa, dan transmisinya:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ Perubahan database harus diselesaikan terlebih dahulu. Kolom khusus `entry` meme
 require '/etc/mrbs/database-secrets.php';
 ```
 
-File yang disertakan harus mengembalikan atau menetapkan hanya nilai yang diharapkan dan dapat dibaca pada runtime PHP. Simpan di luar root web.
+File yang disertakan hanya boleh mengembalikan atau menetapkan nilai yang diharapkan dan harus dapat dibaca oleh proses PHP. Simpan file tersebut di luar direktori publik server web.
 
 Variabel lingkungan juga dapat dibaca secara eksplisit:
 
@@ -274,7 +274,7 @@ $multisite = true;
 $db_tbl_prefix = 'berlin_';
 ```
 
-Otentikasi, email, tema, dan pengaturan lainnya dapat berbeda di setiap situs. Lihat [Multisitus](../operations/multisite.md).
+Autentikasi, email, tema, dan pengaturan lainnya dapat berbeda di setiap situs. Lihat [Multisitus](../operations/multisite.md).
 
 ## Men-debug
 

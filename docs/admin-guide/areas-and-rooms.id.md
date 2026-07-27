@@ -1,6 +1,6 @@
 # Area dan ruangan
 
-Area dan ruangan adalah inti dari instalasi MRBS.
+Area dan ruangan merupakan struktur utama instalasi MRBS.
 
 ## Rencanakan hierarki
 
@@ -43,7 +43,7 @@ Bidang kontak administrator dapat digunakan untuk pemberitahuan dan manajemen ya
 
 ## Modus periode
 
-Mode periode menggantikan waktu jam dengan slot bernama, seperti pelajaran atau shift. Tentukan periode dalam konfigurasi sebelum membuat atau mengubah area yang menggunakannya.
+Mode periode menggantikan jam dengan periode bernama, misalnya jam pelajaran atau giliran kerja. Tentukan periode dalam konfigurasi sebelum membuat atau mengubah area yang menggunakannya.
 
 Perubahan pada jadwal langsung dapat memengaruhi tampilan pemesanan yang ada. Rencanakan dan uji perubahan periode yang signifikan sebelum menerapkannya dalam produksi.
 

@@ -14,12 +14,12 @@ Kapan kekambuhan tersedia:
 
 Pola persis yang ditawarkan bergantung pada mode kalender yang dikonfigurasi.
 
-## Posisi bulanan
+## Posisi hari dalam bulan
 
-MRBS membedakan antara hari kerja bernomor dan hari kerja terakhir dalam suatu bulan.
+MRBS membedakan antara urutan hari tertentu dalam bulan dan hari tersebut yang terakhir dalam bulan.
 
 - **Senin Kelima** hanya terjadi pada bulan yang berisi lima hari Senin.
-- **Senin lalu** menggunakan hari Senin keempat ketika satu bulan hanya ada empat.
+- **Senin terakhir** menggunakan hari Senin keempat ketika satu bulan hanya memiliki empat hari Senin.
 
 Perbedaan yang sama juga berlaku ketika menghitung mundur dari akhir bulan.
 
@@ -28,11 +28,11 @@ Perbedaan yang sama juga berlaku ketika menghitung mundur dari akhir bulan.
 Setiap kejadian yang dihasilkan diperiksa. Suatu rangkaian bisa gagal jika:
 
 - satu atau lebih tanggal bertentangan dengan pemesanan yang sudah ada;
-- suatu kejadian yang melanggar kebijakan daerah;
+- suatu kejadian melanggar kebijakan pemesanan area;
 - rangkaian tersebut melebihi jumlah entri maksimum yang dikonfigurasi; atau
 - tanggal akhir yang diminta berada di luar jendela pemesanan yang diizinkan.
 
-MRBS 1.12.2 defaultnya adalah maksimum 366 entri yang dihasilkan. Administrator dapat mengubah `$max_rep_entrys`, namun harus menjaga batasan praktis untuk mencegah rangkaian besar yang tidak disengaja.
+Secara default, MRBS 1.12.2 membuat paling banyak 366 pemesanan dalam satu rangkaian. Administrator dapat mengubah `$max_rep_entrys`, tetapi sebaiknya tetap menggunakan batas yang wajar agar rangkaian sangat besar tidak dibuat tanpa sengaja.
 
 ## Mengubah atau menghapus rangkaian
 

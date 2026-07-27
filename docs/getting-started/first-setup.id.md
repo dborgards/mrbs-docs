@@ -4,11 +4,11 @@ Selesaikan langkah-langkah ini sebelum membuka MRBS untuk pengguna biasa.
 
 ## Buat administrator pertama
 
-Metode otentikasi default adalah `db`. Pada instalasi baru MRBS meminta Anda membuat akun administrator pertama.
+Metode autentikasi default adalah `db`. Pada instalasi baru MRBS meminta Anda membuat akun administrator pertama.
 
 Gunakan akun unik dengan kata sandi yang kuat. Buat akun non-administrator terpisah untuk pemesanan normal daripada menggunakan akun administrator untuk pekerjaan sehari-hari.
 
-Jika Anda memilih backend autentikasi lain, tentukan pemetaan administratornya sebelum melanjutkan. Lihat [Otentikasi](../authentication/index.md).
+Jika Anda memilih metode autentikasi lain, tentukan pemetaan administratornya sebelum melanjutkan. Lihat [Autentikasi](../authentication/index.md).
 
 ## Buat sebuah area
 
@@ -38,10 +38,10 @@ Ruangan dapat mewakili lebih dari sekadar ruang pertemuan fisik—misalnya kenda
 
 Buka tampilan kalender, pilih slot waktu yang tersedia, dan buat pemesanan tes singkat. Verifikasi bahwa:
 
-- pemesanan muncul di kamar dan zona waktu yang diharapkan;
+- pemesanan muncul di ruangan dan zona waktu yang diharapkan;
 - pemesanan lain yang tumpang tindih ditolak;
 - pencipta dapat mengedit atau menghapus pemesanan;
-- seorang administrator dapat mengelolanya; Dan
+- seorang administrator dapat mengelolanya; dan
 - penerima email yang dikonfigurasi menerima pesan.
 
 Hapus pemesanan tes ketika verifikasi selesai.
@@ -52,9 +52,9 @@ Sebagai administrator, buka **Help** dan konfirmasi:
 
 - MRBS melaporkan versi 1.12.2;
 - sistem database yang diharapkan terhubung;
-- metode otentikasi dan sesi yang dimaksud aktif;
-- waktu server dan zona waktu ruangan sudah benar; Dan
-- diperlukan PHP ekstensi dimuat.
+- metode autentikasi dan sesi yang dimaksud aktif;
+- waktu server dan zona waktu ruangan sudah benar; dan
+- ekstensi PHP yang diperlukan telah dimuat.
 
 Kemudian tinjau:
 

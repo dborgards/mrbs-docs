@@ -1,19 +1,19 @@
-# LDAP otentikasi
+# Autentikasi LDAP
 
-Otentikasi LDAP memverifikasi MRBS pengguna terhadap direktori LDAP seperti OpenLDAP atau Microsoft Active Directory.
+Autentikasi LDAP memverifikasi pengguna MRBS terhadap direktori LDAP seperti OpenLDAP atau Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";
 $auth["session"] = "php";
 ```
 
-Ekstensi PHP LDAP harus diinstal.
+Ekstensi LDAP untuk PHP harus dipasang.
 
 ## Pengaturan koneksi
 
-Konfigurasikan server direktori, versi protokol, keamanan transportasi, nama dasar yang dibedakan, dan filter pencarian di `config.inc.php`. Salin pengaturan LDAP yang relevan dari `systemdefaults.inc.php` sebelum mengubahnya.
+Konfigurasikan server direktori, versi protokol, keamanan transmisi, DN dasar, dan filter pencarian di `config.inc.php`. Salin pengaturan LDAP yang relevan dari `systemdefaults.inc.php` sebelum mengubahnya.
 
-Lebih suka transportasi terenkripsi:
+Utamakan transmisi terenkripsi:
 
 - LDAPS jika didukung; atau
 - LDAP dengan StartTLS.
@@ -27,7 +27,7 @@ Nama login ditemukan menggunakan atribut dan filter pengguna yang dikonfigurasi.
 - pengguna biasa;
 - seorang administrator;
 - pengguna di luar unit organisasi yang diizinkan;
-- akun yang dinonaktifkan; Dan
+- akun yang dinonaktifkan; dan
 - nama pengguna yang berisi karakter non-ASCII yang valid, jika berlaku.
 
 ## Grup dan administrator
@@ -44,10 +44,10 @@ $ldap_email_attrib = 'mail';
 $ldap_name_attrib = 'cn';
 ```
 
-Nama atribut dan format yang dikembalikan bervariasi antara LDAP implementasi.
+Nama atribut dan format nilai yang dikembalikan berbeda-beda antarimplementasi LDAP.
 
 ## Memecahkan masalah dengan aman
 
-LDAP opsi debug dapat mengekspos detail direktori. Aktifkan hanya untuk pengujian terbatas, batasi akses ke output, dan nonaktifkan segera setelahnya.
+Opsi debug LDAP dapat mengungkap detail direktori. Aktifkan hanya untuk pengujian terbatas, batasi akses ke keluarannya, lalu segera nonaktifkan.
 
-Jika login gagal, periksa transportasi dan sertifikat sebelum mengubah filter pencarian atau kredensial.
+Jika login gagal, periksa transmisi dan sertifikat sebelum mengubah filter pencarian atau kredensial.

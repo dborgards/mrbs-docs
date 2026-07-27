@@ -1,4 +1,4 @@
-# Otentikasi basis data
+# Autentikasi basis data
 
 Metode default `db` menyimpan pengguna, hash kata sandi, kolom profil, dan tingkat akses di database MRBS.
 
@@ -13,7 +13,7 @@ Pada instalasi kosong, MRBS meminta akun administrator pertama. Setelah itu, adm
 
 ## Administrasi pengguna
 
-Otentikasi basis data mendukung:
+Autentikasi basis data mendukung:
 
 - pembuatan dan penghapusan pengguna;
 - tingkat akses administrator;

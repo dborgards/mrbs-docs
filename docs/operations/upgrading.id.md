@@ -1,4 +1,4 @@
-# Perbaikan
+# Peningkatan versi
 
 Rencanakan peningkatan MRBS seiring perubahan aplikasi dan basis data.
 
@@ -7,7 +7,7 @@ Rencanakan peningkatan MRBS seiring perubahan aplikasi dan basis data.
 1. Baca catatan rilis untuk setiap versi yang disilangkan.
 2. Cadangkan database dan verifikasi bahwa database dapat dipulihkan.
 3. Cadangkan `config.inc.php`, tema khusus, file FAQ situs, dan perubahan lokal lainnya.
-4. Catat PHP, database, otentikasi, dan konfigurasi email saat ini.
+4. Catat PHP, database, autentikasi, dan konfigurasi email saat ini.
 5. Jadwalkan jendela pemeliharaan untuk sistem produksi.
 
 !!! warning
@@ -22,14 +22,14 @@ Secara khusus:
 
 - mulai dari `config.inc.php-sample` baru;
 - mentransfer nilai yang diperlukan dari `config.inc.php` yang lama;
-- menerapkan kembali tema khusus dan konten FAQ dengan sengaja; Dan
+- menerapkan kembali tema khusus dan konten FAQ dengan sengaja; dan
 - jangan ganti file default baru dengan salinan lama.
 
 ## Peningkatan basis data
 
 MRBS meningkatkan skema historis yang didukung secara otomatis saat aplikasi pertama kali dijalankan. Ini mungkin meminta kredensial database dengan hak untuk mengubah tabel.
 
-Gunakan akun pemutakhiran khusus jika akun runtime normal tidak dapat mengubah skema.
+Gunakan akun peningkatan khusus jika akun operasi normal tidak dapat mengubah skema.
 
 ## Verifikasi
 
@@ -43,7 +43,7 @@ Setelah memutakhirkan, uji:
 - persetujuan dan pendaftaran jika diaktifkan;
 - pencarian, laporan, dan ekspor;
 - pengiriman email; dan
-- latar belakang atau jalur integrasi seperti LDAP, SAML, atau login CMS.
+- jalur autentikasi atau integrasi seperti LDAP, SAML, atau login CMS.
 
 Periksa halaman **Help** administrator untuk mengetahui versi MRBS dan skema yang diharapkan.
 

@@ -1,6 +1,6 @@
 # Bidang khusus
 
-MRBS 1.12.2 dapat menemukan kolom database tambahan dan menggunakannya sebagai kolom untuk pemesanan, kamar, dan pengguna. Oleh karena itu, bidang khusus adalah ekstensi skema, bukan pengaturan yang membuat kolom secara otomatis.
+MRBS 1.12.2 dapat mengenali kolom basis data tambahan dan menggunakannya sebagai bidang untuk pemesanan, ruangan, dan pengguna. Karena itu, bidang khusus merupakan perluasan skema, bukan pengaturan yang membuat kolom secara otomatis.
 
 !!! warning "Cadangkan dulu"
 
@@ -13,7 +13,7 @@ MRBS 1.12.2 dapat menemukan kolom database tambahan dan menggunakannya sebagai k
 | `entry` | Data tambahan untuk pemesanan individu | Tambahkan kolom yang sama ke `repeat` |
 | `repeat` | Data templat untuk pemesanan berulang | Pertahankan nama, jenis, panjang, nullability, dan default tetap identik dengan `entry` |
 | `room` | Ruang ekstra atau properti sumber daya | Ditampilkan dan diedit dengan data ruangan |
-| `users` | Data profil pengguna tambahan | Hanya digunakan dengan otentikasi basis data |
+| `users` | Data profil pengguna tambahan | Hanya digunakan dengan autentikasi basis data |
 
 Kolom `entry` tanpa kolom `repeat` yang identik menyebabkan operasi pemesanan berulang gagal. Perlakukan pasangan ini sebagai satu perubahan skema.
 
@@ -50,7 +50,7 @@ ALTER TABLE mrbs_repeat
 
 Kedua pernyataan tersebut dapat digunakan dengan MySQL dan PostgreSQL. Verifikasi definisi yang dihasilkan di kedua tabel sebelum membuka formulir pemesanan.
 
-### Kotak centang kamar
+### Kotak centang ruangan
 
 === "MySQL"
 
@@ -160,7 +160,7 @@ $vocab_override['en']['entry.catering.placeholder'] =
 
 Pola sisi klien meningkatkan umpan balik namun tidak mengubah bidang menjadi tempat yang aman untuk rahasia atau markup yang tidak tepercaya.
 
-## Kontrol urutan lapangan
+## Atur urutan bidang
 
 Tempatkan bidang pemesanan secara eksplisit di halaman buat dan lihat:
 

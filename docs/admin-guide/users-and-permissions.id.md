@@ -6,13 +6,13 @@ MRBS menggunakan tiga tingkat akses:
 | --- | --- | --- |
 | 0 | Pengguna tidak dikenal | Melihat informasi yang diizinkan untuk umum |
 | 1 | Pengguna yang diautentikasi | Buat pemesanan dan kelola pemesanan mereka sendiri |
-| 2 | Administrator | Kelola kamar, area, pengguna, dan pemesanan pengguna lain |
+| 2 | Administrator | Kelola ruangan, area, pengguna, dan pemesanan pengguna lain |
 
 Izin pastinya bergantung pada autentikasi, sesi, dan pengaturan kebijakan pemesanan.
 
 ## Pengguna basis data
 
-Dengan metode otentikasi `db` default, pengguna dan tingkat akses disimpan dalam database MRBS dan dikelola melalui antarmuka administrasi pengguna.
+Dengan metode autentikasi `db` default, pengguna dan tingkat akses disimpan dalam database MRBS dan dikelola melalui antarmuka administrasi pengguna.
 
 Administrator dapat membuat pengguna, mengubah tingkat akses, mengatur ulang kata sandi, dan mengelola bidang profil yang dilindungi.
 
@@ -20,7 +20,7 @@ Administrator dapat membuat pengguna, mengubah tingkat akses, mengatur ulang kat
 
 Dengan LDAP, SAML, WordPress, Joomla, atau penyedia eksternal lainnya, kredensial dikelola di luar MRBS. MRBS masih memerlukan cara untuk mengidentifikasi administrator, biasanya melalui konfigurasi, grup eksternal, peran, atau atribut.
 
-Jangan membuat duplikat kredensial lokal jika penyedia eksternal adalah sumber kebenarannya.
+Jangan membuat kredensial lokal duplikat jika penyedia eksternal merupakan sumber identitas yang berwenang.
 
 ## Pengelola area dan ruangan
 
@@ -36,7 +36,7 @@ MRBS 1.12.2 mencakup pengaturan untuk membatasi:
 - menyalin pemesanan pengguna lain;
 - visibilitas pengguna dan pendaftar lain;
 - pendaftaran atas nama pengguna lain;
-- pengecualian administrator dari kebijakan pemesanan; Dan
+- pengecualian administrator dari kebijakan pemesanan; dan
 - jenis pemesanan disediakan untuk administrator.
 
 Tinjau kontrol-kontrol ini bersama-sama daripada mengaktifkannya secara terpisah.

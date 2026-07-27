@@ -4,7 +4,7 @@ Instalasi MRBS memiliki tiga bagian: file aplikasi, tabel database, dan konfigur
 
 ## 1. Instal file aplikasi
 
-Unduh rilis MRBS 1.12.2 dan ekstrak di luar root web. Publikasikan konten direktori `web/` di URL tempat MRBS seharusnya tersedia.
+Unduh rilis MRBS 1.12.2 dan ekstrak di luar direktori publik server web. Publikasikan isi direktori `web/` pada URL tempat MRBS akan tersedia.
 
 Misalnya:
 
@@ -39,7 +39,7 @@ Konfigurasikan server web sehingga `/var/www/mrbs` menjadi root dokumen aplikasi
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Tinjau `grant.pg.sql` jika akun database runtime memerlukan izin eksplisit.
+    Tinjau `grant.pg.sql` jika akun basis data yang digunakan aplikasi memerlukan izin eksplisit.
 
 Skrip skema menggunakan awalan tabel `mrbs_`. Jika Anda mengubah `$db_tbl_prefix`, terapkan awalan yang sama secara konsisten pada skema.
 
@@ -83,7 +83,7 @@ https://rooms.example.org/
 
 Dengan metode autentikasi default `db`, MRBS meminta Anda untuk membuat administrator pertama. Lanjutkan dengan [Pengaturan pertama](first-setup.md).
 
-## Kepemilikan konfigurasi
+## Tanggung jawab atas konfigurasi
 
 Jangan edit `systemdefaults.inc.php` atau `areadefaults.inc.php`. Salin hanya pengaturan yang perlu Anda timpa ke `config.inc.php`.
 

@@ -4,9 +4,9 @@ MRBS memuat default dari aplikasi, lalu menerapkan penggantian khusus instalasi.
 
 ## File konfigurasi
 
-| Mengajukan | Tujuan | Sunting secara langsung? |
+| File | Tujuan | Edit secara langsung? |
 | --- | --- | --- |
-| `config.inc.php` | Pengaturan dan rahasia khusus situs | Ya |
+| `config.inc.php` | Pengaturan dan kredensial rahasia khusus situs | Ya |
 | `config.inc.php-sample` | Titik awal untuk konfigurasi baru | Salin itu |
 | `systemdefaults.inc.php` | Default aplikasi yang terdokumentasi | Tidak |
 | `areadefaults.inc.php` | Default untuk area yang baru dibuat | Tidak |

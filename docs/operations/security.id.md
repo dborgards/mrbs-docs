@@ -8,7 +8,7 @@ MRBS 1.12.2 berisi perbaikan keamanan, termasuk perlindungan terhadap pengalihan
 
 Simpan PHP, database, server web, dan sistem operasi dalam siklus hidup vendor yang didukung.
 
-## Lindungi konfigurasi dan transportasi
+## Lindungi konfigurasi dan transmisi data
 
 - Sajikan MRBS di atas HTTPS.
 - Batasi akses ke `config.inc.php`.
@@ -18,7 +18,7 @@ Simpan PHP, database, server web, dan sistem operasi dalam siklus hidup vendor y
 
 ## Hak istimewa basis data
 
-Gunakan akun database runtime khusus. Berikan hanya hak istimewa yang diperlukan aplikasi. Gunakan akun pengubah skema terpisah untuk peningkatan jika praktis secara operasional.
+Gunakan akun basis data khusus untuk pengoperasian aplikasi. Berikan hanya hak istimewa yang diperlukan aplikasi. Jika memungkinkan, gunakan akun terpisah yang dapat mengubah skema saat peningkatan.
 
 Cadangan berisi data pemesanan dan pengguna serta memerlukan perlindungan yang sama seperti database produksi.
 
@@ -30,7 +30,7 @@ Tinjau perilaku keluar secara eksplisit:
 - pemesanan pribadi;
 - pencarian dan laporan publik;
 - mode kios;
-- ekspor kalender; Dan
+- ekspor kalender; dan
 - nama pendaftaran.
 
 Gunakan `$auth['deny_public_access']` ketika semua akses memerlukan satu sesi.
@@ -54,7 +54,7 @@ Tinjau secara teratur:
 - akun administrator;
 - kontak administrator area dan ruangan;
 - kunci laporan publik;
-- rahasia penyedia identitas;
+- kredensial rahasia penyedia identitas;
 - pemulihan cadangan;
-- ketergantungan dan pembaruan rilis; Dan
+- ketergantungan dan pembaruan rilis; dan
 - log web dan aplikasi untuk akses tak terduga.

@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Ruang pertemuan, tanpa jejak kertas
+# Pemesanan ruang pertemuan tanpa dokumen kertas
 
 MRBS adalah aplikasi berbasis web gratis untuk memesan ruang pertemuan dan sumber daya bersama lainnya. Panduan ini mencakup **MRBS 1.12.2**.
 
@@ -30,7 +30,7 @@ MRBS adalah aplikasi berbasis web gratis untuk memesan ruang pertemuan dan sumbe
 
     ---
 
-    Konfigurasikan area, ruangan, pengguna, otentikasi, email, dan kebijakan pemesanan.
+    Konfigurasikan area, ruangan, pengguna, autentikasi, email, dan kebijakan pemesanan.
 
     [:octicons-arrow-right-24: Panduan administrator](admin-guide/areas-and-rooms.md)
 
@@ -72,7 +72,7 @@ MRBS adalah aplikasi berbasis web gratis untuk memesan ruang pertemuan dan sumbe
 - Pemesanan berulang yang fleksibel
 - Pencegahan konflik dan kebijakan pemesanan yang dapat dikonfigurasi
 - MySQL dan PostgreSQL dukungan
-- Beberapa backend otentikasi dan tingkat akses
+- Beragam metode autentikasi dan tingkat akses
 - Pemberitahuan email, laporan, dan ekspor kalender
 - Berbagai bahasa dan konfigurasi per area
 

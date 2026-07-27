@@ -28,8 +28,8 @@ Tentukan apakah kegagalannya terjadi pada penanganan sesi atau verifikasi kreden
 - yang dikonfigurasi `$auth["session"]` dan `$auth["type"]`;
 - ketersediaan penyedia identitas dan TLS;
 - filter pengguna, peran, grup, atau atribut;
-- akun dinonaktifkan atau kedaluwarsa; Dan
-- PHP ekstensi yang dibutuhkan oleh backend.
+- akun dinonaktifkan atau kedaluwarsa; dan
+- ekstensi PHP yang diperlukan oleh metode autentikasi.
 
 Simpan prosedur pemulihan terpisah untuk akses administrator.
 
@@ -39,7 +39,7 @@ Verifikasi zona waktu ruangan, zona waktu area, `$timezone` global, PHP zona wak
 
 ## Email tidak sampai
 
-Verifikasi peristiwa yang diaktifkan dan peran penerima, lalu periksa alamat pengirim, backend, transportasi SMTP, autentikasi, TLS, dan log server email. Uji buat, ubah, dan hapus secara terpisah.
+Pastikan notifikasi diaktifkan untuk peristiwa dan peran penerima yang dimaksud. Kemudian periksa alamat pengirim, metode pengiriman, koneksi SMTP, autentikasi, TLS, dan log server email. Uji pembuatan, perubahan, dan penghapusan secara terpisah.
 
 ## Perubahan konfigurasi tidak berpengaruh
 
@@ -48,7 +48,7 @@ Penyebab umum meliputi:
 - mengedit file default alih-alih `config.inc.php`;
 - mengubah default area ketika area yang ada memiliki pengaturan database;
 - mengedit penerapan atau situs berbeda dalam mode multisitus;
-- PHP cache kode op; Dan
+- cache opcode PHP; dan
 - penetapan konfigurasi selanjutnya yang menggantikan penetapan konfigurasi sebelumnya.
 
 ## Kumpulkan diagnostik yang berguna

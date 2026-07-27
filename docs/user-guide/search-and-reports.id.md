@@ -1,4 +1,4 @@
-# Cari dan laporkan
+# Pencarian dan laporan
 
 Pencarian membantu pengguna menemukan pemesanan. Laporan memberikan hasil terstruktur untuk rentang tanggal dan dapat diekspor.
 

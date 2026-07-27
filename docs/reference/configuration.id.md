@@ -25,11 +25,11 @@ Halaman ini memetakan tugas umum ke grup pengaturan yang relevan di MRBS 1.12.2.
 | Format tanggal dan waktu | `$datetime_formats` |
 | Modus kios | `$kiosk_mode_enabled` |
 
-## Otentikasi dan akses
+## Autentikasi dan akses
 
 | Tugas | Pengaturan |
 | --- | --- |
-| Pilih otentikasi | `$auth["type"]` |
+| Pilih autentikasi | `$auth["type"]` |
 | Pilih metode sesi | `$auth["session"]` |
 | Tolak akses keluar | `$auth['deny_public_access']` |
 | Batasi pemesanan untuk admin | `$auth['only_admin_can_book']` |
@@ -41,7 +41,7 @@ Halaman ini memetakan tugas umum ke grup pengaturan yang relevan di MRBS 1.12.2.
 
 | Tugas | Pengaturan |
 | --- | --- |
-| Pilih ujung belakang | `$mail_settings['admin_backend']` |
+| Pilih metode pengiriman | `$mail_settings['admin_backend']` |
 | Pengirim | `$mail_settings['from']` |
 | Penerima bawaan | `$mail_settings['recipients']` |
 | Acara pemesanan | `$mail_settings['on_new']`, `on_change`, `on_delete` |

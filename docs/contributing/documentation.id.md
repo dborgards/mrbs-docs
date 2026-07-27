@@ -17,7 +17,7 @@ Buka alamat lokal yang dicetak oleh MkDocs. Pratinjau dibangun kembali ketika fi
 
 ## Validasi situs
 
-Sebelum membuka permintaan tarik:
+Sebelum membuka pull request:
 
 ```console
 mkdocs build --strict
@@ -36,7 +36,7 @@ Laporan build yang ketat tidak berisi entri navigasi, tautan tidak valid yang te
 
 ## Terjemahan
 
-Bahasa Inggris adalah teks referensi. Halaman dalam bahasa Jerman, Prancis, dan Spanyol menggunakan jalur relatif yang sama dengan akhiran lokal:
+Bahasa Inggris adalah teks acuan. Halaman terjemahan menggunakan jalur relatif yang sama dengan sufiks bahasa:
 
 ```text
 installation.md
