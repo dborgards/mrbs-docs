@@ -19,27 +19,27 @@ Comenceu amb el símptoma i, a continuació, verifiqueu la capa rellevant sense 
 
 Comproveu `$dbsys`, host, port, nom de base de dades, nom d'usuari, contrasenya i prefix de taula. Confirmeu que el controlador PDO coincident estigui instal·lat i proveu l'accés a la xarxa o al sòcol des de l'amfitrió de l'aplicació.
 
-No enganxeu les credencials de producció en un problema.
+No publiqueu les credencials de producció en una incidència.
 
 ## L'inici de sessió falla
 
 Determineu si l'error es troba en la gestió de sessions o en la verificació de credencials. A continuació, comproveu:
 
-- el configurat `$auth["session"]` i `$auth["type"]`;
+- els valors configurats de `$auth["session"]` i `$auth["type"]`;
 - disponibilitat del proveïdor d'identitat i TLS;
 - filtres d'usuari, rols, grups o atributs;
 - comptes inhabilitats o caducats; i
-- Extensions PHP requerides pel backend.
+- les extensions PHP que requereix el sistema d'autenticació.
 
 Mantingueu un procediment de recuperació independent per a l'accés de l'administrador.
 
 ## Els temps estan equivocats
 
-Verifiqueu la zona horària de la sala, la zona horària, global `$timezone`, la zona horària PHP i la transició a l'estiu. Utilitzeu la zona horària de les sales, no necessàriament el servidor o l'administrador.
+Verifiqueu la zona horària de l'aula, el valor global `$timezone`, la zona horària de PHP i els canvis d'horari d'estiu. Utilitzeu la zona horària de les aules, que no ha de coincidir necessàriament amb la del servidor o la de l'administrador.
 
 ## El correu electrònic no arriba
 
-Verifiqueu l'esdeveniment activat i la funció del destinatari i, a continuació, comproveu l'adreça del remitent, el backend, el transport SMTP, l'autenticació, el TLS i els registres del servidor de correu. Proveu de crear, canviar i suprimir per separat.
+Verifiqueu l'esdeveniment activat i el tipus de destinatari i, a continuació, comproveu l'adreça del remitent, el sistema d'enviament, el transport SMTP, l'autenticació, TLS i els registres del servidor de correu. Proveu per separat la creació, la modificació i la supressió.
 
 ## Un canvi de configuració no té cap efecte
 
@@ -48,9 +48,9 @@ Les causes habituals inclouen:
 - editar un fitxer per defecte en lloc de `config.inc.php`;
 - canviar els valors per defecte de l'àrea quan l'àrea existent té paràmetres de base de dades;
 - editar un desplegament o lloc diferent en mode multilloc;
-- Emmagatzematge en memòria cau del codi operatiu PHP; i
+- memòria cau d'opcode de PHP; i
 - una assignació de configuració posterior que anul·la l'anterior.
 
-## Recull diagnòstics útils
+## Recopilació d'informació de diagnòstic
 
-Enregistreu la versió MRBS, la versió PHP, el tipus de base de dades, la llista d'extensions rellevant, l'error exacte, la pàgina afectada i la reproducció mínima. Redacta credencials, identificadors de sessió, adreces de correu electrònic i dades de reserva privades.
+Anoteu la versió d'MRBS, la versió de PHP, el tipus de base de dades, les extensions pertinents, el missatge d'error exacte, la pàgina afectada i els passos mínims per reproduir el problema. Oculteu les credencials, els identificadors de sessió, les adreces electròniques i les dades privades de les reserves.

@@ -1,15 +1,15 @@
 # Requisits
 
-MRBS 1.12.2 és una aplicació PHP recolzada per MySQL, MariaDB o PostgreSQL. Prepareu el servidor d'aplicacions i la base de dades abans d'instal·lar els fitxers.
+MRBS 1.12.2 és una aplicació PHP compatible amb MySQL, MariaDB i PostgreSQL. Prepareu el servidor d'aplicacions i la base de dades abans d'instal·lar-ne els fitxers.
 
 ## Plataforma compatible
 
 | Component | Mínim | Recomanat |
 | --- | --- | --- |
-| PHP | 7.2.5 | Una versió de PHP compatible actualment |
+| PHP | 7.2.5 | Una versió de PHP que encara rebi manteniment |
 | MySQL | 5.5.3 | 5.7.5 o posterior |
 | MariaDB | Versió MySQL compatible | 10.0.2 o posterior |
-| PostgreSQL | 8.2 | Una versió de PostgreSQL compatible actualment |
+| PostgreSQL | 8.2 | Una versió de PostgreSQL que encara rebi manteniment |
 | Navegador | Navegador modern | JavaScript habilitat |
 
 MRBS es pot executar sota qualsevol servidor web compatible amb PHP. Apache, nginx amb PHP-FPM i IIS són opcions habituals.
@@ -24,13 +24,13 @@ Instal·leu l'extensió per a la base de dades que voleu utilitzar, juntament am
 
 | Extensió | Estat | Propòsit |
 | --- | --- | --- |
-| `iconv` | Obligatori | Conversió de conjunts de personatges i internacionalització |
+| `iconv` | Obligatori | Conversió de jocs de caràcters i internacionalització |
 | `pdo_mysql` | Necessari per a MySQL/MariaDB | Connexió a la base de dades |
 | `pdo_pgsql` | Necessari per a PostgreSQL | Connexió a la base de dades |
-| `intl` | Recomanat | Formatatge i intercalació conscients de la configuració regional |
+| `intl` | Recomanat | Format i ordenació adaptats a la configuració regional |
 | `mbstring` | Recomanat | Gestió de cadenes multibyte |
 
-Altres funcions poden requerir extensions addicionals. Necessitats d'autenticació LDAP `ldap`; Necessitats d'autenticació IMAP `imap`; i algunes integracions tenen els seus propis requisits.
+Altres funcions poden requerir extensions addicionals: l'autenticació LDAP necessita `ldap`, l'autenticació IMAP necessita `imap` i algunes integracions tenen requisits propis.
 
 Comproveu la instal·lació activa de PHP de línia d'ordres amb:
 
@@ -43,7 +43,7 @@ El servidor web pot utilitzar una instal·lació PHP diferent. Després de la co
 
 ## Accés a la base de dades
 
-Crear:
+Creeu:
 
 - una base de dades buida per a MRBS;
 - un compte de base de dades que MRBS pot utilitzar en temps d'execució; i
@@ -53,12 +53,12 @@ El compte d'actualització pot ser independent del compte de temps d'execució a
 
 ## Abans de continuar
 
-Has de saber:
+Abans de continuar, heu de saber:
 
-- la zona horària de les habitacions que s'estan reservant;
+- la zona horària de les aules que es reservaran;
 - si utilitzareu MySQL/MariaDB o PostgreSQL;
 - l'amfitrió de la base de dades, el nom, el nom d'usuari i la contrasenya;
 - l'URL públic en què es publicarà l'MRBS; i
-- que [mètode d'autenticació](../authentication/index.md) teniu intenció d'utilitzar.
+- quin [mètode d'autenticació](../authentication/index.md) voleu utilitzar.
 
-Continuar amb [Instal·lació](installation.md).
+Continueu amb la [instal·lació](installation.md).

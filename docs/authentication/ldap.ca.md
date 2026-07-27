@@ -11,18 +11,18 @@ S'ha d'instal·lar l'extensió PHP LDAP.
 
 ## Configuració de connexió
 
-Configureu els servidors de directoris, la versió del protocol, la seguretat del transport, el nom distingit base i els filtres de cerca `config.inc.php`. Copieu la configuració LDAP rellevant de `systemdefaults.inc.php` abans de canviar-los.
+Configureu els servidors de directori, la versió del protocol, la seguretat del transport, el nom distingit base i els filtres de cerca a `config.inc.php`. Copieu de `systemdefaults.inc.php` els paràmetres LDAP pertinents abans de modificar-los.
 
-Prefereix el transport xifrat:
+Preferiu el transport xifrat:
 
-- LDAPS on és compatible; o
+- LDAPS quan sigui compatible; o
 - LDAP amb StartTLS.
 
 Instal·leu i verifiqueu la cadena de certificats del servidor de directoris. No desactiveu la verificació per solucionar un problema de certificat.
 
 ## Cerca d'usuaris
 
-El nom d'inici de sessió es localitza mitjançant l'atribut d'usuari i el filtre configurats. Els dissenys de directoris són diferents, així que prova amb:
+El nom d'inici de sessió es localitza mitjançant l'atribut d'usuari i el filtre configurats. Les estructures dels directoris varien; per tant, feu proves amb:
 
 - un usuari normal;
 - un administrador;

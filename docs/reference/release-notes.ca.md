@@ -15,10 +15,10 @@ El llançament inclou:
 
 Els canvis notables inclouen:
 
-- Correccions de compatibilitat amb PHP 8.5;
+- correccions de compatibilitat amb PHP 8.5;
 - millora de la detecció de controladors PDO que falten;
-- recomanacions per a `intl` i `mbstring` ampliacions;
-- Actualitzacions de PHPMailer;
+- recomanacions per a les extensions `intl` i `mbstring`;
+- actualitzacions de PHPMailer;
 - millores en el maneig de la localització i l'idioma; i
 - dades actualitzades de l'URL de la zona horària.
 
@@ -33,8 +33,8 @@ El llançament afegeix o millora:
 - gestió de la política de reserves per als administradors; i
 - comportament del quiosc en instal·lacions multisite.
 
-Per obtenir l'historial complet de canvis, llegiu el `NEWS` fitxer enviat amb MRBS 1.12.2.
+Per obtenir l'historial complet de canvis, llegiu el fitxer `NEWS` distribuït amb MRBS 1.12.2.
 
 !!! note
 
-    Les notes de la versió resumeixen els canvis; no són un substitut del [procediment d'actualització](../operations/upgrading.md) o una revisió de la configuració local.
+    Les notes de la versió resumeixen els canvis; no substitueixen el [procediment d'actualització](../operations/upgrading.md) ni la revisió de la configuració local.

@@ -1,6 +1,6 @@
-# Autenticació de bases de dades
+# Autenticació mitjançant la base de dades
 
-El valor per defecte `db` El mètode emmagatzema usuaris, hash de contrasenya, camps de perfil i nivells d'accés a la base de dades MRBS.
+El mètode predeterminat `db` emmagatzema els usuaris, els resums de les contrasenyes, els camps de perfil i els nivells d'accés a la base de dades d'MRBS.
 
 ```php
 $auth["type"] = "db";
@@ -55,6 +55,6 @@ Això pot preservar la integritat de l'atribució i dels informes. Decidiu si la
 
 - Doneu a cada persona un compte individual.
 - No compartiu les credencials d'administrador.
-- Protegiu el lliurament del correu utilitzat per a la restabliment de la contrasenya.
-- Reviseu els comptes de l'administrador amb regularitat.
+- Protegiu el lliurament del correu utilitzat per al restabliment de la contrasenya.
+- Reviseu els comptes d'administrador periòdicament.
 - Feu una còpia de seguretat de la base de dades perquè conté el magatzem d'identitats complet.

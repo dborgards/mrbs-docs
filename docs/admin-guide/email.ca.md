@@ -1,10 +1,10 @@
 # Notificacions per correu electrònic
 
-MRBS pot notificar als administradors, als contactes de les sales, als creadors de reserves i a altres destinataris quan canviïn les reserves.
+MRBS pot notificar els administradors, els contactes de les aules, els creadors de reserves i altres destinataris quan canviïn les reserves.
 
-## Trieu un backend
+## Selecció del sistema d'enviament
 
-MRBS 1.12.2 admet correu PHP, Sendmail, qmail i backends SMTP. SMTP sol ser l'opció més fàcil de diagnosticar i assegurar.
+MRBS 1.12.2 admet PHP mail, Sendmail, qmail i SMTP. Normalment, SMTP és l'opció més fàcil de diagnosticar i protegir.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -33,7 +33,7 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Pots activar missatges de manera independent per a reserves noves, modificades i suprimides.
+Podeu activar els missatges de manera independent per a les reserves noves, modificades i suprimides.
 
 ## Contingut del missatge
 
@@ -43,11 +43,11 @@ Els missatges poden incloure:
 - format HTML; i
 - un fitxer adjunt iCalendar.
 
-Considereu la privadesa abans d'incloure tots els detalls. El correu electrònic surt del límit de control d'accés de l'aplicació.
+Tingueu en compte la privadesa abans d'incloure-hi tots els detalls. Un cop enviat, el correu electrònic queda fora del control d'accés de l'aplicació.
 
 ## Seguretat del transport
 
-Mantenir activada la verificació del nom d'amfitrió i d'igual per a SMTP TLS:
+Mantingueu activades les verificacions del servidor i del nom d'amfitrió per a SMTP amb TLS:
 
 ```php
 $smtp_settings['ssl_verify_peer'] = true;
@@ -59,13 +59,13 @@ Instal·leu l'autoritat de certificació correcta en lloc de desactivar la verif
 
 ## Notificacions de prova
 
-Creeu, canvieu i suprimiu una reserva de prova. Comprovar:
+Creeu, modifiqueu i suprimiu una reserva de prova. Comproveu:
 
 - adreces del remitent i de resposta;
-- destinats A i Cc destinats;
-- lliurament d'administrador d'àrea i sala;
-- Representació HTML i text pla;
-- Comportament dels fitxers adjunts iCalendar; i
-- el servidor de correu registra quan no arriba un missatge.
+- destinataris previstos dels camps Per a i Cc;
+- lliurament als administradors de l'àrea i de l'aula;
+- representació en HTML i text net;
+- comportament del fitxer adjunt iCalendar; i
+- registres del servidor de correu quan un missatge no arriba.
 
-Activa `$mail_settings['debug']` només temporalment i assegureu-vos que la sortida de depuració no pugui exposar les credencials als usuaris.
+Activeu `$mail_settings['debug']` només temporalment i assegureu-vos que la sortida de depuració no pugui exposar les credencials als usuaris.

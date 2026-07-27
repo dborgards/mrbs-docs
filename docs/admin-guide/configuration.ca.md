@@ -7,20 +7,20 @@ MRBS carrega els valors predeterminats des de l'aplicació i, a continuació, ap
 | Fitxer | Propòsit | Editar directament? |
 | --- | --- | --- |
 | `config.inc.php` | Configuració i secrets específics del lloc | Sí |
-| `config.inc.php-sample` | Punt de partida per a una nova configuració | Copia-ho |
-| `systemdefaults.inc.php` | Valors predeterminats de l'aplicació documentada | No |
+| `config.inc.php-sample` | Punt de partida per a una configuració nova | Copieu-lo |
+| `systemdefaults.inc.php` | Valors predeterminats documentats de l'aplicació | No |
 | `areadefaults.inc.php` | Valors predeterminats per a les àrees de nova creació | No |
 
-Per canviar una configuració, copieu l'assignació rellevant d'un fitxer predeterminat a `config.inc.php`i, a continuació, canvieu el valor copiat.
+Per canviar un paràmetre, copieu l'assignació corresponent del fitxer de valors predeterminats a `config.inc.php` i modifiqueu-ne el valor.
 
 ```php
 // Copied from systemdefaults.inc.php and overridden for this site.
 $default_view = "week";
 ```
 
-!!! danger "No exposis la configuració"
+!!! danger "No exposeu la configuració"
 
-    `config.inc.php` conté credencials de base de dades i possiblement correu o proveïdor d'identitat. Restringeix l'accés als fitxers i no cometi mai una configuració de producció.
+    `config.inc.php` conté credencials de la base de dades i, possiblement, del correu o del proveïdor d'identitat. Restringiu l'accés al fitxer i no incorporeu mai una configuració de producció al repositori.
 
 ## Configuració mínima
 
@@ -63,17 +63,17 @@ $smtp_settings['host'] = 'mail.example.org';
 
 Afegiu un motiu breu per a configuracions no òbvies. Eviteu copiar tot el fitxer predeterminat perquè això fa que les actualitzacions futures siguin més difícils de revisar.
 
-## Aplica els canvis amb seguretat
+## Aplicació segura dels canvis
 
-1. Fes una còpia de seguretat `config.inc.php`.
-2. Canvieu un grup relacionat de paràmetres.
+1. Feu una còpia de seguretat de `config.inc.php`.
+2. Modifiqueu un únic grup de paràmetres relacionats.
 3. Comproveu la sintaxi de PHP:
 
    ```console
    php -l config.inc.php
    ```
 
-4. Prova com a administrador, usuari normal i visitant tancat.
+4. Feu proves com a administrador, com a usuari normal i sense iniciar sessió.
 5. Manteniu les credencials fora dels registres, les captures de pantalla i els informes de problemes.
 
-Utilitza el [referència de configuració](../reference/configuration.md) per trobar el grup adequat de paràmetres. Per obtenir un flux de treball complet de configuració i manteniment, vegeu [`config.inc.php` en profunditat](config-file.md).
+Utilitzeu la [referència de configuració](../reference/configuration.md) per trobar el grup de paràmetres adequat. Per consultar el procés complet de configuració i manteniment, vegeu [`config.inc.php` en profunditat](config-file.md).

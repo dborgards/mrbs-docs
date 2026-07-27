@@ -1,6 +1,6 @@
 # Polítiques de reserves
 
-La política de reserves es configura principalment per àrea. Utilitzeu-lo per expressar regles operatives en lloc de confiar en que els usuaris les recordin.
+La política de reserves es configura principalment per àrea. Utilitzeu-la per aplicar les regles operatives en comptes de confiar que els usuaris les recordin.
 
 ## Límits temporals
 
@@ -17,15 +17,15 @@ Les àrees poden definir:
 
 MRBS pot limitar el nombre de reserves d'un usuari o el temps total reservat durant un dia, setmana, mes, any o totes les reserves futures.
 
-Hi ha límits a l'àmbit i a l'àmbit global. Documenteu la política resultant per als usuaris, especialment quan s'apliquen diversos límits alhora.
+Hi ha límits per àrea i límits globals. Documenteu la política resultant per als usuaris, especialment quan se n'apliquin diversos alhora.
 
 ## Reserves simultànies
 
-De manera predeterminada, una habitació no pot contenir reserves superposades. Una política addicional pot impedir que un usuari mantingui reserves simultànies en habitacions o àrees.
+De manera predeterminada, una aula no pot contenir reserves superposades. Una política addicional pot impedir que un usuari mantingui reserves simultànies en diverses aules o àrees.
 
 ## Aprovació
 
-Quan l'aprovació està activada, els administradors responsables revisen les reserves abans que s'aprovin. Configura els destinataris de les notificacions i verifica que les reserves pendents siguin visibles per a les persones adequades.
+Quan l'aprovació està activada, els administradors responsables revisen les reserves abans d'aprovar-les. Configureu els destinataris de les notificacions i verifiqueu que les reserves pendents siguin visibles per a les persones adequades.
 
 ## Comportament de l'administrador
 
@@ -37,9 +37,9 @@ Utilitzeu-ho quan la política representi una restricció operativa o de seguret
 
 Els tipus de reserva específics poden estar exempts dels límits seleccionats. Manteniu les exempcions limitades i documenteu per què existeixen.
 
-## Prova els casos límit
+## Prova dels casos límit
 
-Per a cada regla important, prova:
+Per a cada regla important, proveu:
 
 - exactament al límit permès;
 - just fora del límit;

@@ -14,7 +14,7 @@ $auth['cas']['context'] = '/cas';
 $auth['cas']['ca_cert_path'] = '/path/to/ca-chain.pem';
 ```
 
-Mantenir la validació del servidor activada en producció.
+Mantingueu activada la validació del servidor en producció.
 
 ## SAML
 
@@ -27,7 +27,7 @@ $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
 ```
 
-Assigna una identitat única i immutable al nom d'usuari MRBS. Prova l'absència d'atributs i els canvis, així com el camí correcte.
+Assigneu una identitat única i immutable al nom d'usuari d'MRBS. Proveu tant l'absència o el canvi d'atributs com el funcionament normal.
 
 ## WordPress i Joomla
 
@@ -45,13 +45,13 @@ La integració de Wix utilitza una clau d'API del lloc i una insígnia o informa
 
 ## Programa extern
 
-El `ext` El mètode passa el treball d'autenticació a un executable configurat. Tracteu el programa i tots els arguments com a sensibles a la seguretat. Eviteu la interpolació de l'intèrpret d'ordres, restringiu els permisos del sistema de fitxers i mai registreu contrasenyes.
+El mètode `ext` delega l'autenticació a un executable configurat. Tracteu el programa i tots els arguments com a elements sensibles per a la seguretat. Eviteu la interpolació de l'intèrpret d'ordres, restringiu els permisos del sistema de fitxers i no registreu mai les contrasenyes.
 
 ## Llista de control de desplegament
 
 - Verifiqueu el TLS del proveïdor d'identitat.
-- Administradors de mapes de manera explícita.
-- Prova de tancament i caducitat de la sessió.
-- Prova d'usuaris desactivats i eliminats.
+- Assigneu explícitament els administradors.
+- Proveu el tancament i la caducitat de la sessió.
+- Proveu usuaris desactivats i eliminats.
 - Definiu el comportament durant el temps d'inactivitat del proveïdor.
 - Mantingueu un procediment de recuperació per a errors de configuració.

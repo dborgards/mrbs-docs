@@ -16,51 +16,51 @@ MRBS és una aplicació gratuïta basada en web per reservar sales de reunions i
 
     Prepareu PHP i una base de dades, instal·leu l'aplicació i completeu la configuració inicial.
 
-    [:octicons-arrow-right-24: Comença](getting-started/requirements.md)
+    [:octicons-arrow-right-24: Comenceu](getting-started/requirements.md)
 
--   :material-calendar-edit:{ .lg .middle } **Utilitza el calendari**
+-   :material-calendar-edit:{ .lg .middle } **Utilitzeu el calendari**
 
     ---
 
-    Cerca una sala, crea reserves i gestiona reunions recurrents.
+    Cerqueu una aula, creeu reserves i gestioneu reunions recurrents.
 
     [:octicons-arrow-right-24: Guia d'usuari](user-guide/calendar.md)
 
--   :material-shield-account-outline:{ .lg .middle } **Executeu la vostra instal·lació**
+-   :material-shield-account-outline:{ .lg .middle } **Administreu la instal·lació**
 
     ---
 
-    Configura àrees, sales, usuaris, autenticació, correu electrònic i política de reserves.
+    Configureu àrees, aules, usuaris, autenticació, correu electrònic i polítiques de reserves.
 
     [:octicons-arrow-right-24: Guia de l'administrador](admin-guide/areas-and-rooms.md)
 
--   :material-server-security:{ .lg .middle } **Operar amb seguretat**
+-   :material-server-security:{ .lg .middle } **Opereu amb seguretat**
 
     ---
 
-    Planifiqueu les actualitzacions, assegureu-vos el desplegament, resoleu problemes i manteniu la base de dades.
+    Planifiqueu les actualitzacions, protegiu el desplegament, resoleu problemes i manteniu la base de dades.
 
     [:octicons-arrow-right-24: Guia d'operacions](operations/security.md)
 
 </div>
 
-## Tria el teu camí
+## Trieu el vostre itinerari
 
 === "Nova instal·lació"
 
-    1. Comproveu el [requisits](getting-started/requirements.md).
-    2. Seguiu el [guia d'instal·lació](getting-started/installation.md).
-    3. Completa el [primera configuració](getting-started/first-setup.md).
+    1. Comproveu els [requisits](getting-started/requirements.md).
+    2. Seguiu la [guia d'instal·lació](getting-started/installation.md).
+    3. Completeu la [configuració inicial](getting-started/first-setup.md).
 
 === "Instal·lació existent"
 
-    1. Llegeix el [guia d'actualització](operations/upgrading.md).
+    1. Llegiu la [guia d'actualització](operations/upgrading.md).
     2. Feu una còpia de seguretat tant de la base de dades com de la configuració.
-    3. Revisa el [Notes de la versió 1.12.2](reference/release-notes.md).
+    3. Reviseu les [notes de la versió 1.12.2](reference/release-notes.md).
 
 === "Cal configurar alguna cosa"
 
-    Comença amb el [visió general de la configuració](admin-guide/configuration.md), a continuació, utilitzeu [referència de configuració](reference/configuration.md) per localitzar la configuració corresponent.
+    Comenceu per la [visió general de la configuració](admin-guide/configuration.md) i, a continuació, utilitzeu la [referència de configuració](reference/configuration.md) per localitzar els paràmetres corresponents.
 
 !!! info "Documentació específica de la versió"
 
@@ -72,7 +72,7 @@ MRBS és una aplicació gratuïta basada en web per reservar sales de reunions i
 - Reserves recurrents flexibles
 - Prevenció de conflictes i polítiques de reserva configurables
 - Suport MySQL i PostgreSQL
-- Múltiples backends d'autenticació i nivells d'accés
+- Diversos sistemes d'autenticació i nivells d'accés
 - Notificacions per correu electrònic, informes i exportació de calendari
 - Múltiples idiomes i configuració per àrea
 

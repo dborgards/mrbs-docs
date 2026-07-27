@@ -1,6 +1,6 @@
 # Camps personalitzats
 
-MRBS 1.12.2 pot descobrir columnes de base de dades addicionals i utilitzar-les com a camps per a reserves, sales i usuaris. Per tant, els camps personalitzats són extensions d'esquema, no configuracions que creen columnes automàticament.
+MRBS 1.12.2 pot detectar columnes addicionals de la base de dades i utilitzar-les com a camps de les reserves, les aules o els usuaris. Per tant, els camps personalitzats són ampliacions de l'esquema, no pas paràmetres que creïn columnes automàticament.
 
 !!! warning "Fer una còpia de seguretat primer"
 
@@ -11,30 +11,30 @@ MRBS 1.12.2 pot descobrir columnes de base de dades addicionals i utilitzar-les 
 | Taula de base de dades | Propòsit | Norma important |
 | --- | --- | --- |
 | `entry` | Dades addicionals per a una reserva individual | Afegiu la columna idèntica a `repeat` |
-| `repeat` | Dades de la plantilla per a una reserva recurrent | Mantenir el nom, el tipus, la longitud, la nul·litat i el valor predeterminat idèntics a `entry` |
-| `room` | Habitacions addicionals o propietats de recursos | Mostrat i editat amb les dades de la sala |
+| `repeat` | Dades de la plantilla d'una reserva recurrent | Mantingueu el nom, el tipus, la longitud, l'admissió de valors nuls i el valor predeterminat idèntics als de `entry` |
+| `room` | Propietats addicionals de l'aula o del recurs | Es mostra i s'edita juntament amb les dades de l'aula |
 | `users` | Dades addicionals del perfil d'usuari | S'utilitza només amb l'autenticació de la base de dades |
 
-An `entry` columna sense idèntica `repeat` columna fa que les operacions de reserva recurrents fallin. Tracta la parella com un canvi d'esquema.
+Una columna de `entry` sense una columna idèntica a `repeat` fa fallar les operacions de reserves recurrents. Tracteu totes dues columnes com un únic canvi de l'esquema.
 
 Utilitzeu només lletres, números i guions baixos en el nom d'una columna. Per a la compatibilitat amb PostgreSQL, comenceu-lo amb una lletra o un guió baix. Preferiu noms estables en minúscules, com ara `participant_count` o `catering`.
 
 ## Tipus de bases de dades compatibles
 
-| tipus SQL | Control MRBS |
+| Tipus SQL | Control d'MRBS |
 | --- | --- |
 | `TEXT` | Text de diverses línies |
 | `VARCHAR` | Entrada de text o text de diverses línies, segons la seva longitud màxima |
 | `DATE` | Entrada de data |
 | `DECIMAL` / `NUMERIC` | Introducció de números |
 | `INT` | Entrada de nombre enter |
-| `SMALLINT` / `TINYINT` | Casilla de selecció, interpretada com un valor booleà |
+| `SMALLINT` / `TINYINT` | Casella de selecció, interpretada com un valor booleà |
 
-Ús `SMALLINT` per a camps personalitzats booleans a PostgreSQL i `TINYINT` a MySQL. Altres tipus de columnes no són compatibles amb la gestió automàtica de camps personalitzats.
+Utilitzeu `SMALLINT` per als camps personalitzats booleans de PostgreSQL i `TINYINT` per als de MySQL. La gestió automàtica dels camps personalitzats no admet altres tipus de columna.
 
 ## Afegiu un camp a l'esquema
 
-Els exemples assumeixen el valor predeterminat `mrbs_` prefix de taula. Substituïu-lo si `$db_tbl_prefix` té un altre valor.
+Els exemples pressuposen el prefix de taula predeterminat `mrbs_`. Substituïu-lo si `$db_tbl_prefix` té un altre valor.
 
 ### Camp de reserva
 
@@ -50,7 +50,7 @@ ALTER TABLE mrbs_repeat
 
 Ambdues declaracions funcionen amb MySQL i PostgreSQL. Verifiqueu les definicions resultants a les dues taules abans d'obrir el formulari de reserva.
 
-### Casilla de selecció de l'habitació
+### Casella de selecció de l'aula
 
 === "MySQL"
 
@@ -79,7 +79,7 @@ $vocab_override['fr']['entry.catering'] = 'Restauration';
 $vocab_override['es']['entry.catering'] = 'Catering';
 ```
 
-Per a un `entry`/`repeat` parell, definir només `entry.catering`; no `repeat.catering` cal un testimoni. Els camps de sala i d'usuari utilitzen fitxes com ara `room.coffee_machine` i `users.phone`.
+Per a una parella `entry`/`repeat`, definiu només `entry.catering`; no cal cap clau `repeat.catering`. Els camps d'aula i d'usuari utilitzen claus com `room.coffee_machine` i `users.phone`.
 
 Vegeu [Text i traduccions](text-and-translations.md) per a substitucions de vocabulari, fitxers d'idioma i pàgines d'ajuda traduïdes.
 
@@ -98,15 +98,15 @@ $select_options['entry.catering'] = array(
 );
 ```
 
-Per a una matriu associativa, MRBS emmagatzema la clau (`c`) i mostra, cerca i informa el valor (`Coffee`). Això permet canviar el text sense reescriure les dades emmagatzemades.
+En una matriu associativa, MRBS emmagatzema la clau (`c`) i utilitza el valor (`Coffee`) per mostrar, cercar i generar informes. Això permet canviar el text sense reescriure les dades emmagatzemades.
 
 Eviteu les claus que només consten de dígits: PHP converteix les claus de cadena semblants a nombres enters en nombres enters, de manera que MRBS pot interpretar la matriu com a indexada. Incloeu una opció buida quan una selecció obligatòria ha de començar sense seleccionar.
 
-`$select_options` és compatible `entry.name`, `entry.description`, costum `entry` camps i costums `users` camps. Els subtítols de les opcions configurades són cadenes de tot el lloc; l'etiqueta del camp es pot traduir amb `$vocab_override`.
+`$select_options` admet `entry.name`, `entry.description`, els camps personalitzats de `entry` i els de `users`. Els textos de les opcions configurades són comuns per a tot el lloc; l'etiqueta del camp es pot traduir amb `$vocab_override`.
 
 ### Suggeriments amb entrada lliure
 
-Ús `$datalist_options` per a suggeriments tot acceptant un altre valor:
+Utilitzeu `$datalist_options` per oferir suggeriments sense impedir que s'introdueixi un altre valor:
 
 ```php
 $datalist_options['entry.catering'] = array(
@@ -132,18 +132,18 @@ O només a les àrees amb els ID de la base de dades 1 i 3:
 $is_mandatory_field['entry.catering'] = array(1, 3);
 ```
 
-Les normes obligatòries específiques de l'àrea només s'apliquen a `entry` camps. S'ha de marcar una casella de selecció obligatòria abans de l'enviament.
+Les regles d'obligatorietat específiques d'una àrea només s'apliquen als camps de `entry`. Les caselles obligatòries han d'estar marcades abans d'enviar el formulari.
 
-S'admeten camps personalitzats privats `entry` i `users`:
+S'admeten camps personalitzats privats a `entry` i `users`:
 
 ```php
 $is_private_field['entry.internal_notes'] = true;
 $is_private_field['users.phone'] = true;
 ```
 
-Això només protegeix el valor quan les reserves privades estan habilitades i configurades. Prova tots els rols rellevants; no utilitzeu la privadesa de la interfície d'usuari com a substitut de minimitzar les dades sensibles.
+Això només protegeix el valor si les reserves privades estan habilitades i configurades. Proveu tots els rols pertinents; la privadesa de la interfície no substitueix la minimització de les dades sensibles.
 
-Actualment, la validació del patró es limita a personalitzar `users` camps de text:
+Actualment, la validació mitjançant patrons es limita als camps de text personalitzats de `users`:
 
 ```php
 $pattern['users.zip_code'] = '^[0-9]{5}(?:-[0-9]{4})?$';
@@ -158,7 +158,7 @@ $vocab_override['en']['entry.catering.placeholder'] =
     'State allergies or special requirements';
 ```
 
-Els patrons del costat del client milloren els comentaris, però no converteixen un camp en un lloc segur per a secrets o marques no fiables.
+Els patrons del navegador milloren els missatges de validació, però no converteixen el camp en un lloc segur per desar secrets ni contingut no fiable.
 
 ## Control de l'ordre del camp
 
@@ -209,22 +209,22 @@ $report_search_field_order = array(
 );
 ```
 
-Els subtítols de les opcions d'aquest exemple segueixen sent els mateixos en tots els idiomes de la IU. Si els subtítols d'opcions traduïts són un requisit, dissenyeu i proveu una extensió específica del lloc en lloc d'assumir `$select_options` els tradueix automàticament.
+Els textos de les opcions d'aquest exemple són els mateixos en totes les llengües de la interfície. Si necessiteu traduir-los, dissenyeu i proveu una ampliació específica del lloc; `$select_options` no els tradueix automàticament.
 
 ## Canviar, eliminar i actualitzar
 
-Abans d'escurçar una columna o canviar-ne el tipus, inspeccioneu els valors existents i proveu la conversió. Abans d'eliminar un camp, elimineu les seves referències de configuració, implementeu aquest canvi, confirmeu que l'aplicació funciona i només aleshores deixeu anar la columna mitjançant el procés normal de canvi de base de dades. Per als camps de reserva, canvieu tots dos `entry` i `repeat`.
+Abans d'escurçar una columna o canviar-ne el tipus, inspeccioneu els valors existents i proveu la conversió. Abans d'eliminar un camp, suprimiu-ne les referències de la configuració, desplegueu aquest canvi, confirmeu que l'aplicació funciona i només llavors elimineu la columna mitjançant el procés habitual de modificació de la base de dades. En els camps de reserva, modifiqueu tant `entry` com `repeat`.
 
-Enregistreu cada columna personalitzada a la documentació d'operacions del lloc i torneu-la a comprovar després de cada actualització de MRBS. Els scripts d'esquema MRBS estàndard no són propietaris d'aquestes columnes.
+Documenteu cada columna personalitzada a la documentació operativa del lloc i torneu-la a comprovar després de cada actualització d'MRBS. Els scripts d'esquema estàndard d'MRBS no gestionen aquestes columnes.
 
 ## Llista de verificació
 
-- `entry` i `repeat` les definicions són idèntiques per a cada camp de reserva.
+- Les definicions de `entry` i `repeat` són idèntiques per a cada camp de reserva.
 - Crear, editar, visualitzar, copiar i suprimir una reserva funciona.
 - Es poden editar correctament una sèrie recurrent i una ocurrència.
 - Els valors predeterminats de la base de dades s'apliquen als registres nous.
 - El comportament obligatori, privat, de selecció, llista de dades i validació funciona per rol i àrea.
 - Les etiquetes apareixen en tots els idiomes configurats.
 - La cerca, els informes, el correu electrònic, l'exportació del calendari i la importació/exportació mostren valors segurs.
-- L'administració de sales i d'usuaris només mostren els camps previstos.
+- L'administració d'aules i d'usuaris només mostra els camps previstos.
 - Els procediments de còpia de seguretat i restauració inclouen l'esquema ampliat.

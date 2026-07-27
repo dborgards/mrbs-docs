@@ -1,6 +1,6 @@
 # Seguretat
 
-La seguretat depèn del servidor web, PHP, base de dades, configuració MRBS i el proveïdor d'identitat seleccionat.
+La seguretat depèn del servidor web, de PHP, de la base de dades, de la configuració d'MRBS i del proveïdor d'identitat seleccionat.
 
 ## Mantenir el programari actualitzat
 
@@ -10,11 +10,11 @@ Mantingueu PHP, la base de dades, el servidor web i el sistema operatiu dins del
 
 ## Protegir la configuració i el transport
 
-- Doneu MRBS a HTTPS.
-- Restringeix l'accés a `config.inc.php`.
+- Serviu MRBS mitjançant HTTPS.
+- Restringiu l'accés a `config.inc.php`.
 - Manteniu les credencials de base de dades, SMTP, LDAP i API fora del control de fonts.
 - Verifiqueu els iguals i els noms d'amfitrió de TLS.
-- Gireu les credencials després d'una sospita d'exposició.
+- Renoveu les credencials si sospiteu que han quedat exposades.
 
 ## Privilegis de la base de dades
 
@@ -33,11 +33,11 @@ Reviseu el comportament tancat de manera explícita:
 - exportacions de calendari; i
 - noms de registre.
 
-Ús `$auth['deny_public_access']` quan tot accés hauria de requerir una sessió.
+Utilitzeu `$auth['deny_public_access']` quan tot accés hagi de requerir una sessió iniciada.
 
 ## Fitxers d'instal·lació
 
-No exposeu utilitats de prova, scripts SQL, còpies de seguretat, registres o còpies de configuració a través del servidor web. Fitxers com ara `testdata.php` estan per provar i no han de romandre accessibles públicament.
+No exposeu mitjançant el servidor web utilitats de prova, scripts SQL, còpies de seguretat, registres ni còpies de la configuració. Els fitxers com `testdata.php` són només per a proves i no han de quedar accessibles públicament.
 
 ## Enregistrament
 
@@ -49,10 +49,10 @@ $auth['log_credentials'] = false;
 
 ## Revisió de rutina
 
-Revisa periòdicament:
+Reviseu periòdicament:
 
 - comptes d'administrador;
-- contactes de l'administrador d'àrea i sala;
+- contactes dels administradors d'àrea i d'aula;
 - claus d'informe públic;
 - secrets del proveïdor d'identitat;
 - restauració de còpies de seguretat;

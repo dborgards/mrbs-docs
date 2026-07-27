@@ -1,6 +1,6 @@
 # Trieu un mètode d'autenticació
 
-L'autenticació respon a dues preguntes diferents:
+La configuració de l'accés respon a dues preguntes diferents:
 
 1. **Mètode de sessió:** com MRBS obté i recorda la identitat de l'usuari.
 2. **Mètode d'autenticació:** com MRBS verifica les credencials.
@@ -14,11 +14,11 @@ $auth["type"] = "db";
 
 ## Nivells d'accés
 
-MRBS reconeix usuaris desconeguts, usuaris autenticats i administradors. L'autenticació estableix la identitat; la configuració o el backend seleccionat determina el nivell d'accés.
+MRBS reconeix usuaris desconeguts, usuaris autenticats i administradors. L'autenticació estableix la identitat; la configuració o el sistema seleccionat determina el nivell d'accés.
 
-## Mètodes disponibles a 1.12.2
+## Mètodes disponibles a la versió 1.12.2
 
-| Mètode | Utilitza quan |
+| Mètode | Quan convé utilitzar-lo |
 | --- | --- |
 | `db` | MRBS hauria de gestionar els seus propis usuaris i contrasenyes |
 | `db_ext` | Els usuaris s'emmagatzemen en una altra base de dades SQL |
@@ -38,13 +38,13 @@ MRBS reconeix usuaris desconeguts, usuaris autenticats i administradors. L'auten
 ## Guia de decisió
 
 - Per a una instal·lació independent, comenceu amb [autenticació de la base de dades](database.md).
-- Per a un directori d'organització gestionada, utilitzeu [LDAP](ldap.md).
+- Per a un directori corporatiu gestionat, utilitzeu [LDAP](ldap.md).
 - Per a l'inici de sessió únic establert, vegeu [proveïdors d'identitat externs](external.md).
-- Evitar `config` per a instal·lacions importants o orientades a Internet.
-- Ús `none` només quan les accions de reserva estan intencionadament sense restriccions i altres controls proporcionen un límit adequat.
+- Eviteu `config` en instal·lacions importants o accessibles des d'Internet.
+- Utilitzeu `none` només si les accions de reserva han de quedar deliberadament sense restriccions i hi ha altres controls que proporcionen una protecció adequada.
 
 ## Prova abans del llançament
 
-Verifiqueu l'inici de sessió, la tancament de sessió, la caducitat de la sessió, els comptes desactivats, el mapeig de l'administrador i el comportament correcte i incorrecte quan el proveïdor d'identitat no estigui disponible.
+Verifiqueu l'inici i el tancament de sessió, la caducitat de les sessions, els comptes desactivats, l'assignació d'administradors i el comportament del sistema quan el proveïdor d'identitat no estigui disponible.
 
 Mantingueu un camí de recuperació documentat perquè un error de configuració del proveïdor d'identitat no bloquegi permanentment tots els administradors.

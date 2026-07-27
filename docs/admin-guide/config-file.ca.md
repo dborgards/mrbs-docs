@@ -1,17 +1,17 @@
 # `config.inc.php` en profunditat
 
-`web/config.inc.php` és el fitxer de configuració propietat de la instal·lació per a MRBS. Conté un comportament específic del lloc i normalment conté secrets. Tracteu-lo com una configuració de producció, no com un fitxer font de l'aplicació.
+`web/config.inc.php` és el fitxer de configuració propi de cada instal·lació d'MRBS. Defineix el comportament específic del lloc i normalment conté secrets. Tracteu-lo com a configuració de producció, no com a codi font de l'aplicació.
 
 ## Creeu el fitxer
 
-vaixells MRBS `web/config.inc.php-sample`, però deliberadament no envia cap actiu `config.inc.php`.
+MRBS inclou `web/config.inc.php-sample`, però no distribueix deliberadament cap `config.inc.php` actiu.
 
 ```console
 cd /var/www/mrbs
 cp config.inc.php-sample config.inc.php
 ```
 
-Comenceu amb la mostra de la mateixa versió de MRBS. No porteu cap mostra antiga sense canvis.
+Comenceu amb el fitxer de mostra de la mateixa versió d'MRBS. No reutilitzeu sense revisar un fitxer de mostra antic.
 
 ## Com es carrega la configuració
 
@@ -23,7 +23,7 @@ El bootstrap compartit carrega la configuració en aquest ordre:
 4. `site_config.inc`
 5. validació interna i gestió de compatibilitat
 
-Les assignacions posteriors anul·len les anteriors. Per això un curt `config.inc.php` pot substituir els valors predeterminats de l'aplicació sense modificar els fitxers de llançament.
+Les assignacions posteriors sobreescriuen les anteriors. Per això, un `config.inc.php` breu pot modificar els valors predeterminats de l'aplicació sense tocar els fitxers de la versió.
 
 ```mermaid
 flowchart LR
@@ -35,11 +35,11 @@ flowchart LR
 
 !!! important
 
-    Els valors d'àrea ja emmagatzemats a la base de dades s'editen mitjançant **Habitacions**. Canviant `areadefaults.inc.php` o una anul·lació `config.inc.php` no reescriu les àrees existents.
+    Els valors de les àrees que ja són a la base de dades s'editen mitjançant **Aules**. Modificar `areadefaults.inc.php` o una sobreescriptura de `config.inc.php` no canvia les àrees existents.
 
 ## Sintaxi PHP
 
-La configuració és PHP executable. Cada enunciat acaba amb un punt i coma. Les cadenes poden utilitzar cometes simples o dobles:
+La configuració és codi PHP executable. Cada sentència acaba amb un punt i coma. Les cadenes poden utilitzar cometes simples o dobles:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -62,11 +62,11 @@ $auth['admin'] = array('alice', 'bob');
 $report_open_areas = [1, 3];
 ```
 
-No afegiu un tancament `?>` etiqueta. Pot introduir sortida accidental i trencar capçaleres o galetes.
+No afegiu l'etiqueta de tancament `?>`. Pot generar una sortida accidental i malmetre les capçaleres o les galetes.
 
 ## Configuració mínima
 
-Un lloc nou normalment necessita una zona horària de la sala i una connexió a la base de dades:
+Una instal·lació nova normalment necessita la zona horària de les aules i una connexió amb la base de dades:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -80,7 +80,7 @@ $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
 
-Utilitzeu la zona horària on es troben les habitacions. Pot diferir de la zona horària del servidor.
+Utilitzeu la zona horària on es troben les aules. Pot ser diferent de la zona horària del servidor.
 
 ## Configuració de la base de dades
 
@@ -98,7 +98,7 @@ $dbsys = 'pgsql'; // PostgreSQL
 
 ### Comportament de connexió
 
-`localhost` pot seleccionar un sòcol Unix en funció del controlador. Ús `127.0.0.1` per forçar TCP per a MySQL. Un port no estàndard es pot especificar per separat:
+Segons el controlador, `localhost` pot seleccionar un sòcol Unix. Utilitzeu `127.0.0.1` per forçar una connexió TCP a MySQL. Els ports no estàndard es poden indicar per separat:
 
 ```php
 $db_host = '127.0.0.1';
@@ -117,11 +117,11 @@ El prefix de la taula ha de coincidir amb l'esquema instal·lat:
 $db_tbl_prefix = 'mrbs_';
 ```
 
-Les connexions persistents estan desactivades per defecte. Activeu-los només després de mesurar una necessitat real i entendre la seva interacció amb les transaccions i els bloquejos.
+Les connexions persistents estan desactivades per defecte. Activeu-les només si n'heu comprovat la necessitat i enteneu com interactuen amb les transaccions i els bloquejos.
 
 ## Configuració d'URL i proxy invers
 
-MRBS normalment deriva el seu URL de la sol·licitud. Quan un servidor intermediari invers, un prefix de camí o una configuració d'amfitrió virtual inusual fa que això no sigui fiable, copieu la configuració de l'URL rellevant de `systemdefaults.inc.php` i establir una base pública explícita.
+Normalment, MRBS dedueix el seu URL a partir de la sol·licitud. Si un servidor intermediari invers, un prefix de ruta o una configuració inusual de l'amfitrió virtual fan que aquest mecanisme no sigui fiable, copieu de `systemdefaults.inc.php` els paràmetres d'URL pertinents i definiu explícitament l'URL base públic.
 
 L'URL extern ha d'utilitzar l'esquema i l'amfitrió vist pels usuaris. Configureu el servidor intermediari per passar la informació de l'esquema i l'amfitrió de confiança, i rebutjar les capçaleres de l'amfitrió no fiables.
 
@@ -132,7 +132,7 @@ Després de canviar el comportament de l'URL, proveu:
 - URL d'iCalendar;
 - enllaços de sortida del quiosc;
 - enllaços multilloc; i
-- Redireccions d'HTTP a HTTPS.
+- redireccions d'HTTP a HTTPS.
 
 ## Autenticació i sessions
 
@@ -150,11 +150,11 @@ $auth["type"] = "ldap";
 $auth["session"] = "php";
 ```
 
-No copieu usuaris o contrasenyes de mostra a producció. Mapeja l'accés de l'administrador de manera explícita i prova un usuari normal i un administrador. Vegeu [Autenticació](../authentication/index.md).
+No copieu usuaris ni contrasenyes d'exemple a producció. Assigneu explícitament l'accés d'administrador i feu proves amb un usuari normal i un administrador. Vegeu [Autenticació](../authentication/index.md).
 
 ## Control d'accés
 
-Configuració a sota `$auth` controlar la visibilitat pública i el comportament de reserva privilegiat:
+Els paràmetres de `$auth` controlen la visibilitat pública i les funcions de reserva privilegiades:
 
 ```php
 $auth['deny_public_access'] = true;
@@ -176,7 +176,7 @@ $show_timeline = true;
 $kiosk_mode_enabled = false;
 ```
 
-El format de data i hora és conscient de la configuració regional. Copieu el rellevant complet `$datetime_formats` entrada quan anul·leu un format en lloc de reconstruir-lo parcialment.
+El format de les dates i les hores depèn de la configuració regional. Quan sobreescriviu un format, copieu l'entrada completa corresponent de `$datetime_formats` en comptes de reconstruir-la parcialment.
 
 ## Normes de reserva
 
@@ -194,7 +194,7 @@ Proveu les reserves recurrents, de diversos dies i d'administrador al límit de 
 
 ## Correu electrònic
 
-Trieu un backend i configureu el remitent, els destinataris, els esdeveniments i el transport:
+Trieu un sistema d'enviament i configureu el remitent, els destinataris, els esdeveniments i el transport:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -209,7 +209,7 @@ $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
 
-Mantenir activada la verificació del certificat. Vegeu [Notificacions per correu electrònic](email.md).
+Mantingueu activada la verificació dels certificats. Vegeu [Notificacions per correu electrònic](email.md).
 
 ## Llengua i redacció local
 
@@ -219,7 +219,7 @@ Establiu un idioma predeterminat fix només quan la negociació del navegador no
 $default_language_tokens = 'de';
 ```
 
-Substituïu etiquetes individuals sense editar-les `web/lang/lang.*`:
+Substituïu etiquetes concretes sense editar els fitxers `web/lang/lang.*`:
 
 ```php
 $vocab_override['en']['mrbs'] = 'Resource Booking';
@@ -228,7 +228,7 @@ $vocab_override['fr']['mrbs'] = 'Réservation de ressources';
 $vocab_override['es']['mrbs'] = 'Reserva de recursos';
 ```
 
-Utilitzant `$vocab_override` conserva la redacció local durant les actualitzacions. El flux de treball complet està cobert [Text i traduccions](text-and-translations.md).
+L'ús de `$vocab_override` conserva els textos locals durant les actualitzacions. Consulteu el procés complet a [Text i traduccions](text-and-translations.md).
 
 ## Camps personalitzats
 
@@ -245,7 +245,7 @@ $is_mandatory_field['entry.catering'] = true;
 $is_private_field['entry.refreshments'] = true;
 ```
 
-Els canvis a la base de dades s'han de completar primer. An `entry` La columna personalitzada requereix una columna idèntica `repeat`. Vegeu [Camps personalitzats](custom-fields.md) per als tipus admesos, exemples d'esquemes, validació, privadesa, ordre de camp i proves.
+Primer heu d'aplicar els canvis a la base de dades. Una columna personalitzada de `entry` necessita una columna idèntica a `repeat`. Vegeu [Camps personalitzats](custom-fields.md) per consultar els tipus admesos, exemples d'esquema, validació, privadesa, ordre dels camps i proves.
 
 ## Inclou secrets d'un altre fitxer
 
@@ -255,7 +255,7 @@ Els canvis a la base de dades s'han de completar primer. An `entry` La columna p
 require '/etc/mrbs/database-secrets.php';
 ```
 
-El fitxer inclòs hauria de retornar o assignar només els valors esperats i ser llegible pel temps d'execució de PHP. Manteniu-lo fora de l'arrel web.
+El fitxer inclòs només ha de retornar o assignar els valors previstos i ha de ser llegible pel procés de PHP. Mantingueu-lo fora de l'arrel web.
 
 Les variables d'entorn també es poden llegir de manera explícita:
 
@@ -263,11 +263,11 @@ Les variables d'entorn també es poden llegir de manera explícita:
 $db_password = getenv('MRBS_DB_PASSWORD');
 ```
 
-Valideu que existeix un valor obligatori en lloc d'acceptar silenciosament un secret buit.
+Comproveu que els valors obligatoris existeixin en comptes d'acceptar silenciosament un secret buit.
 
 ## Multilloc
 
-Multisite utilitza una configuració global més una configuració específica del lloc a sota `sites/<site>/`. Com a mínim, cada lloc necessita un prefix de taula aïllat:
+El mode multilloc utilitza una configuració global i una configuració específica de cada lloc a `sites/<site>/`. Com a mínim, cada lloc necessita un prefix de taula propi:
 
 ```php
 $multisite = true;
@@ -280,7 +280,7 @@ L'autenticació, el correu, el tema i altres configuracions poden variar segons 
 
 Habiliteu el comportament de depuració només temporalment i no l'exposeu mai a usuaris no fiables. La sortida de depuració específica de la integració pot contenir dades de directoris, capçaleres, detalls del servidor de correu o informació personal.
 
-Mantenir el registre de credencials desactivat:
+Mantingueu desactivat el registre de credencials:
 
 ```php
 $auth['log_credentials'] = false;
@@ -293,11 +293,11 @@ Per a cada actualització de MRBS:
 1. Feu una còpia de seguretat de la configuració activa.
 2. Comenceu des de la nova versió `config.inc.php-sample`.
 3. Compareu les substitucions antigues amb les noves predeterminades.
-4. Transfereix només la configuració intencionada.
+4. Transferiu només els paràmetres necessaris.
 5. Elimineu les variables obsoletes informades per les comprovacions de compatibilitat.
 6. Executeu la validació de la sintaxi i les proves funcionals.
 
-Eviteu copiar els antics valors predeterminats complets a la nova configuració; que amaga nous valors predeterminats i dificulta les actualitzacions posteriors.
+Eviteu copiar tots els valors predeterminats antics a la configuració nova, perquè ocultarien els nous valors predeterminats i complicarien les actualitzacions posteriors.
 
 ## Llista de verificació de validació
 
@@ -307,11 +307,11 @@ php -l /var/www/mrbs/config.inc.php
 
 A continuació, comproveu:
 
-- versions de l'aplicació i de la base de dades activades **Ajuda**;
+- versions de l'aplicació i de la base de dades indicades a **Ajuda**;
 - connexió a la base de dades i prefix de taula;
-- fus horari de l'habitació i comportament d'estiu;
-- inici de sessió, tancament de sessió, caducitat i mapes d'administrador;
-- opinions públiques i privades;
+- zona horària de l'aula i comportament durant els canvis d'horari d'estiu;
+- inici i tancament de sessió, caducitat i assignació d'administradors;
+- vistes públiques i privades;
 - crear, editar, suprimir, repetir i límits de polítiques;
 - remitent de correu electrònic, destinataris i TLS;
 - informes, exportacions, quiosc i llocs múltiples on s'utilitzen; i
@@ -341,4 +341,4 @@ $auth['session'] = 'php';
 // ...
 ```
 
-Cada anul·lació no òbvia hauria d'explicar per què la instal·lació ho necessita.
+Cada sobreescriptura que no sigui evident ha d'explicar per què la instal·lació la necessita.

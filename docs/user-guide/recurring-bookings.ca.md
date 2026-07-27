@@ -2,15 +2,15 @@
 
 Les reserves recurrents creen una sèrie a partir d'un formulari de reserva. Són útils per a reunions setmanals d'equip, revisions mensuals, períodes de docència i altres esdeveniments habituals.
 
-## Crea una sèrie
+## Creació d'una sèrie
 
 Quan la recurrència està disponible:
 
 1. Creeu una reserva amb normalitat.
-2. Activa l'opció de repetició.
+2. Activeu l'opció de repetició.
 3. Trieu el patró i l'interval de recurrència.
-4. Estableix la data de finalització de la sèrie.
-5. Revisa les dates generades i guarda.
+4. Establiu la data de finalització de la sèrie.
+5. Reviseu les dates generades i deseu la reserva.
 
 Els patrons exactes que s'ofereixen depenen del mode de calendari configurat.
 
@@ -19,7 +19,7 @@ Els patrons exactes que s'ofereixen depenen del mode de calendari configurat.
 MRBS distingeix entre un dia feiner numerat i l'últim dia feiner d'un mes.
 
 - **Cinquè dilluns** crea una ocurrència només en mesos que contenen cinc dilluns.
-- **El passat dilluns** utilitza el quart dilluns quan un mes només en té quatre.
+- **Últim dilluns** utilitza el quart dilluns quan un mes només en té quatre.
 
 La mateixa distinció s'aplica quan es fa el recompte des de final de mes.
 
@@ -32,7 +32,7 @@ Es comprova cada ocurrència generada. Una sèrie pot fallar quan:
 - la sèrie supera el nombre màxim d'entrades configurat; o
 - la data de finalització sol·licitada està fora de la finestra de reserva permesa.
 
-MRBS 1.12.2 té per defecte un màxim de 366 entrades generades. Els administradors poden canviar `$max_rep_entrys`, però hauria de mantenir un límit pràctic per evitar sèries grans accidentals.
+MRBS 1.12.2 admet per defecte un màxim de 366 entrades generades. Els administradors poden canviar `$max_rep_entrys`, però convé mantenir un límit raonable per evitar que es creïn accidentalment sèries massa grans.
 
 ## Canviar o suprimir una sèrie
 

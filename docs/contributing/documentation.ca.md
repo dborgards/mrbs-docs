@@ -1,6 +1,6 @@
 # Millora aquest manual
 
-El manual es manté com a Markdown al `docs/` directori i construït amb MkDocs.
+El manual es manté en format Markdown al directori `docs/` i es genera amb MkDocs.
 
 ## Vista prèvia local
 
@@ -15,9 +15,9 @@ mkdocs serve
 
 Obriu l'adreça local impresa per MkDocs. La vista prèvia es reconstrueix quan canvia un fitxer font.
 
-## Valida el lloc
+## Validació del lloc
 
-Abans d'obrir una sol·licitud d'extracció:
+Abans d'obrir una sol·licitud d'integració:
 
 ```console
 mkdocs build --strict
@@ -27,8 +27,8 @@ La compilació estricta informa de les entrades de navegació que falten, dels e
 
 ## Principis d'escriptura
 
-- Escriu per a una tasca i un públic concrets.
-- Indica la versió de MRBS quan el comportament sigui específic de la versió.
+- Escriviu per a una tasca i un públic concrets.
+- Indiqueu la versió d'MRBS quan el comportament sigui específic de la versió.
 - Preferiu els exemples provats a les llistes exhaustives.
 - No inclogueu mai credencials reals ni dades de reserva privades.
 - Enllaceu tasques relacionades en lloc de duplicar seccions grans.
@@ -45,8 +45,8 @@ installation.fr.md
 installation.es.md
 ```
 
-Quan falta una traducció, el lloc torna a l'anglès. Una traducció hauria de conservar el codi, establir noms, advertències i enllaços mentre utilitza terminologia natural en l'idioma de destinació.
+Quan falta una traducció, el lloc recorre a l'anglès. Les traduccions han de conservar el codi, els noms dels paràmetres, els avisos i els enllaços, i alhora emprar una terminologia natural en la llengua de destinació.
 
 ## Àmbit
 
-Aquest arbre de documentació està orientat a MRBS 1.12.2. Els canvis que descriuen una versió posterior han d'actualitzar l'àmbit de la versió visible o desenvolupar-se a la documentació establerta per a aquesta versió.
+Aquest arbre de documentació correspon a MRBS 1.12.2. Els canvis que descriguin una versió posterior han d'actualitzar l'abast de versió visible o desenvolupar-se en el conjunt de documentació d'aquella versió.

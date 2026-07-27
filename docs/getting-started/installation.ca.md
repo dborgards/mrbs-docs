@@ -1,10 +1,10 @@
 # Instal·lació
 
-Una instal·lació MRBS té tres parts: fitxers d'aplicació, taules de bases de dades i configuració del lloc.
+Una instal·lació d'MRBS consta de tres parts: els fitxers de l'aplicació, les taules de la base de dades i la configuració del lloc.
 
 ## 1. Instal·leu els fitxers de l'aplicació
 
-Baixeu la versió MRBS 1.12.2 i desempaqueteu-la fora de l'arrel web. Publicar el contingut del seu `web/` directori a l'URL on MRBS hauria d'estar disponible.
+Baixeu MRBS 1.12.2 i descomprimiu-lo fora de l'arrel web. Publiqueu el contingut del directori `web/` a l'URL on vulgueu oferir MRBS.
 
 Per exemple:
 
@@ -13,11 +13,11 @@ tar -xzf mrbs-1.12.2.tar.gz
 cp -R mrbs-1.12.2/web /var/www/mrbs
 ```
 
-Configureu el servidor web de manera que `/var/www/mrbs` és l'arrel del document de l'aplicació o s'exposa com una ruta dedicada.
+Configureu el servidor web perquè `/var/www/mrbs` sigui l'arrel de documents de l'aplicació o quedi exposat mitjançant una ruta específica.
 
 !!! warning "Publica només el directori de l'aplicació"
 
-    La versió conté scripts de base de dades i fitxers de projecte fora `web/`. No cal que siguin accessibles al públic.
+    La versió conté scripts de base de dades i fitxers del projecte fora de `web/`. Aquests fitxers no han de ser accessibles públicament.
 
 ## 2. Creeu la base de dades
 
@@ -39,9 +39,9 @@ Configureu el servidor web de manera que `/var/www/mrbs` és l'arrel del documen
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Revisió `grant.pg.sql` si el compte de la base de dades en temps d'execució necessita permisos explícits.
+    Reviseu `grant.pg.sql` si el compte que utilitza l'aplicació necessita permisos explícits.
 
-Els scripts d'esquema utilitzen el `mrbs_` prefix de taula. Si canvies `$db_tbl_prefix`, apliqueu el mateix prefix de manera coherent a l'esquema.
+Els scripts de l'esquema utilitzen el prefix de taula `mrbs_`. Si canvieu `$db_tbl_prefix`, apliqueu el mateix prefix de manera coherent a tot l'esquema.
 
 ## 3. Creeu la configuració
 
@@ -52,7 +52,7 @@ cd /var/www/mrbs
 cp config.inc.php-sample config.inc.php
 ```
 
-Edita `config.inc.php` i establiu almenys la zona horària i la connexió a la base de dades:
+Editeu `config.inc.php` i definiu com a mínim la zona horària i la connexió amb la base de dades:
 
 ```php
 $timezone = "Europe/Berlin";
@@ -71,7 +71,7 @@ Per a PostgreSQL, utilitzeu:
 $dbsys = "pgsql";
 ```
 
-Mantenir `config.inc.php` només llegible pel compte del servidor web i els administradors de confiança perquè conté credencials.
+Com que conté credencials, limiteu la lectura de `config.inc.php` al compte del servidor web i als administradors de confiança.
 
 ## 4. Obriu MRBS
 
@@ -81,11 +81,11 @@ Visiteu l'URL configurat, per exemple:
 https://rooms.example.org/
 ```
 
-Amb el valor predeterminat `db` mètode d'autenticació, MRBS us demana que creeu el primer administrador. Continuar amb [Primera configuració](first-setup.md).
+Amb el mètode d'autenticació predeterminat `db`, MRBS us demanarà que creeu el primer administrador. A continuació, seguiu la [configuració inicial](first-setup.md).
 
 ## Propietat de la configuració
 
-No editeu `systemdefaults.inc.php` o `areadefaults.inc.php`. Copieu només la configuració que necessiteu anul·lar `config.inc.php`.
+No editeu `systemdefaults.inc.php` ni `areadefaults.inc.php`. Copieu a `config.inc.php` únicament els paràmetres que necessiteu sobreescriure.
 
 Aquesta separació és important durant les actualitzacions:
 

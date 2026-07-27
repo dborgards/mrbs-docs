@@ -13,7 +13,7 @@ Els camps privats i els detalls de la reserva romanen subjectes al control d'acc
 Els informes es poden filtrar per:
 
 - interval de dates;
-- àrea o habitació;
+- àrea o aula;
 - tipus de reserva;
 - creador;
 - descripció o altres camps de reserva; i
@@ -21,7 +21,7 @@ Els informes es poden filtrar per:
 
 El període d'informe predeterminat és de 60 dies a MRBS 1.12.2.
 
-## Exporta
+## Exportació
 
 Segons l'informe i la configuració de la instal·lació, els resultats es poden baixar com a CSV, full de càlcul o altres formats compatibles.
 
@@ -33,4 +33,4 @@ Els administradors poden exposar els informes seleccionats sense una autenticaci
 
 !!! warning
 
-    L'accés als informes públics pot revelar informació de la reserva. Restringeix les àrees i sales permeses, utilitza claus inimaginables i verifica el resultat amb la sessió tancada abans de publicar un enllaç.
+    L'accés als informes públics pot revelar informació de les reserves. Restringiu les àrees i les aules permeses, utilitzeu claus difícils d'endevinar i verifiqueu el resultat sense iniciar sessió abans de publicar un enllaç.

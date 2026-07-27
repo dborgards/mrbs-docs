@@ -1,36 +1,36 @@
 # Crear i gestionar reserves
 
-## Crea una reserva
+## Creació d'una reserva
 
-Seleccioneu una hora disponible a la vista diària o setmanal. També podeu arrossegar a través d'un rang de cel·les quan la selecció d'arrossegar està activada.
+Seleccioneu una hora disponible a la vista diària o setmanal. Si la selecció mitjançant arrossegament està activada, també podeu arrossegar el cursor per un interval de cel·les.
 
 Ompliu el formulari de reserva:
 
 - títol o breu descripció;
 - data i hora d'inici i finalització;
-- habitació;
+- aula;
 - tipus de reserva;
 - descripció i qualsevol camp personalitzat; i
 - opcions de privadesa, confirmació o registre quan estiguin habilitades.
 
-Guarda la reserva. MRBS comprova la sol·licitud amb les reserves existents i la política de reserves de l'àrea abans d'escriure-la a la base de dades.
+Deseu la reserva. Abans de desar-la a la base de dades, MRBS comprova si entra en conflicte amb les reserves existents o amb la política de reserves de l'àrea.
 
 !!! tip
 
-    Si diversos usuaris intenten reservar la mateixa habitació i hora, guanyarà la primera reserva vàlida desada. Les sol·licituds contradictòries posteriors es rebutgen.
+    Si diversos usuaris intenten reservar la mateixa aula a la mateixa hora, preval la primera reserva vàlida que es desi. Les sol·licituds posteriors que hi entrin en conflicte es rebutjaran.
 
-## Edita una reserva
+## Edició d'una reserva
 
-Obre la reserva i tria l'acció d'edició. En general, un usuari normal pot editar les seves pròpies reserves; els administradors poden gestionar les reserves d'altres usuaris tret que la política del lloc les restringeixi.
+Obriu la reserva i trieu l'acció d'edició. En general, els usuaris poden editar les reserves pròpies; els administradors poden gestionar les reserves d'altres usuaris, llevat que la política del lloc ho restringeixi.
 
-Si canvieu l'habitació, la data o la durada, MRBS tornarà a comprovar els conflictes i la política.
+Si canvieu l'aula, la data o la durada, MRBS tornarà a comprovar els conflictes i la política.
 
-## Eliminar una reserva
+## Supressió d'una reserva
 
-Obriu la reserva i trieu suprimir. Normalment has de ser:
+Obriu la reserva i trieu l'acció de supressió. Normalment heu de ser:
 
 - l'usuari que ha creat la reserva;
-- un administrador de reserves per a la zona o habitació; o
+- un administrador de reserves de l'àrea o de l'aula; o
 - un administrador del sistema.
 
 La supressió d'una reserva recurrent pot oferir una opció entre una ocurrència i la sèrie completa. Reviseu atentament la confirmació.
@@ -49,4 +49,4 @@ La confirmació és una característica independent. Depenent de la configuraci�
 
 ## Inscripció
 
-Quan el registre està habilitat, una reserva pot acceptar assistents fins a un límit configurat i dins d'una finestra de registre opcional. El creador de la reserva i els administradors controlen si els registres són visibles i qui pot registrar altres usuaris.
+Quan la inscripció està habilitada, una reserva pot acceptar assistents fins al límit configurat i dins d'un període d'inscripció opcional. El creador de la reserva i els administradors controlen si les inscripcions són visibles i qui pot inscriure altres usuaris.

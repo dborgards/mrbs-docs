@@ -1,6 +1,6 @@
 # Multilloc
 
-El mode multilloc permet que una instal·lació de codi MRBS serveixi diversos llocs lògicament separats.
+El mode multilloc permet que una única instal·lació del codi d'MRBS serveixi diversos llocs separats lògicament.
 
 ```php
 $multisite = true;
@@ -32,7 +32,7 @@ La configuració del lloc també pot substituir el tema, l'autenticació, el cor
 
 !!! warning
 
-    Multisite és un codi d'aplicació compartit, no un fort aïllament de l'inquilí. Un error de configuració o una vulnerabilitat d'aplicació pot afectar més d'un lloc. Utilitzeu desplegaments separats quan es requereixi un aïllament més fort.
+    El mode multilloc comparteix el codi de l'aplicació; no proporciona un aïllament robust entre llocs. Un error de configuració o una vulnerabilitat de l'aplicació pot afectar més d'un lloc. Utilitzeu desplegaments separats quan necessiteu un aïllament més estricte.
 
 ## Consideracions operatives
 
@@ -41,6 +41,6 @@ La configuració del lloc també pot substituir el tema, l'autenticació, el cor
 - Proveu l'autenticació per separat per a cada lloc.
 - Assegureu-vos que els enllaços generats conserven la selecció del lloc.
 - Verifiqueu el mode de quiosc i els informes públics en cada context del lloc.
-- Prefixos de taula de document per evitar el manteniment accidental entre llocs.
+- Documenteu els prefixos de les taules per evitar operacions de manteniment accidentals entre llocs.
 
-L'autenticació multilloc de WordPress no és compatible amb la integració MRBS 1.12.2.
+La integració d'MRBS 1.12.2 no admet l'autenticació multilloc de WordPress.

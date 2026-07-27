@@ -5,14 +5,14 @@ MRBS utilitza tres nivells d'accés:
 | Nivell | Significat | Capacitats típiques |
 | --- | --- | --- |
 | 0 | Usuari desconegut | Veure informació permesa al públic |
-| 1 | Usuari autenticat | Creeu reserves i gestioneu les seves pròpies reserves |
-| 2 | Administrador | Gestioneu sales, àrees, usuaris i reserves d'altres usuaris |
+| 1 | Usuari autenticat | Crear reserves i gestionar les reserves pròpies |
+| 2 | Administrador | Gestionar aules, àrees, usuaris i reserves d'altres usuaris |
 
 Els permisos exactes depenen de la configuració d'autenticació, sessió i política de reserves.
 
 ## Usuaris de bases de dades
 
-Amb el valor predeterminat `db` El mètode d'autenticació, els usuaris i els nivells d'accés s'emmagatzemen a la base de dades MRBS i es gestionen mitjançant la interfície d'administració d'usuaris.
+Amb el mètode d'autenticació predeterminat `db`, els usuaris i els nivells d'accés s'emmagatzemen a la base de dades d'MRBS i es gestionen mitjançant la interfície d'administració d'usuaris.
 
 Els administradors poden crear usuaris, canviar els nivells d'accés, restablir contrasenyes i gestionar camps de perfil protegits.
 
@@ -20,11 +20,11 @@ Els administradors poden crear usuaris, canviar els nivells d'accés, restablir 
 
 Amb LDAP, SAML, WordPress, Joomla o un altre proveïdor extern, les credencials es gestionen fora de MRBS. MRBS encara necessita una manera d'identificar els administradors, normalment mitjançant la configuració, grups externs, rols o atributs.
 
-No creeu credencials locals duplicades quan el proveïdor extern sigui la font de la veritat.
+No creeu credencials locals duplicades quan el proveïdor extern sigui el sistema de referència.
 
-## Administradors d'àrea i sala
+## Administradors d'àrea i d'aula
 
-Els contactes de l'àrea i de l'habitació poden rebre notificacions i, segons la política, gestionar les reserves dels seus recursos. Utilitzeu aquestes funcions per delegar el treball diari sense concedir l'administració de tot el sistema.
+Els contactes de l'àrea i de l'aula poden rebre notificacions i, segons la política, gestionar les reserves dels seus recursos. Utilitzeu aquestes funcions per delegar el treball diari sense concedir l'administració de tot el sistema.
 
 ## Restringir les capacitats
 
@@ -32,7 +32,7 @@ MRBS 1.12.2 inclou paràmetres per restringir:
 
 - accés públic;
 - qui pot crear reserves;
-- reserves repetides, de diversos dies o de diverses habitacions;
+- reserves recurrents, de diversos dies o de diverses aules;
 - copiar les reserves d'altres usuaris;
 - visibilitat d'altres usuaris i registrants;
 - registre en nom d'un altre usuari;
