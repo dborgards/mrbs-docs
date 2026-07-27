@@ -2,9 +2,9 @@
 
 MRBS kan varsle administratorer, romkontakter, bestillingsskapere og andre mottakere når bestillinger endres.
 
-## Velg en backend
+## Velg sendemetode
 
-MRBS 1.12.2 støtter PHP post, Sendmail, qmail og SMTP backends. SMTP er vanligvis det enkleste alternativet å diagnostisere og sikre.
+MRBS 1.12.2 støtter PHP mail, Sendmail, qmail og SMTP. SMTP er vanligvis det enkleste alternativet å feilsøke og sikre.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

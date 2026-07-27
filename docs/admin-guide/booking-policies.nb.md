@@ -1,6 +1,6 @@
 # Bestillingsregler
 
-Bookingpolicy er primært konfigurert per område. Bruk den til å uttrykke operasjonelle regler i stedet for å stole på at brukerne husker dem.
+Bestillingsreglene konfigureres hovedsakelig per område. Bruk dem til å håndheve driftsregler i stedet for å være avhengig av at brukerne husker dem.
 
 ## Tidsgrenser
 

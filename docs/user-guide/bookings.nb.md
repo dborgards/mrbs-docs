@@ -2,7 +2,7 @@
 
 ## Opprett en bestilling
 
-Velg et tilgjengelig tidspunkt i dags- eller ukevisningen. Du kan også dra over en rekke celler når dravalg er aktivert.
+Velg et ledig tidspunkt i dags- eller ukevisningen. Når dra-og-velg er aktivert, kan du også dra over flere celler.
 
 Fyll ut bestillingsskjemaet:
 

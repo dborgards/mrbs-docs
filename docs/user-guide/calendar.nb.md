@@ -27,13 +27,13 @@ Velg en bestilling for å se detaljene. Hva du kan se avhenger av:
 - om bestillingen er privat;
 - ditt tilgangsnivå;
 - områdepolitikken; og
-- installasjonsspesifikke tilpassede felt.
+- installasjonsspesifikke egendefinerte felt.
 
 Bestillingsfarger representerer vanligvis bestillingstyper. MRBS definerer interne og eksterne typer som standard, men administratorer kan endre både etiketter og farger.
 
 ## Kioskmodus
 
-Administratorer kan aktivere en kioskorientert skjerm for delte skjermer eller rompaneler. Kioskmodus oppdateres automatisk og kan avsløre en QR-kode for å åpne det vanlige grensesnittet.
+Administratorer kan aktivere en kioskvisning for delte skjermer eller rompaneler. Kioskmodus oppdateres automatisk og kan vise en QR-kode som åpner det vanlige grensesnittet.
 
 Ikke behandle kioskmodus som en autentiseringsgrense. Offentlig informasjon og utgangsatferd må fortsatt konfigureres riktig for miljøet.
 

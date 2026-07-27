@@ -1,6 +1,6 @@
 # Gjentakende bestillinger
 
-Gjentakende bestillinger oppretter en serie fra ett bestillingsskjema. De er nyttige for ukentlige teammøter, månedlige gjennomganger, undervisningsperioder og andre vanlige arrangementer.
+Med en gjentakende bestilling oppretter du en hel serie fra ett bestillingsskjema. Funksjonen passer blant annet til ukentlige teammøter, månedlige gjennomganger og undervisningsperioder.
 
 ## Lag en serie
 

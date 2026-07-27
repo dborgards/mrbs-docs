@@ -30,7 +30,7 @@ Installer utvidelsen for databasen du har tenkt å bruke, sammen med de nødvend
 | `intl` | Anbefalt | Lokalitetsbevisst formatering og sortering |
 | `mbstring` | Anbefalt | Flerbyte strenghåndtering |
 
-Andre funksjoner kan kreve ytterligere utvidelser. LDAP autentiseringsbehov `ldap`; IMAP-autentisering trenger `imap`; og noen integrasjoner har sine egne krav.
+Andre funksjoner kan kreve ytterligere utvidelser. LDAP-autentiseringsbehov `ldap`; IMAP-autentisering trenger `imap`; og noen integrasjoner har sine egne krav.
 
 Sjekk den aktive kommandolinjen PHP installasjonen med:
 
@@ -49,7 +49,7 @@ Opprett:
 - en databasekonto MRBS kan bruke under kjøring; og
 - legitimasjon med rettigheter for skjemaendrende for installasjon og oppgraderinger.
 
-Oppgraderingskontoen kan være atskilt fra den lavere privilegerte kjøretidskontoen. Sikkerhetskopier alltid databasen før en oppgradering.
+Oppgraderingskontoen kan være atskilt fra den lavere privilegerte applikasjonskontoen. Sikkerhetskopier alltid databasen før en oppgradering.
 
 ## Før du fortsetter
 

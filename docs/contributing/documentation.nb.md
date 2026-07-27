@@ -23,7 +23,7 @@ Før du åpner en pull-forespørsel:
 mkdocs build --strict
 ```
 
-Den strenge konstruksjonen rapporterer manglende navigasjonsoppføringer, ugyldige lenker oppdaget av MkDocs og konfigurasjonsadvarsler.
+Den strenge byggingen rapporterer manglende navigasjonsoppføringer, ugyldige lenker som MkDocs oppdager, og konfigurasjonsadvarsler.
 
 ## Skriveprinsipper
 

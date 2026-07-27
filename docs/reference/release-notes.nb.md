@@ -27,7 +27,7 @@ Viktige endringer inkluderer:
 Utgivelsen legger til eller forbedrer:
 
 - iCalendar komponenter;
-- import og eksport av tilpassede felt;
+- import og eksport av egendefinerte felt;
 - standardverdier for egendefinerte felter med ny oppføring;
 - brukersortering uten store og små bokstaver;
 - håndtering av bookingpolicy for administratorer; og

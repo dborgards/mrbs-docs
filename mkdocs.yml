@@ -739,7 +739,7 @@ plugins:
             "Authentication": "Autentisering"
             "Choose a method": "Velg en metode"
             "Database authentication": "Databaseautentisering"
-            "LDAP authentication": "LDAP autentisering"
+            "LDAP authentication": "LDAP-autentisering"
             "External identity providers": "Eksterne identitetsleverandører"
             "Operations": "Drift"
             "Security": "Sikkerhet"
@@ -765,7 +765,7 @@ plugins:
             "Quality requirements": "Kvalitetskrav"
             "Risks and technical debt": "Risikoer og teknisk gjeld"
             "Glossary": "Ordliste"
-            "Contributing": "Bidrar"
+            "Contributing": "Bidra"
             "Improve this manual": "Forbedre denne håndboken"
 
         - locale: pl

@@ -29,7 +29,7 @@ Spesielt:
 
 MRBS oppgraderer støttede historiske skjemaer automatisk når applikasjonen først kjøres. Den kan be om databaselegitimasjon med rettigheter til å endre tabeller.
 
-Bruk en dedikert oppgraderingskonto hvis den vanlige kjøretidskontoen ikke kan endre skjemaet.
+Bruk en dedikert oppgraderingskonto hvis den vanlige applikasjonskontoen ikke kan endre skjemaet.
 
 ## Bekreftelse
 

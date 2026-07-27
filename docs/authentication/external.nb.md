@@ -1,6 +1,6 @@
 # Eksterne identitetsleverandører
 
-MRBS 1.12.2 kan integreres med flere eksisterende identitetssystemer. Foretrekk metoden som allerede brukes og støttes av organisasjonen din.
+MRBS 1.12.2 kan integreres med flere eksisterende identitetssystemer. Velg helst metoden organisasjonen allerede bruker og støtter.
 
 ## CAS
 

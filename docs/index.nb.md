@@ -72,7 +72,7 @@ MRBS er en gratis, nettbasert applikasjon for bestilling av møterom og andre de
 - Fleksible gjentakende bestillinger
 - Konfliktforebygging og konfigurerbare bookingpolicyer
 - MySQL og PostgreSQL støtte
-- Flere autentiseringsbackends og tilgangsnivåer
+- Flere autentiseringsmetoder og tilgangsnivåer
 - E-postvarsler, rapporter og kalendereksport
 - Flere språk og konfigurasjon per område
 

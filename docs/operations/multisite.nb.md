@@ -1,6 +1,6 @@
 # Multisite
 
-Multisite-modus lar én MRBS-kodeinstallasjon betjene flere logisk separate nettsteder.
+Multisite-modus gjør at én installasjon av MRBS-koden kan betjene flere logisk adskilte nettsteder.
 
 ```php
 $multisite = true;

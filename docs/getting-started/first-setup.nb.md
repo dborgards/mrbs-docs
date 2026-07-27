@@ -8,7 +8,7 @@ Standard autentiseringsmetode er `db`. På en ny installasjon ber MRBS deg om å
 
 Bruk en unik konto med et sterkt passord. Opprett separate ikke-administratorkontoer for vanlige bestillinger i stedet for å bruke administratorkontoen til daglig arbeid.
 
-Hvis du valgte en annen autentiseringsbackend, må du definere administratortilordningen før du fortsetter. Se [Autentisering](../authentication/index.md).
+Hvis du valgte en annen autentiseringsmetode, må du definere administratortilordningen før du fortsetter. Se [Autentisering](../authentication/index.md).
 
 ## Lag et område
 

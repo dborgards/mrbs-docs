@@ -1,6 +1,6 @@
 # Databaseautentisering
 
-Standard `db`-metoden lagrer brukere, passordhasher, profilfelt og tilgangsnivåer i MRBS-databasen.
+Standardmetoden `db` lagrer brukere, passordhasher, profilfelt og tilgangsnivåer i MRBS-databasen.
 
 ```php
 $auth["type"] = "db";

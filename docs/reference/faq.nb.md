@@ -1,12 +1,12 @@
 # Ofte stilte spørsmål
 
-Disse vanlige spørsmålene kondenserer tilbakevendende spørsmål fra åpne og lukkede MRBS støtteproblemer. Svarene er kontrollert mot MRBS 1.12.2; en gammel løsning er ikke inkludert bare fordi den en gang dukket opp i en utgave.
+Disse vanlige spørsmålene oppsummerer spørsmål som går igjen i åpne og lukkede MRBS-støttesaker. Svarene er kontrollert mot MRBS 1.12.2; en gammel løsning er ikke tatt med bare fordi den en gang ble nevnt i en sak.
 
 ## Hvordan denne FAQ ble valgt
 
 Gjennomgangen dekket problemer med minst én av disse etikettene: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, og `custom view help`.
 
-Den 26. juli 2026 inneholdt `support request`-etiketten alene 3076 utgaver: 1590 åpne og 1486 lukkede. Mange er importerte historiske saker, engangstilpasninger, funksjonsforespørsler eller spørsmål uten bekreftet svar. Bare tilbakevendende spørsmål med et svar som fortsatt er nyttig for 1.12.2 er inkludert nedenfor. Utgavelenker gir opprinnelse, ikke en erstatning for gjeldende konfigurasjonsreferanse.
+Den 26. juli 2026 inneholdt `support request`-etiketten alene 3076 saker: 1590 åpne og 1486 lukkede. Mange er importerte historiske saker, engangstilpasninger, funksjonsforespørsler eller spørsmål uten bekreftet svar. Bare tilbakevendende spørsmål med et svar som fortsatt er nyttig for 1.12.2 er inkludert nedenfor. Lenkene til sakene gir opprinnelse, ikke en erstatning for gjeldende konfigurasjonsreferanse.
 
 ## Installasjon og diagnose
 
@@ -26,15 +26,15 @@ Ikke aktiver offentlig PHP feilvisning på et produksjonssystem og ikke lim inn 
 
 Bruk den eksakte databasen og brukernavnet som er opprettet av vertskontrollpanelet. cPanel prefikser ofte begge med hosting-kontonavnet. Kontroller også at brukeren har rettigheter på den databasen. `SQLSTATE[28000]` eller "Tilgang nektet for bruker" er en databaseautentiserings- eller bevilgningsfeil, ikke en MRBS tabellfeil.
 
-Hold `$db_database`, `$db_login` og `$db_password` i samsvar med kontrollpanelverdiene. Opprett skjemaet først etter at tilkoblingen er vellykket. Se [utgave #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) og [Installasjon](../getting-started/installation.md).
+Hold `$db_database`, `$db_login` og `$db_password` i samsvar med kontrollpanelverdiene. Opprett skjemaet først etter at tilkoblingen er vellykket. Se [sak #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) og [Installasjon](../getting-started/installation.md).
 
 ### Hvorfor har en konfigurasjonsendring ingen effekt?
 
-Sjekk at du har redigert `config.inc.php` som er lastet inn av denne distribusjonen og nettstedet. Verdier tildelt senere overstyrer tidligere. Innstillinger lagret for eksisterende områder live i databasen; endre `areadefaults.inc.php` endrer standardverdier kun for nye områder. I multisite-modus, bekreft det valgte stedet og dets konfigurasjon. Til slutt fjerner du eller starter PHP opcode-bufring på nytt der det er aktuelt.
+Kontroller at du har redigert `config.inc.php` som faktisk lastes inn for denne installasjonen og dette nettstedet. Verdier som tildeles senere, overstyrer tidligere verdier. Innstillinger for eksisterende områder ligger i databasen; endringer i `areadefaults.inc.php` påvirker bare standardverdiene for nye områder. I multisite-modus må du kontrollere valgt nettsted og tilhørende konfigurasjon. Tøm eller start PHPs opcode-buffer på nytt hvis det er nødvendig.
 
 Se [config.inc.php i dybden](../admin-guide/config-file.md) og [Feilsøking](../operations/troubleshooting.md).
 
-## Logg inn og LDAP
+## Pålogging og LDAP
 
 ### Hvordan kan jeg kreve at brukere logger på før de ser kalenderen?
 
@@ -44,25 +44,25 @@ Sett:
 $auth['deny_public_access'] = true;
 ```
 
-Test den avloggede visningen i et privat nettleservindu. Denne innstillingen blokkerer tilgang til offentlig kalender; den velger eller konfigurerer ikke autentiseringsbackend. Se [utgave #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) og [Brukere og tillatelser](../admin-guide/users-and-permissions.md).
+Test den avloggede visningen i et privat nettleservindu. Denne innstillingen blokkerer tilgang til offentlig kalender; den velger eller konfigurerer ikke autentiseringsmetode. Se [sak #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) og [Brukere og tillatelser](../admin-guide/users-and-permissions.md).
 
-### Hvorfor sier MRBS at utvidelsen PHP LDAP mangler?
+### Hvorfor sier MRBS at PHP-utvidelsen LDAP mangler?
 
-Installer eller aktiver utvidelsen LDAP for kjøretiden PHP som brukes av webserveren, start deretter kjøretiden på nytt. Kommandolinje PHP og webserver PHP kan laste forskjellige `php.ini` filer, så verifiser nettkjøringen i stedet for å bare stole på `php -m`. Det nøyaktige pakkenavnet og omstartskommandoen avhenger av operativsystemet og installasjonen PHP.
+Installer eller aktiver LDAP-utvidelsen i PHP-miljøet som webserveren bruker, og start deretter den aktuelle tjenesten på nytt. PHP på kommandolinjen og PHP i webserveren kan laste forskjellige `php.ini`-filer. Kontroller derfor webmiljøet i stedet for bare å stole på `php -m`. Pakkenavn og omstartskommando avhenger av operativsystemet og PHP-installasjonen.
 
-Se [utgave #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) og [LDAP autentisering](../authentication/ldap.md).
+Se [sak #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) og [LDAP-autentisering](../authentication/ldap.md).
 
 ### Hvordan finner jeg riktig LDAP base-DN og bruker-DN?
 
 Ikke utlede katalogtreet fra et organisasjonsnavn. Spør den med en LDAP-klient som `ldapsearch`, med samme server, TLS-modus, base-DN, søkeidentitet og brukernavnattributt som MRBS vil bruke. Active Directory bruker vanligvis `sAMAccountName`; OpenLDAP bruker vanligvis `uid`, men katalogskjemaet er autoritativt.
 
-Test søkeidentiteten separat fra sluttbrukerbindingen og publiser aldri bindingspassord. Feil DN var grunnårsaken i [utgave #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
+Test søkeidentiteten separat fra sluttbrukerbindingen og publiser aldri bindingspassord. Feil DN var grunnårsaken i [sak #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
 
 ### Hvordan kan LDAP tilgang begrenses til en gruppe?
 
 Bruk `$ldap_filter` for å bestemme hvilken katalogbrukere som har tilgang til MRBS. For et Active Directory-oppsett der medlemskap er lagret på brukerobjektet, kan et filter matche `memberof`. For et oppsett i OpenLDAP-stil der medlemskap er lagret på gruppeobjekter, konfigurer `$ldap_filter_base_dn`, `$ldap_filter_user_attr` og en passende `$ldap_filter`.
 
-Bruk nøyaktig DN og attributtnavn fra katalogen, test en tillatt og en avvist konto, og bekreft hvordan nestede grupper oppfører seg. Disse tilgangsfiltrene er atskilt fra `$ldap_admin_group_dn`, som identifiserer MRBS-administratorer. Se [utgave #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) og [LDAP autentisering](../authentication/ldap.md).
+Bruk nøyaktig DN og attributtnavn fra katalogen, test en tillatt og en avvist konto, og bekreft hvordan nestede grupper oppfører seg. Disse tilgangsfiltrene er atskilt fra `$ldap_admin_group_dn`, som identifiserer MRBS-administratorer. Se [sak #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) og [LDAP-autentisering](../authentication/ldap.md).
 
 ### LDAP pålogging fungerer; hvorfor er ikke brukeren MRBS-administrator?
 
@@ -73,7 +73,7 @@ Når `$ldap_admin_group_dn` er angitt, bruker MRBS den gruppen i stedet for `$au
 - at LDAP-søkeidentiteten kan lese brukerens medlemskapsattributter; og
 - om katalogen returnerer direkte eller nestet medlemskap.
 
-Aktiver LDAP-diagnostikk midlertidig bare i et beskyttet testmiljø og fjern dem etterpå. I [utgave #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943) kunne ikke søkeidentiteten i utgangspunktet lese den nødvendige gruppeinformasjonen.
+Aktiver LDAP-diagnostikk midlertidig bare i et beskyttet testmiljø og fjern dem etterpå. I [sak #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943) kunne ikke søkeidentiteten i utgangspunktet lese den nødvendige gruppeinformasjonen.
 
 ### Hvorfor kan LDAP mislykkes etter en MRBS-oppgradering selv om passordbinding fungerer?
 
@@ -85,13 +85,13 @@ $ldap_dn_search_dn = 'search-account@example.org';
 $ldap_dn_search_password = 'read-from-a-protected-secret';
 ```
 
-Gi søkeidentiteten kun lesetillatelsene den trenger. Hold passordet utenfor dokumentroten og inkluder det fra en beskyttet konfigurasjonsfil. Se [utgave #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
+Gi søkeidentiteten kun lesetillatelsene den trenger. Hold passordet utenfor dokumentroten og inkluder det fra en beskyttet konfigurasjonsfil. Se [sak #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
 
 ### Kan MRBS søke i mer enn én LDAP-katalog?
 
-Ja. Mange LDAP-innstillinger, inkludert `$ldap_host`, `$ldap_port`, `$ldap_base_dn` og søkeattributter, kan være matriser. Hvis én array-kompatible LDAP-parameter er en array, må hver array-kompatible parameter ha samme antall elementer, ett per katalog.
+Ja. Mange LDAP-innstillinger, blant annet `$ldap_host`, `$ldap_port`, `$ldap_base_dn` og søkeattributter, kan være tabeller. Hvis én slik LDAP-parameter er en tabell, må alle parameterne som støtter tabeller, ha samme antall elementer – ett per katalog.
 
-Test pålogging, attributtoppslag, tilgangsfiltre og administratortilordning for hver katalog. Se [utgave #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) og LDAP-delen i `systemdefaults.inc.php`.
+Test pålogging, attributtoppslag, tilgangsfiltre og administratortilordning for hver katalog. Se [sak #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) og LDAP-delen i `systemdefaults.inc.php`.
 
 ## Bestillinger, rom og tillatelser
 
@@ -99,37 +99,37 @@ Test pålogging, attributtoppslag, tilgangsfiltre og administratortilordning for
 
 Hver egendefinert bestillingskolonne må finnes i både `entry` og `repeat` tabellene med samme navn, type, lengde, nullbarhet og standard. Behandle begge kolonnene som én skjemaendring.
 
-Se [utgave #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) og [Egendefinerte felt](../admin-guide/custom-fields.md).
+Se [sak #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) og [Egendefinerte felt](../admin-guide/custom-fields.md).
 
 ### Hindrer romkapasitet en bestilling med for mange deltakere?
 
 Nei. Verdien for rommet `capacity` er rommetadata vist av MRBS; det sammenlignes ikke automatisk med en bestillings deltakerantall. Hvis et nettsted må håndheve denne regelen, legg til et identisk tilpasset antall deltakere i `entry` og `repeat`, og implementer og vedlikehold validering på serversiden. Validering på klientsiden alene er utilstrekkelig.
 
-Hvis registrering er aktivert, kontrollerer hendelseskapasiteten registreringen for den hendelsen; den velger ikke automatisk et rom med passende størrelse. Se [utgave #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Områder og rom](../admin-guide/areas-and-rooms.md) og [Egendefinerte felt](../admin-guide/custom-fields.md).
+Hvis registrering er aktivert, kontrollerer hendelseskapasiteten registreringen for den hendelsen; den velger ikke automatisk et rom med passende størrelse. Se [sak #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Områder og rom](../admin-guide/areas-and-rooms.md) og [Egendefinerte felt](../admin-guide/custom-fields.md).
 
 ### Kan ett område bruke 30-minutters luker om morgenen og 15-minutters luker senere?
 
-Ikke gjennom standard områdekonfigurasjon. Et område har engangsoppløsning. Bruk den minste nødvendige oppløsningen for hele dagen, eller lag separate områder når ressursene og driftsmodellen tillater det. En tidsavhengig oppløsning krever en vedlikeholdt kodetilpasning.
+Ikke med standard områdekonfigurasjon. Ett område har én tidsoppløsning. Bruk den minste nødvendige oppløsningen for hele dagen, eller opprett separate områder når ressursene og driftsmodellen tillater det. Tidsavhengig oppløsning krever en lokal kodetilpasning som må vedlikeholdes.
 
-Se [utgave #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
+Se [sak #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
 ### Hvorfor kan ikke en bestillingsskaper se Rediger eller Slett?
 
 Sjekk det eksisterende områdets bestillingspolicy gjennom **Rom**. Forhånds-/fremtidige redigeringsgrenser og regler for tidligere bestillinger kan fjerne disse handlingene selv fra skaperen. Bekreft også pålogget identitet, eierskap, administratorstatus og om elementet er én forekomst eller en serie.
 
-Å endre `areadefaults.inc.php` oppdaterer ikke et eksisterende område. Se [utgave #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) og [Bestillingsregler](../admin-guide/booking-policies.md).
+Å endre `areadefaults.inc.php` oppdaterer ikke et eksisterende område. Se [sak #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) og [Bestillingsregler](../admin-guide/booking-policies.md).
 
 ### Er rom valgt i en flerromsbestilling permanent knyttet?
 
-nr. MRBS oppretter separate bestillingsoppføringer. Hvis en senere blir redigert eller slettet, er ikke de andre en varig koblet gruppe. Ikke kopier en generert liste over alle utvalgte rom inn i hver beskrivelse med mindre nettstedet også opprettholder den listen gjennom opprettelse, redigering og sletting.
+Nei. MRBS oppretter separate bestillingsoppføringer. Hvis en senere blir redigert eller slettet, er ikke de andre en varig koblet gruppe. Ikke kopier en generert liste over alle utvalgte rom inn i hver beskrivelse med mindre nettstedet også opprettholder den listen gjennom opprettelse, redigering og sletting.
 
-Se [utgave #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
+Se [sak #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
 
 ### Kan jeg legge til flere tilgangsnivåer eller gi en tilpasset rolle bare rapporttilgang?
 
 Standard MRBS bruker tilgangsnivå 0, 1 og 2. Ytterligere numeriske roller og sidespesifikke tillatelser krever en lokal autorisasjonstilpasning, tester og gjennomgang etter hver oppgradering. En oppdatering fra et gammelt problem er ikke et støttet konfigurasjonsalternativ.
 
-Foretrekker standard område/rom delegering og offentlige rapporter med smale tillatelseslister der de oppfyller kravet. Se [utgave #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) og [Brukere og tillatelser](../admin-guide/users-and-permissions.md).
+Foretrekker standard område/rom delegering og offentlige rapporter med smale tillatelseslister der de oppfyller kravet. Se [sak #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) og [Brukere og tillatelser](../admin-guide/users-and-permissions.md).
 
 ## E-post, språk og tid
 
@@ -144,15 +144,15 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-For det første alternativet, sett `$mail_settings['recipients']`. For område- og romadministratorer, oppretthold e-postadressene deres i MRBS. LDAP brukere trenger et lesbart og korrekt kartlagt e-postattributt når bestilleren blir varslet. Test deretter opprette, redigere og slette hendelser separat.
+For det første alternativet angir du `$mail_settings['recipients']`. Hold e-postadressene til område- og romadministratorene oppdatert i MRBS. Når bestilleren skal varsles, må LDAP-brukere ha et lesbart og riktig kartlagt e-postattributt. Test deretter oppretting, redigering og sletting hver for seg.
 
-Se [utgave #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) og [E-postvarsler](../admin-guide/email.md).
+Se [sak #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) og [E-postvarsler](../admin-guide/email.md).
 
 ### Hvilken verdi skal jeg bruke for `$override_locale`?
 
 Bruk en BCP 47-språkkode som `en`, `en-GB`, `de`, `fr` eller `es`, ikke en språkstreng for operativsystemet. Serveren må fortsatt ha passende lokalitetsdata. På Unix-lignende systemer viser `locale -a` installerte lokaler.
 
-La `$override_locale` stå tomt for å bruke MRBS automatisk valg. Se [utgave #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) og [Tekst og oversettelser](../admin-guide/text-and-translations.md).
+La `$override_locale` stå tomt for å bruke MRBS' automatiske språkvalg. Se [sak #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) og [Tekst og oversettelser](../admin-guide/text-and-translations.md).
 
 ### Hvorfor vises tidene nøyaktig én time feil?
 
@@ -164,7 +164,7 @@ Sjekk, i rekkefølge:
 4. den berørte datoens sommertidsovergang; og
 5. om det lagrede tidsstemplet eller bare dets visning er feil.
 
-Bruk en IANA tidssone som `Europe/Berlin`, ikke en fast UTC-forskyvning. Gamle problemer nevner versjonsspesifikke formateringsløsninger; `$force_strftime` er ikke en innstilling i MRBS 1.12.2 og må ikke kopieres fra [utgave #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Se [Feilsøking](../operations/troubleshooting.md).
+Bruk en IANA tidssone som `Europe/Berlin`, ikke en fast UTC-forskyvning. Gamle problemer nevner versjonsspesifikke formateringsløsninger; `$force_strftime` er ikke en innstilling i MRBS 1.12.2 og må ikke kopieres fra [sak #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Se [Feilsøking](../operations/troubleshooting.md).
 
 ### Hvordan tilpasser eller oversetter jeg hjelpesiden og grensesnittteksten?
 
@@ -172,13 +172,13 @@ Hjelpesiden i applikasjonen er lastet inn fra `web/site_faq/`. Spansk bruker for
 
 For korte grensesnittendringer, bruk `$vocab_override[LANG][TOKEN]` i `config.inc.php` i stedet for å redigere `web/lang/lang.*`. Egendefinerte databasefelt bruker tokens som `entry.catering`.
 
-Se [utgave #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) og [Tekst og oversettelser](../admin-guide/text-and-translations.md).
+Se [sak #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) og [Tekst og oversettelser](../admin-guide/text-and-translations.md).
 
 ## Rapporter, multisite og tilpasning
 
 ### Hvordan kan en planlagt jobb eksportere en rapport eller iCalendar-data?
 
-Uautentiserte GET-rapporter er deaktivert som standard. Hvis informasjonen kan bli eksponert på denne måten, aktiver dem bevisst og begrense dem med:
+Uautentiserte GET-rapporter er deaktivert som standard. Hvis informasjonen kan eksponeres på denne måten, må du aktivere funksjonen bevisst og begrense tilgangen med:
 
 ```php
 $report_unauthenticated_get_enabled = true;
@@ -190,13 +190,13 @@ $report_open_rooms = [];
 
 Bruk en nøkkel du ikke kan gjette, en tillatelsesliste for et smalt område/rom, HTTPS og en beskyttet planlegger. Test nøyaktig utdata mens du er avlogget. En rapport-URL er faktisk en legitimasjon og kan lekke gjennom logger eller historikk.
 
-Se [utgave #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) og [Søk og rapporter](../user-guide/search-and-reports.md).
+Se [sak #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) og [Søk og rapporter](../user-guide/search-and-reports.md).
 
 ### Kan flere MRBS nettsteder dele ett sett med tabeller?
 
 Nei, ikke hvis deres bestillinger og innstillinger må være separate. Hvert nettsted trenger sine egne MRBS-tabeller, enten i en separat database eller med en unik `$db_tbl_prefix` i en delt database. Koden kan deles, men tabellsettene må ikke overlappe hverandre.
 
-Lag alle nettsteds tabeller med MRBS skjemaskriptene og bruk prefikset konsekvent. Se [utgave #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) og [Multisite](../operations/multisite.md).
+Opprett tabellene for hvert nettsted med MRBS-skjemaskriptene, og bruk prefikset konsekvent. Se [sak #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) og [Multisite](../operations/multisite.md).
 
 ### Er alle forespurte visninger eller temaer tilgjengelige gjennom konfigurasjon?
 

@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Tilgangsnivåer
 
-MRBS gjenkjenner ukjente brukere, autentiserte brukere og administratorer. Autentisering etablerer identitet; konfigurasjonen eller den valgte backend bestemmer tilgangsnivået.
+MRBS gjenkjenner ukjente brukere, autentiserte brukere og administratorer. Autentisering etablerer identitet; konfigurasjonen eller den valgte autentiseringsmetoden bestemmer tilgangsnivået.
 
 ## Tilgjengelige metoder i 1.12.2
 

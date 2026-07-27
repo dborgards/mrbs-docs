@@ -5,9 +5,9 @@ Denne håndboken omorganiserer dokumentasjonen som ble levert med MRBS 1.12.2. D
 | Fil | Innhold |
 | --- | --- |
 | `README` | Prosjektoversikt og grunnleggende krav |
-| `INSTALL` | Installasjon, konfigurasjon, tilpassede felt, språk, perioder og multisite |
+| `INSTALL` | Installasjon, konfigurasjon, egendefinerte felt, språk, perioder og multisite |
 | `UPGRADE` | Historiske oppgraderingsinstruksjoner |
-| `AUTHENTICATION` | Autentiseringskonsepter og backend-spesifikke innstillinger |
+| `AUTHENTICATION` | Autentiseringskonsepter og metodespesifikke innstillinger |
 | `LANGUAGE` | Vedlikehold av oversettelsesfil |
 | `NEWS` | Komplett utgivelseshistorikk |
 | `README.sqlapi` | Databaseabstraksjonsinformasjon |

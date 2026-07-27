@@ -17,7 +17,7 @@ Rapporter kan filtreres etter:
 - bestillingstype;
 - skaperen;
 - beskrivelse eller andre bestillingsfelt; og
-- tilpassede felt lagt til i databasen.
+- egendefinerte felt lagt til i databasen.
 
 Standard rapportperiode er 60 dager i MRBS 1.12.2.
 
@@ -33,4 +33,4 @@ Administratorer kan eksponere utvalgte rapporter uten normal autentisering ved h
 
 !!! warning
 
-    Offentlig rapporttilgang kan avsløre bestillingsinformasjon. Begrens tillatte områder og rom, bruk ufattelige nøkler og bekreft resultatet mens du er logget ut før du publiserer en lenke.
+    Offentlig rapporttilgang kan avsløre bestillingsinformasjon. Begrens tillatte områder og rom, bruk nøkler som er vanskelige å gjette, og kontroller resultatet mens du er logget ut før du publiserer en lenke.

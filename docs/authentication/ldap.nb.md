@@ -1,4 +1,4 @@
-# LDAP autentisering
+# LDAP-autentisering
 
 LDAP-autentisering verifiserer MRBS-brukere mot en LDAP-katalog som OpenLDAP eller Microsoft Active Directory.
 

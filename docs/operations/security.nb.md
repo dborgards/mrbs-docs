@@ -18,7 +18,7 @@ Hold PHP, databasen, webserveren og operativsystemet innenfor støttede leverand
 
 ## Databaserettigheter
 
-Bruk en dedikert kjøretidsdatabasekonto. Gi bare rettighetene applikasjonen krever. Bruk en egen konto for endring av skjema for oppgraderinger der det er praktisk mulig.
+Bruk en dedikert applikasjonens databasekonto. Gi bare rettighetene applikasjonen krever. Bruk en egen konto for endring av skjema for oppgraderinger der det er praktisk mulig.
 
 Sikkerhetskopier inneholder booking- og brukerdata og krever samme beskyttelse som produksjonsdatabasen.
 
@@ -55,6 +55,6 @@ Gjennomgå regelmessig:
 - område- og romadministratorkontakter;
 - offentlige rapportnøkler;
 - identitetsleverandørens hemmeligheter;
-- backup restaurering;
+- gjenoppretting av sikkerhetskopier;
 - avhengighet og utgivelsesoppdateringer; og
 - web- og applikasjonslogger for uventet tilgang.

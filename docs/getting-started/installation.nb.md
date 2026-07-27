@@ -39,7 +39,7 @@ Konfigurer webserveren slik at `/var/www/mrbs` er applikasjonsdokumentroten elle
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Se gjennom `grant.pg.sql` hvis kjøretidsdatabasekontoen trenger eksplisitte tillatelser.
+    Se gjennom `grant.pg.sql` hvis applikasjonens databasekonto trenger eksplisitte tillatelser.
 
 Skjemaskriptene bruker `mrbs_` tabellprefikset. Hvis du endrer `$db_tbl_prefix`, bruk det samme prefikset konsekvent på skjemaet.
 

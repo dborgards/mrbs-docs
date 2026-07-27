@@ -29,7 +29,7 @@ Finn ut om feilen er i økthåndtering eller legitimasjonsverifisering. Sjekk de
 - identitetsleverandørens tilgjengelighet og TLS;
 - brukerfiltre, roller, grupper eller attributter;
 - deaktiverte eller utløpte kontoer; og
-- PHP utvidelser kreves av backend.
+- PHP-utvidelser som kreves av autentiseringsmetoden.
 
 Hold en egen gjenopprettingsprosedyre for administratortilgang.
 
@@ -39,7 +39,7 @@ Bekreft rommets tidssone, områdetidssone, globale `$timezone`, PHP tidssone og 
 
 ## E-post kommer ikke
 
-Bekreft den aktiverte hendelsen og mottakerrollen, sjekk deretter avsenderadresse, backend, SMTP transport, autentisering, TLS og e-postserverlogger. Test opprette, endre og slette separat.
+Kontroller aktivert hendelse og mottakertype, og sjekk deretter avsenderadresse, sendemetode, SMTP-tilkobling, autentisering, TLS og e-postserverlogger. Test oppretting, endring og sletting hver for seg.
 
 ## En konfigurasjonsendring har ingen effekt
 

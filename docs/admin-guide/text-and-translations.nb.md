@@ -44,7 +44,7 @@ Språkstrenger kan inneholde `printf`-markører som `%s`, `%d` eller posisjonsfo
 
 Ta også vare på bevisste HTML-fragmenter, tegnsettingssemantikk og omkringliggende mellomrom. Teststrenger med antall null, én og mange der det er aktuelt.
 
-## Velg kjøretidsspråk
+## Velg språk for brukergrensesnittet
 
 Som standard velger MRBS et språk fra nettleseren:
 

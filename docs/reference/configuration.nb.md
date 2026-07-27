@@ -41,7 +41,7 @@ Denne siden kartlegger vanlige oppgaver til den relevante innstillingsgruppen i 
 
 | Oppgave | Innstilling |
 | --- | --- |
-| Velg backend | `$mail_settings['admin_backend']` |
+| Velg sendemetode | `$mail_settings['admin_backend']` |
 | Avsender | `$mail_settings['from']` |
 | Standard mottakere | `$mail_settings['recipients']` |
 | Bestilling av arrangementer | `$mail_settings['on_new']`, `on_change`, `on_delete` |

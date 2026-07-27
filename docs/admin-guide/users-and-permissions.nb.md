@@ -2,7 +2,7 @@
 
 MRBS bruker tre tilgangsnivåer:
 
-| Nivå | Mening | Typiske evner |
+| Nivå | Betydning | Vanlige rettigheter |
 | --- | --- | --- |
 | 0 | Ukjent bruker | Se informasjon som er tillatt for publikum |
 | 1 | Autentisert bruker | Opprette bestillinger og administrere sine egne bestillinger |

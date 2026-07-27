@@ -194,7 +194,7 @@ Test gjentakende, flerdagers og administratorbestillinger ved policygrensen.
 
 ## E-post
 
-Velg en backend og konfigurer avsender, mottakere, hendelser og transport:
+Velg en sendemetode og konfigurer avsender, mottakere, hendelser og tilkobling:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ Databaseendringer må fullføres først. En `entry` egendefinert kolonne krever 
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Den inkluderte filen skal bare returnere eller tildele de forventede verdiene og være lesbar av PHP kjøretiden. Hold den utenfor webroten.
+Den inkluderte filen skal bare returnere eller tildele de forventede verdiene og må være lesbar for PHP-prosessen. Oppbevar den utenfor webserverens offentlige rotmappe.
 
 Miljøvariabler kan også leses eksplisitt:
 

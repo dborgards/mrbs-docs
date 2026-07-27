@@ -6,7 +6,7 @@ MRBS 1.12.2 kan oppdage flere databasekolonner og bruke dem som felt for bestill
 
     Sikkerhetskopier databasen og test endringen på en ikke-produksjonsforekomst. MRBS oppgraderinger oppretter, migrerer eller fjerner ikke stedsspesifikke kolonner.
 
-## Der tilpassede felt støttes
+## Der egendefinerte felt støttes
 
 | Databasetabell | Hensikt | Viktig regel |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Bruk bare bokstaver, tall og understreker i et kolonnenavn. For kompatibilitet m
 | `INT` | Heltallsinngang |
 | `SMALLINT` / `TINYINT` | Avmerkingsboks, tolket som en boolsk verdi |
 
-Bruk `SMALLINT` for boolske egendefinerte felt på PostgreSQL og `TINYINT` på MySQL. Andre kolonnetyper støttes ikke av den automatiske tilpassede felthåndteringen.
+Bruk `SMALLINT` for boolske egendefinerte felt på PostgreSQL og `TINYINT` på MySQL. Andre kolonnetyper støttes ikke av den automatiske egendefinerte felthåndteringen.
 
 ## Legg til et felt i skjemaet
 

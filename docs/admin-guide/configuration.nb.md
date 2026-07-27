@@ -1,6 +1,6 @@
 # Konfigurasjon
 
-MRBS laster inn standardverdier fra applikasjonen, og bruker deretter installasjonsspesifikke overstyringer.
+MRBS laster først inn programmets standardverdier og bruker deretter overstyringer som gjelder for den enkelte installasjonen.
 
 ## Konfigurasjonsfiler
 
