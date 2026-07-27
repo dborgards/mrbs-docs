@@ -1,6 +1,6 @@
-# LDAP การรับรองความถูกต้อง
+# การตรวจสอบสิทธิ์ LDAP
 
-การตรวจสอบสิทธิ์ LDAP จะตรวจสอบผู้ใช้ MRBS กับไดเรกทอรี LDAP เช่น OpenLDAP หรือ Microsoft Active Directory
+การตรวจสอบสิทธิ์ LDAP จะตรวจสอบบัญชีผู้ใช้ MRBS กับไดเรกทอรี LDAP เช่น OpenLDAP หรือ Microsoft Active Directory
 
 ```php
 $auth["type"] = "ldap";

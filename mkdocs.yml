@@ -1510,7 +1510,7 @@ plugins:
             "Authentication": "การรับรองความถูกต้อง"
             "Choose a method": "เลือกวิธีการ"
             "Database authentication": "การรับรองความถูกต้องของฐานข้อมูล"
-            "LDAP authentication": "LDAP การรับรองความถูกต้อง"
+            "LDAP authentication": "การตรวจสอบสิทธิ์ LDAP"
             "External identity providers": "ผู้ให้บริการข้อมูลประจำตัวภายนอก"
             "Operations": "การดำเนินงาน"
             "Security": "ความปลอดภัย"
