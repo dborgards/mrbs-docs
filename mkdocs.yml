@@ -1723,7 +1723,7 @@ plugins:
             "Recurring bookings": "定期預訂"
             "Search and reports": "搜尋和報告"
             "Administrator guide": "管理員指南"
-            "Areas and rooms": "區域和房間"
+            "Areas and rooms": "區域和會議室／設備"
             "Users and permissions": "使用者和權限"
             "Configuration": "配置"
             "config.inc.php in depth": "深入了解 config.inc.php"

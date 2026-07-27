@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    已儲存在資料庫中的面積值可透過**Rooms**進行編輯。更改 `areadefaults.inc.php` 或覆蓋 `config.inc.php` 不會重寫現有區域。
+    已儲存在資料庫中的面積值可透過**會議室／設備**進行編輯。更改 `areadefaults.inc.php` 或覆蓋 `config.inc.php` 不會重寫現有區域。
 
 ## PHP語法
 

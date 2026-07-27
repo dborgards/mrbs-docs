@@ -115,7 +115,7 @@ $ldap_dn_search_password = 'read-from-a-protected-secret';
 
 ### 為什麼預訂建立者看不到「編輯」或「刪除」？
 
-透過**Rooms**查看現有區域的預訂政策。過去預訂的提前/未來編輯限制和規則甚至可以從創建者那裡刪除這些操作。也要確認登入身分、所有權、管理員狀態以及該項目是單次出現還是一系列出現。
+透過**會議室／設備**查看現有區域的預訂政策。過去預訂的提前/未來編輯限制和規則甚至可以從創建者那裡刪除這些操作。也要確認登入身分、所有權、管理員狀態以及該項目是單次出現還是一系列出現。
 
 更改 `areadefaults.inc.php` 不會更新現有區域。請參閱[問題#3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994)和[預訂政策](../admin-guide/booking-policies.md)。
 
