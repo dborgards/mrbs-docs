@@ -1,6 +1,6 @@
 # Prilagođena polja
 
-MRBS 1.12.2 može otkriti dodatne kolone baze podataka i koristiti ih kao polja za rezervacije, sobe i korisnike. Prilagođena polja su stoga proširenja šeme, a ne podešavanja koja automatski kreiraju kolone.
+MRBS 1.12.2 može da prepozna dodatne kolone baze podataka i koristi ih kao polja rezervacija, soba i korisnika. Prilagođena polja su zato proširenje šeme, a ne podešavanja koja automatski prave kolone.
 
 !!! warning „Prvo napravite rezervnu kopiju“
 

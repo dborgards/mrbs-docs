@@ -1,6 +1,6 @@
 # Nadogradnja
 
-Planirajte nadogradnju MRBS kao promenu aplikacije i baze podataka.
+Nadogradnju MRBS tretirajte kao promenu i aplikacije i baze podataka.
 
 ## Pre nadogradnje
 
@@ -43,7 +43,7 @@ Nakon nadogradnje, testirajte:
 - odobrenje i registracija gde je omogućeno;
 - pretraga, izveštaji i izvoz;
 - isporuka putem e-pošte; i
-- pozadine ili putanje integracije kao što su LDAP, SAML ili CMS prijava.
+- tokove autentifikacije ili integracije kao što su LDAP, SAML ili prijava preko CMS-a.
 
 Proverite stranicu administratora **Pomoć** za očekivane verzije MRBS i šeme.
 

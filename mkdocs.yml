@@ -1125,7 +1125,7 @@ plugins:
             "Authentication": "Autentifikacija"
             "Choose a method": "Izaberite metod"
             "Database authentication": "Provera autentičnosti baze podataka"
-            "LDAP authentication": "LDAP autentikacija"
+            "LDAP authentication": "LDAP autentifikacija"
             "External identity providers": "Eksterni dobavljači identiteta"
             "Operations": "Operacije"
             "Security": "Bezbednost"

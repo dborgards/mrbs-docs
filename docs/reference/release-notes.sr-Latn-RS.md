@@ -1,6 +1,6 @@
 # MRBS 1.12.2 beleške o izdanju
 
-MRBS 1.12.2 je objavljen 26. maja 2026. Ovaj priručnik je napisan za to izdanje.
+MRBS 1.12.2 objavljen je 26. maja 2026. Ovaj priručnik opisuje upravo tu verziju.
 
 ## Bezbednost
 

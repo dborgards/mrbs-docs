@@ -1,6 +1,6 @@
 # Prvo podešavanje
 
-Obavite ove korake pre nego što otvorite MRBS redovnim korisnicima.
+Obavite sledeće korake pre nego što MRBS omogućite redovnim korisnicima.
 
 ## Kreirajte prvog administratora
 
@@ -8,7 +8,7 @@ Podrazumevani metod autentifikacije je `db`. Pri novoj instalaciji MRBS traži o
 
 Koristite jedinstveni nalog sa jakom lozinkom. Napravite zasebne ne-administratorske naloge za normalne rezervacije umesto da koristite administratorski nalog za svakodnevni rad.
 
-Ako ste izabrali drugu pozadinu za autentifikaciju, definišite njeno administratorsko mapiranje pre nego što nastavite. Pogledajte [Autentifikacija](../authentication/index.md).
+Ako ste izabrali drugi metod autentifikacije, pre nastavka odredite mapiranje administratora. Pogledajte [Autentifikacija](../authentication/index.md).
 
 ## Napravite oblast
 
@@ -54,7 +54,7 @@ Kao administrator, otvorite **Help** i potvrdite:
 - povezan je očekivani sistem baze podataka;
 - predviđene metode autentifikacije i sesije su aktivne;
 - vreme servera i vremenska zona sobe su tačni; i
-- potrebno PHP ekstenzije su učitane.
+- potrebne ekstenzije PHP-a su učitane.
 
 Zatim pregledajte:
 

@@ -1,6 +1,6 @@
 # Oblasti i prostorije
 
-Površine i sobe su srž MRBS instalacije.
+Oblasti i sobe čine osnovnu strukturu svake MRBS instalacije.
 
 ## Planirajte hijerarhiju
 

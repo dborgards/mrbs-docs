@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Sobe za sastanke, bez papirnog traga
+# Rezervisanje sala za sastanke bez papira
 
 MRBS je besplatna aplikacija zasnovana na vebu za rezervisanje sala za sastanke i drugih zajedničkih resursa. Ovaj priručnik pokriva **MRBS 1.12.2**.
 
@@ -72,7 +72,7 @@ MRBS je besplatna aplikacija zasnovana na vebu za rezervisanje sala za sastanke 
 - Fleksibilne ponavljajuće rezervacije
 - Sprečavanje konflikata i pravila rezervacije koja se mogu konfigurisati
 - MySQL i PostgreSQL podrška
-- Višestruka pozadina autentifikacije i nivoi pristupa
+- Više metoda autentifikacije i nivoa pristupa
 - Obaveštenja e-poštom, izveštaji i izvoz kalendara
 - Više jezika i konfiguracija po oblasti
 

@@ -1,6 +1,6 @@
 # Pretraga i izveštaji
 
-Pretraga pomaže korisnicima da pronađu rezervacije. Izveštaji pružaju strukturirane rezultate za period i mogu se izvesti.
+Pretraga pomaže korisnicima da pronađu rezervacije, dok izveštaji daju strukturirane rezultate za izabrani period koji mogu da se izvezu.
 
 ## Traži
 

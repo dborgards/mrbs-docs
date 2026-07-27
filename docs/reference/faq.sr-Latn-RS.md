@@ -1,12 +1,12 @@
 # Često postavljana pitanja
 
-Ova česta pitanja sažimaju pitanja koja se ponavljaju iz otvorenih i zatvorenih MRBS pitanja podrške. Odgovori su provereni prema MRBS 1.12.2; staro rešenje nije uključeno samo zato što se jednom pojavilo u izdanju.
+Ovaj FAQ sažima pitanja koja se ponavljaju u otvorenim i zatvorenim issues za MRBS podršku. Odgovori su provereni za MRBS 1.12.2; zastarelo rešenje nije uključeno samo zato što se nekada pojavilo u issue.
 
 ## Kako je odabrano ovo često pitanje
 
 Pregled je pokrio probleme koji nose najmanje jednu od ovih oznaka: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, i `custom view help`.
 
-Dana 26. jula 2026, samo oznaka `support request` sadržala je 3.076 izdanja: 1.590 otvorenih i 1.486 zatvorenih. Mnogi su uvezeni istorijski slučajevi, jednokratna prilagođavanja, zahtevi za funkcije ili pitanja bez potvrđenog odgovora. U nastavku su uključena samo pitanja koja se ponavljaju sa odgovorom koji je još uvek koristan za 1.12.2. Veze problema pružaju poreklo, a ne zamenu za trenutnu referencu konfiguracije.
+Dana 26. jula 2026, samo oznaka `support request` sadržala je 3.076 issues: 1.590 otvorenih i 1.486 zatvorenih. Mnogi su uvezeni istorijski slučajevi, jednokratna prilagođavanja, zahtevi za funkcije ili pitanja bez potvrđenog odgovora. U nastavku su uključena samo pitanja koja se ponavljaju sa odgovorom koji je još uvek koristan za 1.12.2. Veze problema pružaju poreklo, a ne zamenu za trenutnu referencu konfiguracije.
 
 ## Instalacija i dijagnostika
 
@@ -26,7 +26,7 @@ Ne omogućavajte javni prikaz greške PHP na proizvodnom sistemu i nemojte lepit
 
 Koristite tačnu bazu podataka i korisničko ime koje je kreirala kontrolna tabla hostinga. cPanel često ima prefiks oba sa imenom hosting naloga. Takođe proverite da li korisnik ima privilegije u toj bazi podataka. `SQLSTATE[28000]` ili „Pristup odbijen za korisnika“ je greška u autentifikaciji baze podataka ili dodeljivanju, a ne greška tabele MRBS.
 
-Neka `$db_database`, `$db_login` i `$db_password` budu u skladu sa vrednostima kontrolne table. Kreirajte šemu tek nakon što veza uspe. Pogledajte [izdanje #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) i [Instalacija](../getting-started/installation.md).
+Neka `$db_database`, `$db_login` i `$db_password` budu u skladu sa vrednostima kontrolne table. Kreirajte šemu tek nakon što veza uspe. Pogledajte [issue #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) i [Instalacija](../getting-started/installation.md).
 
 ### Zašto promena konfiguracije nema efekta?
 
@@ -44,25 +44,25 @@ Set:
 $auth['deny_public_access'] = true;
 ```
 
-Testirajte odjavljeni prikaz u prozoru privatnog pregledača. Ovo podešavanje blokira pristup javnom kalendaru; ne bira niti konfiguriše pozadinu autentifikacije. Pogledajte [izdanje #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) i [Korisnici i dozvole](../admin-guide/users-and-permissions.md).
+U privatnom prozoru pregledača testirajte prikaz za neprijavljenog korisnika. Ovo podešavanje blokira pristup javnom kalendaru; ne bira niti podešava metod autentifikacije. Pogledajte [issue #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) i [Korisnici i dozvole](../admin-guide/users-and-permissions.md).
 
 ### Zašto MRBS kaže da nedostaje ekstenzija PHP LDAP?
 
 Instalirajte ili omogućite ekstenziju LDAP za vreme izvođenja PHP koje koristi veb server, zatim ponovo pokrenite to vreme izvršavanja. Komandna linija PHP i veb-server PHP mogu učitavati različite `php.ini` datoteke, pa proverite vreme izvođenja veba umesto da se oslanjate samo na `php -m`. Tačan naziv paketa i komanda za ponovno pokretanje zavise od operativnog sistema i PHP instalacije.
 
-Pogledajte [izdanje #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) i [LDAP autentikacija](../authentication/ldap.md).
+Pogledajte [issue #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) i [LDAP autentifikacija](../authentication/ldap.md).
 
 ### Kako da pronađem tačan LDAP osnovni DN i korisnički DN?
 
-Nemojte zaključiti stablo direktorijuma iz naziva organizacije. Upitajte ga pomoću klijenta LDAP kao što je `ldapsearch`, koristeći isti server, režim TLS, osnovni DN, identitet za pretragu i atribut korisničkog imena koji će koristiti MRBS. Active Directori obično koristi `sAMAccountName`; OpenLDAP obično koristi `uid`, ali je šema direktorijuma merodavna.
+Nemojte zaključiti stablo direktorijuma iz naziva organizacije. Upitajte ga pomoću klijenta LDAP kao što je `ldapsearch`, koristeći isti server, režim TLS, osnovni DN, identitet za pretragu i atribut korisničkog imena koji će koristiti MRBS. Active Directory obično koristi `sAMAccountName`; OpenLDAP obično koristi `uid`, ali je šema direktorijuma merodavna.
 
-Testirajte identitet pretrage odvojeno od povezivanja krajnjeg korisnika i nikada ne objavljujte lozinke za povezivanje. Pogrešan DN je bio osnovni uzrok u [izdanje #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
+Testirajte identitet pretrage odvojeno od povezivanja krajnjeg korisnika i nikada ne objavljujte lozinke za povezivanje. Pogrešan DN je bio osnovni uzrok u [issue #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
 
 ### Kako pristup LDAP može biti ograničen na grupu?
 
-Koristite `$ldap_filter` da odlučite kom direktorijumu korisnici mogu da pristupe MRBS. Za izgled Active Directori-a gde je članstvo uskladišteno na objektu korisnika, filter može da odgovara `memberof`. Za izgled u OpenLDAP stilu gde je članstvo uskladišteno na objektima grupe, konfigurišite `$ldap_filter_base_dn`, `$ldap_filter_user_attr` i odgovarajući `$ldap_filter`.
+Koristite `$ldap_filter` da odlučite kom direktorijumu korisnici mogu da pristupe MRBS. Za izgled Active Directory-a gde je članstvo uskladišteno na objektu korisnika, filter može da odgovara `memberof`. Za izgled u OpenLDAP stilu gde je članstvo uskladišteno na objektima grupe, konfigurišite `$ldap_filter_base_dn`, `$ldap_filter_user_attr` i odgovarajući `$ldap_filter`.
 
-Koristite tačan DN i imena atributa iz direktorijuma, testirajte dozvoljeni i odbijeni nalog i potvrdite kako se ponašaju ugnežđene grupe. Ovi pristupni filteri su odvojeni od `$ldap_admin_group_dn`, koji identifikuje MRBS administratore. Pogledajte [izdanje #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) i [LDAP autentikacija](../authentication/ldap.md).
+Koristite tačan DN i imena atributa iz direktorijuma, testirajte dozvoljeni i odbijeni nalog i proverite ponašanje ugnežđenih grupa. Ovi filteri pristupa odvojeni su od `$ldap_admin_group_dn`, koji identifikuje MRBS administratore. Pogledajte [issue #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) i [LDAP autentifikacija](../authentication/ldap.md).
 
 ### LDAP prijavljivanje radi; zašto korisnik nije MRBS administrator?
 
@@ -73,7 +73,7 @@ Kada je postavljeno `$ldap_admin_group_dn`, MRBS koristi tu grupu umesto `$auth[
 - da identitet pretrage LDAP može čitati atribute članstva korisnika; i
 - da li direktorijum vraća direktno ili ugnežđeno članstvo.
 
-Privremeno omogućite LDAP dijagnostiku samo u zaštićenom testnom okruženju i uklonite ih nakon toga. U [izdanje #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943), identitet pretrage nije mogao u početku da pročita potrebne informacije o grupi.
+Privremeno omogućite LDAP dijagnostiku samo u zaštićenom testnom okruženju i uklonite ih nakon toga. U [issue #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943), identitet pretrage nije mogao u početku da pročita potrebne informacije o grupi.
 
 ### Zašto LDAP može da ne uspe nakon nadogradnje MRBS iako povezivanje lozinke funkcioniše?
 
@@ -85,13 +85,13 @@ $ldap_dn_search_dn = 'search-account@example.org';
 $ldap_dn_search_password = 'read-from-a-protected-secret';
 ```
 
-Dajte identitetu pretrage samo dozvole za čitanje koje su mu potrebne. Čuvajte njegovu lozinku izvan korena dokumenta i uključite je iz zaštićene konfiguracione datoteke. Pogledajte [izdanje #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
+Dajte identitetu pretrage samo dozvole za čitanje koje su mu potrebne. Čuvajte njegovu lozinku izvan korena dokumenta i uključite je iz zaštićene konfiguracione datoteke. Pogledajte [issue #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
 
 ### Može li MRBS pretraživati više od jednog LDAP direktorijuma?
 
 Da. Mnoga podešavanja LDAP, uključujući `$ldap_host`, `$ldap_port`, `$ldap_base_dn` i atributi pretrage, mogu biti nizovi. Ako je jedan parametar LDAP sa mogućnošću niza niz, svaki parametar sposoban za niz mora imati isti broj elemenata, po jedan po direktorijumu.
 
-Testirajte prijavu, traženje atributa, pristupne filtere i mapiranje administratora za svaki direktorijum. Pogledajte [izdanje #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) i LDAP odeljak u `systemdefaults.inc.php`.
+Testirajte prijavu, traženje atributa, pristupne filtere i mapiranje administratora za svaki direktorijum. Pogledajte [issue #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) i LDAP odeljak u `systemdefaults.inc.php`.
 
 ## Rezervacije, sobe i dozvole
 
@@ -99,37 +99,37 @@ Testirajte prijavu, traženje atributa, pristupne filtere i mapiranje administra
 
 Svaka kolona prilagođene rezervacije mora postojati i u tabelama `entry` i `repeat` sa istim imenom, tipom, dužinom, mogućnošću nuliranja i podrazumevanim. Obe kolone tretirajte kao jednu promenu šeme.
 
-Pogledajte [izdanje #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) i [Prilagođena polja](../admin-guide/custom-fields.md).
+Pogledajte [issue #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) i [Prilagođena polja](../admin-guide/custom-fields.md).
 
 ### Da li kapacitet sobe sprečava rezervaciju sa previše učesnika?
 
 Ne. Vrednost sobe `capacity` su metapodaci sobe koje prikazuje MRBS; ne upoređuje se automatski sa brojem posetilaca prilikom rezervacije. Ako sajt mora da primeni ovo pravilo, dodajte identično prilagođeno polje broja učesnika u `entry` i `repeat`, a zatim primenite i održavajte validaciju na strani servera. Samo validacija na strani klijenta nije dovoljna.
 
-Ako je registracija omogućena, njen kapacitet događaja kontroliše registraciju za taj događaj; ne bira automatski sobu odgovarajuće veličine. Pogledajte [izdanje #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Površine i sobe](../admin-guide/areas-and-rooms.md) i [Prilagođena polja](../admin-guide/custom-fields.md).
+Ako je registracija omogućena, njen kapacitet događaja kontroliše registraciju za taj događaj; ne bira automatski sobu odgovarajuće veličine. Pogledajte [issue #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Površine i sobe](../admin-guide/areas-and-rooms.md) i [Prilagođena polja](../admin-guide/custom-fields.md).
 
 ### Može li jedno područje koristiti termine od 30 minuta ujutro i 15 minuta kasnije?
 
 Ne kroz standardnu konfiguraciju područja. Oblast ima jednokratnu rezoluciju. Koristite najmanju potrebnu rezoluciju za ceo dan ili kreirajte odvojene oblasti kada resursi i operativni model to dozvoljavaju. Vremenski zavisna rezolucija zahteva stalno prilagođavanje koda.
 
-Pogledajte [izdanje #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
+Pogledajte [issue #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
 ### Zašto kreator rezervacije ne može da vidi Izmeni ili Izbriši?
 
 Proverite politiku rezervisanja postojeće oblasti preko **Sobe**. Ograničenja unapred/buduće izmene i pravila za prethodne rezervacije mogu da uklone te radnje čak i od kreatora. Takođe potvrdite prijavljen identitet, vlasništvo, status administratora i da li je stavka jedno pojavljivanje ili serija.
 
-Promena `areadefaults.inc.php` ne ažurira postojeću oblast. Pogledajte [izdanje #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) i [Politika rezervacije](../admin-guide/booking-policies.md).
+Promena `areadefaults.inc.php` ne ažurira postojeću oblast. Pogledajte [issue #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) i [Politika rezervacije](../admin-guide/booking-policies.md).
 
 ### Da li su sobe izabrane u rezervaciji sa više soba trajno povezane?
 
 br. MRBS kreira zasebne unose rezervacije. Ako se jedan kasnije uredi ili izbriše, ostali nisu trajna povezana grupa. Nemojte kopirati generisanu listu svih izabranih soba u svaki opis osim ako sajt takođe ne održava tu listu tokom operacija kreiranja, uređivanja i brisanja.
 
-Pogledajte [izdanje #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
+Pogledajte [issue #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
 
 ### Mogu li da dodam više nivoa pristupa ili da pristupim samo izveštajima prilagođene uloge?
 
 Standard MRBS koristi nivoe pristupa 0, 1 i 2. Dodatne numeričke uloge i dozvole specifične za stranicu zahtevaju prilagođavanje lokalne autorizacije, testove i pregled nakon svake nadogradnje. Zakrpa iz starog problema nije podržana opcija konfiguracije.
 
-Preferirajte standardno delegiranje prostora/prostora i javne izveštaje sa uskim listama dozvoljenih tamo gde ispunjavaju uslove. Pogledajte [izdanje #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) i [Korisnici i dozvole](../admin-guide/users-and-permissions.md).
+Preferirajte standardno delegiranje prostora/prostora i javne izveštaje sa uskim listama dozvoljenih tamo gde ispunjavaju uslove. Pogledajte [issue #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) i [Korisnici i dozvole](../admin-guide/users-and-permissions.md).
 
 ## E-pošta, jezik i vreme
 
@@ -146,13 +146,13 @@ $mail_settings['booker'] = true;
 
 Za prvu opciju, postavite `$mail_settings['recipients']`. Za administratore oblasti i prostorija, zadržite njihove adrese e-pošte na MRBS. LDAP korisnicima je potreban čitljiv i ispravno mapiran atribut e-pošte kada je naručilac obavešten. Zatim testirajte kreiranje, uređivanje i brisanje događaja odvojeno.
 
-Pogledajte [izdanje #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) i [Obaveštenja e-poštom](../admin-guide/email.md).
+Pogledajte [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) i [Obaveštenja e-poštom](../admin-guide/email.md).
 
 ### Koju vrednost treba da koristim za `$override_locale`?
 
 Koristite jezičku oznaku BCP 47 kao što je `en`, `en-GB`, `de`, `fr` ili `es`, a ne string lokalizacije operativnog sistema. Server mora i dalje imati odgovarajuće lokalne podatke. Na sistemima sličnim Unik-u, `locale -a` pokazuje instalirane lokalizacije.
 
-Ostavite `$override_locale` prazno da biste koristili automatski izbor MRBS. Pogledajte [izdanje #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) i [Tekst i prevodi](../admin-guide/text-and-translations.md).
+Ostavite `$override_locale` prazno da biste koristili automatski izbor MRBS. Pogledajte [issue #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) i [Tekst i prevodi](../admin-guide/text-and-translations.md).
 
 ### Zašto su prikazana vremena tačno jedan sat pogrešna?
 
@@ -164,7 +164,7 @@ Proverite, redom:
 4. prelazak na letnje i letnje računanje datuma; i
 5. da li je sačuvana vremenska oznaka ili samo njen prikaz pogrešan.
 
-Koristite vremensku zonu IANA kao što je `Europe/Berlin`, a ne fiksni UTC pomak. Stari problemi pominju zaobilazna rešenja za formatiranje specifična za verziju; `$force_strftime` nije postavka u MRBS 1.12.2 i ne sme se kopirati iz [izdanje #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Pogledajte [Rešavanje problema](../operations/troubleshooting.md).
+Koristite vremensku zonu IANA kao što je `Europe/Berlin`, a ne fiksni UTC pomak. Stari problemi pominju zaobilazna rešenja za formatiranje specifična za verziju; `$force_strftime` nije postavka u MRBS 1.12.2 i ne sme se kopirati iz [issue #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Pogledajte [Rešavanje problema](../operations/troubleshooting.md).
 
 ### Kako da prilagodim ili prevedem stranicu pomoći i tekst interfejsa?
 
@@ -172,7 +172,7 @@ Stranica pomoći u aplikaciji se učitava od `web/site_faq/`. Na primer, špansk
 
 Za kratke izmene interfejsa, koristite `$vocab_override[LANG][TOKEN]` u `config.inc.php` umesto da uređujete `web/lang/lang.*`. Prilagođena polja baze podataka koriste tokene kao što je `entry.catering`.
 
-Pogledajte [izdanje #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) i [Tekst i prevodi](../admin-guide/text-and-translations.md).
+Pogledajte [issue #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) i [Tekst i prevodi](../admin-guide/text-and-translations.md).
 
 ## Izveštaji, više lokacija i prilagođavanje
 
@@ -190,13 +190,13 @@ $report_open_rooms = [];
 
 Koristite ključ koji se ne može pogoditi, usku listu dozvoljenih oblasti/prostora, HTTPS i zaštićeni planer. Testirajte tačan izlaz dok ste odjavljeni. URL izveštaja je zapravo akreditiv i može da procuri kroz evidenciju ili istoriju.
 
-Pogledajte [izdanje #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) i [Pretraga i izveštaji](../user-guide/search-and-reports.md).
+Pogledajte [issue #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) i [Pretraga i izveštaji](../user-guide/search-and-reports.md).
 
 ### Da li više MRBS sajtova može da deli jedan skup tabela?
 
 Ne, ne ako njihove rezervacije i postavke moraju biti odvojene. Svakom sajtu su potrebne sopstvene tabele MRBS, bilo u zasebnoj bazi podataka ili sa jedinstvenom `$db_tbl_prefix` u zajedničkoj bazi podataka. Kod se može deliti, ali skupovi tabela ne smeju da se preklapaju.
 
-Kreirajte tabele svakog sajta sa skriptama šeme MRBS i dosledno primenite njihov prefiks. Pogledajte [izdanje #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) i [Multisite](../operations/multisite.md).
+Kreirajte tabele svakog sajta sa skriptama šeme MRBS i dosledno primenite njihov prefiks. Pogledajte [issue #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) i [Multisite](../operations/multisite.md).
 
 ### Da li je svaki traženi prikaz ili tema dostupna kroz konfiguraciju?
 

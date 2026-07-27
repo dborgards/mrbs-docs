@@ -1,6 +1,6 @@
 # Tekst i prevodi
 
-MRBS razdvaja rečnik aplikacije, formulacije specifične za sajt, stranice pomoći i ovaj MkDocs priručnik. Izaberite odgovarajući sloj tako da nadogradnje ostane pod kontrolom.
+MRBS odvaja rečnik aplikacije, tekstove konkretnog sajta, stranice pomoći i ovaj MkDocs priručnik. Izaberite odgovarajući nivo izmena kako bi nadogradnje ostale jednostavne.
 
 | Zadatak | Tačna lokacija |
 | --- | --- |

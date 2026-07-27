@@ -1,6 +1,6 @@
 # Konfiguracija
 
-MRBS učitava podrazumevane vrednosti iz aplikacije, a zatim primenjuje zamene specifične za instalaciju.
+MRBS prvo učitava podrazumevane vrednosti aplikacije, a zatim primenjuje podešavanja konkretne instalacije.
 
 ## Konfiguracioni fajlovi
 

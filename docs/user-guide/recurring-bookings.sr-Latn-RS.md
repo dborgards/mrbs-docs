@@ -1,6 +1,6 @@
 # Ponavljajuće rezervacije
 
-Ponavljajuće rezervacije kreiraju seriju iz jednog obrasca za rezervaciju. Korisni su za nedeljne sastanke tima, mesečne preglede, nastavne periode i druge redovne događaje.
+Ponavljajuća rezervacija iz jednog obrasca pravi niz termina. Korisna je za nedeljne sastanke tima, mesečne sastanke, nastavu i druge redovne događaje.
 
 ## Napravite seriju
 

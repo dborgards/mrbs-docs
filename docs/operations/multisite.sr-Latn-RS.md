@@ -1,6 +1,6 @@
 # Multisite
 
-Režim više lokacija omogućava da jedna instalacija koda MRBS služi nekoliko logički odvojenih lokacija.
+Režim za više sajtova omogućava da jedna MRBS instalacija opslužuje više logički odvojenih sajtova.
 
 ```php
 $multisite = true;

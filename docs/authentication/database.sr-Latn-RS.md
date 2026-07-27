@@ -1,6 +1,6 @@
 # Provera autentičnosti baze podataka
 
-Podrazumevani metod `db` čuva korisnike, hešove lozinki, polja profila i nivoe pristupa u bazi podataka MRBS.
+Podrazumevani metod `db` u bazi podataka MRBS čuva korisnike, hešove lozinki, polja profila i nivoe pristupa.
 
 ```php
 $auth["type"] = "db";

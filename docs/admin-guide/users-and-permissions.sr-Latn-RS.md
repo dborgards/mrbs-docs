@@ -1,6 +1,6 @@
 # Korisnici i dozvole
 
-MRBS koristi tri nivoa pristupa:
+MRBS razlikuje tri nivoa pristupa:
 
 | Nivo | Značenje | Tipične mogućnosti |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Administratori mogu da kreiraju korisnike, menjaju nivoe pristupa, resetuju lozi
 
 Sa LDAP, SAML, VordPress, Joomla ili drugim spoljnim provajderom, akreditivima se upravlja izvan MRBS. MRBS i dalje treba način da identifikuje administratore, obično kroz konfiguraciju, spoljne grupe, uloge ili atribute.
 
-Nemojte praviti duple lokalne akreditive kada je spoljni provajder izvor istine.
+Ako je spoljni provajder zvanični izvor korisničkih podataka, nemojte praviti duple lokalne naloge.
 
 ## Administratori prostora i prostorija
 

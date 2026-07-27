@@ -1,6 +1,6 @@
 # Rešavanje problema
 
-Počnite sa simptomom, a zatim proverite relevantni sloj bez otkrivanja akreditiva.
+Počnite od uočenog simptoma, a zatim proverite odgovarajuću komponentu bez otkrivanja podataka za prijavu.
 
 ## Prazna stranica ili greška servera
 
@@ -29,7 +29,7 @@ Odredite da li je greška u rukovanju sesijom ili verifikaciji akreditiva. Zatim
 - dostupnost provajdera identiteta i TLS;
 - korisnički filteri, uloge, grupe ili atributi;
 - onemogućeni ili istekli nalozi; i
-- PHP ekstenzije koje zahteva backend.
+- ekstenzije PHP-a koje zahteva izabrani metod autentifikacije.
 
 Zadržite posebnu proceduru oporavka za administratorski pristup.
 
@@ -39,7 +39,7 @@ Proverite vremensku zonu sobe, vremensku zonu područja, globalnu `$timezone`, P
 
 ## E-pošta ne stiže
 
-Proverite omogućeni događaj i ulogu primaoca, zatim proverite adresu pošiljaoca, pozadinu, SMTP transport, autentifikaciju, TLS i evidencije servera pošte. Testirajte kreiranje, menjanje i brisanje odvojeno.
+Proverite omogućeni događaj i ulogu primaoca. Zatim proverite adresu pošiljaoca, način slanja, SMTP vezu, autentifikaciju, TLS i evidenciju servera pošte. Odvojeno testirajte kreiranje, menjanje i brisanje.
 
 ## Promena konfiguracije nema efekta
 

@@ -1,6 +1,6 @@
 # Izaberite metod autentifikacije
 
-Autentifikacija odgovara na dva odvojena pitanja:
+Autentifikacija obuhvata dva odvojena pitanja:
 
 1. **Metod sesije:** kako MRBS dobija i pamti korisnički identitet.
 2. **Metod autentifikacije:** kako MRBS verifikuje akreditive.
@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Nivoi pristupa
 
-MRBS prepoznaje nepoznate korisnike, autentifikovane korisnike i administratore. Autentifikacija uspostavlja identitet; konfiguracija ili izabrani backend određuje nivo pristupa.
+MRBS razlikuje nepoznate korisnike, prijavljene korisnike i administratore. Autentifikacija utvrđuje identitet, a konfiguracija i izabrani metod određuju nivo pristupa.
 
 ## Dostupne metode u 1.12.2
 
@@ -22,7 +22,7 @@ MRBS prepoznaje nepoznate korisnike, autentifikovane korisnike i administratore.
 | --- | --- |
 | `db` | MRBS treba da upravlja sopstvenim korisnicima i lozinkama |
 | `db_ext` | Korisnici se čuvaju u drugoj SKL bazi podataka |
-| `ldap` | Organizacija ima LDAP ili Active Directori |
+| `ldap` | Organizacija ima LDAP ili Active Directory |
 | `imap`, `imap_php`, `pop3`, `smtp` | Server pošte proverava akreditive |
 | `cas` | Organizacija koristi CAS uslugu jedinstvene prijave |
 | `saml` | Provajder identiteta SAML dostupan je preko SimpleSAMLphp |

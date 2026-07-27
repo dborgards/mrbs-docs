@@ -1,6 +1,6 @@
 # Zahtevi
 
-MRBS 1.12.2 je PHP aplikacija koju podržavaju MySQL, MariaDB ili PostgreSQL. Pripremite server aplikacija i bazu podataka pre instaliranja datoteka.
+MRBS 1.12.2 je PHP aplikacija koja koristi MySQL, MariaDB ili PostgreSQL. Pre instalacije pripremite veb server i bazu podataka.
 
 ## Podržana platforma
 
@@ -18,7 +18,7 @@ MRBS može da radi pod bilo kojim veb serverom koji podržava PHP. Apache, ngink
 
     Ovo su zahtevi objavljeni sa MRBS 1.12.2. Prodavac vašeg operativnog sistema i baze podataka može nametnuti novije podržane verzije.
 
-## PHP ekstenzije
+## Ekstenzije PHP-a
 
 Instalirajte proširenje za bazu podataka koju nameravate da koristite, zajedno sa potrebnim i preporučenim ekstenzijama u nastavku.
 

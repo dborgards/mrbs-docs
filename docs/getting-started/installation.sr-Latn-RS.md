@@ -1,6 +1,6 @@
 # Instalacija
 
-Instalacija MRBS ima tri dela: datoteke aplikacije, tabele baze podataka i konfiguraciju lokacije.
+MRBS instalacija ima tri dela: datoteke aplikacije, tabele baze podataka i konfiguraciju sajta.
 
 ## 1. Instalirajte datoteke aplikacije
 

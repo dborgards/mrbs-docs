@@ -1,6 +1,6 @@
 # Referenca za konfiguraciju
 
-Ova stranica mapira uobičajene zadatke u relevantnu grupu podešavanja u MRBS 1.12.2. Merodavna podešavanja i detaljni komentari ostaju u `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` od izdanja 1.12.2.
+Ova stranica povezuje uobičajene zadatke sa odgovarajućim grupama podešavanja u MRBS 1.12.2. Zvanične podrazumevane vrednosti i detaljni komentari nalaze se u datotekama `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` iz verzije 1.12.2.
 
 ## Osnovna podešavanja
 
@@ -41,7 +41,7 @@ Ova stranica mapira uobičajene zadatke u relevantnu grupu podešavanja u MRBS 1
 
 | Zadatak | Podešavanje |
 | --- | --- |
-| Izaberite pozadinu | `$mail_settings['admin_backend']` |
+| Izaberite način slanja | `$mail_settings['admin_backend']` |
 | Sender | `$mail_settings['from']` |
 | Podrazumevani primaoci | `$mail_settings['recipients']` |
 | Rezervacija događaja | `$mail_settings['on_new']`, `on_change`, `on_delete` |

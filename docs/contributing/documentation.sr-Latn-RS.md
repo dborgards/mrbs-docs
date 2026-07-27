@@ -1,6 +1,6 @@
 # Poboljšajte ovaj priručnik
 
-Priručnik se održava kao Markdovn u direktorijumu `docs/` i izgrađen je pomoću MkDocs-a.
+Izvorni tekst priručnika čuva se u Markdown formatu u direktorijumu `docs/`, a sajt se generiše pomoću MkDocs-a.
 
 ## Lokalni pregled
 

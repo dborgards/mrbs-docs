@@ -1,6 +1,6 @@
 # Bezbednost
 
-Bezbednost zavisi od veb servera, PHP, baze podataka, MRBS konfiguracije i izabranog provajdera identiteta.
+Bezbednost sistema zavisi od veb servera, PHP, baze podataka, MRBS konfiguracije i izabranog provajdera identiteta.
 
 ## Održavajte softver ažurnim
 

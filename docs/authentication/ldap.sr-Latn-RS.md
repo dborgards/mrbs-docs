@@ -1,6 +1,6 @@
-# LDAP autentikacija
+# LDAP autentifikacija
 
-LDAP autentikacija verifikuje MRBS korisnike u odnosu na LDAP direktorijum kao što je OpenLDAP ili Microsoft Active Directori.
+LDAP autentifikacija proverava MRBS korisnike u LDAP direktorijumu kao što su OpenLDAP ili Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";

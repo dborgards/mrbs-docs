@@ -1,6 +1,6 @@
 # Eksterni dobavljači identiteta
 
-MRBS 1.12.2 može da se integriše sa nekoliko postojećih sistema identiteta. Preferirajte metod koji već koristi i podržava vaša organizacija.
+MRBS 1.12.2 može da se poveže sa više postojećih sistema za upravljanje identitetima. Prednost dajte metodu koji vaša organizacija već koristi i podržava.
 
 ## CAS
 

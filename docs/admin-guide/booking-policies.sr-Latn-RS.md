@@ -1,6 +1,6 @@
 # Politika rezervacije
 
-Politika rezervacije se prvenstveno konfiguriše po oblasti. Koristite ga da izrazite operativna pravila umesto da se oslanjate na to da će ih korisnici zapamtiti.
+Pravila rezervisanja prvenstveno se podešavaju za svaku oblast. Njima definišite način rada umesto da se oslanjate na to da će ih korisnici zapamtiti.
 
 ## Vremenske granice
 

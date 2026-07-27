@@ -1,6 +1,6 @@
 # Kalendar i navigacija
 
-MRBS predstavlja rezervacije po oblastima i sobama. Koristite prikaze kalendara za kretanje između datuma, upoređivanje dostupnosti i otvaranje detalja rezervacije.
+MRBS prikazuje rezervacije po oblastima i sobama. Kalendarski prikazi omogućavaju kretanje između datuma, poređenje dostupnosti i otvaranje detalja rezervacija.
 
 ## Izaberite područje i sobu
 

@@ -2,7 +2,7 @@
 
 ## Napravite rezervaciju
 
-Izaberite dostupno vreme u dnevnom ili nedeljnom prikazu. Takođe možete prevući niz ćelija kada je omogućen izbor prevlačenja.
+Izaberite slobodan termin u dnevnom ili nedeljnom prikazu. Ako je omogućen izbor prevlačenjem, možete označiti i neprekidan opseg ćelija.
 
 Popunite formular za rezervaciju:
 
