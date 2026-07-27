@@ -1,4 +1,4 @@
-# Priestory a miestnosti
+# Oblasti a zdroje
 
 Priestory a miestnosti sú jadrom inštalácie MRBS.
 
@@ -35,7 +35,7 @@ Nastavenia uložené pre existujúcu oblasť sú uložené v databáze.
 
     `areadefaults.inc.php` dodáva predvolené hodnoty pre **nové** oblasti. Jeho zmena neaktualizuje existujúce oblasti. Upravte existujúce oblasti cez **Izby**.
 
-## Nastavenia miestnosti
+## Nastavenia zdroja
 
 Dajte každej izbe jedinečný, rozpoznateľný názov. Popisy môžu zahŕňať pokyny o kapacite, vybavení, dostupnosti alebo umiestnení.
 
@@ -47,7 +47,7 @@ Režim periódy nahrádza časové hodiny pomenovanými časovými úsekmi, ako 
 
 Zmeny v aktuálnom cestovnom poriadku môžu ovplyvniť spôsob zobrazenia existujúcich rezervácií. Naplánujte a otestujte významné zmeny obdobia pred ich použitím vo výrobe.
 
-## Vlastné polia miestnosti
+## Vlastné polia zdroja
 
 MRBS môže zobraziť ďalšie stĺpce databázy v miestnostiach. Vlastné polia vyžadujú zmenu schémy a konfiguráciu štítkov alebo možností výberu.
 

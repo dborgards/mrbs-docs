@@ -15,14 +15,14 @@ Ak ste vybrali iný overovací server, pred pokračovaním definujte jeho mapova
 **oblasť** zoskupuje miestnosti, ktoré majú spoločnú polohu, časový rozvrh alebo politiku rezervácie. Medzi príklady patrí budova, kancelária, kampus alebo zbierka zariadení.
 
 1. Prihláste sa ako správca.
-2. Otvorte **Izby**.
+2. Otvorte **Zdroje**.
 3. Pridajte oblasť.
 4. Nastavte jej časové pásmo, otváracie hodiny, časové rozlíšenie a pravidlá rezervácie.
 5. Uložte oblasť.
 
 Nastavenia oblasti uložené v databáze sa vzťahujú na túto oblasť. Zmeny `areadefaults.inc.php` alebo ekvivalentné prepísania ovplyvňujú iba oblasti vytvorené neskôr.
 
-## Vytvorte si izbu
+## Vytvorte zdroj
 
 Každý rezervovateľný zdroj je reprezentovaný ako miestnosť.
 
