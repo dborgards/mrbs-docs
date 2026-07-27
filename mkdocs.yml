@@ -936,6 +936,8 @@ plugins:
         - locale: ro
           name: Română
           build: true
+          theme:
+            language: ro
           nav_translations:
             "Home": "Acasă"
             "Getting started": "Pentru început"
@@ -991,6 +993,8 @@ plugins:
         - locale: sk
           name: Slovenčina
           build: true
+          theme:
+            language: sk
           nav_translations:
             "Home": "Domov"
             "Getting started": "Začíname"
@@ -1046,6 +1050,8 @@ plugins:
         - locale: sl
           name: Slovenščina
           build: true
+          theme:
+            language: sl
           nav_translations:
             "Home": "domov"
             "Getting started": "Začetek"
@@ -1157,6 +1163,8 @@ plugins:
         - locale: fi
           name: Suomi
           build: true
+          theme:
+            language: fi
           nav_translations:
             "Home": "Etusivu"
             "Getting started": "Aloittaminen"
@@ -1212,6 +1220,8 @@ plugins:
         - locale: sv
           name: Svenska
           build: true
+          theme:
+            language: sv
           nav_translations:
             "Home": "Hem"
             "Getting started": "Komma igång"
@@ -1267,6 +1277,8 @@ plugins:
         - locale: tr
           name: Türkçe
           build: true
+          theme:
+            language: tr
           nav_translations:
             "Home": "Ana sayfa"
             "Getting started": "Başlarken"
@@ -1322,6 +1334,8 @@ plugins:
         - locale: el
           name: Ελληνικά
           build: true
+          theme:
+            language: el
           nav_translations:
             "Home": "Αρχική"
             "Getting started": "Ξεκινώντας"
@@ -1377,6 +1391,8 @@ plugins:
         - locale: ru
           name: Русский
           build: true
+          theme:
+            language: ru
           nav_translations:
             "Home": "Главная"
             "Getting started": "Начало работы"
@@ -1432,6 +1448,8 @@ plugins:
         - locale: he
           name: עברית
           build: true
+          theme:
+            language: he
           nav_translations:
             "Home": "דף הבית"
             "Getting started": "מתחילים"
@@ -1487,6 +1505,8 @@ plugins:
         - locale: th
           name: ไทย
           build: true
+          theme:
+            language: th
           nav_translations:
             "Home": "บ้าน"
             "Getting started": "เริ่มต้นใช้งาน"
@@ -1542,6 +1562,8 @@ plugins:
         - locale: ko
           name: 한국어
           build: true
+          theme:
+            language: ko
           nav_translations:
             "Home": "홈"
             "Getting started": "시작하기"
@@ -1597,6 +1619,8 @@ plugins:
         - locale: ja
           name: 日本語
           build: true
+          theme:
+            language: ja
           nav_translations:
             "Home": "ホーム"
             "Getting started": "はじめに"
