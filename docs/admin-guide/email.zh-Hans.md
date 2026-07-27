@@ -1,10 +1,10 @@
 # 电子邮件通知
 
-MRBS 可以在预订发生变化时通知管理员、房间联系人、预订创建者和其他接收者。
+预订发生变化时，MRBS 可以通知管理员、房间联系人、预订创建者以及其他收件人。
 
-## 选择后端
+## 选择发送方式
 
-MRBS 1.12.2 支持PHP 邮件、Sendmail、qmail 和SMTP 后端。 SMTP 通常是最容易诊断和保护的选项。
+MRBS 1.12.2 可通过 PHP mail、Sendmail、qmail 或 SMTP 发送邮件。SMTP 通常最便于排查问题和进行安全配置。
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

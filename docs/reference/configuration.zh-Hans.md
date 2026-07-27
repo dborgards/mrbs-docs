@@ -1,6 +1,6 @@
 # 配置参考
 
-此页面将常见任务映射到MRBS 1.12.2 中的相关设置组。权威默认值和详细注释保留在 1.12.2 版本的`web/systemdefaults.inc.php`和`web/areadefaults.inc.php`中。
+本页将常见任务对应到 MRBS 1.12.2 的相关设置组。正式的默认值和详细注释位于 1.12.2 版本的 `web/systemdefaults.inc.php` 和 `web/areadefaults.inc.php` 中。
 
 ## 核心设置
 
@@ -41,7 +41,7 @@
 
 | 任务 | 设置 |
 | --- | --- |
-| 选择后端 | `$mail_settings['admin_backend']` |
+| 选择邮件发送方式 | `$mail_settings['admin_backend']` |
 | 发件人 | `$mail_settings['from']` |
 | 默认收件人 | `$mail_settings['recipients']` |
 | 预订活动 | `$mail_settings['on_new']`, `on_change`, `on_delete` |

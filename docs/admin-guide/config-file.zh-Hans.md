@@ -1,6 +1,6 @@
 # `config.inc.php`深入
 
-`web/config.inc.php` 是MRBS 的安装拥有的配置文件。它包含特定于站点的行为并且通常包含秘密。将其视为生产配置，而不是应用程序源文件。
+`web/config.inc.php` 是每个 MRBS 安装实例自己的配置文件。它定义站点特有的行为，通常还包含敏感信息。请将其作为生产配置管理，而不是当作应用程序源文件。
 
 ## 创建文件
 
@@ -194,7 +194,7 @@ $max_per_interval_global['future'] = 20;
 
 ## 电子邮件
 
-选择后端并配置发件人、收件人、事件和传输：
+选择发送方式，并配置发件人、收件人、事件和连接：
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ $is_private_field['entry.refreshments'] = true;
 require '/etc/mrbs/database-secrets.php';
 ```
 
-包含的文件应仅返回或分配预期值，并且可由 PHP 运行时读取。将其保留在网络根目录之外。
+被包含的文件应只返回或赋予预期值，并确保 PHP 进程可读取。请将其放在 Web 服务器的公共文档根目录之外。
 
 环境变量也可以显式读取：
 

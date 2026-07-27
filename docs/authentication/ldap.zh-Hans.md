@@ -1,6 +1,6 @@
 # LDAP认证
 
-LDAP 身份验证根据 LDAP 目录（例如 OpenLDAP 或 Microsoft Active Directory）验证 MRBS 用户。
+LDAP 身份验证会根据 LDAP 目录（例如 OpenLDAP 或 Microsoft Active Directory）验证 MRBS 用户。
 
 ```php
 $auth["type"] = "ldap";

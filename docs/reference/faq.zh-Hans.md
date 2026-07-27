@@ -1,12 +1,12 @@
 # 常见问题
 
-此常见问题解答浓缩了开放式和封闭式 MRBS 支持问题中反复出现的问题。答案已根据 MRBS 1.12.2 进行检查；旧的解决方法不会仅仅因为它曾经出现在问题中而被包含在内。
+本 FAQ 汇总了 MRBS 已开放和已关闭支持 issues 中反复出现的问题。答案已针对 MRBS 1.12.2 核实；旧的解决方法不会仅因曾在某个 issue 中出现就被收录。
 
 ## 如何选择此常见问题解答
 
 该审查涵盖至少带有以下标签之一的问题：`Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, 和`custom view help`。
 
-截至 2026 年 7 月 26 日，仅`support request`标签就包含 3,076 期：1,590 期未决，1,486 期已关闭。许多是导入的历史案例、一次性定制、功能请求或没有确认答案的问题。下面仅包含重复出现的问题以及对 1.12.2 仍然有用的答案。问题链接提供出处，而不是当前配置参考的替代品。
+截至 2026 年 7 月 26 日，仅`support request`标签就包含 3,076 个 issue：1,590 个未关闭，1,486 个已关闭。许多是导入的历史案例、一次性定制、功能请求或没有确认答案的问题。下面仅包含重复出现的问题以及对 1.12.2 仍然有用的答案。问题链接提供出处，而不是当前配置参考的替代品。
 
 ## 安装与诊断
 
@@ -44,11 +44,11 @@
 $auth['deny_public_access'] = true;
 ```
 
-在私人浏览器窗口中测试注销视图。此设置阻止公共日历访问；它不选择或配置身份验证后端。请参阅[问题#3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979)和[用户和权限](../admin-guide/users-and-permissions.md)。
+请在浏览器隐私窗口中测试未登录用户看到的页面。此设置会阻止访问公共日历，但不会选择或配置身份验证方法。请参阅[问题#3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979)和[用户和权限](../admin-guide/users-and-permissions.md)。
 
 ### 为什么MRBS说缺少PHPLDAP扩展名？
 
-安装或启用 Web 服务器使用的 PHP 运行时的 LDAP 扩展, 然后重新启动该运行时。命令行PHP和网络服务器PHP可以加载不同的`php.ini`文件, 因此，请验证 Web 运行时，而不是仅依赖 `php -m`。确切的软件包名称和重新启动命令取决于操作系统和PHP安装。
+在 Web 服务器使用的 PHP 环境中安装或启用 LDAP 扩展，然后重启该环境。命令行 PHP 和 Web 服务器的 PHP 可能加载不同的 `php.ini` 文件，因此应检查 Web 环境，而不能只依赖 `php -m`。具体的软件包名称和重启命令取决于操作系统和 PHP 安装方式。
 
 请参阅[问题#1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022)和[LDAP认证](../authentication/ldap.md)。
 

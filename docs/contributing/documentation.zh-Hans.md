@@ -1,6 +1,6 @@
 # 改进本手册
 
-该手册以 Markdown 形式保存在 `docs/` 目录中，并使用 MkDocs 构建。
+本手册的 Markdown 源文件保存在 `docs/` 目录中，网站则使用 MkDocs 构建。
 
 ## 本地预览
 
@@ -23,7 +23,7 @@ mkdocs serve
 mkdocs build --strict
 ```
 
-严格构建报告缺少导航条目、MkDocs 检测到的无效链接以及配置警告。
+严格模式构建会报告缺失的导航条目、MkDocs 检测到的无效链接以及配置警告。
 
 ## 写作原则
 
