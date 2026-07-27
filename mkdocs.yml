@@ -1499,7 +1499,7 @@ plugins:
             "Recurring bookings": "การจองที่เกิดขึ้นเป็นประจำ"
             "Search and reports": "ค้นหาและรายงาน"
             "Administrator guide": "คู่มือผู้ดูแลระบบ"
-            "Areas and rooms": "พื้นที่และห้องพัก"
+            "Areas and rooms": "พื้นที่และห้อง"
             "Users and permissions": "ผู้ใช้และการอนุญาต"
             "Configuration": "การกำหนดค่า"
             "config.inc.php in depth": "config.inc.php แบบเจาะลึก"
