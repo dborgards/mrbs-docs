@@ -4,29 +4,29 @@ MRBS bruger tre adgangsniveauer:
 
 | Niveau | Betydning | Typiske evner |
 | --- | --- | --- |
-| 0 | Ukendt bruger | Se information tilladt for offentligheden |
-| 1 | Autentificeret bruger | Opret bookinger og administrer deres egne bookinger |
+| 0 | Ikke-logget bruger | Se oplysninger, der er offentligt tilgængelige |
+| 1 | Autentificeret bruger | Opret og administrer egne bookinger |
 | 2 | Administrator | Administrer lokaler, områder, brugere og andre brugeres reservationer |
 
-De nøjagtige tilladelser afhænger af indstillinger for godkendelse, session og bookingpolitik.
+De præcise tilladelser afhænger af indstillingerne for autentificering, session og bookingregler.
 
-## Database brugere
+## Databasebrugere
 
-Med standard `db`-godkendelsesmetoden gemmes brugere og adgangsniveauer i MRBS-databasen og administreres via brugeradministrationsgrænsefladen.
+Med standardmetoden `db` gemmes brugere og adgangsniveauer i MRBS-databasen og administreres via brugeradministrationsgrænsefladen.
 
 Administratorer kan oprette brugere, ændre adgangsniveauer, nulstille adgangskoder og administrere beskyttede profilfelter.
 
 ## Eksterne brugere
 
-Med LDAP, SAML, WordPress, Joomla eller en anden ekstern udbyder administreres legitimationsoplysninger uden for MRBS. MRBS mangler stadig en måde at identificere administratorer på, normalt gennem konfiguration, eksterne grupper, roller eller attributter.
+Med LDAP, SAML, WordPress, Joomla eller en anden ekstern udbyder administreres legitimationsoplysningerne uden for MRBS. MRBS skal stadig kunne identificere administratorer, normalt gennem konfiguration, eksterne grupper, roller eller attributter.
 
-Opret ikke dublerede lokale legitimationsoplysninger, når den eksterne udbyder er kilden til sandheden.
+Opret ikke dobbelte lokale legitimationsoplysninger, når den eksterne udbyder er den autoritative kilde.
 
 ## Område- og lokaleadministratorer
 
-Område- og værelseskontakter kan modtage meddelelser og, afhængigt af politik, administrere reservationer for deres ressourcer. Brug disse roller til at uddelegere det daglige arbejde uden at give systemdækkende administration.
+Område- og lokalekontakter kan modtage meddelelser og, afhængigt af reglerne, administrere bookinger for deres ressourcer. Brug rollerne til at uddelegere det daglige arbejde uden at give administratoradgang til hele systemet.
 
-## Begræns kapaciteter
+## Begræns rettigheder
 
 MRBS 1.12.2 indeholder indstillinger for begrænsning af:
 
@@ -36,7 +36,7 @@ MRBS 1.12.2 indeholder indstillinger for begrænsning af:
 - kopiering af andre brugeres reservationer;
 - synlighed af andre brugere og registranter;
 - registrering på vegne af en anden bruger;
-- administrator undtagelser fra bookingpolitik; og
+- administratorers undtagelser fra bookingregler;
 - reservationstyper forbeholdt administratorer.
 
 Gennemgå disse kontroller sammen i stedet for at aktivere dem isoleret.
@@ -47,4 +47,4 @@ Gennemgå disse kontroller sammen i stedet for at aktivere dem isoleret.
 - Brug separate administrator- og normale konti, hvor det er praktisk muligt.
 - Fjern straks adgangen, når ansvar ændres.
 - Beskyt nulstilling af adgangskode og e-mail-indstillinger.
-- Test offentlige og godkendte visninger separat.
+- Test offentlige og autentificerede visninger hver for sig.

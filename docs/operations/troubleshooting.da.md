@@ -1,45 +1,45 @@
 # Fejlfinding
 
-Start med symptomet, og bekræft derefter det relevante lag uden at afsløre legitimationsoplysninger.
+Tag udgangspunkt i symptomet, og kontrollér derefter det relevante lag uden at afsløre legitimationsoplysninger.
 
 ## Tom side eller serverfejl
 
-1. Tjek webserveren og PHP fejllogfiler.
-2. Bekræft, at PHP-versionen opfylder kravet.
-3. Tjek PHP syntaks:
+1. Kontrollér webserverens og PHP's fejllogfiler.
+2. Kontrollér, at PHP-versionen opfylder kravene.
+3. Kontrollér PHP-syntaksen:
 
    ```console
    php -l config.inc.php
    ```
 
-4. Bekræft filtilladelser og PHP's inkludere stien.
-5. Bekræft, at de nødvendige udvidelser er indlæst.
+4. Kontrollér filrettigheder og PHP's include-sti.
+5. Kontrollér, at de nødvendige udvidelser er indlæst.
 
 ## Databaseforbindelse mislykkes
 
-Tjek `$dbsys`, vært, port, databasenavn, brugernavn, adgangskode og tabelpræfiks. Bekræft, at den matchende PDO-driver er installeret, og test netværks- eller socketadgang fra applikationsværten.
+Kontrollér `$dbsys`, vært, port, databasenavn, brugernavn, adgangskode og tabelpræfiks. Kontrollér, at den relevante PDO-driver er installeret, og test netværks- eller socketadgang fra applikationsserveren.
 
-Indsæt ikke produktionslegitimationsoplysninger i et problem.
+Indsæt ikke legitimationsoplysninger fra produktionen i en fejlrapport.
 
 ## Login mislykkes
 
-Bestem, om fejlen er i sessionshåndtering eller legitimationsbekræftelse. Så tjek:
+Find ud af, om fejlen opstår i sessionshåndteringen eller ved kontrollen af legitimationsoplysninger. Kontrollér derefter:
 
 - de konfigurerede `$auth["session"]` og `$auth["type"]`;
 - identitetsudbyderens tilgængelighed og TLS;
 - brugerfiltre, roller, grupper eller attributter;
 - deaktiverede eller udløbne konti; og
-- PHP udvidelser påkrævet af backend.
+- de PHP-udvidelser, som autentificeringsmetoden kræver.
 
 Hold en separat gendannelsesprocedure for administratoradgang.
 
 ## Tiderne er forkerte
 
-Bekræft rummets tidszone, områdetidszone, globale `$timezone`, PHP tidszone og sommertid. Brug tidszonen for værelserne, ikke nødvendigvis serveren eller administratoren.
+Kontrollér lokalets og områdets tidszone, den globale `$timezone`, PHP's tidszone og overgangen til sommertid. Brug lokalets tidszone, som ikke nødvendigvis er den samme som serverens eller administratorens.
 
 ## E-mail ankommer ikke
 
-Bekræft den aktiverede begivenhed og modtagerrolle, og tjek derefter afsenderadresse, backend, SMTP transport, godkendelse, TLS og mail-serverlogfiler. Test oprette, ændre og slette separat.
+Kontrollér den aktiverede hændelse og modtagerrolle og derefter afsenderadresse, afsendelsesmetode, SMTP-transport, autentificering, TLS og mailserverens logfiler. Test oprettelse, ændring og sletning hver for sig.
 
 ## En konfigurationsændring har ingen effekt
 
@@ -48,9 +48,9 @@ Almindelige årsager omfatter:
 - redigering af en standardfil i stedet for `config.inc.php`;
 - ændring af områdestandarder, når det eksisterende område har databaseindstillinger;
 - redigering af en anden implementering eller et andet websted i multisite-tilstand;
-- PHP opcode caching; og
+- PHP's opcode-cache;
 - en senere konfigurationstildeling, der tilsidesætter den tidligere.
 
 ## Saml nyttig diagnostik
 
-Registrer MRBS-versionen, PHP-versionen, databasetype, relevant udvidelsesliste, nøjagtig fejl, berørt side og minimal reproduktion. Rediger legitimationsoplysninger, sessionsidentifikatorer, e-mailadresser og private bookingdata.
+Notér MRBS- og PHP-version, databasetype, relevante udvidelser, den nøjagtige fejl, den berørte side og en minimal reproduktion. Fjern eller anonymisér legitimationsoplysninger, sessions-id'er, e-mailadresser og private bookingdata.

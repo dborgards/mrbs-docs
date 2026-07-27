@@ -1,21 +1,21 @@
-# `config.inc.php` i dybden
+# Den komplette guide til `config.inc.php`
 
-`web/config.inc.php` er den installationsejede konfigurationsfil for MRBS. Den indeholder stedspecifik adfærd og indeholder normalt hemmeligheder. Behandl det som produktionskonfiguration, ikke som en programkildefil.
+`web/config.inc.php` er den lokale konfigurationsfil for en MRBS-installation. Den styrer installationens adfærd og indeholder normalt følsomme oplysninger. Behandl den som produktionskonfiguration, ikke som en kildefil til applikationen.
 
 ## Opret filen
 
-MRBS sender `web/config.inc.php-sample`, men sender bevidst ikke en aktiv `config.inc.php`.
+MRBS leveres med `web/config.inc.php-sample`, men bevidst uden en aktiv `config.inc.php`.
 
 ```console
 cd /var/www/mrbs
 cp config.inc.php-sample config.inc.php
 ```
 
-Start med prøven fra den samme MRBS-udgivelse. Bær ikke en gammel prøve uændret videre.
+Tag altid udgangspunkt i eksempelfilen fra den samme MRBS-udgivelse. Genbrug ikke en gammel eksempelfil uændret.
 
 ## Hvordan konfigurationen indlæses
 
-Den delte bootstrap indlæser konfigurationen i denne rækkefølge:
+Den fælles opstartskode indlæser konfigurationen i denne rækkefølge:
 
 1. `systemdefaults.inc.php`
 2. `areadefaults.inc.php`
@@ -23,7 +23,7 @@ Den delte bootstrap indlæser konfigurationen i denne rækkefølge:
 4. `site_config.inc`
 5. intern validering og kompatibilitetshåndtering
 
-Senere opgaver tilsidesætter tidligere. Dette er grunden til, at en kort `config.inc.php` kan erstatte applikationsstandarder uden at ændre udgivelsesfiler.
+Senere tildelinger tilsidesætter tidligere tildelinger. Derfor kan en kort `config.inc.php` ændre applikationens standardværdier, uden at filerne fra udgivelsen redigeres.
 
 ```mermaid
 flowchart LR
@@ -35,11 +35,11 @@ flowchart LR
 
 !!! important
 
-    Områdeværdier, der allerede er gemt i databasen, redigeres gennem **Rum**. Ændring af `areadefaults.inc.php` eller en tilsidesættelse i `config.inc.php` omskriver ikke eksisterende områder.
+    Områdeværdier, der allerede er gemt i databasen, redigeres under **Rum**. En ændring af `areadefaults.inc.php` eller den tilsvarende indstilling i `config.inc.php` ændrer ikke eksisterende områder.
 
-## PHP syntaks
+## PHP-syntaks
 
-Konfigurationen er eksekverbar PHP. Hvert udsagn slutter med et semikolon. Strings kan bruge enkelte eller dobbelte anførselstegn:
+Konfigurationen er eksekverbar PHP. Hver sætning afsluttes med et semikolon. Strenge kan stå i enkelte eller dobbelte anførselstegn:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -48,14 +48,14 @@ $kiosk_mode_enabled = false;
 $search["count"] = 30;
 ```
 
-Brug rigtige PHP booleans, ikke strenge:
+Brug rigtige booleske PHP-værdier, ikke strenge:
 
 ```php
 $mail_settings['disabled'] = false;   // Correct
 $mail_settings['disabled'] = "false"; // Wrong: this is a non-empty string
 ```
 
-Arrays kan bruge enten understøttet PHP syntaks:
+Arrays kan bruge begge understøttede PHP-syntakser:
 
 ```php
 $auth['admin'] = array('alice', 'bob');
@@ -80,9 +80,9 @@ $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
 
-Brug den tidszone, hvor rummene er placeret. Det kan afvige fra serverens tidszone.
+Brug tidszonen for lokalernes placering. Den kan afvige fra serverens tidszone.
 
-## Database konfiguration
+## Databasekonfiguration
 
 ### Vælg databasen
 
@@ -98,14 +98,14 @@ $dbsys = 'pgsql'; // PostgreSQL
 
 ### Forbindelsesadfærd
 
-`localhost` kan vælge et Unix-stik afhængigt af driveren. Brug `127.0.0.1` til at tvinge TCP til MySQL. En ikke-standard port kan specificeres separat:
+Afhængigt af driveren kan `localhost` vælge en Unix-socket. Brug `127.0.0.1` for at tvinge MySQL til at bruge TCP. En port, der afviger fra standarden, kan angives separat:
 
 ```php
 $db_host = '127.0.0.1';
 $db_port = 3306;
 ```
 
-PostgreSQL installationer med flere skemaer kan indstille:
+I PostgreSQL-installationer med flere skemaer kan du indstille:
 
 ```php
 $db_schema = 'public';
@@ -117,21 +117,21 @@ Tabelpræfikset skal matche det installerede skema:
 $db_tbl_prefix = 'mrbs_';
 ```
 
-Vedvarende forbindelser er som standard deaktiveret. Aktiver dem kun efter at have målt et reelt behov og forstået deres interaktion med transaktioner og låse.
+Vedvarende forbindelser er som standard deaktiveret. Aktivér dem kun, hvis målinger viser et reelt behov, og du forstår deres samspil med transaktioner og låse.
 
-## Indstillinger for URL og omvendt proxy
+## URL-indstillinger og reverse proxy
 
-MRBS udleder normalt sin URL fra anmodningen. Når en omvendt proxy, stipræfiks eller usædvanlig virtuel værtsopsætning gør dette upålideligt, skal du kopiere de relevante URL-indstillinger fra `systemdefaults.inc.php` og angive en eksplicit offentlig base.
+MRBS udleder normalt sin URL af anmodningen. Hvis en reverse proxy, et stipræfiks eller en usædvanlig virtuel værtskonfiguration gør dette upålideligt, skal du kopiere de relevante URL-indstillinger fra `systemdefaults.inc.php` og angive den offentlige basisadresse udtrykkeligt.
 
-Den eksterne URL skal bruge skemaet og værten set af brugerne. Konfigurer proxyen til at videregive betroede skemaer og værtsoplysninger, og afvis ikke-pålidelige værtsheadere.
+Den eksterne URL skal bruge den protokol og vært, som brugerne ser. Konfigurer proxyen til at videresende pålidelige oplysninger om protokol og vært og til at afvise upålidelige Host-headere.
 
 Efter at have ændret URL-adfærd, test:
 
 - omdirigeringer efter login;
 - links i e-mail;
 - iCalendar URL'er;
-- kiosk exit links;
-- multisite links; og
+- links til at forlade kiosktilstand;
+- links mellem flere websteder;
 - HTTP-til-HTTPS omdirigeringer.
 
 ## Autentificering og sessioner
@@ -150,7 +150,7 @@ $auth["type"] = "ldap";
 $auth["session"] = "php";
 ```
 
-Kopier ikke prøvebrugere eller adgangskoder til produktion. Kort administratoradgang eksplicit og test en normal bruger såvel som en administrator. Se [Autentificering](../authentication/index.md).
+Kopiér ikke eksempelbrugere eller adgangskoder til produktionen. Tilknyt administratoradgang udtrykkeligt, og test både en almindelig bruger og en administrator. Se [Autentificering](../authentication/index.md).
 
 ## Adgangskontrol
 
@@ -164,7 +164,7 @@ $auth['admin_must_obey_policies'] = true;
 
 Gennemgå relaterede indstillinger sammen. En offentlig kalender, offentlig rapport, kiosk og privat booking kan afsløre forskellige oplysninger.
 
-## Kalender og interface
+## Kalender og brugerflade
 
 Almindelige globale tilsidesættelser omfatter:
 
@@ -176,13 +176,13 @@ $show_timeline = true;
 $kiosk_mode_enabled = false;
 ```
 
-Formatering af dato og klokkeslæt er lokaliseret. Kopier hele den relevante `$datetime_formats`-post, når du tilsidesætter et format i stedet for delvist at rekonstruere det.
+Formateringen af dato og klokkeslæt afhænger af sprog og landestandard. Kopiér hele den relevante `$datetime_formats`-post, når du ændrer et format, i stedet for at rekonstruere dele af den.
 
-## Booking regler
+## Bookingregler
 
 Mange bookingregler hører til et område og administreres i databasen. Globale indstillinger kan pålægge grænser på tværs af områder eller begrænse muligheder.
 
-Gem politiktilsidesættelser i én tydeligt mærket sektion, og dokumentér forretningsårsagen:
+Saml ændringer af reglerne i én tydeligt markeret sektion, og dokumentér den driftsmæssige begrundelse:
 
 ```php
 // Facilities policy: every user may hold at most 20 future bookings.
@@ -190,11 +190,11 @@ $max_per_interval_global_enabled['future'] = true;
 $max_per_interval_global['future'] = 20;
 ```
 
-Test tilbagevendende, flerdages- og administratorbookinger ved politikgrænsen.
+Test tilbagevendende bookinger, flerdagesbookinger og administratorbookinger ved grænseværdierne.
 
 ## E-mail
 
-Vælg en backend og konfigurer afsender, modtagere, begivenheder og transport:
+Vælg en afsendelsesmetode, og konfigurer afsender, modtagere, hændelser og transport:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -209,9 +209,9 @@ $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
 
-Hold certifikatbekræftelse aktiveret. Se [E-mail notifikationer](email.md).
+Behold kontrollen af certifikatet. Se [E-mailnotifikationer](email.md).
 
-## Sprog og lokal formulering
+## Sprog og lokal terminologi
 
 Indstil kun et fast standardsprog, når browserforhandling er uegnet:
 
@@ -219,7 +219,7 @@ Indstil kun et fast standardsprog, når browserforhandling er uegnet:
 $default_language_tokens = 'de';
 ```
 
-Tilsidesæt individuelle etiketter uden at redigere `web/lang/lang.*`:
+Enkelte betegnelser kan ændres uden at redigere `web/lang/lang.*`:
 
 ```php
 $vocab_override['en']['mrbs'] = 'Resource Booking';
@@ -228,11 +228,11 @@ $vocab_override['fr']['mrbs'] = 'Réservation de ressources';
 $vocab_override['es']['mrbs'] = 'Reserva de recursos';
 ```
 
-Brug af `$vocab_override` bevarer den lokale formulering under opgraderinger. Hele arbejdsgangen er dækket i [Tekst og oversættelser](text-and-translations.md).
+Med `$vocab_override` bevares den lokale terminologi ved opgraderinger. Hele arbejdsgangen beskrives i [Tekst og oversættelser](text-and-translations.md).
 
 ## Brugerdefinerede felter
 
-Brugerdefinerede databasekolonner kan mærkes og formes gennem konfiguration:
+Brugerdefinerede databasekolonner kan få en betegnelse og visningsform gennem konfigurationen:
 
 ```php
 $vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
@@ -247,7 +247,7 @@ $is_private_field['entry.refreshments'] = true;
 
 Databaseændringer skal gennemføres først. En `entry` tilpasset kolonne kræver en identisk kolonne i `repeat`. Se [Brugerdefinerede felter](custom-fields.md) for understøttede typer, skemaeksempler, validering, privatliv, feltrækkefølge og test.
 
-## Inkluder hemmeligheder fra en anden fil
+## Indlæs følsomme oplysninger fra en anden fil
 
 `config.inc.php` kan inkludere en anden fil, men stien skal være absolut:
 
@@ -255,7 +255,7 @@ Databaseændringer skal gennemføres først. En `entry` tilpasset kolonne kræve
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Den inkluderede fil bør kun returnere eller tildele de forventede værdier og kunne læses af PHP runtime. Hold det uden for webroden.
+Den inkluderede fil bør kun returnere eller tildele de forventede værdier og skal kunne læses af PHP-processen. Opbevar den uden for webroden.
 
 Miljøvariabler kan også læses eksplicit:
 
@@ -263,22 +263,22 @@ Miljøvariabler kan også læses eksplicit:
 $db_password = getenv('MRBS_DB_PASSWORD');
 ```
 
-Bekræft, at der findes en påkrævet værdi i stedet for at acceptere en tom hemmelighed.
+Kontrollér, at en påkrævet værdi findes, i stedet for stiltiende at acceptere en tom følsom værdi.
 
-## Multisite
+## Flere websteder
 
-Multisite bruger global konfiguration plus en stedspecifik konfiguration under `sites/<site>/`. Som minimum skal hvert websted have et isoleret tabelpræfiks:
+Tilstanden med flere websteder bruger en global konfiguration og en særskilt konfiguration under `sites/<site>/`. Hvert websted skal som minimum have sit eget tabelpræfiks:
 
 ```php
 $multisite = true;
 $db_tbl_prefix = 'berlin_';
 ```
 
-Godkendelse, mail, tema og andre indstillinger kan variere fra sted til sted. Se [Multisite](../operations/multisite.md).
+Autentificering, mail, tema og andre indstillinger kan variere mellem webstederne. Se [Flere websteder](../operations/multisite.md).
 
 ## Fejlretning
 
-Aktiver kun fejlretningsadfærd midlertidigt og udsæt den aldrig for upålidelige brugere. Integrationsspecifik debug-output kan indeholde biblioteksdata, overskrifter, mailserverdetaljer eller personlige oplysninger.
+Aktivér kun fejlretning midlertidigt, og gør den aldrig tilgængelig for ikke-betroede brugere. Integrationsspecifikt debug-output kan indeholde katalogdata, headere, oplysninger om mailserveren eller personoplysninger.
 
 Hold logføring af loginoplysninger deaktiveret:
 
@@ -286,18 +286,18 @@ Hold logføring af loginoplysninger deaktiveret:
 $auth['log_credentials'] = false;
 ```
 
-## Opgraderingssikker vedligeholdelse
+## Vedligeholdelse med henblik på opgraderinger
 
-For hver MRBS opgradering:
+Ved hver MRBS-opgradering:
 
 1. Sikkerhedskopier den aktive konfiguration.
 2. Start fra den nye udgivelses `config.inc.php-sample`.
-3. Sammenlign gamle tilsidesættelser med nye standardindstillinger.
-4. Overfør kun bevidste indstillinger.
+3. Sammenlign jeres hidtidige ændringer med de nye standardværdier.
+4. Overfør kun tilsigtede indstillinger.
 5. Fjern forældede variabler rapporteret af kompatibilitetstjek.
 6. Kør syntaksvalidering og funktionstest.
 
-Undgå at kopiere de komplette gamle standardindstillinger til den nye konfiguration; der skjuler nye standardindstillinger og gør senere opgraderinger vanskelige.
+Kopiér ikke alle de gamle standardindstillinger til den nye konfiguration. Det skjuler nye standardværdier og gør senere opgraderinger vanskeligere.
 
 ## Valideringstjekliste
 
@@ -309,12 +309,12 @@ Bekræft derefter:
 
 - applikations- og databaseversioner på **Hjælp**;
 - databaseforbindelse og tabelpræfiks;
-- tidszone og sommertid i rummet;
+- lokalets tidszone og overgang til sommertid;
 - login, logout, udløb og administratorkortlægning;
-- offentlige og private synspunkter;
-- oprette, redigere, slette, gentage og politikgrænser;
-- e-mail afsender, modtagere og TLS;
-- rapporter, eksport, kiosk og multisite, hvor de anvendes; og
+- offentlige visninger og visninger af private oplysninger;
+- oprettelse, redigering, sletning og gentagelse samt bookingreglernes grænser;
+- e-mailafsender, modtagere og TLS;
+- rapporter, eksport, kiosktilstand og flere websteder, hvor funktionerne anvendes;
 - logfiler uden adgangskoder eller private data.
 
 ## Anbefalet fillayout
@@ -341,4 +341,4 @@ $auth['session'] = 'php';
 // ...
 ```
 
-Enhver ikke-oplagt tilsidesættelse bør forklare, hvorfor installationen har brug for det.
+Ved hver ændring, der ikke er selvforklarende, bør det fremgå, hvorfor installationen har brug for den.

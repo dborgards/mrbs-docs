@@ -1,17 +1,17 @@
 # Tekst og oversættelser
 
-MRBS adskiller applikationsordforråd, webstedsspecifik formulering, hjælpesider og denne MkDocs-manual. Vælg det korrekte lag, så opgraderinger forbliver håndterbare.
+MRBS adskiller applikationens ordforråd, lokale tekster, hjælpesider og denne MkDocs-manual. Foretag ændringen i det rette lag, så den kan håndteres ved opgraderinger.
 
 | Opgave | Korrekt placering |
 | --- | --- |
 | Omdøb en etiket for én installation | `$vocab_override` i `config.inc.php` |
-| Tilføj eller forbedre et MRBS UI-sprog | `web/lang/lang.<language>` |
+| Tilføj eller forbedr et sprog i MRBS-brugerfladen | `web/lang/lang.<language>` |
 | Oversæt eller tilpas hjælpesiden i applikationen | `web/site_faq/site_faq_<language>.html` |
 | Oversæt denne manual | En fil med sprogsuffiks under `docs/` |
 
-## Tilsidesæt ordlyden for ét websted
+## Skift teksten for én installation
 
-Rediger ikke en afsendt sprogfil blot for at omdøbe "Værelse" eller ændre webstedets titel. Find tokenet i `web/lang/lang.en`, og tilsidesæt det derefter:
+Rediger ikke en medfølgende sprogfil blot for at omdøbe "Lokaler" eller ændre webstedets titel. Find tokenet i `web/lang/lang.en`, og skift det i konfigurationen:
 
 ```php
 $vocab_override['en']['mrbs'] = 'Resource Booking';
@@ -34,17 +34,17 @@ $vocab_override['en']['users.zip_code.oninvalid'] =
 $vocab_override['en']['type.C'] = 'Customer booking';
 ```
 
-Custom-field tokens er beskrevet i [Brugerdefinerede felter](custom-fields.md). Beskrivelser af bookingtype bruger `type.X`, hvor `X` er den konfigurerede typekode.
+Tokens til brugerdefinerede felter beskrives i [Brugerdefinerede felter](custom-fields.md). Betegnelser for bookingtyper bruger `type.X`, hvor `X` er den konfigurerede typekode.
 
-Tilsidesættelser overlever en opgradering, fordi de lever i webstedskonfigurationen. Tjek deres betydning igen, hvis en udgivelse ændrer det originale token eller dets kontekst.
+Ændringerne bevares ved en opgradering, fordi de ligger i installationens konfiguration. Kontrollér deres betydning igen, hvis en udgivelse ændrer det oprindelige token eller dets kontekst.
 
 ## Bevar substitutionsmarkører
 
 Sprogstrenge kan indeholde `printf`-markører såsom `%s`, `%d` eller positionsformer såsom `%1$d`. Bevar hver markør og dens type. En oversættelse kan kun omarrangere argumenter med positionsformen.
 
-Bevar også bevidste HTML-fragmenter, tegnsætningssemantik og omgivende mellemrum. Teststrenge med tællinger på nul, én og mange, hvor det er relevant.
+Bevar også tilsigtede HTML-fragmenter, betydningen af tegnsætningen og omgivende mellemrum. Test om muligt strenge med antal på nul, én og flere.
 
-## Vælg runtime-sprog
+## Vælg sprog under drift
 
 Som standard vælger MRBS et sprog fra browseren:
 
@@ -59,14 +59,14 @@ $disable_automatic_language_changing = true;
 $default_language_tokens = 'de';
 ```
 
-Tokenet skal matche en tilgængelig `web/lang/lang.*`-fil. Landevalg for datoer og tidspunkter kan tilsidesættes separat:
+Tokenet skal svare til en tilgængelig `web/lang/lang.*`-fil. Landestandard for datoer og klokkeslæt kan ændres separat:
 
 ```php
 $override_locale = 'de-DE';
 $cli_language = 'de';
 ```
 
-`$override_locale` skal også understøttes af serveroperativsystemet. `$cli_language` styrer kommandoer, der kører uden for browseren. Til diagnose skriver `$language_debug = true` sprog- og lokalitetsoplysninger til fejlloggen; deaktiver det igen efter fejlfinding.
+`$override_locale` skal også understøttes af serverens operativsystem. `$cli_language` styrer kommandoer, der kører uden for browseren. Ved diagnosticering skriver `$language_debug = true` oplysninger om sprog og landestandard i fejlloggen; deaktivér indstillingen igen efter fejlfinding.
 
 ## Tilføj eller vedligehold et applikationssprog
 
@@ -81,7 +81,7 @@ Derefter:
 1. Behold PHP åbningslinjen og hver `$vocab` nøgle.
 2. Oversæt strengværdier, ikke tokennavne.
 3. Gem filen som UTF-8.
-4. Brug ikke HTML-enheder undtagen `&nbsp;`; skrive UTF-8 tegn direkte.
+4. Brug ikke HTML-entiteter bortset fra `&nbsp;`; skriv UTF-8-tegn direkte.
 5. Bevar substitutionsmarkører og bevidst markup.
 6. Valider PHP-syntaksen.
 
@@ -99,7 +99,7 @@ MRBS indlæser først den engelske reference og derefter det valgte sprog, så m
 https://example.invalid/mrbs/checklang.php?lang[]=xx
 ```
 
-Uden sprogvalg tilbyder den alle installerede sprogfiler. Den valgfrie opdateringsfunktion skriver filer og kræver derfor skriveadgang; undgå det på produktion og gennemgå genererede ændringer. Begræns eller fjern dette udviklingsværktøj fra en offentlig implementering, når kontrollen er fuldført.
+Uden et sprogvalg viser værktøjet alle installerede sprogfiler. Den valgfrie opdateringsfunktion skriver til filer og kræver derfor skriveadgang. Brug den ikke i produktionen, og gennemgå altid de genererede ændringer. Begræns eller fjern udviklingsværktøjet fra en offentlig installation, når kontrollen er afsluttet.
 
 Syntakskontrol og `checklang.php` fanger forskellige problemer: brug begge.
 
@@ -120,7 +120,7 @@ Vælg suffikset uden understregning:
 $faqfilelang = 'de';
 ```
 
-Ældre værdier såsom `'_de'` accepteres for kompatibilitet, men udfases. Indstillingen er uafhængig af browsersproget, så test at den valgte FAQ matcher den tilsigtede målgruppe. Lokale redigeringer af afsendte FAQ-filer skal registreres og genanvendes eller flettes under en opgradering.
+Ældre værdier som `'_de'` accepteres af hensyn til bagudkompatibilitet, men frarådes. Indstillingen er uafhængig af browserens sprog, så kontrollér, at den valgte hjælpeside passer til målgruppen. Dokumentér lokale ændringer af de medfølgende FAQ-filer, og genanvend eller flet dem ved en opgradering.
 
 ## Oversæt denne manual
 
@@ -133,26 +133,26 @@ docs/admin-guide/custom-fields.fr.md
 docs/admin-guide/custom-fields.es.md
 ```
 
-Engelsk er dokumentationens tilbagefald. Disse filer påvirker ikke MRBS-applikationens brugergrænseflade eller dens hjælpeside.
+Engelsk er dokumentationens reservesprog. Filerne påvirker hverken MRBS-applikationens brugerflade eller dens hjælpeside.
 
-## Opgraderingssikker arbejdsgang
+## Arbejdsgang, der tåler opgraderinger
 
-1. Indsæt kun webstedstekst i `$vocab_override`.
+1. Læg kun tekst til den konkrete installation i `$vocab_override`.
 2. Hold en liste over lokalt vedligeholdte sprog- og FAQ-filer.
 3. Sammenlign en ny `lang.en` med den tidligere version for tilføjede eller ændrede tokens.
 4. Kør `php -l` på hver ændret sprogfil.
-5. Kør `checklang.php` på en begrænset udviklingsforekomst.
+5. Kør `checklang.php` på en ikke-offentlig udviklingsinstallation.
 6. Gennemgå ofte stillede spørgsmål separat.
 7. Test alle aktive sprog før implementering.
 
 ## Verifikationstjekliste
 
-- Browsergenkendelse og tvungen standard vælger det forventede sprog.
+- Browserregistrering og et tvunget standardsprog vælger det forventede sprog.
 - Manglende tokens falder tilbage til forståeligt engelsk.
 - Navigation, formularer, fejl, godkendelser og administrationssider gengives korrekt.
 - `%s`, `%d` og positionsmarkører modtager de rigtige værdier.
 - Datoer, klokkeslæt, ugedage og tidszoner bruger den tilsigtede lokalitet.
 - E-mailemner og tekster, rapporter, eksporter og kommandolinjejob bruger det tilsigtede sprog.
 - Brugerdefinerede felter, reservationstyper, pladsholdere og valideringsmeddelelser oversættes.
-- Hjælp-siden bruger den forventede `site_faq`-fil.
+- Hjælpesiden bruger den forventede `site_faq`-fil.
 - Logfiler indeholder ingen vedvarende sprogfejlretning eller følsomme formularværdier.

@@ -1,19 +1,19 @@
-# LDAP godkendelse
+# LDAP-autentificering
 
-LDAP-godkendelse verificerer MRBS-brugere mod en LDAP-mappe såsom OpenLDAP eller Microsoft Active Directory.
+LDAP-autentificering kontrollerer MRBS-brugere mod en LDAP-mappe som OpenLDAP eller Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";
 $auth["session"] = "php";
 ```
 
-Udvidelsen PHP LDAP skal installeres.
+PHP-udvidelsen LDAP skal være installeret.
 
 ## Forbindelsesindstillinger
 
-Konfigurer biblioteksservere, protokolversion, transportsikkerhed, fornavn og søgefiltre i `config.inc.php`. Kopier de relevante LDAP-indstillinger fra `systemdefaults.inc.php`, før du ændrer dem.
+Konfigurer katalogservere, protokolversion, transportsikkerhed, basis-DN og søgefiltre i `config.inc.php`. Kopiér de relevante LDAP-indstillinger fra `systemdefaults.inc.php`, før du ændrer dem.
 
-Foretrækker krypteret transport:
+Foretræk krypteret transport:
 
 - LDAPS hvor understøttet; eller
 - LDAP med StartTLS.
@@ -22,7 +22,7 @@ Installer og bekræft katalogserverens certifikatkæde. Deaktiver ikke verifikat
 
 ## Brugeropslag
 
-Loginnavnet findes ved hjælp af den konfigurerede brugerattribut og filter. Directory layouts er forskellige, så test med:
+Login-navnet findes ved hjælp af den konfigurerede brugerattribut og det konfigurerede filter. Katalogernes struktur varierer, så test med:
 
 - en normal bruger;
 - en administrator;
@@ -32,7 +32,7 @@ Loginnavnet findes ved hjælp af den konfigurerede brugerattribut og filter. Dir
 
 ## Grupper og administratorer
 
-MRBS kan bruge biblioteksattributter og gruppemedlemskab til at identificere eller beskrive brugere. Sørg for, at indlejrede gruppers adfærd matcher dit bibliotek og dokument, hvilke grupper der giver MRBS administration.
+MRBS kan bruge katalogattributter og gruppemedlemskab til at identificere eller beskrive brugere. Sørg for, at indlejrede grupper fungerer som forventet i jeres katalog, og dokumentér, hvilke grupper der giver administratoradgang til MRBS.
 
 ## Attributkortlægning
 
@@ -44,7 +44,7 @@ $ldap_email_attrib = 'mail';
 $ldap_name_attrib = 'cn';
 ```
 
-Attributnavne og returnerede formater varierer mellem LDAP implementeringer.
+Attributnavne og returnerede formater varierer mellem LDAP-implementeringer.
 
 ## Sikker fejlfinding
 

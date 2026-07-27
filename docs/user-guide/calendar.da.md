@@ -1,20 +1,20 @@
 # Kalender og navigation
 
-MRBS præsenterer reservationer efter område og værelse. Brug kalendervisningerne til at flytte mellem datoer, sammenligne tilgængelighed og åbne reservationsdetaljer.
+MRBS viser bookinger efter område og lokale. Brug kalendervisningerne til at skifte mellem datoer, sammenligne ledige tider og åbne bookingoplysninger.
 
-## Vælg et område og værelse
+## Vælg et område og et lokale
 
-Et område indeholder et eller flere rum eller ressourcer. Vælg først et område, og vælg derefter et individuelt rum eller mulighed for at se alle rum, hvor de er tilgængelige.
+Et område indeholder et eller flere lokaler eller ressourcer. Vælg først et område og derefter et enkelt lokale eller muligheden for at se alle lokaler, hvis den er tilgængelig.
 
-Din installation husker muligvis det sidst valgte område, rum og visning i browseren.
+Installationen husker muligvis det senest valgte område, lokale og visning i browseren.
 
 ## Kalendervisninger
 
 | Visning | Bedst til |
 | --- | --- |
-| dag | Sammenligning af værelser og finde en ledig tid |
-| uge | Gennemgang af et værelse på tværs af flere dage |
-| Måned | Se bookingdistribution og længerevarende tilgængelighed |
+| dag | Sammenligne lokaler og finde en ledig tid |
+| uge | Gennemgå ét lokale over flere dage |
+| måned | Se fordelingen af bookinger og tilgængeligheden på længere sigt |
 | år | Planlægning på højt niveau, hvor aktiveret |
 
 Brug datokontrollerne og minikalenderene til at flytte til en anden dato. De nøjagtige kontroller afhænger af det valgte tema og administratorindstillinger.
@@ -26,16 +26,16 @@ Vælg en reservation for at se dens detaljer. Hvad du kan se afhænger af:
 - om du er logget ind;
 - om reservationen er privat;
 - dit adgangsniveau;
-- områdepolitikken; og
+- områdets regler;
 - installationsspecifikke brugerdefinerede felter.
 
-Bookingfarver repræsenterer almindeligvis bookingtyper. MRBS definerer interne og eksterne typer som standard, men administratorer kan ændre både etiketter og farver.
+Bookingfarver angiver normalt bookingtypen. MRBS definerer som standard interne og eksterne typer, men administratorer kan ændre både betegnelser og farver.
 
 ## Kiosktilstand
 
-Administratorer kan aktivere en kiosk-orienteret visning til delte skærme eller rumpaneler. Kiosk-tilstand opdateres automatisk og kan afsløre en QR-kode for at åbne den almindelige grænseflade.
+Administratorer kan aktivere en kioskvisning til delte skærme eller paneler ved lokalerne. Kiosktilstanden opdateres automatisk og kan vise en QR-kode, der åbner den almindelige brugerflade.
 
-Behandl ikke kiosktilstand som en godkendelsesgrænse. Offentlig information og udgangsadfærd skal stadig konfigureres passende til miljøet.
+Kiosktilstanden udgør ikke i sig selv en adgangskontrol. Offentlige oplysninger og den måde, tilstanden afsluttes på, skal derfor konfigureres passende til miljøet.
 
 ## Næste trin
 

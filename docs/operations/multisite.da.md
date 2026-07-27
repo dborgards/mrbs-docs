@@ -1,6 +1,6 @@
-# Multisite
+# Flere websteder
 
-Multisite-tilstand lader én MRBS-kodeinstallation betjene flere logisk adskilte websteder.
+Tilstanden med flere websteder lader én installation af MRBS-koden betjene flere logisk adskilte websteder.
 
 ```php
 $multisite = true;
@@ -14,7 +14,7 @@ sites/
     └── config.inc.php
 ```
 
-Websteder vælges ved hjælp af forespørgselsstrengen:
+Webstedet vælges med en parameter i URL'en:
 
 ```text
 https://rooms.example.org/?site=example
@@ -28,19 +28,19 @@ Hvert websted skal minimum bruge sit eget tabelpræfiks:
 $db_tbl_prefix = 'example_';
 ```
 
-Webstedskonfiguration kan også tilsidesætte tema, godkendelse, mail og andre indstillinger.
+Webstedets konfiguration kan også ændre tema, autentificering, mail og andre indstillinger.
 
 !!! warning
 
-    Multisite er delt applikationskode, ikke stærk lejerisolering. En konfigurationsfejl eller applikationssårbarhed kan påvirke mere end ét websted. Brug separate installationer, hvor stærkere isolation er påkrævet.
+    Flere websteder deler applikationskode; det giver ikke stærk isolation mellem installationerne. En konfigurationsfejl eller sårbarhed i applikationen kan påvirke mere end ét websted. Brug separate installationer, hvis der kræves stærkere isolation.
 
 ## Operationelle overvejelser
 
 - Sikkerhedskopier hvert websteds tabeller og konfiguration.
 - Anvend opgraderinger på alle websteder sammen, fordi de deler kode.
-- Test godkendelse separat for hvert websted.
+- Test autentificeringen separat for hvert websted.
 - Sørg for, at genererede links bevarer webstedsvalget.
 - Bekræft kiosktilstand og offentlige rapporter i hver webstedskontekst.
-- Dokumenttabelpræfikser for at undgå utilsigtet vedligeholdelse på tværs af websteder.
+- Dokumentér tabelpræfikserne for at undgå utilsigtet vedligeholdelse på tværs af websteder.
 
-WordPress multisite-godkendelse understøttes ikke af MRBS 1.12.2 integrationen.
+MRBS 1.12.2-integrationen understøtter ikke autentificering via WordPress Multisite.

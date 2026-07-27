@@ -4,7 +4,7 @@ Søgning hjælper brugere med at finde reservationer. Rapporter giver strukturer
 
 ## Søg
 
-Brug søgning, når du kender en del af en bookingtitel, beskrivelse, skaber eller andet indekseret felt. Resultaterne er pagineret; standardsidestørrelsen styres af `$search["count"]`.
+Brug søgning, når du kender en del af bookingens titel, beskrivelse, opretter eller et andet indekseret felt. Resultaterne er opdelt i sider; standardstørrelsen styres af `$search["count"]`.
 
 Private felter og reservationsdetaljer forbliver underlagt adgangskontrol.
 
@@ -13,9 +13,9 @@ Private felter og reservationsdetaljer forbliver underlagt adgangskontrol.
 Rapporter kan filtreres efter:
 
 - datointerval;
-- område eller værelse;
-- booking type;
-- skaberen;
+- område eller lokale;
+- bookingtype;
+- opretter;
 - beskrivelse eller andre reservationsfelter; og
 - tilpassede felter tilføjet til databasen.
 
@@ -23,14 +23,14 @@ Standardrapporteringsperioden er 60 dage i MRBS 1.12.2.
 
 ## Eksporter
 
-Afhængigt af rapporten og installationskonfigurationen kan resultaterne downloades som CSV, regneark eller andre understøttede formater.
+Afhængigt af rapporten og installationens konfiguration kan resultaterne downloades som CSV, et regneark eller et andet understøttet format.
 
 Kalenderposter kan også eksporteres som iCalendar-data. Dette er beregnet til udveksling med kalenderklienter og andre planlægningssystemer.
 
 ## Offentlige rapporter
 
-Administratorer kan eksponere udvalgte rapporter uden normal godkendelse ved hjælp af rapportnøgler og tilladelseslister. Dette er deaktiveret som standard.
+Administratorer kan gøre udvalgte rapporter tilgængelige uden almindelig autentificering ved hjælp af rapportnøgler og tilladelseslister. Funktionen er som standard deaktiveret.
 
 !!! warning
 
-    Offentlig rapportadgang kan afsløre bookingoplysninger. Begræns tilladte områder og rum, brug nøgler, der ikke kan gættes, og bekræft resultatet, mens du er logget ud, før du udgiver et link.
+    Offentlig adgang til rapporter kan afsløre bookingoplysninger. Begræns de tilladte områder og lokaler, brug nøgler, der er svære at gætte, og kontrollér resultatet uden at være logget ind, før du offentliggør et link.

@@ -6,17 +6,17 @@ Planlæg en MRBS-opgradering som en applikations- og databaseændring.
 
 1. Læs udgivelsesbemærkningerne for hver version, der krydses.
 2. Sikkerhedskopier databasen og kontroller, at den kan gendannes.
-3. Sikkerhedskopier `config.inc.php`, brugerdefinerede temaer, site FAQ-filer og andre lokale ændringer.
-4. Registrer den aktuelle PHP, database, godkendelse og mailkonfiguration.
+3. Sikkerhedskopiér `config.inc.php`, brugerdefinerede temaer, lokale FAQ-filer og andre lokale ændringer.
+4. Notér den aktuelle konfiguration af PHP, database, autentificering og mail.
 5. Planlæg et vedligeholdelsesvindue for produktionssystemer.
 
 !!! warning
 
-    Overskriv ikke installationen og antag, at lokale ændringer vil overleve. Sammenlign din konfiguration med den nye prøve, og genanvend bevidste tilsidesættelser.
+    Overskriv ikke installationen i forventning om, at lokale ændringer bevares. Sammenlign konfigurationen med den nye eksempelkonfiguration, og overfør de tilsigtede ændringer igen.
 
 ## Udskift applikationsfiler
 
-Installer en ren kopi af den nye udgivelse. Fremfør stedspecifikke filer, ikke gamle applikationsfiler.
+Installer en ren kopi af den nye udgivelse. Overfør filer, der tilhører installationen, men ikke gamle applikationsfiler.
 
 Især:
 
@@ -27,25 +27,25 @@ Især:
 
 ## Opgradering af database
 
-MRBS opgraderer understøttede historiske skemaer automatisk, når applikationen først kører. Det kan anmode om databaselegitimationsoplysninger med rettigheder til at ændre tabeller.
+MRBS opgraderer automatisk understøttede ældre skemaer, første gang applikationen køres. Det kan kræve en databasekonto med ret til at ændre tabeller.
 
 Brug en dedikeret opgraderingskonto, hvis den normale runtime-konto ikke kan ændre skemaet.
 
 ## Verifikation
 
-Efter opgradering, test:
+Test efter opgraderingen:
 
 - login og logout;
 - administratoradgang;
 - dag-, uge- og månedsvisninger;
-- oprette, redigere og slette;
+- oprettelse, redigering og sletning af bookinger;
 - tilbagevendende reservationer;
 - godkendelse og registrering, hvor aktiveret;
-- søg, rapporter og eksport;
-- e-mail levering; og
-- baggrund eller integrationsstier såsom LDAP, SAML eller CMS-login.
+- søgning, rapporter og eksport;
+- levering af e-mail;
+- understøttende tjenester og integrationer som LDAP, SAML eller CMS-login.
 
-Tjek siden administrator **Hjælp** for de forventede MRBS og skemaversioner.
+Kontrollér som administrator på siden **Hjælp**, at de forventede versioner af MRBS og databaseskemaet vises.
 
 ## Rul tilbage
 

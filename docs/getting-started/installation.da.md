@@ -1,10 +1,10 @@
 # Installation
 
-En MRBS-installation har tre dele: applikationsfiler, databasetabeller og webstedskonfiguration.
+En MRBS-installation består af tre dele: applikationsfiler, databasetabeller og konfiguration af webserveren.
 
 ## 1. Installer programfilerne
 
-Download udgivelsen MRBS 1.12.2 og pak den ud uden for webroden. Udgiv indholdet af dens `web/`-mappe på den URL, hvor MRBS skal være tilgængelig.
+Download MRBS 1.12.2, og pak udgivelsen ud uden for webroden. Gør indholdet af mappen `web/` tilgængeligt på den URL, hvor MRBS skal kunne åbnes.
 
 For eksempel:
 
@@ -13,11 +13,11 @@ tar -xzf mrbs-1.12.2.tar.gz
 cp -R mrbs-1.12.2/web /var/www/mrbs
 ```
 
-Konfigurer webserveren, så `/var/www/mrbs` er applikationsdokumentets rod eller er eksponeret som en dedikeret sti.
+Konfigurer webserveren, så `/var/www/mrbs` enten er applikationens dokumentrod eller udstilles på en særskilt sti.
 
 !!! warning "Udgiv kun applikationsmappen"
 
-    Udgivelsen indeholder databasescripts og projektfiler uden for `web/`. De behøver ikke at være offentligt tilgængelige.
+    Udgivelsen indeholder databasescripts og projektfiler uden for `web/`. De må ikke være offentligt tilgængelige.
 
 ## 2. Opret databasen
 
@@ -39,7 +39,7 @@ Konfigurer webserveren, så `/var/www/mrbs` er applikationsdokumentets rod eller
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Gennemgå `grant.pg.sql`, hvis runtime-databasekontoen har brug for eksplicitte tilladelser.
+    Brug `grant.pg.sql`, hvis den databasekonto, som applikationen kører med, har brug for udtrykkelige tilladelser.
 
 Skemascripterne bruger tabelpræfikset `mrbs_`. Hvis du ændrer `$db_tbl_prefix`, skal du anvende det samme præfiks konsekvent på skemaet.
 
@@ -71,9 +71,9 @@ For PostgreSQL, brug:
 $dbsys = "pgsql";
 ```
 
-Hold `config.inc.php` kun læsbar af webserverkontoen og betroede administratorer, fordi den indeholder legitimationsoplysninger.
+Da `config.inc.php` indeholder legitimationsoplysninger, bør kun webserverkontoen og betroede administratorer kunne læse filen.
 
-## 4. Åben MRBS
+## 4. Åbn MRBS
 
 Besøg den konfigurerede URL, for eksempel:
 
@@ -81,7 +81,7 @@ Besøg den konfigurerede URL, for eksempel:
 https://rooms.example.org/
 ```
 
-Med standardgodkendelsesmetoden `db` beder MRBS dig om at oprette den første administrator. Fortsæt med [Første opsætning](first-setup.md).
+Med standardmetoden `db` beder MRBS dig om at oprette den første administrator. Fortsæt med [Første opsætning](first-setup.md).
 
 ## Konfigurationsejerskab
 
@@ -91,4 +91,4 @@ Denne adskillelse har betydning under opgraderinger:
 
 - `systemdefaults.inc.php` indeholder applikationsstandarder;
 - `areadefaults.inc.php` indeholder standardindstillinger for nyoprettede områder;
-- `config.inc.php` indeholder dine installationsspecifikke tilsidesættelser.
+- `config.inc.php` indeholder de værdier, der er ændret for din installation.

@@ -1,42 +1,42 @@
 # Brugerdefinerede felter
 
-MRBS 1.12.2 kan opdage yderligere databasekolonner og bruge dem som felter til reservationer, værelser og brugere. Brugerdefinerede felter er derfor skemaudvidelser, ikke indstillinger, der opretter kolonner automatisk.
+MRBS 1.12.2 kan registrere yderligere databasekolonner og bruge dem som felter til bookinger, lokaler og brugere. Brugerdefinerede felter er derfor udvidelser af databaseskemaet; indstillinger i konfigurationen opretter ikke automatisk kolonner.
 
 !!! warning "Sikkerhedskopi først"
 
     Sikkerhedskopier databasen og test ændringen på en ikke-produktionsforekomst. MRBS opgraderinger opretter, migrerer eller fjerner ikke webstedsspecifikke kolonner.
 
-## Hvor tilpassede felter understøttes
+## Hvor brugerdefinerede felter understøttes
 
 | Databasetabel | Formål | Vigtig regel |
 | --- | --- | --- |
-| `entry` | Ekstra data til en individuel reservation | Tilføj den identiske kolonne til `repeat` |
-| `repeat` | Skabelondata til en tilbagevendende booking | Hold navn, type, længde, nullbarhed og standard identisk med `entry` |
-| `room` | Ekstra rum eller ressourceegenskaber | Vises og redigeres med rumdata |
-| `users` | Ekstra brugerprofildata | Bruges kun med databasegodkendelse |
+| `entry` | Ekstra data til en enkelt booking | Tilføj den identiske kolonne til `repeat` |
+| `repeat` | Skabelondata til en tilbagevendende booking | Navn, type, længde, NULL-egenskab og standardværdi skal være identiske med `entry` |
+| `room` | Ekstra egenskaber for et lokale eller en ressource | Vises og redigeres sammen med lokaleoplysningerne |
+| `users` | Ekstra brugerprofildata | Bruges kun med databaseautentificering |
 
-En `entry` kolonne uden en identisk `repeat` kolonne får tilbagevendende reservationsoperationer til at mislykkes. Behandl parret som én skemaændring.
+En kolonne i `entry` uden en identisk kolonne i `repeat` får handlinger med tilbagevendende bookinger til at mislykkes. Behandl de to kolonner som én skemaændring.
 
-Brug kun bogstaver, tal og understregninger i et kolonnenavn. For kompatibilitet med PostgreSQL skal du starte den med et bogstav eller understregning. Foretrækker stabile små bogstaver som f.eks. `participant_count` eller `catering`.
+Brug kun bogstaver, tal og understregning i kolonnenavne. Af hensyn til PostgreSQL skal navnet begynde med et bogstav eller en understregning. Foretræk stabile navne med små bogstaver, for eksempel `participant_count` eller `catering`.
 
 ## Understøttede databasetyper
 
-| SQL type | MRBS kontrol |
+| SQL-type | Kontrolelement i MRBS |
 | --- | --- |
 | `TEXT` | Tekst med flere linjer |
 | `VARCHAR` | Tekstinput eller tekst med flere linjer, afhængigt af dens maksimale længde |
 | `DATE` | Indtastning af dato |
 | `DECIMAL` / `NUMERIC` | Indtastning af tal |
-| `INT` | Heltals input |
+| `INT` | Indtastning af heltal |
 | `SMALLINT` / `TINYINT` | Afkrydsningsfelt, fortolket som en boolsk værdi |
 
 Brug `SMALLINT` til booleske brugerdefinerede felter på PostgreSQL og `TINYINT` på MySQL. Andre kolonnetyper understøttes ikke af den automatiske brugerdefinerede felthåndtering.
 
 ## Tilføj et felt til skemaet
 
-Eksemplerne antager standardtabelpræfikset `mrbs_`. Erstat den, hvis `$db_tbl_prefix` har en anden værdi.
+Eksemplerne forudsætter standardtabelpræfikset `mrbs_`. Erstat det, hvis `$db_tbl_prefix` har en anden værdi.
 
-### Booking felt
+### Bookingfelt
 
 Dette eksempel tilføjer et valgfrit cateringvalg:
 
@@ -50,7 +50,7 @@ ALTER TABLE mrbs_repeat
 
 Begge udsagn fungerer med MySQL og PostgreSQL. Bekræft de resulterende definitioner i begge tabeller, før du åbner reservationsformularen.
 
-### Afkrydsningsfeltet Rum
+### Afkrydsningsfelt for et lokale
 
 === "MySQL"
 
@@ -66,11 +66,11 @@ Begge udsagn fungerer med MySQL og PostgreSQL. Bekræft de resulterende definiti
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-I MRBS 1.12.2 bruges databasens standard, når en ny række oprettes. Vælg standardindstillinger bevidst, især for obligatoriske felter og afkrydsningsfelter.
+I MRBS 1.12.2 bruges databasens standardværdi, når en ny række oprettes. Vælg standardværdierne bevidst, især for obligatoriske felter og afkrydsningsfelter.
 
 ## Giv feltet en oversat etiket
 
-Uden en tilsidesættelse afleder MRBS etiketten fra kolonnenavnet. Definer én etiket pr. aktivt sprog i `config.inc.php`:
+Hvis du ikke angiver en betegnelse, udleder MRBS den af kolonnenavnet. Definer én betegnelse for hvert aktivt sprog i `config.inc.php`:
 
 ```php
 $vocab_override['en']['entry.catering'] = 'Catering';
@@ -79,7 +79,7 @@ $vocab_override['fr']['entry.catering'] = 'Restauration';
 $vocab_override['es']['entry.catering'] = 'Catering';
 ```
 
-For et `entry`/`repeat`-par skal du kun definere `entry.catering`; ingen `repeat.catering` token er nødvendig. Rum- og brugerfelter bruger tokens såsom `room.coffee_machine` og `users.phone`.
+For et `entry`/`repeat`-par skal du kun definere `entry.catering`; tokenet `repeat.catering` er ikke nødvendigt. Lokale- og brugerfelter bruger tokens som `room.coffee_machine` og `users.phone`.
 
 Se [Tekst og oversættelser](text-and-translations.md) for ordforrådstilsidesættelser, sprogfiler og oversatte hjælpesider.
 
@@ -87,7 +87,7 @@ Se [Tekst og oversættelser](text-and-translations.md) for ordforrådstilsidesæ
 
 ### Faste valg
 
-`$select_options` erstatter gratis input med en udvalgt liste:
+`$select_options` erstatter fri tekst med en valgliste:
 
 ```php
 $select_options['entry.catering'] = array(
@@ -98,13 +98,13 @@ $select_options['entry.catering'] = array(
 );
 ```
 
-For et associativt array gemmer MRBS nøglen (`c`) og viser, søger og rapporterer værdien (`Coffee`). Dette gør det muligt at ændre ordlyden uden at omskrive lagrede data.
+I et associativt array gemmer MRBS nøglen (`c`), men viser og søger efter værdien (`Coffee`) og bruger den i rapporter. Teksten kan dermed ændres uden at omskrive de gemte data.
 
 Undgå nøgler, der kun består af cifre: PHP konverterer heltallignende strengnøgler til heltal, så MRBS kan fortolke arrayet som indekseret. Medtag et tomt valg, når et obligatorisk valg skal starte fravalgt.
 
 `$select_options` er understøttet for `entry.name`, `entry.description`, brugerdefinerede `entry` felter og brugerdefinerede `users` felter. De konfigurerede valgmulighedstekster er strenge for hele webstedet; selve feltetiketten kan oversættes med `$vocab_override`.
 
-### Forslag med gratis input
+### Forslag med mulighed for fri indtastning
 
 Brug `$datalist_options` til forslag, mens du stadig accepterer en anden værdi:
 
@@ -141,7 +141,7 @@ $is_private_field['entry.internal_notes'] = true;
 $is_private_field['users.phone'] = true;
 ```
 
-Dette beskytter kun værdien, når private reservationer er aktiveret og konfigureret. Test enhver relevant rolle; Brug ikke brugergrænsefladebeskyttelse som erstatning for at minimere følsomme data.
+Værdien beskyttes kun, når private bookinger er aktiveret og korrekt konfigureret. Test alle relevante roller; skjulning i brugerfladen erstatter ikke begrænsning af mængden af følsomme data.
 
 Mønstervalidering er i øjeblikket begrænset til brugerdefinerede `users` tekstfelter:
 
@@ -158,11 +158,11 @@ $vocab_override['en']['entry.catering.placeholder'] =
     'State allergies or special requirements';
 ```
 
-Mønstre på klientsiden forbedrer feedback, men gør ikke et felt til et sikkert sted for hemmeligheder eller upålidelige markeringer.
+Mønstre i browseren forbedrer tilbagemeldingen, men gør ikke feltet sikkert til følsomme oplysninger eller utroværdig markup.
 
-## Kontrolfeltrækkefølge
+## Angiv feltrækkefølgen
 
-Placer reservationsfelter eksplicit på oprette og se sider:
+Angiv udtrykkeligt rækkefølgen af bookingfelterne på siderne til oprettelse og visning:
 
 ```php
 $edit_entry_field_order = array(
@@ -185,7 +185,7 @@ $report_search_field_order = array(
 
 ## Komplet eksempel
 
-Efter tilføjelse af `catering` til begge bookingborde:
+Efter at `catering` er føjet til begge bookingtabeller:
 
 ```php
 $vocab_override['en']['entry.catering'] = 'Catering';
@@ -209,11 +209,11 @@ $report_search_field_order = array(
 );
 ```
 
-Indstillingsteksterne i dette eksempel forbliver de samme på alle brugergrænsefladesprog. Hvis oversatte billedtekster er et krav, skal du designe og teste en stedspecifik udvidelse i stedet for at antage, at `$select_options` oversætter dem automatisk.
+Teksterne til valgmulighederne i eksemplet er ens på alle brugerfladens sprog. Hvis valgmulighederne også skal oversættes, må du udvikle og teste en udvidelse til installationen; `$select_options` oversætter dem ikke automatisk.
 
 ## Skift, fjern og opgrader
 
-Før du forkorter en kolonne eller ændrer dens type, skal du inspicere eksisterende værdier og teste konverteringen. Før du fjerner et felt, skal du fjerne dets konfigurationsreferencer, implementere den ændring, bekræfte, at applikationen virker, og først derefter slippe kolonnen gennem den normale databaseændringsproces. For reservationsfelter skal du ændre både `entry` og `repeat`.
+Før du forkorter en kolonne eller ændrer dens type, skal du gennemgå de eksisterende værdier og teste konverteringen. Hvis et felt skal fjernes, skal du først fjerne referencerne i konfigurationen, implementere ændringen og kontrollere, at applikationen virker. Fjern derefter kolonnen med den normale proces for databaseændringer. Bookingfelter skal ændres i både `entry` og `repeat`.
 
 Optag hver brugerdefineret kolonne i webstedets driftsdokumentation, og tjek den igen efter hver MRBS-opgradering. Standard MRBS skemascripts ejer ikke disse kolonner.
 

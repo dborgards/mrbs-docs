@@ -1,4 +1,4 @@
-# MRBS 1.12.2 release notes
+# Udgivelsesnoter til MRBS 1.12.2
 
 MRBS 1.12.2 blev udgivet den 26. maj 2026. Denne manual er skrevet til den udgivelse.
 
@@ -8,17 +8,17 @@ Udgivelsen inkluderer:
 
 - forebyggelse af åbne omdirigeringer;
 - rettelser til potentielle åbne omdirigeringer i flere stier;
-- en åben redirect-fix i kiosktilstand, sporet som CVE-2026-46688; og
-- en import-relateret server-side anmodning forfalskning rettelse, sporet som CVE-2026-46382.
+- en rettelse af åben omdirigering i kiosktilstand, registreret som CVE-2026-46688;
+- en rettelse af importrelateret forfalskning af anmodninger på serversiden, registreret som CVE-2026-46382.
 
 ## Kompatibilitet og vedligeholdelse
 
 Bemærkelsesværdige ændringer omfatter:
 
-- PHP 8.5 kompatibilitetsrettelser;
+- rettelser af kompatibiliteten med PHP 8.5;
 - forbedret detektion af manglende PDO-drivere;
 - anbefalinger til udvidelserne `intl` og `mbstring`;
-- PHPMailer opdateringer;
+- opdateringer til PHPMailer;
 - forbedringer af lokalitet og sproghåndtering; og
 - opdaterede tidszone-URL-data.
 
@@ -26,15 +26,15 @@ Bemærkelsesværdige ændringer omfatter:
 
 Udgivelsen tilføjer eller forbedrer:
 
-- iCalendar komponenter;
+- iCalendar-komponenter;
 - import og eksport af brugerdefinerede felter;
 - standardværdier for nyindtastede brugerdefinerede felter;
 - brugersortering, der ikke skelner mellem store og små bogstaver;
-- håndtering af bookingpolitik for administratorer; og
-- kiosk adfærd i multisite installationer.
+- håndtering af bookingregler for administratorer;
+- kioskadfærd i installationer med flere websteder.
 
 For den komplette ændringshistorik skal du læse filen `NEWS`, der blev leveret med MRBS 1.12.2.
 
 !!! note
 
-    Udgivelsesbemærkninger opsummerer ændringer; de er ikke en erstatning for [opgraderingsprocedure](../operations/upgrading.md) eller en gennemgang af lokal konfiguration.
+    Udgivelsesnoterne opsummerer ændringerne; de erstatter ikke [opgraderingsproceduren](../operations/upgrading.md) eller en gennemgang af den lokale konfiguration.

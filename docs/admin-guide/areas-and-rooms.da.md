@@ -1,22 +1,22 @@
-# Områder og rum
+# Områder og lokaler
 
-Områder og rum er kernen i en MRBS installation.
+Områder og lokaler er kernen i en MRBS-installation.
 
 ## Planlæg hierarkiet
 
-Brug et område til ressourcer, der deler planlægningsadfærd. Gode områdegrænser omfatter:
+Saml ressourcer med fælles planlægningsregler i ét område. Et område kan for eksempel afgrænses efter:
 
 - en bygning eller campus;
 - en tidszone;
 - en afdeling med egne administratorer;
 - en tidsplan eller tidsopløsning; eller
-- en fælles booking- og privatlivspolitik.
+- fælles booking- og privatlivsregler.
 
-Brug lokaler til de individuelle ressourcer, folk reserverer.
+Brug lokaler til de enkelte ressourcer, som brugerne kan booke.
 
 ## Områdeindstillinger
 
-Områdeadministration kontrollerer indstillinger som:
+I områdeadministrationen kan du blandt andet styre:
 
 - tidszone;
 - tidsbaseret eller periodebaseret planlægning;
@@ -33,22 +33,22 @@ Indstillinger gemt for et eksisterende område gemmes i databasen.
 
 !!! important
 
-    `areadefaults.inc.php` leverer standarder for **nye** områder. Ændring af det opdaterer ikke eksisterende områder. Rediger eksisterende områder gennem **Rum**.
+    `areadefaults.inc.php` indeholder standardværdier for **nye** områder. En ændring af filen opdaterer ikke eksisterende områder. Rediger dem i stedet under **Rum**.
 
 ## Rumindstillinger
 
-Giv hvert værelse et unikt, genkendeligt navn. Beskrivelser kan omfatte kapacitet, udstyr, tilgængelighed eller placeringsinstruktioner.
+Giv hvert lokale et entydigt og genkendeligt navn. Beskrivelsen kan indeholde oplysninger om kapacitet, udstyr, tilgængelighed eller placering.
 
-Administratorkontaktfelter kan bruges til meddelelser og delegeret administration. Hold adresser aktuelle, især når område- eller værelsesadministratorer modtager bookingbeskeder.
+Administratorens kontaktfelter kan bruges til meddelelser og delegeret administration. Hold adresserne opdaterede, især når område- eller lokaleadministratorer modtager bookingbeskeder.
 
 ## Periodetilstand
 
-Periodetilstand erstatter klokkeslæt med navngivne slots, såsom lektioner eller skift. Definer perioderne i konfigurationen, før du opretter eller ændrer et område, der bruger dem.
+Periodetilstand erstatter klokkeslæt med navngivne tidsrum, for eksempel lektioner eller vagter. Definer perioderne i konfigurationen, før du opretter eller ændrer et område, der bruger dem.
 
 Ændringer i en live tidsplan kan påvirke, hvordan eksisterende reservationer vises. Planlæg og test væsentlige periodeændringer, før de anvendes i produktionen.
 
 ## Brugerdefinerede rumfelter
 
-MRBS kan vise yderligere databasekolonner på lokaler. Tilpassede felter kræver en skemaændring og konfiguration af etiketter eller valgmuligheder.
+MRBS kan vise yderligere databasekolonner for lokaler. Brugerdefinerede felter kræver en skemaændring og konfiguration af betegnelser eller valgmuligheder.
 
 Sikkerhedskopier først databasen og følg reglerne for brugerdefinerede felter i det originale `INSTALL` dokument for MRBS 1.12.2.

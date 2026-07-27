@@ -1,6 +1,6 @@
-# Databasegodkendelse
+# Databaseautentificering
 
-Standardmetoden `db` gemmer brugere, hashes til adgangskode, profilfelter og adgangsniveauer i MRBS-databasen.
+Standardmetoden `db` gemmer brugere, adgangskodehashes, profilfelter og adgangsniveauer i MRBS-databasen.
 
 ```php
 $auth["type"] = "db";
@@ -13,7 +13,7 @@ På en tom installation beder MRBS om den første administratorkonto. Derefter a
 
 ## Brugeradministration
 
-Databasegodkendelse understøtter:
+Databaseautentificering understøtter:
 
 - brugeroprettelse og sletning;
 - administratoradgangsniveauer;
@@ -31,9 +31,9 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
-## Adgangskode nulstillet
+## Nulstilling af adgangskode
 
-Nulstilling af adgangskode afhænger af en gyldig bruger-e-mail-adresse og korrekt konfigureret udgående post. Nulstillingsnøglen har en begrænset levetid:
+Nulstilling af adgangskoden kræver en gyldig e-mailadresse for brugeren og korrekt konfigureret udgående post. Nulstillingsnøglen har en begrænset gyldighed:
 
 ```php
 $auth['db']['reset_key_expiry'] = 60 * 60 * 24;
@@ -49,7 +49,7 @@ MRBS kan forhindre sletning af brugere, der henvises til af bookinger:
 $auth['db']['prevent_deletion_of_users_in_bookings'] = true;
 ```
 
-Dette kan bevare tilskrivning og rapporteringsintegritet. Beslut om din opbevarings- og privatlivspolitik foretrækker at bevare kontoregistreringen eller fjerne personlige data.
+Det kan bevare korrekt tilknytning af bookinger og pålidelige rapporter. Afgør ud fra jeres regler for opbevaring og privatliv, om kontoposten skal bevares, eller personoplysningerne skal slettes.
 
 ## Driftsvejledning
 

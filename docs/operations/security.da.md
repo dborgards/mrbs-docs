@@ -4,21 +4,21 @@ Sikkerhed afhænger af webserveren, PHP, databasen, MRBS-konfigurationen og den 
 
 ## Hold software opdateret
 
-MRBS 1.12.2 indeholder sikkerhedsrettelser, herunder beskyttelse mod åbne omdirigeringer og forfalskning af anmodninger på serversiden. Overvåg senere udgivelser og sikkerhedsrådgivning i stedet for at behandle 1.12.2 som permanent aktuel.
+MRBS 1.12.2 indeholder sikkerhedsrettelser, herunder beskyttelse mod åbne omdirigeringer og forfalskning af anmodninger på serversiden. Følg nyere udgivelser og sikkerhedsmeddelelser; version 1.12.2 er ikke permanent opdateret.
 
 Hold PHP, databasen, webserveren og operativsystemet inden for understøttede leverandørlivscyklusser.
 
 ## Beskyt konfiguration og transport
 
-- Server MRBS over HTTPS.
+- Gør kun MRBS tilgængelig via HTTPS.
 - Begræns adgangen til `config.inc.php`.
-- Hold database-, SMTP, LDAP og API-legitimationsoplysninger uden for kildekontrol.
-- Bekræft TLS jævnaldrende og værtsnavne.
-- Roter legitimationsoplysninger efter mistanke om eksponering.
+- Hold legitimationsoplysninger til database, SMTP, LDAP og API ude af versionsstyring.
+- Kontrollér TLS-modparten og værtsnavnet.
+- Udskift legitimationsoplysninger ved mistanke om lækage.
 
-## Database rettigheder
+## Databaserettigheder
 
-Brug en dedikeret runtime-databasekonto. Giv kun de privilegier, som applikationen kræver. Brug en separat konto til skemaændring til opgraderinger, hvor det er praktisk muligt.
+Brug en særskilt databasekonto til den kørende applikation, og giv den kun de nødvendige rettigheder. Brug om muligt en separat konto med ret til at ændre skemaet ved opgraderinger.
 
 Sikkerhedskopier indeholder booking- og brugerdata og kræver samme beskyttelse som produktionsdatabasen.
 
@@ -26,14 +26,14 @@ Sikkerhedskopier indeholder booking- og brugerdata og kræver samme beskyttelse 
 
 Gennemgå udlogget adfærd eksplicit:
 
-- booking detaljer synlighed;
+- synlighed af bookingoplysninger;
 - private reservationer;
 - søgning og offentlige rapporter;
-- kiosk-tilstand;
-- kalender eksport; og
+- kiosktilstand;
+- kalendereksport;
 - registreringsnavne.
 
-Brug `$auth['deny_public_access']`, når al adgang skulle kræve en session.
+Brug `$auth['deny_public_access']`, hvis al adgang skal kræve en session.
 
 ## Installationsfiler
 
@@ -41,7 +41,7 @@ Udsæt ikke testværktøjer, SQL-scripts, sikkerhedskopier, logfiler eller konfi
 
 ## Logning
 
-Log driftsfejl uden legitimationsoplysninger eller privat bookingindhold. Logning af legitimationsoplysninger er deaktiveret som standard og bør forblive deaktiveret:
+Log driftsfejl uden legitimationsoplysninger eller indhold fra private bookinger. Logning af legitimationsoplysninger er som standard deaktiveret og bør forblive sådan:
 
 ```php
 $auth['log_credentials'] = false;
@@ -52,9 +52,9 @@ $auth['log_credentials'] = false;
 Gennemgå regelmæssigt:
 
 - administratorkonti;
-- område- og værelsesadministratorkontakter;
-- offentlige rapport nøgler;
-- identitetsudbyderens hemmeligheder;
-- backup gendannelse;
-- afhængighed og udgivelsesopdateringer; og
+- kontaktpersoner for område- og lokaleadministratorer;
+- nøgler til offentlige rapporter;
+- identitetsudbyderens følsomme oplysninger;
+- gendannelse af sikkerhedskopier;
+- opdateringer til afhængigheder og udgivelser;
 - web- og applikationslogfiler for uventet adgang.

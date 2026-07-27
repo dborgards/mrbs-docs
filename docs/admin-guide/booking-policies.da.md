@@ -1,13 +1,13 @@
-# Bestillingspolitikker
+# Bookingregler
 
-Bookingpolitik er primært konfigureret pr. område. Brug det til at udtrykke operationelle regler i stedet for at stole på, at brugerne husker dem.
+Bookingregler konfigureres primært for hvert område. Brug systemet til at håndhæve driftsreglerne i stedet for at forvente, at brugerne husker dem.
 
 ## Tidsgrænser
 
-Områder kan definere:
+For et område kan du definere:
 
-- minimum og maksimum varsel for oprettelse af en reservation;
-- minimum og maksimum varsel for sletning af en reservation;
+- korteste og længste frist for at oprette en booking;
+- korteste og længste frist for at slette en booking;
 - maksimal reservationsvarighed;
 - tidligste og seneste tilladte reservationsdato;
 - tilladte hverdage og helligdage; og
@@ -17,29 +17,29 @@ Områder kan definere:
 
 MRBS kan begrænse en brugers antal reservationer eller samlede bookede tid over en dag, uge, måned, år eller alle fremtidige reservationer.
 
-Grænser findes på området og globalt. Dokumenter den resulterende politik for brugere, især når flere grænser gælder på én gang.
+Grænser kan gælde for et område eller globalt. Dokumentér de samlede regler for brugerne, især når flere grænser gælder samtidig.
 
 ## Samtidige bookinger
 
-Som standard kan et værelse ikke indeholde overlappende reservationer. Yderligere politik kan forhindre en bruger i at holde samtidige reservationer på tværs af værelser eller områder.
+Som standard kan et lokale ikke have overlappende bookinger. Yderligere regler kan forhindre en bruger i at have samtidige bookinger på tværs af lokaler eller områder.
 
 ## Godkendelse
 
-Når godkendelse er aktiveret, gennemgår ansvarlige administratorer reservationer, før de bliver godkendt. Konfigurer underretningsmodtagere, og bekræft, at afventende reservationer er synlige for de rigtige personer.
+Når godkendelse er aktiveret, gennemgår de ansvarlige administratorer bookingerne, før de godkendes. Konfigurer modtagerne af notifikationer, og kontrollér, at afventende bookinger er synlige for de rette personer.
 
 ## Administratoradfærd
 
-Administratorer omgår traditionelt nogle politikker. MRBS 1.12.2 inkluderer konfiguration, der kræver, at administratorer også overholder reservationspolitikken.
+Administratorer kan normalt omgå visse regler. MRBS 1.12.2 kan dog konfigureres til også at håndhæve bookingreglerne for administratorer.
 
-Brug dette, når politik repræsenterer en reel drifts- eller sikkerhedsbegrænsning snarere end en bekvemmelighedsregel.
+Brug denne mulighed, når reglen er en reel drifts- eller sikkerhedsbegrænsning og ikke blot en praktisk retningslinje.
 
-## Politikfritagelser
+## Undtagelser fra reglerne
 
 Specifikke bookingtyper kan undtages fra udvalgte grænser. Hold undtagelserne snævre og dokumenter, hvorfor de eksisterer.
 
 ## Test grænsetilfældene
 
-For hver vigtig regel, test:
+Test følgende for hver vigtig regel:
 
 - nøjagtigt ved den tilladte grænse;
 - lige uden for grænsen;

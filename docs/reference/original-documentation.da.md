@@ -1,4 +1,4 @@
-# Original dokumentation
+# Oprindelig dokumentation
 
 Denne manual omorganiserer den dokumentation, der blev leveret med MRBS 1.12.2. De originale filer forbliver værdifulde som detaljerede historiske og tekniske kilder.
 
@@ -7,7 +7,7 @@ Denne manual omorganiserer den dokumentation, der blev leveret med MRBS 1.12.2. 
 | `README` | Projektoverblik og grundlæggende krav |
 | `INSTALL` | Installation, konfiguration, brugerdefinerede felter, sprog, perioder og multisite |
 | `UPGRADE` | Historiske opgraderingsinstruktioner |
-| `AUTHENTICATION` | Godkendelseskoncepter og backend-specifikke indstillinger |
+| `AUTHENTICATION` | Principper for autentificering og indstillinger for de enkelte metoder |
 | `LANGUAGE` | Vedligeholdelse af oversættelsesfil |
 | `NEWS` | Komplet udgivelseshistorik |
 | `README.sqlapi` | Databaseabstraktionsinformation |
@@ -17,6 +17,6 @@ Denne manual omorganiserer den dokumentation, der blev leveret med MRBS 1.12.2. 
 
 Gennemse de nøjagtige kildefiler til udgivelsen på [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.12.2).
 
-## Sandhedens kilde
+## Autoritativ kilde
 
-Når denne manual og 1.12.2-koden er uenige, definerer koden og kommentarerne, der blev leveret med udgivelsen, den faktiske adfærd. Rapportér venligst dokumentations-uoverensstemmelsen, så begge kan justeres.
+Hvis manualen og koden i 1.12.2 er uenige, er det koden og kommentarerne fra udgivelsen, der definerer den faktiske adfærd. Rapportér uoverensstemmelser i dokumentationen, så de kan rettes.

@@ -1,10 +1,10 @@
-# E-mail notifikationer
+# E-mailnotifikationer
 
-MRBS kan underrette administratorer, værelseskontakter, bookingskabere og andre modtagere, når reservationer ændres.
+MRBS kan underrette administratorer, kontaktpersoner for lokaler, den der har oprettet bookingen, og andre modtagere, når en booking ændres.
 
-## Vælg en backend
+## Vælg en afsendelsesmetode
 
-MRBS 1.12.2 understøtter PHP mail, Sendmail, qmail og SMTP backends. SMTP er normalt den nemmeste mulighed at diagnosticere og sikre.
+MRBS 1.12.2 understøtter PHP mail, Sendmail, qmail og SMTP. SMTP er normalt den nemmeste løsning at diagnosticere og sikre.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -17,7 +17,7 @@ $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
 
-Udgiv ikke e-mail-legitimationsoplysninger.
+Offentliggør ikke legitimationsoplysninger til e-mail.
 
 ## Konfigurer afsender og modtagere
 
@@ -43,11 +43,11 @@ Beskeder kan omfatte:
 - HTML-formatering; og
 - en iCalendar-vedhæftet fil.
 
-Overvej privatlivets fred, før du inkluderer alle detaljer. E-mail forlader applikationens adgangskontrolgrænse.
+Overvej beskyttelsen af personlige oplysninger, før du medtager alle detaljer. Når e-mailen er sendt, er oplysningerne ikke længere beskyttet af applikationens adgangskontrol.
 
 ## Transportsikkerhed
 
-Hold peer- og værtsnavnsbekræftelse aktiveret for SMTP TLS:
+Behold kontrol af modpart og værtsnavn ved SMTP over TLS:
 
 ```php
 $smtp_settings['ssl_verify_peer'] = true;
@@ -55,17 +55,17 @@ $smtp_settings['ssl_verify_peer_name'] = true;
 $smtp_settings['ssl_allow_self_signed'] = false;
 ```
 
-Installer den korrekte certifikatmyndighed i stedet for at deaktivere verifikation.
+Installer det korrekte CA-certifikat i stedet for at deaktivere kontrollen.
 
 ## Testmeddelelser
 
-Opret, rediger og slet en testbooking. Tjek:
+Opret, rediger og slet en testbooking. Kontrollér:
 
 - afsender- og svaradresser;
-- tiltænkte til og Cc-modtagere;
-- levering af område- og værelsesadministrator;
-- HTML og almindelig tekstgengivelse;
-- iCalendar-vedhæftningsadfærd; og
-- mail-server logger, når en besked ikke ankommer.
+- de tilsigtede modtagere i Til og Cc;
+- levering til område- og lokaleadministratorer;
+- gengivelse i HTML og almindelig tekst;
+- iCalendar-vedhæftningen;
+- mailserverens logfiler, hvis en besked ikke ankommer.
 
 Aktiver kun `$mail_settings['debug']` midlertidigt, og sørg for, at fejlretningsoutput ikke kan afsløre legitimationsoplysninger for brugere.

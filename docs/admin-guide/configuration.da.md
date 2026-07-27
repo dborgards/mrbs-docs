@@ -1,26 +1,26 @@
 # Konfiguration
 
-MRBS indlæser standardindstillinger fra applikationen og anvender derefter installationsspecifikke tilsidesættelser.
+MRBS indlæser først applikationens standardværdier og anvender derefter de værdier, der er ændret for installationen.
 
 ## Konfigurationsfiler
 
 | Fil | Formål | Redigere direkte? |
 | --- | --- | --- |
-| `config.inc.php` | Stedspecifikke indstillinger og hemmeligheder | Ja |
-| `config.inc.php-sample` | Udgangspunkt for en ny konfiguration | Kopier det |
-| `systemdefaults.inc.php` | Dokumenterede applikationsstandarder | Ingen |
-| `areadefaults.inc.php` | Standarder for nyoprettede områder | Ingen |
+| `config.inc.php` | Indstillinger og følsomme oplysninger for installationen | Ja |
+| `config.inc.php-sample` | Udgangspunkt for en ny konfiguration | Kopiér |
+| `systemdefaults.inc.php` | Dokumenterede standardværdier for applikationen | Nej |
+| `areadefaults.inc.php` | Standardværdier for nyoprettede områder | Nej |
 
-For at ændre en indstilling skal du kopiere den relevante opgave fra en standardfil til `config.inc.php` og derefter ændre den kopierede værdi.
+Hvis du vil ændre en indstilling, skal du kopiere den relevante tildeling fra standardfilen til `config.inc.php` og derefter ændre den kopierede værdi.
 
 ```php
 // Copied from systemdefaults.inc.php and overridden for this site.
 $default_view = "week";
 ```
 
-!!! danger "Udsæt ikke konfiguration"
+!!! danger "Offentliggør ikke konfigurationen"
 
-    `config.inc.php` indeholder database og muligvis e-mail- eller identitetsudbyderoplysninger. Begræns filadgang og forpligt aldrig en produktionskonfiguration.
+    `config.inc.php` indeholder databaseoplysninger og muligvis legitimationsoplysninger til e-mail eller en identitetsudbyder. Begræns adgangen til filen, og læg aldrig en produktionskonfiguration i versionsstyring.
 
 ## Minimal konfiguration
 
@@ -41,7 +41,7 @@ $db_tbl_prefix = "mrbs_";
 
 Systemstandarder gælder globalt, medmindre de tilsidesættes. Områdestandarder initialiserer nye områderegistreringer.
 
-For eksisterende områder, brug administrationsgrænsefladen. Dette er en almindelig kilde til forvirring: Ændring af en områdestandard omskriver ikke eksisterende databaseposter.
+Brug administrationsgrænsefladen til eksisterende områder. Det er en almindelig kilde til forvirring, at en ændring af områdets standardværdier ikke ændrer eksisterende databaseposter.
 
 ## Organiser lokale tilsidesættelser
 
@@ -61,19 +61,19 @@ $mail_settings['admin_backend'] = 'smtp';
 $smtp_settings['host'] = 'mail.example.org';
 ```
 
-Tilføj en kort grund til ikke-indlysende indstillinger. Undgå at kopiere hele standardfilen, da det gør fremtidige opgraderinger sværere at gennemgå.
+Tilføj en kort begrundelse for indstillinger, der ikke er selvforklarende. Undgå at kopiere hele standardfilen, da det gør fremtidige opgraderinger sværere at gennemgå.
 
 ## Anvend ændringer sikkert
 
 1. Sikkerhedskopier `config.inc.php`.
 2. Skift en relateret gruppe af indstillinger.
-3. Tjek PHP syntaks:
+3. Kontrollér PHP-syntaksen:
 
    ```console
    php -l config.inc.php
    ```
 
-4. Test som administrator, normal bruger og logget ud.
+4. Test som administrator, almindelig bruger og uden at være logget ind.
 5. Hold legitimationsoplysninger ude af logfiler, skærmbilleder og problemrapporter.
 
-Brug [konfigurationsreference](../reference/configuration.md) til at finde den rigtige gruppe af indstillinger. Se [`config.inc.php` i dybden](config-file.md) for en komplet opsætnings- og vedligeholdelsesarbejdsgang.
+Brug [konfigurationsreferencen](../reference/configuration.md) til at finde den rette gruppe af indstillinger. Den komplette arbejdsgang for opsætning og vedligeholdelse findes i [Den komplette guide til `config.inc.php`](config-file.md).

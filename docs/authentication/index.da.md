@@ -1,11 +1,11 @@
-# Vælg en godkendelsesmetode
+# Vælg en autentificeringsmetode
 
-Godkendelse besvarer to separate spørgsmål:
+Autentificering besvarer to separate spørgsmål:
 
 1. **Sessionsmetode:** hvordan MRBS opnår og husker brugeridentiteten.
-2. **Godkendelsesmetode:** hvordan MRBS verificerer legitimationsoplysninger.
+2. **Autentificeringsmetode:** hvordan MRBS kontrollerer legitimationsoplysninger.
 
-Standardindstillingerne er PHP sessioner og databasegodkendelse:
+Standardindstillingerne er PHP-sessioner og databaseautentificering:
 
 ```php
 $auth["session"] = "php";
@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Adgangsniveauer
 
-MRBS genkender ukendte brugere, godkendte brugere og administratorer. Autentificering etablerer identitet; konfiguration eller den valgte backend bestemmer adgangsniveauet.
+MRBS skelner mellem ikke-loggede brugere, autentificerede brugere og administratorer. Autentificeringen fastslår identiteten; konfigurationen eller den valgte metode bestemmer adgangsniveauet.
 
 ## Tilgængelige metoder i 1.12.2
 
@@ -29,15 +29,15 @@ MRBS genkender ukendte brugere, godkendte brugere og administratorer. Autentific
 | `joomla`, `wordpress`, `wix` | MRBS skal bruge en eksisterende webstedsidentitet |
 | `config` | En lille, lokalt konfigureret brugerliste er tilstrækkelig |
 | `ext` | Et betroet eksternt program udfører verifikation |
-| `none` | Der kræves ingen legitimationsbekræftelse |
+| `none` | Legitimationsoplysninger kontrolleres ikke |
 
 !!! warning
 
-    Vælg ikke en godkendelsesmetode, kun fordi den er nem at aktivere. Overvej adgangskodeejerskab, kontolivscyklus, transportsikkerhed, administratorkortlægning og gendannelsesprocedurer.
+    Vælg ikke en autentificeringsmetode, blot fordi den er nem at aktivere. Overvej ejerskab af adgangskoder, kontienes livscyklus, transportsikkerhed, administratortilknytning og gendannelsesprocedurer.
 
 ## Beslutningsvejledning
 
-- For en selvstændig installation, start med [databasegodkendelse](database.md).
+- For en selvstændig installation skal du begynde med [databaseautentificering](database.md).
 - Brug [LDAP](ldap.md) til en administreret organisationsmappe.
 - For etableret single sign-on, se [eksterne identitetsudbydere](external.md).
 - Undgå `config` for større eller internetvendte installationer.
@@ -45,6 +45,6 @@ MRBS genkender ukendte brugere, godkendte brugere og administratorer. Autentific
 
 ## Test før udrulning
 
-Bekræft succesfuldt og mislykket login, logout, sessionsudløb, deaktiverede konti, administratorkortlægning og adfærd, når identitetsudbyderen ikke er tilgængelig.
+Kontrollér vellykket og mislykket login, logout, sessionsudløb, deaktiverede konti, administratortilknytning og adfærden, når identitetsudbyderen ikke er tilgængelig.
 
 Opbevar en dokumenteret gendannelsessti, så en identitetsudbyderkonfigurationsfejl ikke permanent låser alle administratorer ude.

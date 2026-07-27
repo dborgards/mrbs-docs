@@ -1,6 +1,6 @@
 # Eksterne identitetsudbydere
 
-MRBS 1.12.2 kan integreres med flere eksisterende identitetssystemer. Foretrække den metode, der allerede er betjent og understøttet af din organisation.
+MRBS 1.12.2 kan integreres med flere eksisterende identitetssystemer. Foretræk den metode, som organisationen allerede driver og understøtter.
 
 ## CAS
 
@@ -18,7 +18,7 @@ Hold servervalidering aktiveret i produktionen.
 
 ## SAML
 
-SAML support bruger en eksisterende SimpleSAMLphp installation. Konfigurer dens absolutte sti, godkendelseskilden og attributtilknytning:
+SAML-understøttelsen bruger en eksisterende SimpleSAMLphp-installation. Konfigurer den absolutte sti, autentificeringskilden og attributtilknytningen:
 
 ```php
 $auth["type"] = "saml";
@@ -27,17 +27,17 @@ $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
 ```
 
-Tilknyt en uforanderlig, unik identitet til MRBS brugernavnet. Test attributfravær og ændringer samt den vellykkede vej.
+Knyt en uforanderlig og entydig identitet til MRBS-brugernavnet. Test både et vellykket login og situationer, hvor attributten mangler eller ændres.
 
 ## WordPress og Joomla
 
-Disse metoder indlæser det omgivende CMS og genbruger dets konti og roller. Konfigurer den relative installationssti og kort eksplicit bruger- og administratorroller.
+Metoderne indlæser det omgivende CMS og genbruger dets konti og roller. Konfigurer den relative installationssti, og knyt bruger- og administratorroller udtrykkeligt.
 
 Opgraderinger til CMS kan påvirke integrationsadfærd. Test MRBS login efter hver CMS-opgradering.
 
 ## Wix
 
-Wix-integration bruger en websteds API-nøgle og badge eller profiloplysninger. Hold API-legitimationsoplysninger ude af lageret, og brug de snævrest tilgængelige tilladelser.
+Wix-integrationen bruger webstedets API-nøgle samt badge- eller profiloplysninger. Hold API-legitimationsoplysninger ude af versionsstyringen, og brug de snævrest mulige tilladelser.
 
 ## Ekstern database
 
@@ -45,13 +45,13 @@ Wix-integration bruger en websteds API-nøgle og badge eller profiloplysninger. 
 
 ## Eksternt program
 
-Metoden `ext` overfører godkendelsesarbejde til en konfigureret eksekverbar. Behandl programmet og hvert argument som sikkerhedsfølsomt. Undgå shell-interpolation, begræns filsystemtilladelser, og log aldrig adgangskoder.
+Metoden `ext` overlader autentificeringen til et konfigureret eksekverbart program. Behandl programmet og alle argumenter som sikkerhedsfølsomme. Undgå shell-ekspansion, begræns filsystemrettighederne, og log aldrig adgangskoder.
 
 ## Udrulningstjekliste
 
-- Bekræft identitetsudbyder TLS.
-- Kortadministratorer eksplicit.
-- Testlog ud og sessionsudløb.
+- Kontrollér TLS-forbindelsen til identitetsudbyderen.
+- Knyt administratorer udtrykkeligt.
+- Test logout og sessionsudløb.
 - Test deaktiverede og fjernede brugere.
 - Definer adfærd under leverandørens nedetid.
 - Hold en gendannelsesprocedure for konfigurationsfejl.
