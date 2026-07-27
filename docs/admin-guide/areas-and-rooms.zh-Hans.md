@@ -33,7 +33,7 @@
 
 !!! important
 
-    `areadefaults.inc.php` 为 **new** 区域提供默认值。更改它不会更新现有区域。通过**Rooms**编辑现有区域。
+    `areadefaults.inc.php` 为 **新** 区域提供默认值。更改它不会更新现有区域。通过**房间**编辑现有区域。
 
 ## 房间设置
 

@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    已存储在数据库中的面积值可通过**Rooms**进行编辑。更改 `areadefaults.inc.php` 或覆盖 `config.inc.php` 不会重写现有区域。
+    已存储在数据库中的面积值可通过**房间**进行编辑。更改 `areadefaults.inc.php` 或覆盖 `config.inc.php` 不会重写现有区域。
 
 ## PHP语法
 
