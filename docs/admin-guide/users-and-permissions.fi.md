@@ -4,7 +4,7 @@ MRBS käyttää kolmea käyttöoikeustasoa:
 
 | Taso | Merkitys | Tyypillisiä ominaisuuksia |
 | --- | --- | --- |
-| 0 | Tuntematon käyttäjä | Katso yleisölle sallittuja tietoja |
+| 0 | Todentamaton käyttäjä | Tarkastele julkisesti saatavilla olevia tietoja |
 | 1 | Todennettu käyttäjä | Luo varauksia ja hallinnoi omia varauksiaan |
 | 2 | Järjestelmänvalvoja | Hallitse huoneita, alueita, käyttäjiä ja muiden käyttäjien varauksia |
 
@@ -12,15 +12,15 @@ Tarkat käyttöoikeudet riippuvat todennuksen, istunnon ja varauskäytännön as
 
 ## Tietokannan käyttäjät
 
-Oletustodennusmenetelmällä `db` käyttäjät ja käyttöoikeustasot tallennetaan tietokantaan MRBS ja niitä hallitaan käyttäjän hallintaliittymän kautta.
+Oletusarvoista `db`-todennusta käytettäessä käyttäjät ja käyttöoikeustasot tallennetaan MRBS-tietokantaan ja niitä hallitaan käyttäjähallinnan kautta.
 
 Järjestelmänvalvojat voivat luoda käyttäjiä, muuttaa käyttöoikeustasoja, nollata salasanoja ja hallita suojattuja profiilikenttiä.
 
 ## Ulkoiset käyttäjät
 
-Tunnisteilla LDAP, SAML, WordPressillä, Joomlalla tai muulla ulkoisella palveluntarjoajalla tunnistetietoja hallitaan verkkotunnuksen MRBS ulkopuolella. MRBS tarvitsee edelleen tavan tunnistaa järjestelmänvalvojat, yleensä määritysten, ulkoisten ryhmien, roolien tai attribuuttien avulla.
+LDAPia, SAMLia, WordPressiä, Joomlaa tai muuta ulkoista palvelua käytettäessä kirjautumistietoja hallitaan MRBS:n ulkopuolella. MRBS tarvitsee silti tavan tunnistaa järjestelmänvalvojat, yleensä määritysten, ulkoisten ryhmien, roolien tai attribuuttien avulla.
 
-Älä luo päällekkäisiä paikallisia tunnistetietoja, kun ulkoinen toimittaja on totuuden lähde.
+Älä luo päällekkäisiä paikallisia kirjautumistietoja, kun ulkoinen palvelu on ensisijainen käyttäjätietojen lähde.
 
 ## Alueen ja huoneiden ylläpitäjät
 

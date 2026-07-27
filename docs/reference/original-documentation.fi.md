@@ -1,13 +1,13 @@
 # Alkuperäinen dokumentaatio
 
-Tämä opas järjestää uudelleen dokumentaation, joka toimitettiin numerolla MRBS 1.12.2. Alkuperäiset tiedostot ovat arvokkaita yksityiskohtaisina historiallisina ja teknisinä lähteinä.
+Tämä opas järjestää uudelleen MRBS 1.12.2:n mukana toimitetun dokumentaation. Alkuperäiset tiedostot ovat edelleen arvokkaita yksityiskohtaisina historiallisina ja teknisinä lähteinä.
 
 | Tiedosto | Sisältö |
 | --- | --- |
 | `README` | Hankkeen yleiskatsaus ja perusvaatimukset |
-| `INSTALL` | Asennus, konfigurointi, mukautetut kentät, kieli, pisteet ja useat sivustot |
+| `INSTALL` | Asennus, määritykset, mukautetut kentät, kieli, jaksot ja monisivustotila |
 | `UPGRADE` | Historialliset päivitysohjeet |
-| `AUTHENTICATION` | Todennuskäsitteet ja taustaohjelmistokohtaiset asetukset |
+| `AUTHENTICATION` | Todennuskäsitteet ja menetelmäkohtaiset asetukset |
 | `LANGUAGE` | Käännöstiedostojen ylläpito |
 | `NEWS` | Täydellinen julkaisuhistoria |
 | `README.sqlapi` | Tietokannan abstraktiotiedot |
@@ -17,6 +17,6 @@ Tämä opas järjestää uudelleen dokumentaation, joka toimitettiin numerolla M
 
 Selaa tarkkoja julkaisun lähdetiedostoja osoitteessa [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.12.2).
 
-## Totuuden lähde
+## Ensisijainen lähde
 
-Jos tämä käsikirja ja 1.12.2-koodi ovat eri mieltä, julkaisun mukana toimitettu koodi ja kommentit määrittävät todellisen toiminnan. Ilmoita asiakirjojen ristiriita, jotta molemmat voidaan kohdistaa.
+Jos tämä käsikirja ja version 1.12.2 koodi ovat ristiriidassa, julkaisun mukana toimitettu koodi ja sen kommentit määrittävät todellisen toiminnan. Ilmoita dokumentaation ristiriidasta, jotta lähteet voidaan yhdenmukaistaa.

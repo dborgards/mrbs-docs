@@ -2,9 +2,9 @@
 
 MRBS voi ilmoittaa järjestelmänvalvojille, huoneiden yhteyshenkilöille, varausten tekijöille ja muille vastaanottajille, kun varaukset muuttuvat.
 
-## Valitse taustaohjelma
+## Valitse lähetystapa
 
-MRBS 1.12.2 tukee PHP mail-, Sendmail-, qmail- ja SMTP-taustaohjelmia. SMTP on yleensä helpoin tapa diagnosoida ja suojata.
+MRBS 1.12.2 tukee PHP:n mail-toimintoa, Sendmailia, qmailia ja SMTP:tä. SMTP:n toiminta on yleensä helpointa selvittää ja suojata.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -47,7 +47,7 @@ Harkitse yksityisyyttä ennen kuin sisällytät kaikki tiedot. Sähköposti pois
 
 ## Kuljetuksen turvallisuus
 
-Pidä vertais- ja isäntänimen vahvistus käytössä SMTP TLS:
+Pidä varmenteen ja palvelimen nimen tarkistus käytössä SMTP:n TLS-yhteyksissä:
 
 ```php
 $smtp_settings['ssl_verify_peer'] = true;
@@ -62,10 +62,10 @@ Asenna oikea varmenteen myöntäjä sen sijaan, että poistaisit vahvistuksen k�
 Luo, muuta ja poista testivaraus. Tarkista:
 
 - lähettäjä- ja vastausosoitteet;
-- tarkoitettu vastaanottajille ja kopion vastaanottajille;
+- viesti saapuu tarkoitetuille vastaanottajille ja kopion saajille;
 - alueen ja huoneen ylläpitäjän toimitus;
-- HTML- ja pelkkää tekstin renderöinti;
+- HTML- ja tekstiversion oikea ulkoasu;
 - iCalendar-liitteiden toiminta; ja
-- mail-server kirjaa lokiin, kun viesti ei tule perille.
+- sähköpostipalvelimen lokit, jos viesti ei saavu perille.
 
 Ota `$mail_settings['debug']` käyttöön vain väliaikaisesti ja varmista, että virheenkorjaustulos ei paljasta käyttäjätietoja.

@@ -7,7 +7,7 @@ $auth["type"] = "db";
 $auth["session"] = "php";
 ```
 
-## Alkuperäinen ylläpitäjä
+## Ensimmäinen järjestelmänvalvoja
 
 Jos asennus on tyhjä, MRBS pyytää ensimmäistä järjestelmänvalvojan tiliä. Tämän jälkeen järjestelmänvalvojat hallitsevat käyttäjiä verkkokäyttöliittymän kautta.
 
@@ -15,9 +15,9 @@ Jos asennus on tyhjä, MRBS pyytää ensimmäistä järjestelmänvalvojan tiliä
 
 Tietokannan todennus tukee:
 
-- käyttäjien luominen ja poistaminen;
-- järjestelmänvalvojan käyttöoikeustasot;
-- salasanan vaihtaminen ja nollaus;
+- käyttäjien luomista ja poistamista;
+- järjestelmänvalvojan käyttöoikeustasojen määrittämistä;
+- salasanojen vaihtamista ja nollaamista;
 - profiilikentät, kuten näyttönimi ja sähköpostiosoite; ja
 - valittujen kenttien suojaaminen käyttäjien muokkauksilta.
 
@@ -49,9 +49,9 @@ MRBS voi estää varausten viittaamien käyttäjien poistamisen:
 $auth['db']['prevent_deletion_of_users_in_bookings'] = true;
 ```
 
-Tämä voi säilyttää vaikuttavuuden ja raportoinnin eheyden. Päätä, suosiiko säilytys- ja tietosuojakäytäntösi tilitietueen säilyttämistä vai henkilötietojen poistamista.
+Näin varausten tekijätiedot ja raportit voidaan säilyttää eheinä. Päätä säilytys- ja tietosuojakäytännön perusteella, säilytetäänkö tilitietue vai poistetaanko henkilötiedot.
 
-## Käyttöopastus
+## Käyttöohjeet
 
 - Anna jokaiselle henkilökohtainen tili.
 - Älä jaa järjestelmänvalvojan tunnuksia.

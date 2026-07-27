@@ -1,6 +1,6 @@
-# Kokoonpanon viite
+# Määritysviite
 
-Tämä sivu yhdistää yleiset tehtävät asiaankuuluvaan asetusryhmään kohdassa MRBS 1.12.2. Viralliset oletusasetukset ja yksityiskohtaiset kommentit säilyvät versioissa `web/systemdefaults.inc.php` ja `web/areadefaults.inc.php` versiosta 1.12.2 alkaen.
+Tämä sivu yhdistää yleiset tehtävät MRBS 1.12.2:n asiaankuuluviin asetusryhmiin. Viralliset oletusarvot ja yksityiskohtaiset kommentit ovat version 1.12.2 tiedostoissa `web/systemdefaults.inc.php` ja `web/areadefaults.inc.php`.
 
 ## Perusasetukset
 
@@ -20,7 +20,7 @@ Tämä sivu yhdistää yleiset tehtävät asiaankuuluvaan asetusryhmään kohdas
 | Oletusnäkymä | `$default_view` |
 | Viikon alku | `$weekstarts` |
 | Työskentely arkipäivisin | `$weekdays` |
-| Mini kalenterit | `$display_mincals` |
+| Minikalenterit | `$display_mincals` |
 | Aikajana | `$show_timeline` |
 | Päivämäärä- ja aikamuodot | `$datetime_formats` |
 | Kioskitila | `$kiosk_mode_enabled` |
@@ -31,7 +31,7 @@ Tämä sivu yhdistää yleiset tehtävät asiaankuuluvaan asetusryhmään kohdas
 | --- | --- |
 | Valitse todennus | `$auth["type"]` |
 | Valitse istuntotapa | `$auth["session"]` |
-| Estä pääsy ulos kirjautuneelta | `$auth['deny_public_access']` |
+| Estä uloskirjautuneiden käyttäjien pääsy | `$auth['deny_public_access']` |
 | Rajoita varaus järjestelmänvalvojille | `$auth['only_admin_can_book']` |
 | Vaadi järjestelmänvalvojia noudattamaan käytäntöjä | `$auth['admin_must_obey_policies']` |
 | Määritä LDAP | `$ldap_*` asetukset |
@@ -41,10 +41,10 @@ Tämä sivu yhdistää yleiset tehtävät asiaankuuluvaan asetusryhmään kohdas
 
 | Tehtävä | Asetus |
 | --- | --- |
-| Valitse tausta | `$mail_settings['admin_backend']` |
+| Valitse lähetystapa | `$mail_settings['admin_backend']` |
 | Lähettäjä | `$mail_settings['from']` |
 | Oletusvastaanottajat | `$mail_settings['recipients']` |
-| Tilaisuuksien varaaminen | `$mail_settings['on_new']`, `on_change`, `on_delete` |
+| Varaustapahtumat, joista ilmoitetaan | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP-yhteys | `$smtp_settings` |
 | Liitä iCalendar | `$mail_settings['icalendar']` |
 
@@ -52,16 +52,16 @@ Tämä sivu yhdistää yleiset tehtävät asiaankuuluvaan asetusryhmään kohdas
 
 | Tehtävä | Asetus |
 | --- | --- |
-| Raportin oletusalue | `$default_report_days` |
+| Raportin oletusajanjakso | `$default_report_days` |
 | CSV-erottimet ja koodaus | `$csv_*` asetukset |
 | Julkiset raporttiavaimet | `$report_keys_enabled`, `$report_keys` |
-| Yleisten tilojen/huoneiden sallittujen luettelo | `$report_open_areas`, `$report_open_rooms` |
+| Julkisten alueiden ja huoneiden sallittujen kohteiden luettelot | `$report_open_areas`, `$report_open_rooms` |
 
 ## Alueen oletusasetukset
 
 `web/areadefaults.inc.php` sisältää uuden alueen oletusasetukset:
 
-- aika- tai ajanjaksotila;
+- aika- tai jaksotila;
 - resoluutio ja aukioloajat;
 - ennakko- ja kestorajoitukset;
 - käyttörajoitukset;

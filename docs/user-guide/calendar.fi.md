@@ -1,6 +1,6 @@
 # Kalenteri ja navigointi
 
-MRBS esittää varaukset alueittain ja huoneittain. Käytä kalenterinäkymiä liikkuaksesi päivämäärien välillä, vertaillaksesi saatavuutta ja avataksesi varaustietoja.
+MRBS näyttää varaukset alueittain ja huoneittain. Kalenterinäkymissä voit siirtyä päivämäärästä toiseen, vertailla saatavuutta ja avata varausten tietoja.
 
 ## Valitse alue ja huone
 
@@ -10,16 +10,16 @@ Asennus saattaa muistaa selaimessa viimeksi valitun alueen, huoneen ja näkymän
 
 ## Kalenterinäkymät
 
-| Näytä | Parasta varten |
+| Näkymä | Käyttötarkoitus |
 | --- | --- |
-| päivä | Huoneiden vertailu ja vapaan ajan löytäminen |
-| Viikko | Arvioidaan yhtä huonetta useiden päivien aikana |
-| Kuukausi | Nähdään varausjakauma ja pidemmän aikavälin saatavuus |
-| vuosi | Korkean tason suunnittelu, jos se on käytössä |
+| Päivä | Huoneiden vertailu ja vapaan ajan löytäminen |
+| Viikko | Yhden huoneen tarkastelu usean päivän ajalta |
+| Kuukausi | Varausten jakautumisen ja pidemmän aikavälin saatavuuden tarkastelu |
+| Vuosi | Yleisen tason suunnittelu, jos näkymä on käytössä |
 
 Käytä päivämääräsäätimiä ja minikalentereita siirtyäksesi toiseen päivämäärään. Tarkat säätimet riippuvat valitusta teemasta ja järjestelmänvalvojan asetuksista.
 
-## Lue varaus
+## Tarkastele varausta
 
 Valitse varaus nähdäksesi sen tiedot. Mitä näet, riippuu seuraavista:
 
@@ -33,9 +33,9 @@ Varausvärit edustavat yleensä varaustyyppejä. MRBS määrittää oletuksena s
 
 ## Kioskitila
 
-Järjestelmänvalvojat voivat ottaa käyttöön kioskisuuntaisen näytön jaetuille näytöille tai huonepaneeleille. Kioskitila päivittyy automaattisesti ja voi paljastaa QR-koodin tavallisen käyttöliittymän avaamista varten.
+Järjestelmänvalvojat voivat ottaa käyttöön kioskinäkymän yhteiskäyttöisiä näyttöjä tai huonepaneeleita varten. Kioskitila päivittyy automaattisesti ja voi näyttää QR-koodin, jolla tavallisen käyttöliittymän voi avata.
 
-Älä käsittele kioskitilaa todennusrajana. Julkinen tieto ja poistumiskäyttäytyminen on silti konfiguroitava ympäristöön sopivasti.
+Kioskitila ei korvaa käyttöoikeuksien valvontaa. Julkisesti näkyvät tiedot ja kioskitilasta poistuminen on määritettävä ympäristöön sopivalla tavalla.
 
 ## Seuraavat vaiheet
 

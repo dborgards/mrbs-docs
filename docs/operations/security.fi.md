@@ -1,20 +1,20 @@
-# Turvallisuus
+# Tietoturva
 
-Suojaus riippuu verkkopalvelimesta, PHP, tietokannasta, MRBS kokoonpanosta ja valitusta identiteetin tarjoajasta.
+Tietoturva muodostuu verkkopalvelimen, PHP:n, tietokannan, MRBS-määritysten ja valitun identiteetintarjoajan kokonaisuudesta.
 
 ## Pidä ohjelmisto ajan tasalla
 
-MRBS 1.12.2 sisältää tietoturvakorjauksia, mukaan lukien suojaukset avoimia uudelleenohjauksia ja palvelinpuolen pyyntöjä vastaan. Tarkkaile myöhempiä julkaisuja ja tietoturvaohjeita sen sijaan, että käsittelet versiota 1.12.2 pysyvästi ajan tasalla.
+MRBS 1.12.2 sisältää tietoturvakorjauksia, kuten suojauksia avoimia uudelleenohjauksia ja palvelinpuolen pyyntöväärennöksiä vastaan. Seuraa uusia julkaisuja ja tietoturvatiedotteita; versio 1.12.2 ei pysy ajan tasalla loputtomasti.
 
-Pidä PHP, tietokanta, verkkopalvelin ja käyttöjärjestelmä tuettujen toimittajan elinkaaren sisällä.
+Pidä PHP, tietokanta, verkkopalvelin ja käyttöjärjestelmä valmistajiensa tuetun elinkaaren piirissä.
 
 ## Suojaa kokoonpano ja kuljetus
 
-- Tarjoile MRBS numerolla HTTPS.
-- Rajoita pääsy numeroon `config.inc.php`.
-- Pidä tietokanta, SMTP, LDAP ja API-tunnistetiedot poissa lähteen hallinnasta.
-- Vahvista TLS-kumppanit ja isäntänimet.
-- Kierrä valtuustietoja epäillyn altistumisen jälkeen.
+- Käytä MRBS:ää HTTPS-yhteydellä.
+- Rajoita tiedoston `config.inc.php` käyttöoikeuksia.
+- Älä tallenna tietokannan, SMTP:n, LDAPin tai APIen tunnistetietoja versionhallintaan.
+- Tarkista TLS-varmenteet ja palvelinten nimet.
+- Vaihda tunnistetiedot, jos epäilet niiden paljastuneen.
 
 ## Tietokannan käyttöoikeudet
 
@@ -47,14 +47,14 @@ Kirjaa toimintavirheet lokiin ilman tunnistetietoja tai yksityistä varaussisäl
 $auth['log_credentials'] = false;
 ```
 
-## Rutiiniarvostelu
+## Säännöllinen tarkistus
 
 Tarkista säännöllisesti:
 
 - järjestelmänvalvojan tilit;
 - alueen ja huoneen ylläpitäjän yhteystiedot;
 - julkiset raporttiavaimet;
-- henkilöllisyyden tarjoajan salaisuudet;
+- identiteetintarjoajan arkaluontoiset tunnistetiedot;
 - varmuuskopion palauttaminen;
 - riippuvuus- ja julkaisupäivitykset; ja
-- verkko- ja sovelluslokit odottamattomia käyttöjä varten.
+- verkko- ja sovelluslokit odottamattoman käytön varalta.

@@ -1,19 +1,19 @@
 # `config.inc.php` perusteellisesti
 
-`web/config.inc.php` on asennuksen omistama määritystiedosto osoitteelle MRBS. Se sisältää sivustokohtaisen toiminnan ja sisältää yleensä salaisuuksia. Käsittele sitä tuotantokokoonpanona, ei sovelluksen lähdetiedostona.
+`web/config.inc.php` on MRBS-asennuksen oma määritystiedosto. Se määrittää sivustokohtaisen toiminnan ja sisältää yleensä arkaluontoisia tunnistetietoja. Käsittele sitä tuotantoympäristön määrityksenä, älä sovelluksen lähdetiedostona.
 
 ## Luo tiedosto
 
-MRBS lähettää `web/config.inc.php-sample`, mutta ei tarkoituksella lähetä aktiivista numeroa `config.inc.php`.
+MRBS:n mukana toimitetaan `web/config.inc.php-sample`, mutta tarkoituksellisesti ei aktiivista `config.inc.php`-tiedostoa.
 
 ```console
 cd /var/www/mrbs
 cp config.inc.php-sample config.inc.php
 ```
 
-Aloita näytteestä samasta julkaisusta MRBS. Älä kuljeta vanhaa näytettä eteenpäin muuttumattomana.
+Aloita saman MRBS-version mallitiedostosta. Älä siirrä vanhaa mallia muuttamattomana uuteen versioon.
 
-## Kuinka kokoonpano ladataan
+## Miten määritykset ladataan
 
 Jaettu bootstrap lataa kokoonpanon tässä järjestyksessä:
 
@@ -23,7 +23,7 @@ Jaettu bootstrap lataa kokoonpanon tässä järjestyksessä:
 4. `site_config.inc`
 5. sisäinen validointi ja yhteensopivuuden käsittely
 
-Myöhemmät tehtävät ohittavat aikaisemmat tehtävät. Tästä syystä lyhyt `config.inc.php` voi korvata sovelluksen oletusasetukset muuttamatta julkaisutiedostoja.
+Myöhemmät määritykset ohittavat aikaisemmat. Siksi lyhyt `config.inc.php` voi ohittaa sovelluksen oletusarvot ilman, että julkaisun tiedostoja muutetaan.
 
 ```mermaid
 flowchart LR
@@ -35,11 +35,11 @@ flowchart LR
 
 !!! important
 
-    Tietokantaan jo tallennettuja pinta-ala-arvoja muokataan kohdassa **Huoneet**. Muuttaminen `areadefaults.inc.php` tai ohitus kohdassa `config.inc.php` ei kirjoita olemassa olevia alueita uudelleen.
+    Tietokantaan jo tallennettuja alueasetuksia muokataan kohdassa **Huoneet**. Tiedoston `areadefaults.inc.php` muuttaminen tai tiedostossa `config.inc.php` tehty ohitus ei päivitä olemassa olevia alueita.
 
-## PHP syntaksi
+## PHP-syntaksi
 
-Kokoonpano on suoritettava PHP. Jokainen lause päättyy puolipisteeseen. Merkkijonot voivat käyttää yksi- tai kaksoislainausmerkkejä:
+Määritystiedosto on suoritettavaa PHP-koodia. Jokainen lause päättyy puolipisteeseen. Merkkijonoissa voi käyttää yksin- tai kaksinkertaisia lainausmerkkejä:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -48,14 +48,14 @@ $kiosk_mode_enabled = false;
 $search["count"] = 30;
 ```
 
-Käytä oikeita PHP booleaneja, älä merkkijonoja:
+Käytä PHP:n oikeita totuusarvoja, älä merkkijonoja:
 
 ```php
 $mail_settings['disabled'] = false;   // Correct
 $mail_settings['disabled'] = "false"; // Wrong: this is a non-empty string
 ```
 
-Taulukot voivat käyttää jompaakumpaa tuettua syntaksia PHP:
+Taulukoissa voi käyttää kumpaa tahansa PHP:n tukemaa syntaksia:
 
 ```php
 $auth['admin'] = array('alice', 'bob');
@@ -82,7 +82,7 @@ $db_persist = false;
 
 Käytä aikavyöhykettä, jossa huoneet sijaitsevat. Se voi poiketa palvelimen aikavyöhykkeestä.
 
-## Tietokannan konfigurointi
+## Tietokannan määritykset
 
 ### Valitse tietokanta
 
@@ -98,32 +98,32 @@ $dbsys = 'pgsql'; // PostgreSQL
 
 ### Yhteyden käyttäytyminen
 
-`localhost` voi valita Unix-liittimen ohjaimesta riippuen. Käytä `127.0.0.1` pakottaaksesi TCP:n MySQL:lle. Epästandardi portti voidaan määrittää erikseen:
+Ohjaimesta riippuen `localhost` voi käyttää Unix-pistoketta. Pakota MySQL käyttämään TCP-yhteyttä antamalla osoitteeksi `127.0.0.1`. Muun kuin oletusportin voi määrittää erikseen:
 
 ```php
 $db_host = '127.0.0.1';
 $db_port = 3306;
 ```
 
-PostgreSQL asennukset, joissa on useita skeemoja, voivat asettaa:
+Useita skeemoja käyttävissä PostgreSQL-asennuksissa voidaan määrittää:
 
 ```php
 $db_schema = 'public';
 ```
 
-Taulukon etuliite on vastattava asennettua mallia:
+Taulukon etuliitteen on vastattava asennettua skeemaa:
 
 ```php
 $db_tbl_prefix = 'mrbs_';
 ```
 
-Pysyvät yhteydet ovat oletuksena pois käytöstä. Ota ne käyttöön vasta, kun olet mitannut todellisen tarpeen ja ymmärtänyt niiden vuorovaikutuksen tapahtumien ja lukkojen kanssa.
+Pysyvät yhteydet ovat oletusarvoisesti poissa käytöstä. Ota ne käyttöön vasta, kun olet osoittanut niille todellisen tarpeen ja ymmärrät niiden yhteisvaikutuksen transaktioiden ja lukitusten kanssa.
 
-## URL-osoite ja käänteinen välityspalvelinasetukset
+## URL-osoitteen ja käänteisen välityspalvelimen asetukset
 
-MRBS saa yleensä URL-osoitteensa pyynnöstä. Kun käänteinen välityspalvelin, polun etuliite tai epätavallinen virtuaaliisäntäasetus tekee tästä epäluotettavaa, kopioi asianmukaiset URL-asetukset osoitteesta `systemdefaults.inc.php` ja määritä selkeä julkinen kanta.
+MRBS muodostaa URL-osoitteensa yleensä pyynnön tiedoista. Jos käänteinen välityspalvelin, polun etuliite tai epätavallinen virtuaalipalvelinmääritys tekee tästä epäluotettavaa, kopioi tarvittavat URL-asetukset tiedostosta `systemdefaults.inc.php` ja määritä julkinen perusosoite nimenomaisesti.
 
-Ulkoisen URL-osoitteen on käytettävä käyttäjien näkemää mallia ja isäntää. Määritä välityspalvelin välittämään luotettavaa mallia ja isäntätietoja ja hylkää epäluotetut isäntäotsikot.
+Ulkoisen URL-osoitteen on käytettävä käyttäjille näkyvää protokollaa ja palvelinnimeä. Määritä välityspalvelin välittämään luotetut protokolla- ja palvelintiedot ja hylkää epäluotetut Host-otsakkeet.
 
 Kun olet muuttanut URL-osoitteen toimintaa, testaa:
 
@@ -150,7 +150,7 @@ $auth["type"] = "ldap";
 $auth["session"] = "php";
 ```
 
-Älä kopioi mallikäyttäjiä tai salasanoja tuotantoon. Karttaa järjestelmänvalvojan käyttöoikeudet ja testaa sekä normaalia käyttäjää että järjestelmänvalvojaa. Katso [Todennus](../authentication/index.md).
+Älä kopioi mallikäyttäjiä tai salasanoja tuotantoon. Määritä järjestelmänvalvojan käyttöoikeudet nimenomaisesti ja testaa sekä tavallisen käyttäjän että järjestelmänvalvojan kirjautuminen. Katso [Todennus](../authentication/index.md).
 
 ## Kulunvalvonta
 
@@ -176,11 +176,11 @@ $show_timeline = true;
 $kiosk_mode_enabled = false;
 ```
 
-Päivämäärän ja kellonajan muotoilu on paikallinen. Kopioi koko asiaankuuluva merkintä `$datetime_formats`, kun ohitat muodon sen osittaisen rekonstruoinnin sijaan.
+Päivämäärien ja kellonaikojen muotoilu noudattaa maa-asetusta. Kun ohitat muodon, kopioi koko tarvittava `$datetime_formats`-merkintä sen sijaan, että muodostaisit sen osittain uudelleen.
 
 ## Varaussäännöt
 
-Monet varaussäännöt kuuluvat alueelle ja niitä hallinnoidaan tietokannassa. Yleiset asetukset voivat asettaa rajoja eri alueille tai rajoittaa ominaisuuksia.
+Monet varaussäännöt ovat aluekohtaisia, ja niitä hallitaan tietokannassa. Yleiset asetukset voivat asettaa alueiden välisiä rajoja tai rajata toimintoja.
 
 Pidä käytäntöjen ohitukset yhdessä selkeästi merkityssä osiossa ja dokumentoi liiketoiminnan syy:
 
@@ -194,7 +194,7 @@ Testaa toistuvia, monipäiväisiä ja järjestelmänvalvojan varauksia käytänt
 
 ## Sähköposti
 
-Valitse taustajärjestelmä ja määritä lähettäjä, vastaanottajat, tapahtumat ja siirto:
+Valitse lähetystapa ja määritä lähettäjä, vastaanottajat, ilmoituksia aiheuttavat tapahtumat sekä tiedonsiirto:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -228,11 +228,11 @@ $vocab_override['fr']['mrbs'] = 'Réservation de ressources';
 $vocab_override['es']['mrbs'] = 'Reserva de recursos';
 ```
 
-`$vocab_override`-koodin käyttäminen säilyttää paikallisen sanamuodon päivitysten aikana. Koko työnkulku on käsitelty numerossa [Teksti ja käännökset](text-and-translations.md).
+`$vocab_override` säilyttää paikalliset sanamuodot päivitysten yhteydessä. Koko työnkulku kuvataan luvussa [Teksti ja käännökset](text-and-translations.md).
 
 ## Mukautetut kentät
 
-Mukautetut tietokantararakkeet voidaan nimetä ja muotoilla määrittämällä:
+Mukautetuille tietokantasarakkeille voidaan määrittää nimet ja ominaisuudet asetuksissa:
 
 ```php
 $vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
@@ -245,9 +245,9 @@ $is_mandatory_field['entry.catering'] = true;
 $is_private_field['entry.refreshments'] = true;
 ```
 
-Tietokannan muutokset on tehtävä ensin. Muokattu sarake `entry` edellyttää identtistä saraketta `repeat`. Katso tuetut tyypit, malliesimerkit, validointi, yksityisyys, kenttäjärjestys ja testaus osoitteesta [Mukautetut kentät](custom-fields.md).
+Tietokantamuutokset on tehtävä ensin. `entry`-taulun mukautettu sarake edellyttää samanlaista saraketta `repeat`-tauluun. Tuetut tyypit, skeemaesimerkit, tarkistukset, yksityisyys, kenttien järjestys ja testaus kuvataan luvussa [Mukautetut kentät](custom-fields.md).
 
-## Sisällytä salaisuudet toisesta tiedostosta
+## Lue arkaluontoiset arvot toisesta tiedostosta
 
 `config.inc.php` voi sisältää toisen tiedoston, mutta polun on oltava absoluuttinen:
 
@@ -255,7 +255,7 @@ Tietokannan muutokset on tehtävä ensin. Muokattu sarake `entry` edellyttää i
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Mukana olevan tiedoston tulee palauttaa tai määrittää vain odotetut arvot, ja sen tulee olla PHP-ajoajan luettavissa. Pidä se verkkojuuren ulkopuolella.
+Sisällytettävän tiedoston tulee palauttaa tai määrittää vain odotetut arvot, ja PHP-prosessilla on oltava siihen lukuoikeus. Säilytä tiedosto verkkopalvelimen julkisen hakemiston ulkopuolella.
 
 Ympäristömuuttujat voidaan lukea myös eksplisiittisesti:
 
@@ -263,11 +263,11 @@ Ympäristömuuttujat voidaan lukea myös eksplisiittisesti:
 $db_password = getenv('MRBS_DB_PASSWORD');
 ```
 
-Tarkista, että vaadittu arvo on olemassa sen sijaan, että hyväksyisit hiljaa tyhjän salaisuuden.
+Tarkista, että pakollinen arvo on olemassa, äläkä hyväksy tyhjää arkaluontoista arvoa huomaamatta.
 
 ## Monisivusto
 
-Multisite käyttää yleistä määritystä sekä sivustokohtaista määritystä kohdassa `sites/<site>/`. Jokainen sivusto tarvitsee vähintään erillisen taulukon etuliitteen:
+Monisivustotila käyttää yleisiä määrityksiä sekä hakemistossa `sites/<site>/` olevia sivustokohtaisia määrityksiä. Jokainen sivusto tarvitsee vähintään oman taulukon etuliitteen:
 
 ```php
 $multisite = true;
@@ -278,7 +278,7 @@ Todennus-, sähköposti-, teema- ja muut asetukset voivat vaihdella sivustoittai
 
 ## Virheenkorjaus
 
-Ota virheenkorjaus käyttöön vain tilapäisesti äläkä koskaan paljasta sitä epäluotettaville käyttäjille. Integraatiokohtainen virheenkorjaustulos voi sisältää hakemistotietoja, otsikoita, sähköpostipalvelimen tietoja tai henkilökohtaisia ​​tietoja.
+Ota virheenkorjaus käyttöön vain tilapäisesti äläkä koskaan näytä sen tulosteita epäluotetuille käyttäjille. Integraation virheenkorjaustuloste voi sisältää hakemistotietoja, pyyntöotsakkeita, sähköpostipalvelimen tietoja tai henkilötietoja.
 
 Pidä tunnistetietojen kirjaaminen pois käytöstä:
 
@@ -288,16 +288,16 @@ $auth['log_credentials'] = false;
 
 ## Päivitysturvallinen huolto
 
-Jokainen MRBS-päivitys:
+Toimi jokaisen MRBS-päivityksen yhteydessä näin:
 
 1. Varmuuskopioi aktiiviset asetukset.
-2. Aloita uuden julkaisun numerosta `config.inc.php-sample`.
+2. Aloita uuden julkaisun tiedostosta `config.inc.php-sample`.
 3. Vertaa vanhoja ohituksia uusiin oletusarvoihin.
 4. Siirrä vain tarkoitukselliset asetukset.
 5. Poista yhteensopivuustarkistuksista ilmoittamat vanhentuneet muuttujat.
 6. Suorita syntaksin vahvistus ja toiminnalliset testit.
 
-Vältä kopioimasta täydellisiä vanhoja oletusasetuksia uuteen kokoonpanoon; joka piilottaa uudet oletusasetukset ja vaikeuttaa myöhempiä päivityksiä.
+Älä kopioi kaikkia vanhoja oletusasetuksia uuteen määritykseen. Se peittää uudet oletusarvot ja vaikeuttaa myöhempiä päivityksiä.
 
 ## Vahvistuksen tarkistuslista
 
@@ -307,12 +307,12 @@ php -l /var/www/mrbs/config.inc.php
 
 Tarkista sitten:
 
-- sovellus- ja tietokantaversiot osoitteessa **Ohje**;
+- sovellus- ja tietokantaversiot sivulla **Ohje**;
 - tietokantayhteys ja taulukon etuliite;
 - huoneen aikavyöhyke ja kesäaika;
 - kirjautuminen, uloskirjautuminen, vanheneminen ja järjestelmänvalvojan kartoitus;
 - julkiset ja yksityiset näkymät;
-- luoda, muokata, poistaa, toistaa ja käytäntörajoja;
+- varausten luominen, muokkaaminen, poistaminen ja toistaminen sekä varauskäytäntöjen rajat;
 - sähköpostin lähettäjä, vastaanottajat ja TLS;
 - raportit, vienti, kioski ja monisivusto, jos niitä käytetään; ja
 - lokit ilman salasanoja tai yksityisiä tietoja.

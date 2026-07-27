@@ -13,17 +13,17 @@ Täytä varauslomake:
 - kuvaus ja mukautetut kentät; ja
 - tietosuoja-, vahvistus- tai rekisteröintiasetukset, kun ne ovat käytössä.
 
-Tallenna varaus. MRBS vertaa pyynnön olemassa oleviin varauksiin ja alueen varauskäytäntöön ennen sen kirjoittamista tietokantaan.
+Tallenna varaus. Ennen tietokantaan tallentamista MRBS tarkistaa pyynnön suhteessa olemassa oleviin varauksiin ja alueen varauskäytäntöön.
 
 !!! tip
 
-    Jos useat käyttäjät yrittävät varata saman huoneen ja ajan, ensimmäinen voimassa oleva tallennettu varaus voittaa. Myöhemmin ristiriitaiset pyynnöt hylätään.
+    Jos useat käyttäjät yrittävät varata saman huoneen samaksi ajaksi, ensimmäinen hyväksytysti tallennettu varaus jää voimaan. Myöhemmät päällekkäiset pyynnöt hylätään.
 
 ## Muokkaa varausta
 
 Avaa varaus ja valitse muokkaustoiminto. Tavallinen käyttäjä voi yleensä muokata omia varauksiaan; järjestelmänvalvojat voivat hallita muiden käyttäjien varauksia, ellei sivuston käytäntö rajoita niitä.
 
-Huoneen, päivämäärän tai keston muuttaminen saa osoitteen MRBS tarkistamaan ristiriidat ja käytännön uudelleen.
+Kun huonetta, päivämäärää tai kestoa muutetaan, MRBS tarkistaa päällekkäisyydet ja varauskäytännön uudelleen.
 
 ## Poista varaus
 
@@ -33,11 +33,11 @@ Avaa varaus ja valitse poista. Sinun tulee yleensä olla:
 - alueen tai huoneen varausvastaava; tai
 - järjestelmän ylläpitäjä.
 
-Toistuvan varauksen poistaminen voi tarjota mahdollisuuden valita yhden tapahtuman ja koko sarjan välillä. Tarkista vahvistus huolellisesti.
+Toistuvaa varausta poistettaessa voit ehkä valita yksittäisen esiintymän tai koko sarjan. Tarkista vahvistus huolellisesti.
 
 ## Yksityiset varaukset
 
-Kun yksityiset varaukset ovat käytössä, tiedot voidaan piilottaa käyttäjiltä, jotka eivät ole luojia tai ylläpitäjiä. Kalenteri voi silti näyttää, että aika on varattu.
+Kun yksityiset varaukset ovat käytössä, tiedot voidaan piilottaa käyttäjiltä, jotka eivät ole varauksen tekijöitä tai järjestelmänvalvojia. Kalenteri voi silti näyttää, että aika on varattu.
 
 Yksityisyys on määritetty aluekohtaisesti ja se voi olla pakollista, valinnaista tai ohitettua tietyille käyttäjille.
 
@@ -49,4 +49,4 @@ Vahvistus on erillinen ominaisuus. Kokoonpanosta riippuen käyttäjiä voidaan p
 
 ## Rekisteröityminen
 
-Kun rekisteröinti on käytössä, varaus voi hyväksyä osallistujia määritettyyn rajaan asti ja valinnaisessa rekisteröintiikkunassa. Varauksen tekijä ja ylläpitäjät hallitsevat, ovatko rekisteröinnit näkyvät ja kuka voi rekisteröidä muita käyttäjiä.
+Kun rekisteröinti on käytössä, varaukseen voidaan ilmoittautua määritettyyn osallistujamäärään asti ja mahdollisesti vain määrätyn ilmoittautumisajan kuluessa. Varauksen tekijä ja järjestelmänvalvojat määrittävät, näkyvätkö ilmoittautumiset ja kuka voi ilmoittaa muita käyttäjiä.

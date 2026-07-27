@@ -1,4 +1,4 @@
-# Tilat ja huoneet
+# Alueet ja huoneet
 
 Alueet ja huoneet ovat MRBS-asennuksen ydin.
 
@@ -21,7 +21,7 @@ Aluehallinto ohjaa asetuksia, kuten:
 - aikavyöhyke;
 - aika- tai jaksoperusteinen aikataulutus;
 - aukiolo- ja sulkemisajat;
-- aikavälin resoluutio ja oletuskesto;
+- aikajakson pituus ja varauksen oletuskesto;
 - ennakkovaraus- ja peruutusikkunat;
 - varauksen enimmäiskesto ja käyttörajat;
 - yksityisyys;
@@ -43,12 +43,12 @@ Järjestelmänvalvojan yhteystietokenttiä voidaan käyttää ilmoituksiin ja de
 
 ## Jaksotila
 
-Jaksotila korvaa kellonajat nimetyillä aikaväleillä, kuten oppitunnit tai työvuorot. Määritä ajat määrityksessä ennen niitä käyttävän alueen luomista tai muuttamista.
+Jaksotila korvaa kellonajat nimetyillä jaksoilla, kuten oppitunneilla tai työvuoroilla. Määritä jaksot asetuksissa ennen niitä käyttävän alueen luomista tai muuttamista.
 
-Reaaliaikaisen aikataulun muutokset voivat vaikuttaa siihen, miten olemassa olevat varaukset näytetään. Suunnittele ja testaa merkittäviä ajanjakson muutoksia ennen niiden käyttöönottoa tuotannossa.
+Jaksotilan aikataulun muutokset voivat vaikuttaa olemassa olevien varausten näyttämiseen. Suunnittele ja testaa merkittävät jaksomuutokset ennen niiden käyttöönottoa tuotannossa.
 
 ## Mukautetut huonekentät
 
-MRBS voi näyttää lisätietokantararakkeita huoneissa. Mukautetut kentät edellyttävät skeeman muutosta ja määrityksiä tarroille tai valintavaihtoehdoille.
+MRBS voi näyttää huoneiden tietokantataulun lisäsarakkeita. Mukautetut kentät edellyttävät tietokantaskeeman muutosta sekä kentän nimen tai valintavaihtoehtojen määrittämistä.
 
-Varmuuskopioi tietokanta ensin ja noudata mukautetun kentän sääntöjä alkuperäisessä `INSTALL` asiakirjassa MRBS 1.12.2.
+Varmuuskopioi tietokanta ensin ja noudata MRBS 1.12.2:n alkuperäisen `INSTALL`-asiakirjan mukautettuja kenttiä koskevia ohjeita.

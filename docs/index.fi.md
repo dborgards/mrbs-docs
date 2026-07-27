@@ -4,9 +4,9 @@ hide:
   - toc
 ---
 
-# Kokoustilat, ilman paperipolkua
+# Kokoustilavaraukset ilman paperityötä
 
-MRBS on ilmainen verkkopohjainen sovellus kokoushuoneiden ja muiden jaettujen resurssien varaamiseen. Tämä opas kattaa **MRBS 1.12.2**.
+MRBS on vapaa verkkosovellus kokoushuoneiden ja muiden jaettujen resurssien varaamiseen. Tämä opas kattaa version **MRBS 1.12.2**.
 
 <div class="grid cards" markdown>
 
@@ -40,7 +40,7 @@ MRBS on ilmainen verkkopohjainen sovellus kokoushuoneiden ja muiden jaettujen re
 
     Suunnittele päivitykset, suojaa käyttöönotto, tee vianmääritys ja ylläpidä tietokantaa.
 
-    [:octicons-arrow-right-24: Käyttöopas](operations/security.md)
+    [:octicons-arrow-right-24: Ylläpito-opas](operations/security.md)
 
 </div>
 
@@ -49,18 +49,18 @@ MRBS on ilmainen verkkopohjainen sovellus kokoushuoneiden ja muiden jaettujen re
 === "Uusi asennus"
 
     1. Tarkista [vaatimukset](getting-started/requirements.md).
-    2. Seuraa numeroa [asennusohje](getting-started/installation.md).
-    3. Täytä [ensimmäinen asetus](getting-started/first-setup.md).
+    2. Noudata [asennusohjetta](getting-started/installation.md).
+    3. Tee [alkumääritykset](getting-started/first-setup.md).
 
 === "Olemassa oleva asennus"
 
     1. Lue [päivitysopas](operations/upgrading.md).
     2. Varmuuskopioi sekä tietokanta että kokoonpano.
-    3. Tarkista numero [1.12.2 julkaisutiedot](reference/release-notes.md).
+    3. Tarkista [version 1.12.2 julkaisutiedot](reference/release-notes.md).
 
-=== "Tarvitsee konfiguroida jotain"
+=== "Määritystehtävä"
 
-    Aloita numerolla [kokoonpanon yleiskatsaus](admin-guide/configuration.md) ja käytä sitten numeroa [konfigurointiviittaus](reference/configuration.md) oikean asetuksen etsimiseen.
+    Aloita [määritysten yleiskatsauksesta](admin-guide/configuration.md) ja etsi sitten oikea asetus [määritysviitteestä](reference/configuration.md).
 
 !!! info "Julkaisukohtainen dokumentaatio"
 
@@ -71,9 +71,9 @@ MRBS on ilmainen verkkopohjainen sovellus kokoushuoneiden ja muiden jaettujen re
 - Päivä-, viikko-, kuukausi- ja vuosikalenterinäkymät
 - Joustavat toistuvat varaukset
 - Ristiriitojen ehkäisy ja konfiguroitavat varauskäytännöt
-- MySQL ja PostgreSQL tuki
-- Useita todennustaustaohjelmia ja käyttöoikeustasoja
+- MySQL- ja PostgreSQL-tuki
+- Useita todennusmenetelmiä ja käyttöoikeustasoja
 - Sähköposti-ilmoitukset, raportit ja kalenterin vienti
 - Useita kieliä ja aluekohtainen määritys
 
-MRBS on jaettu GNU General Public License -lisenssillä. Lähdekoodi, lataukset ja ongelmien seuranta ovat saatavilla numerosta [MRBS projekti GitHubissa](https://github.com/meeting-room-booking-system/mrbs-code).
+MRBS jaetaan GNU General Public License -lisenssillä. Lähdekoodi, lataukset ja ongelmanseuranta ovat saatavilla [MRBS-projektin GitHub-sivulla](https://github.com/meeting-room-booking-system/mrbs-code).

@@ -1,36 +1,36 @@
 # Mukautetut kentät
 
-MRBS 1.12.2 voi löytää lisää tietokannan sarakkeita ja käyttää niitä kenttinä varauksille, huoneille ja käyttäjille. Muokatut kentät ovat siksi skeeman laajennuksia, eivät asetuksia, jotka luovat sarakkeita automaattisesti.
+MRBS 1.12.2 tunnistaa tietokantatauluihin lisätyt sarakkeet ja voi käyttää niitä varausten, huoneiden ja käyttäjien kenttinä. Mukautetut kentät ovat siis tietokantaskeeman laajennuksia, eivät asetuksia, jotka loisivat sarakkeet automaattisesti.
 
 !!! warning "Varmuuskopioi ensin"
 
-    Varmuuskopioi tietokanta ja testaa muutosta ei-tuotannossa. MRBS päivitykset eivät luo, siirrä tai poista sivustokohtaisia ​​sarakkeita.
+    Varmuuskopioi tietokanta ja testaa muutos muussa kuin tuotantoympäristössä. MRBS-päivitykset eivät luo, siirrä tai poista sivustokohtaisia sarakkeita.
 
 ## Missä mukautettuja kenttiä tuetaan
 
 | Tietokantataulukko | Tarkoitus | Tärkeä sääntö |
 | --- | --- | --- |
-| `entry` | Lisätiedot yksittäistä varausta varten | Lisää identtinen sarake numeroon `repeat` |
-| `repeat` | Toistuvan varauksen mallitiedot | Pidä nimi, tyyppi, pituus, mitätöittävyys ja oletus identtisinä `entry` kanssa |
+| `entry` | Yksittäisen varauksen lisätiedot | Lisää samanlainen sarake myös `repeat`-tauluun |
+| `repeat` | Toistuvan varauksen mallin tiedot | Pidä nimi, tyyppi, pituus, NULL-arvon salliminen ja oletusarvo samoina kuin `entry`-taulussa |
 | `room` | Ylimääräiset huone- tai resurssiominaisuudet | Näytetään ja muokataan huonetietojen kanssa |
 | `users` | Ylimääräiset käyttäjäprofiilitiedot | Käytetään vain tietokannan todennuksen kanssa |
 
-Sarake `entry` ilman identtistä saraketta `repeat` aiheuttaa toistuvien varaustoimintojen epäonnistumisen. Käsittele paria yhtenä skeeman muutoksena.
+Jos `entry`-taulun sarakkeelle ei ole samanlaista saraketta `repeat`-taulussa, toistuvien varausten käsittely epäonnistuu. Käsittele sarakeparia yhtenä skeemamuutoksena.
 
-Käytä sarakkeen nimessä vain kirjaimia, numeroita ja alaviivoja. Jos haluat yhteensopivuuden numeron PostgreSQL kanssa, aloita se kirjaimella tai alaviivalla. Valitse pysyviä pieniä kirjaimia käyttäviä nimiä, kuten `participant_count` tai `catering`.
+Käytä sarakkeen nimessä vain kirjaimia, numeroita ja alaviivoja. PostgreSQL-yhteensopivuuden vuoksi nimen tulee alkaa kirjaimella tai alaviivalla. Valitse pysyvä, pienillä kirjaimilla kirjoitettu nimi, kuten `participant_count` tai `catering`.
 
 ## Tuetut tietokantatyypit
 
-| SQL-tyyppi | MRBS ohjaus |
+| SQL-tyyppi | MRBS:n syöttöelementti |
 | --- | --- |
 | `TEXT` | Monirivinen teksti |
 | `VARCHAR` | Tekstinsyöttö tai monirivinen teksti sen enimmäispituudesta riippuen |
 | `DATE` | Päivämäärän syöttö |
 | `DECIMAL` / `NUMERIC` | Numeron syöttö |
 | `INT` | Kokonaisluvun syöttö |
-| `SMALLINT` / `TINYINT` | Valintaruutu, tulkitaan Boolen arvoksi |
+| `SMALLINT` / `TINYINT` | Valintaruutu, jonka arvo tulkitaan totuusarvoksi |
 
-Käytä `SMALLINT` mukautettuja Boolen kenttiä varten PostgreSQL ja `TINYINT` kohdassa MySQL. Automaattinen mukautetun kentän käsittely ei tue muita saraketyyppejä.
+Käytä mukautetuille totuusarvokentille PostgreSQL:ssä `SMALLINT`-tyyppiä ja MySQL:ssä `TINYINT`-tyyppiä. Mukautettujen kenttien automaattinen käsittely ei tue muita saraketyyppejä.
 
 ## Lisää kenttä skeemaan
 
@@ -48,7 +48,7 @@ ALTER TABLE mrbs_repeat
   ADD COLUMN catering VARCHAR(32) DEFAULT NULL;
 ```
 
-Molemmat lauseet toimivat MySQL ja PostgreSQL kanssa. Tarkista tuloksena olevat määritelmät molemmista taulukoista ennen varauslomakkeen avaamista.
+Molemmat lauseet toimivat MySQL:ssä ja PostgreSQL:ssä. Tarkista kummankin taulun uusi rakenne ennen varauslomakkeen avaamista.
 
 ### Huoneen valintaruutu
 
@@ -79,7 +79,7 @@ $vocab_override['fr']['entry.catering'] = 'Restauration';
 $vocab_override['es']['entry.catering'] = 'Catering';
 ```
 
-Parille `entry`/`repeat` määritä vain `entry.catering`; `repeat.catering` -tunnusta ei tarvita. Huone- ja käyttäjäkentät käyttävät tunnuksia, kuten `room.coffee_machine` ja `users.phone`.
+Määritä `entry`/`repeat`-parille vain `entry.catering`; tunnusta `repeat.catering` ei tarvita. Huone- ja käyttäjäkenttien tunnuksia ovat esimerkiksi `room.coffee_machine` ja `users.phone`.
 
 Katso kohdasta [Teksti ja käännökset](text-and-translations.md) sanaston ohituksia, kielitiedostoja ja käännettyjä ohjesivuja.
 
@@ -87,7 +87,7 @@ Katso kohdasta [Teksti ja käännökset](text-and-translations.md) sanaston ohit
 
 ### Kiinteät valinnat
 
-`$select_options` korvaa ilmaisen syötteen valintaluettelolla:
+`$select_options` korvaa vapaamuotoisen syötteen valintaluettelolla:
 
 ```php
 $select_options['entry.catering'] = array(
@@ -98,15 +98,15 @@ $select_options['entry.catering'] = array(
 );
 ```
 
-Assosiatiivisessa taulukossa MRBS tallentaa avaimen (`c`) ja näyttää, hakee ja raportoi arvon (`Coffee`). Tämä mahdollistaa sanamuodon muuttamisen ilman tallennettujen tietojen uudelleenkirjoittamista.
+Assosiatiivista taulukkoa käytettäessä MRBS tallentaa avaimen (`c`) mutta näyttää, hakee ja raportoi tekstin (`Coffee`). Näyttötekstiä voi siten muuttaa kirjoittamatta tallennettuja tietoja uudelleen.
 
 Vältä avaimia, jotka koostuvat vain numeroista: PHP muuntaa kokonaislukumaiset merkkijonoavaimet kokonaisluvuiksi, joten MRBS saattaa tulkita taulukon indeksoiduksi. Sisällytä tyhjä valinta, kun pakollinen valinta on aloitettava valitsemattomana.
 
-`$select_options` on tuettu `entry.name`-, `entry.description`-, mukautetuille `entry`- ja mukautetuille kentille `users`. Määritetyt vaihtoehtojen otsikot ovat koko sivuston laajuisia merkkijonoja; itse kenttätunniste voidaan kääntää koodilla `$vocab_override`.
+`$select_options` tukee kenttiä `entry.name` ja `entry.description` sekä mukautettuja `entry`- ja `users`-kenttiä. Vaihtoehtojen tekstit ovat samat koko sivustossa; itse kentän nimen voi kääntää `$vocab_override`-asetuksella.
 
 ### Ehdotuksia vapaalla syötteellä
 
-Käytä `$datalist_options` ehdotuksiin, mutta hyväksy toinen arvo:
+Käytä `$datalist_options`-asetusta, kun haluat ehdottaa arvoja mutta hyväksyä myös muita arvoja:
 
 ```php
 $datalist_options['entry.catering'] = array(
@@ -116,7 +116,7 @@ $datalist_options['entry.catering'] = array(
 );
 ```
 
-Se tukee samoja kenttiä kuin `$select_options`. Assosiatiivisten tietolistojen avulla tallennettu avain voi yllättää käyttäjiä, joten testaa käyttäytymistä ennen käyttöä.
+Se tukee samoja kenttiä kuin `$select_options`. Assosiatiivisessa datalistassa tallennettava avain voi yllättää käyttäjän, joten testaa toiminta ennen käyttöönottoa.
 
 ## Pakolliset, yksityiset ja vahvistetut kentät
 
@@ -134,16 +134,16 @@ $is_mandatory_field['entry.catering'] = array(1, 3);
 
 Aluekohtaiset pakolliset säännöt koskevat vain `entry`-kenttiä. Pakollinen valintaruutu on valittava ennen lähettämistä.
 
-Yksityisiä mukautettuja kenttiä tuetaan `entry` ja `users`:
+Yksityisiä mukautettuja kenttiä tuetaan `entry`- ja `users`-tauluissa:
 
 ```php
 $is_private_field['entry.internal_notes'] = true;
 $is_private_field['users.phone'] = true;
 ```
 
-Tämä suojaa arvoa vain, kun yksityiset varaukset ovat käytössä ja määritettyjä. Testaa jokainen asiaankuuluva rooli; Älä käytä käyttöliittymän yksityisyyttä arkaluonteisten tietojen minimoimisen korvikkeena.
+Arvo suojataan vain, kun yksityiset varaukset ovat käytössä ja asianmukaisesti määritetty. Testaa kaikki asiaankuuluvat käyttäjäroolit. Käyttöliittymän yksityisyysasetukset eivät korvaa arkaluontoisten tietojen määrän rajoittamista.
 
-Mallin vahvistus on tällä hetkellä rajoitettu mukautettuihin `users` tekstikenttiin:
+Säännölliseen lausekkeeseen perustuva tarkistus on tällä hetkellä rajattu mukautettuihin `users`-tekstikenttiin:
 
 ```php
 $pattern['users.zip_code'] = '^[0-9]{5}(?:-[0-9]{4})?$';
@@ -151,14 +151,14 @@ $vocab_override['en']['users.zip_code.oninvalid'] =
     'Enter a ZIP code such as 12345 or 12345-6789';
 ```
 
-Syöttötekstikentissä voi olla käännettyjä paikkamerkkejä:
+Tekstikentissä voi olla käännettyjä esimerkkitekstejä:
 
 ```php
 $vocab_override['en']['entry.catering.placeholder'] =
     'State allergies or special requirements';
 ```
 
-Asiakaspuolen mallit parantavat palautetta, mutta eivät muuta kenttää turvalliseksi paikaksi salaisuuksille tai epäluotettaville merkinnöille.
+Selaimessa tehtävä muodon tarkistus parantaa käyttäjäpalautetta, mutta ei tee kentästä turvallista paikkaa salaisuuksille tai epäluotettavalle sisällölle.
 
 ## Hallitse kenttäjärjestystä
 
@@ -172,7 +172,7 @@ $edit_entry_field_order = array(
 );
 ```
 
-Kentät, joita ei ole listattu, liitetään normaalissa järjestyksessä. Mukautetut kentät voidaan sijoittaa myös raportin hakulomakkeeseen:
+Luettelosta puuttuvat kentät lisätään tavallisessa järjestyksessä. Mukautetut kentät voi sijoittaa myös raportin hakulomakkeeseen:
 
 ```php
 $report_search_field_order = array(
@@ -185,7 +185,7 @@ $report_search_field_order = array(
 
 ## Täydellinen esimerkki
 
-Kun olet lisännyt numeron `catering` molempiin varauspöytiin:
+Kun olet lisännyt `catering`-sarakkeen kumpaankin varaustauluun:
 
 ```php
 $vocab_override['en']['entry.catering'] = 'Catering';
@@ -209,22 +209,22 @@ $report_search_field_order = array(
 );
 ```
 
-Tämän esimerkin asetustekstit pysyvät samoina kaikilla käyttöliittymän kielillä. Jos käännetyt vaihtoehdon kuvatekstit ovat pakollisia, suunnittele ja testaa sivustokohtainen laajennus sen sijaan, että oletat `$select_options` kääntävän ne automaattisesti.
+Tämän esimerkin vaihtoehtotekstit pysyvät samoina kaikilla käyttöliittymän kielillä. Jos vaihtoehdot on käännettävä, suunnittele ja testaa sivustokohtainen laajennus; `$select_options` ei käännä niitä automaattisesti.
 
 ## Muuta, poista ja päivitä
 
-Ennen kuin lyhennät saraketta tai muutat sen tyyppiä, tarkista olemassa olevat arvot ja testaa muunnos. Ennen kuin poistat kentän, poista sen määritysviitteet, ota muutos käyttöön, varmista, että sovellus toimii ja pudota sarake vasta sitten tavallisen tietokannan muutosprosessin kautta. Muuta varauskentissä sekä `entry` että `repeat`.
+Ennen kuin lyhennät saraketta tai muutat sen tyyppiä, tarkista olemassa olevat arvot ja testaa muunnos. Kun poistat kentän, poista ensin sen asetusviittaukset, ota muutos käyttöön ja varmista sovelluksen toiminta. Poista sarake vasta sen jälkeen tavanomaisella tietokannan muutosmenettelyllä. Muuta varauskenttien osalta sekä `entry`- että `repeat`-taulua.
 
-Tallenna jokainen mukautettu sarake sivuston käyttödokumentaatioon ja tarkista se uudelleen jokaisen MRBS päivityksen jälkeen. Vakiomallin MRBS-skeemakomentosarjat eivät omista näitä sarakkeita.
+Dokumentoi jokainen mukautettu sarake sivuston ylläpito-ohjeissa ja tarkista se jokaisen MRBS-päivityksen jälkeen. MRBS:n vakioskeeman komentosarjat eivät hallitse näitä sarakkeita.
 
 ## Vahvistuksen tarkistuslista
 
-- `entry` ja `repeat` määritelmät ovat samat jokaisessa varauskentässä.
+- `entry`- ja `repeat`-määritelmät ovat samat jokaiselle mukautetulle varauskentälle.
 - Varauksen luominen, muokkaaminen, katseleminen, kopioiminen ja poistaminen toimii.
 - Toistuva sarja ja yksi esiintymä voidaan muokata oikein.
 - Tietokannan oletusasetuksia sovelletaan uusiin tietueisiin.
-- Vaadittu, yksityinen, valinta, tietoluettelo ja validointi toimivat roolin ja alueen mukaan.
-- Tarrat näkyvät kaikilla määritetyillä kielillä.
+- Pakollisuus, yksityisyys, valintaluettelo, datalista ja tarkistus toimivat oikein käyttäjäroolin ja alueen mukaan.
+- Kenttien nimet näkyvät kaikilla määritetyillä kielillä.
 - Haku, raportit, sähköposti, kalenterin vienti ja tuonti/vienti näyttävät turvalliset arvot.
 - Huone- ja käyttäjähallinta näyttää vain aiotut kentät.
 - Varmuuskopiointi- ja palautusmenettelyt sisältävät laajennetun skeeman.

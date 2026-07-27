@@ -1,12 +1,12 @@
 # Vianetsintä
 
-Aloita oireesta ja tarkista sitten asianmukainen taso paljastamatta valtuustietoja.
+Aloita oireesta ja tarkista sen jälkeen järjestelmän asiaankuuluva osa paljastamatta tunnistetietoja.
 
 ## Tyhjä sivu tai palvelinvirhe
 
 1. Tarkista verkkopalvelin ja PHP-virhelokit.
-2. Varmista, että versio PHP täyttää vaatimuksen.
-3. Tarkista PHP syntaksi:
+2. Varmista, että PHP-versio täyttää vaatimukset.
+3. Tarkista PHP-syntaksi:
 
    ```console
    php -l config.inc.php
@@ -19,7 +19,7 @@ Aloita oireesta ja tarkista sitten asianmukainen taso paljastamatta valtuustieto
 
 Tarkista `$dbsys`, isäntä, portti, tietokannan nimi, käyttäjätunnus, salasana ja taulukon etuliite. Varmista, että vastaava PDO-ohjain on asennettu ja testaa verkko- tai pistorasian pääsyä sovelluksen isännästä.
 
-Älä liitä tuotantotunnuksia ongelmaan.
+Älä liitä tuotannon tunnistetietoja vikailmoitukseen.
 
 ## Kirjautuminen epäonnistuu
 
@@ -29,28 +29,28 @@ Selvitä, onko vika istunnon käsittelyssä vai valtuustietojen tarkistuksessa. 
 - identiteetintarjoajan saatavuus ja TLS;
 - käyttäjäsuodattimet, roolit, ryhmät tai attribuutit;
 - käytöstä poistetut tai vanhentuneet tilit; ja
-- PHP taustajärjestelmän vaatimat laajennukset.
+- todennusmenetelmän edellyttämät PHP-laajennukset.
 
 Pidä erillinen palautusmenettely järjestelmänvalvojan pääsyä varten.
 
 ## Ajat ovat väärässä
 
-Tarkista huoneen aikavyöhyke, alueen aikavyöhyke, globaali `$timezone`, PHP aikavyöhyke ja kesäaikasiirtymä. Käytä huoneiden aikavyöhykettä, ei välttämättä palvelinta tai järjestelmänvalvojaa.
+Tarkista huoneen ja alueen aikavyöhykkeet, yleinen `$timezone`-asetus, PHP:n aikavyöhyke sekä kesäaikaan siirtyminen. Käytä huoneiden aikavyöhykkeenä niiden todellista sijaintia, joka ei välttämättä ole sama kuin palvelimen tai järjestelmänvalvojan aikavyöhyke.
 
 ## Sähköposti ei tule perille
 
-Tarkista käytössä oleva tapahtuma- ja vastaanottajan rooli ja tarkista sitten lähettäjän osoite, taustajärjestelmä, SMTP siirto, todennus, TLS ja postipalvelimen lokit. Testaa luomista, muokkaamista ja poistamista erikseen.
+Tarkista, onko kyseisen tapahtuman ja vastaanottajaroolin ilmoitus käytössä. Tarkista sitten lähettäjän osoite, lähetystapa, SMTP-yhteys, todennus, TLS ja sähköpostipalvelimen lokit. Testaa luomista, muokkaamista ja poistamista erikseen.
 
-## Konfiguraatiomuutoksella ei ole vaikutusta
+## Määritysmuutoksella ei ole vaikutusta
 
 Yleisiä syitä ovat:
 
-- oletustiedoston muokkaaminen `config.inc.php` sijaan;
+- oletustiedoston muokkaaminen tiedoston `config.inc.php` sijaan;
 - alueen oletusarvojen muuttaminen, kun olemassa olevalla alueella on tietokantaasetuksia;
 - eri käyttöönoton tai sivuston muokkaaminen usean sivuston tilassa;
-- PHP käyttökoodin välimuisti; ja
-- myöhempi konfigurointi, joka ohittaa aikaisemman.
+- PHP:n tavukoodivälimuisti; ja
+- myöhemmin ladattava asetus, joka ohittaa aikaisemman.
 
 ## Kerää hyödyllisiä diagnostiikkatietoja
 
-Tallenna versio MRBS, versio PHP, tietokantatyyppi, relevanttien laajennusten luettelo, tarkka virhe, sivu, johon vaikuttaa, ja minimaalinen toisto. Poista kirjautumistiedot, istuntotunnisteet, sähköpostiosoitteet ja yksityiset varaustiedot.
+Kirjaa MRBS- ja PHP-versiot, tietokannan tyyppi, asiaankuuluvat laajennukset, tarkka virheilmoitus, ongelmallinen sivu ja mahdollisimman lyhyet toisto-ohjeet. Poista kirjautumistiedot, istuntotunnisteet, sähköpostiosoitteet ja yksityiset varaustiedot.

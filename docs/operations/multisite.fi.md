@@ -1,6 +1,6 @@
 # Monisivusto
 
-Monipaikkatila antaa yhden MRBS-koodiasennuksen palvella useita loogisesti erillisiä sivustoja.
+Monisivustotilassa yksi MRBS-koodiasennus palvelee useita loogisesti erillisiä sivustoja.
 
 ```php
 $multisite = true;
@@ -32,7 +32,7 @@ Sivuston määritykset voivat myös ohittaa teeman, todennuksen, sähköpostin j
 
 !!! warning
 
-    Multisite on jaettu sovelluskoodi, ei vahva vuokralaisen eristys. Määritysvirhe tai sovelluksen haavoittuvuus voi vaikuttaa useampaan kuin yhteen sivustoon. Käytä erillisiä käyttöönottoja, kun tarvitaan vahvempaa eristystä.
+    Monisivustotila jakaa sovelluskoodin eikä eristä sivustoja vahvasti toisistaan. Määritysvirhe tai sovelluksen haavoittuvuus voi vaikuttaa useaan sivustoon. Käytä erillisiä asennuksia, jos tarvitset vahvempaa eristystä.
 
 ## Toiminnalliset näkökohdat
 
@@ -41,6 +41,6 @@ Sivuston määritykset voivat myös ohittaa teeman, todennuksen, sähköpostin j
 - Testaa todennus erikseen jokaiselle sivustolle.
 - Varmista, että luodut linkit säilyttävät sivustovalinnan.
 - Tarkista kioskitila ja julkiset raportit kussakin sivustokontekstissa.
-- Asiakirjataulukon etuliitteet välttääksesi vahingossa tapahtuvan sivustojen välisen ylläpidon.
+- Dokumentoi taulukoiden etuliitteet, jotta ylläpitotoimet eivät vahingossa kohdistu väärään sivustoon.
 
 WordPressin usean sivuston todennusta ei tueta MRBS 1.12.2 -integraatiossa.

@@ -6,8 +6,8 @@ Varauskäytäntö määritetään ensisijaisesti aluekohtaisesti. Käytä sitä 
 
 Alueet voivat määritellä:
 
-- vähimmäis- ja enimmäisilmoitus varauksen luomisesta;
-- vähimmäis- ja enimmäisilmoitus varauksen poistamisesta;
+- vähimmäis- ja enimmäisennakkoaika varauksen luomiselle;
+- vähimmäis- ja enimmäisennakkoaika varauksen poistamiselle;
 - varauksen enimmäiskesto;
 - aikaisin ja viimeisin sallittu varauspäivä;
 - sallitut arki- ja juhlapäivät; ja
@@ -17,7 +17,7 @@ Alueet voivat määritellä:
 
 MRBS voi rajoittaa käyttäjän varausten määrää tai kokonaisvarausaikaa päivän, viikon, kuukauden, vuoden tai kaikkien tulevien varausten aikana.
 
-Rajoja on alueittain ja maailmanlaajuisesti. Dokumentoi tuloksena oleva käytäntö käyttäjille, varsinkin kun useita rajoituksia sovelletaan samanaikaisesti.
+Rajoja voidaan määrittää aluekohtaisesti ja koko järjestelmän laajuisesti. Dokumentoi niiden muodostama käytäntö käyttäjille, etenkin jos useita rajoituksia sovelletaan samanaikaisesti.
 
 ## Samanaikaiset varaukset
 
@@ -31,7 +31,7 @@ Kun hyväksyntä on käytössä, vastuulliset ylläpitäjät tarkistavat varauks
 
 Järjestelmänvalvojat ohittavat perinteisesti jotkin käytännöt. MRBS 1.12.2 sisältää määrityksen, joka edellyttää myös järjestelmänvalvojien noudattavan varauskäytäntöjä.
 
-Käytä tätä, kun käytäntö edustaa todellista toiminnallista tai turvallisuutta koskevaa rajoitusta mieluummin kuin mukavuussääntöä.
+Käytä asetusta, kun käytäntö on todellinen toiminnallinen tai turvallisuuteen liittyvä rajoitus eikä vain käyttömukavuutta parantava sääntö.
 
 ## Politiikan poikkeukset
 

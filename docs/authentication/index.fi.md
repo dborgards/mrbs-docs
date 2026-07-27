@@ -2,10 +2,10 @@
 
 Todennus vastaa kahteen erilliseen kysymykseen:
 
-1. **Istuntomenetelmä:** kuinka MRBS hankkii ja muistaa käyttäjän identiteetin.
-2. **Todennusmenetelmä:** kuinka MRBS vahvistaa kirjautumistiedot.
+1. **Istuntomenetelmä:** miten MRBS vastaanottaa käyttäjän henkilöllisyyden ja säilyttää sen istunnon ajan.
+2. **Todennusmenetelmä:** miten MRBS tarkistaa kirjautumistiedot.
 
-Oletusarvot ovat PHP istunnot ja tietokannan todennus:
+Oletusarvot ovat PHP-istunnot ja tietokantatodennus:
 
 ```php
 $auth["session"] = "php";
@@ -14,19 +14,19 @@ $auth["type"] = "db";
 
 ## Käyttöoikeustasot
 
-MRBS tunnistaa tuntemattomat käyttäjät, todennetut käyttäjät ja järjestelmänvalvojat. Todennus vahvistaa henkilöllisyyden; kokoonpano tai valittu taustaohjelma määrittää käyttöoikeustason.
+MRBS erottaa toisistaan todentamattomat käyttäjät, todennetut käyttäjät ja järjestelmänvalvojat. Todennus vahvistaa henkilöllisyyden; määritykset tai valittu todennusmenetelmä ratkaisevat käyttöoikeustason.
 
 ## Käytettävissä olevat menetelmät kohdassa 1.12.2
 
 | Menetelmä | Käytä milloin |
 | --- | --- |
-| `db` | MRBS pitäisi hallita omia käyttäjiään ja salasanojaan |
+| `db` | MRBS:n halutaan hallitsevan omia käyttäjiään ja salasanojaan |
 | `db_ext` | Käyttäjät tallennetaan toiseen SQL-tietokantaan |
 | `ldap` | Organisaatiolla on LDAP tai Active Directory |
 | `imap`, `imap_php`, `pop3`, `smtp` | Postipalvelin vahvistaa tunnistetiedot |
 | `cas` | Organisaatio käyttää CAS-kertakirjautumispalvelua |
-| `saml` | Tunnistetietojen toimittaja SAML on saatavilla SimpleSAMLphp:n kautta |
-| `joomla`, `wordpress`, `wix` | MRBS tulisi käyttää olemassa olevaa sivustoidentiteettiä |
+| `saml` | SAML-identiteetintarjoaja on käytettävissä SimpleSAMLphp:n kautta |
+| `joomla`, `wordpress`, `wix` | MRBS:n halutaan käyttävän sivuston olemassa olevia käyttäjätietoja |
 | `config` | Pieni, paikallisesti määritetty käyttäjäluettelo riittää |
 | `ext` | Luotettu ulkoinen ohjelma suorittaa vahvistuksen |
 | `none` | Tunnuksia ei vaadita |
@@ -37,14 +37,14 @@ MRBS tunnistaa tuntemattomat käyttäjät, todennetut käyttäjät ja järjestel
 
 ## Päätöksen opas
 
-- Jos haluat asentaa itsenäisesti, aloita numerolla [tietokannan todennus](database.md).
-- Käytä hallitun organisaation hakemistoa [LDAP](ldap.md).
-- Katso vakiintunut kertakirjautuminen osoitteesta [ulkoiset identiteetin tarjoajat](external.md).
-- Vältä numeroa `config` suurissa tai Internetiin päin olevissa asennuksissa.
-- Käytä numeroa `none` vain silloin, kun varaustoimintoja ei ole tarkoituksella rajoitettu ja muut säätimet tarjoavat riittävän rajan.
+- Jos haluat itsenäisen asennuksen, aloita [tietokantatodennuksesta](database.md).
+- Käytä [LDAP-todennusta](ldap.md), jos organisaatiolla on hallittu hakemisto.
+- Jos käytössä on vakiintunut kertakirjautumisratkaisu, katso [Ulkoiset identiteetintarjoajat](external.md).
+- Vältä `config`-menetelmää suurissa tai internetiin avoimissa asennuksissa.
+- Käytä `none`-menetelmää vain, jos varaustoimintoja ei tarkoituksellisesti ole rajattu ja muut hallintakeinot suojaavat järjestelmän riittävästi.
 
 ## Testaa ennen käyttöönottoa
 
 Tarkista onnistunut ja epäonnistunut sisäänkirjautuminen, uloskirjautuminen, istunnon päättyminen, käytöstä poistetut tilit, järjestelmänvalvojan kartoitus ja käyttäytyminen, kun identiteetin tarjoaja ei ole käytettävissä.
 
-Säilytä dokumentoitu palautuspolku, jotta identiteetintarjoajan määritysvirhe ei lukitse jokaista järjestelmänvalvojaa pysyvästi ulos.
+Dokumentoi palautusmenettely, jotta identiteetintarjoajan määritysvirhe ei lukitse kaikkia järjestelmänvalvojia pysyvästi ulos.

@@ -4,7 +4,7 @@ Haku auttaa käyttäjiä löytämään varauksia. Raportit tarjoavat jäsennelly
 
 ## Etsi
 
-Käytä hakua, kun tiedät osan varauksen otsikosta, kuvauksesta, tekijästä tai muusta indeksoidusta kentästä. Tulokset on sivutettu; oletussivun kokoa ohjaa `$search["count"]`.
+Käytä hakua, kun tiedät osan varauksen otsikosta, kuvauksesta, tekijästä tai muun indeksoidun kentän sisällöstä. Tulokset jaetaan sivuille; sivun oletuskoko määritetään asetuksella `$search["count"]`.
 
 Yksityiset kentät ja varaustiedot ovat kulunvalvonnan alaisia.
 
@@ -15,22 +15,22 @@ Raportit voidaan suodattaa seuraavilla tavoilla:
 - ajanjakso;
 - alue tai huone;
 - varaustyyppi;
-- luoja;
+- tekijä;
 - kuvaus tai muut varauskentät; ja
 - tietokantaan lisätyt mukautetut kentät.
 
-Oletusraporttijakso on 60 päivää MRBS 1.12.2.
+MRBS 1.12.2:ssa raportin oletusajanjakso on 60 päivää.
 
 ## Vie
 
 Raportista ja asennuskokoonpanosta riippuen tulokset voidaan ladata CSV-tiedostona, laskentataulukkona tai muussa tuetussa muodossa.
 
-Kalenterimerkinnät voidaan myös viedä iCalendar-tietoina. Tämä on tarkoitettu vaihtoon kalenteriasiakkaiden ja muiden aikataulujärjestelmien kanssa.
+Kalenterimerkinnät voidaan viedä myös iCalendar-muodossa. Se on tarkoitettu tietojen vaihtoon kalenterisovellusten ja muiden aikataulujärjestelmien kanssa.
 
 ## Julkiset raportit
 
-Järjestelmänvalvojat voivat paljastaa valitut raportit ilman normaalia todennusta käyttämällä raporttiavaimia ja sallittuja listoja. Tämä on oletuksena pois käytöstä.
+Järjestelmänvalvojat voivat julkaista valittuja raportteja ilman tavallista todennusta käyttämällä raporttiavaimia ja sallittujen kohteiden luetteloita. Ominaisuus on oletusarvoisesti poissa käytöstä.
 
 !!! warning
 
-    Julkinen raportti voi paljastaa varaustiedot. Rajoita sallittuja alueita ja huoneita, käytä arvaamattomia avaimia ja tarkista tulos ollessasi kirjautuneena ulos ennen linkin julkaisemista.
+    Julkinen raportti voi näyttää varausten tietoja. Rajaa sallitut alueet ja huoneet, käytä vaikeasti arvattavia avaimia ja tarkista raportti uloskirjautuneena ennen linkin julkaisemista.

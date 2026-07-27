@@ -1,17 +1,17 @@
-# LDAP todennus
+# LDAP-todennus
 
-LDAP-todennus varmistaa MRBS-käyttäjät hakemistossa LDAP, kuten OpenLDAP tai Microsoft Active Directory.
+LDAP-todennus tarkistaa MRBS-käyttäjät LDAP-hakemistosta, kuten OpenLDAPista tai Microsoft Active Directorysta.
 
 ```php
 $auth["type"] = "ldap";
 $auth["session"] = "php";
 ```
 
-Laajennus PHP LDAP on asennettava.
+PHP:n LDAP-laajennuksen on oltava asennettuna.
 
 ## Yhteysasetukset
 
-Määritä hakemistopalvelimet, protokollaversio, siirtosuojaus, perusnimi ja hakusuodattimet kohteessa `config.inc.php`. Kopioi tarvittavat LDAP-asetukset kohdasta `systemdefaults.inc.php` ennen niiden muuttamista.
+Määritä hakemistopalvelimet, protokollaversio, siirtosuojaus, perus-DN ja hakusuodattimet tiedostossa `config.inc.php`. Kopioi tarvittavat LDAP-asetukset tiedostosta `systemdefaults.inc.php` ennen niiden muuttamista.
 
 Suosi salattua siirtoa:
 
@@ -44,10 +44,10 @@ $ldap_email_attrib = 'mail';
 $ldap_name_attrib = 'cn';
 ```
 
-Attribuuttien nimet ja palautetut muodot vaihtelevat LDAP toteutusten välillä.
+Attribuuttien nimet ja palautettavat muodot vaihtelevat LDAP-toteutusten välillä.
 
 ## Vianetsintä turvallisesti
 
-LDAP virheenkorjausasetukset voivat paljastaa hakemiston tiedot. Ota ne käyttöön vain rajoitettua testiä varten, rajoita pääsyä ulostuloon ja poista ne käytöstä välittömästi sen jälkeen.
+LDAP-virheenkorjausasetukset voivat paljastaa hakemiston tietoja. Ota ne käyttöön vain rajattua testiä varten, rajoita pääsy tulosteeseen ja poista asetukset käytöstä heti testin jälkeen.
 
 Jos kirjautuminen epäonnistuu, tarkista siirto ja varmenteet ennen hakusuodattimien tai tunnistetietojen vaihtamista.

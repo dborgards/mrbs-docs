@@ -1,14 +1,14 @@
-# Ensimmäinen asennus
+# Alkumääritykset
 
-Suorita nämä vaiheet ennen kuin avaat numeron MRBS tavallisille käyttäjille.
+Suorita nämä vaiheet ennen kuin avaat MRBS:n tavallisille käyttäjille.
 
 ## Luo ensimmäinen järjestelmänvalvoja
 
-Oletustodennusmenetelmä on `db`. Uudessa asennuksessa MRBS pyytää sinua luomaan ensimmäisen järjestelmänvalvojan tilin.
+Oletustodennusmenetelmä on `db`. Uudessa asennuksessa MRBS kehottaa luomaan ensimmäisen järjestelmänvalvojan tilin.
 
 Käytä ainutlaatuista tiliä vahvalla salasanalla. Luo erilliset muut kuin järjestelmänvalvojan tilit normaaleille varauksille sen sijaan, että käytät ylläpitäjän tiliä päivittäiseen työhön.
 
-Jos valitsit toisen todennuksen taustaohjelman, määritä sen järjestelmänvalvojan yhdistäminen ennen kuin jatkat. Katso [Todennus](../authentication/index.md).
+Jos valitsit muun todennusmenetelmän, määritä järjestelmänvalvojien vastaavuudet ennen jatkamista. Katso [Todennus](../authentication/index.md).
 
 ## Luo alue
 
@@ -20,7 +20,7 @@ Jos valitsit toisen todennuksen taustaohjelman, määritä sen järjestelmänval
 4. Aseta sen aikavyöhyke, aukioloajat, aikaresoluutio ja varauskäytäntö.
 5. Tallenna alue.
 
-Tietokantaan tallennetut alueasetukset koskevat kyseistä aluetta. Muutokset numeroon `areadefaults.inc.php` tai vastaavat ohitukset vaikuttavat vain myöhemmin luotuihin alueisiin.
+Tietokantaan tallennetut alueasetukset koskevat kyseistä aluetta. Tiedostoon `areadefaults.inc.php` tehdyt muutokset ja vastaavat ohitukset vaikuttavat vain myöhemmin luotuihin alueisiin.
 
 ## Luo huone
 
@@ -32,7 +32,7 @@ Jokainen varattavissa oleva resurssi esitetään huoneena.
 4. Lisää tarvittaessa yhteystiedot tai ylläpitäjän osoite.
 5. Tallenna huone.
 
-Huoneet voivat edustaa muutakin kuin fyysisiä kokoustiloja – esimerkiksi ajoneuvoja, laitteita, työpöytää tai opetustiloja.
+Huoneet voivat edustaa muutakin kuin fyysisiä kokoustiloja – esimerkiksi ajoneuvoja, laitteita, työpöytiä tai opetustiloja.
 
 ## Tee testivaraus
 
@@ -50,11 +50,11 @@ Poista testivaraus, kun vahvistus on valmis.
 
 Avaa järjestelmänvalvojana **Ohje** ja vahvista:
 
-- MRBS raportoi version 1.12.2;
+- MRBS ilmoittaa versioksi 1.12.2;
 - odotettu tietokantajärjestelmä on kytketty;
 - aiotut todennus- ja istuntomenetelmät ovat aktiivisia;
 - palvelimen aika ja huoneen aikavyöhyke ovat oikein; ja
-- vaaditut PHP laajennukset on ladattu.
+- vaaditut PHP-laajennukset on ladattu.
 
 Tarkista sitten:
 

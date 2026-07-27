@@ -1,42 +1,42 @@
 # Usein kysytyt kysymykset
 
-Tämä UKK tiivistää toistuvia kysymyksiä avoimista ja suljetuista tukiongelmista MRBS. Vastaukset on tarkistettu MRBS 1.12.2; vanhaa kiertotapaa ei sisällytetä vain siksi, että se esiintyi kerran ongelmassa.
+Tämä UKK kokoaa MRBS:n avoimissa ja suljetuissa tukipyynnöissä toistuvia kysymyksiä. Vastaukset on tarkistettu MRBS 1.12.2:ta vasten. Vanhaa kiertotapaa ei ole otettu mukaan vain siksi, että se on joskus mainittu tukipyynnössä.
 
-## Kuinka tämä UKK valittiin
+## Miten tämän UKK:n sisältö valittiin
 
-Arvostelu kattoi ongelmat, joissa oli vähintään yksi seuraavista tunnisteista: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, ja `custom view help`.
+Tarkastelu kattoi tukipyynnöt, joilla oli vähintään yksi seuraavista tunnisteista: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` ja `custom view help`.
 
-Pelkästään 26. heinäkuuta 2026 tunniste `support request` sisälsi 3 076 ongelmaa: 1 590 avointa ja 1 486 suljettua. Monet ovat tuotuja historiallisia tapauksia, kertaluonteisia mukautuksia, ominaisuuspyyntöjä tai kysymyksiä, joihin ei ole vahvistettu vastausta. Alla on vain toistuvat kysymykset, joiden vastaus on edelleen hyödyllinen versiolle 1.12.2. Ongelmalinkit tarjoavat alkuperän, eivät korvaa nykyistä kokoonpanoviittausta.
+Pelkästään tunnisteella `support request` oli 26. heinäkuuta 2026 yhteensä 3 076 tukipyyntöä: 1 590 avointa ja 1 486 suljettua. Monet niistä ovat muualta tuotuja historiallisia tapauksia, kertaluonteisia mukautuksia, ominaisuuspyyntöjä tai kysymyksiä, joihin ei ole vahvistettua vastausta. Alla ovat vain sellaiset toistuvat kysymykset, joiden vastaus on edelleen hyödyllinen versiossa 1.12.2. Linkit tukipyyntöihin osoittavat tiedon alkuperän, mutta eivät korvaa nykyisiä määritysohjeita.
 
-## Asennus ja diagnoosi
+## Asennus ja vianmääritys
 
 ### Miksi näen tyhjän sivun tai HTTP 500?
 
-Lue ensin verkkopalvelin ja PHP -virhelokit. Tyhjä sivu on vain näkyvä oire; hyödyllinen virhe on yleensä lokissa. Tarkista sitten:
+Lue ensin verkkopalvelimen ja PHP:n virhelokit. Tyhjä sivu on vain näkyvä oire; varsinainen virheilmoitus löytyy yleensä lokista. Tarkista sitten:
 
-1. tuettu versio PHP ja vaaditut laajennukset;
+1. tuettu PHP-versio ja pakolliset laajennukset;
 2. `config.inc.php` ja `php -l config.inc.php`;
 3. tietokantayhteys ja vastaava PDO-ohjain;
-4. tiedostojen käyttöoikeudet ja aktiiviset PHP-kokoonpanot; ja
-5. saavuttaako epäonnistunut pyyntö aiotun asennuksen MRBS.
+4. tiedostojen käyttöoikeudet ja käytössä olevat PHP-määritykset; ja
+5. saapuuko epäonnistuva pyyntö oikeaan MRBS-asennukseen.
 
-Älä ota käyttöön julkista virheilmoitusta PHP tuotantojärjestelmässä äläkä liitä tunnistetietoja ongelmaan. Katso [Vianetsintä](../operations/troubleshooting.md). Alkuperäisessä numerossa [tukitapaus #1007](https://github.com/meeting-room-booking-system/mrbs-code/issues/1007) ei ollut vahvistettua tuotekohtaista korjausta, minkä vuoksi tämä vastaus alkaa paikallisten lokien todisteilla.
+Älä näytä PHP-virheitä julkisesti tuotantojärjestelmässä äläkä liitä tunnistetietoja tukipyyntöön. Katso [Vianetsintä](../operations/troubleshooting.md). Alkuperäisessä [tukipyynnössä #1007](https://github.com/meeting-room-booking-system/mrbs-code/issues/1007) ei vahvistettu tuotekohtaista korjausta, minkä vuoksi vianetsintä aloitetaan paikallisista lokeista.
 
 ### Miksi tietokantaan kirjautuminen epäonnistuu cPanelissa tai jaetussa hosting-palvelussa?
 
-Käytä tarkkaa isännöinnin ohjauspaneelin luomaa tietokantaa ja käyttäjätunnusta. cPanel lisää usein molempien etuliitteen hosting-tilin nimellä. Varmista myös, että käyttäjällä on oikeudet kyseiseen tietokantaan. `SQLSTATE[28000]` tai "Käyttäjälle estetty pääsy" on tietokannan todennus- tai myöntämisvirhe, ei taulukkovirhe MRBS.
+Käytä täsmälleen isännöinnin hallintapaneelin luomaa tietokannan nimeä ja käyttäjätunnusta. cPanel lisää usein kumpaankin isännöintitilin nimen etuliitteeksi. Varmista myös, että käyttäjällä on oikeudet kyseiseen tietokantaan. `SQLSTATE[28000]` tai ”Access denied for user” tarkoittaa tietokannan todennus- tai käyttöoikeusvirhettä, ei MRBS-taulun virhettä.
 
-Pidä `$db_database`, `$db_login` ja `$db_password` yhdenmukainen ohjauspaneelin arvojen kanssa. Luo skeema vasta, kun yhteys on onnistunut. Katso [numero 3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) ja [Asennus](../getting-started/installation.md).
+Pidä `$db_database`-, `$db_login`- ja `$db_password`-arvot yhdenmukaisina hallintapaneelin arvojen kanssa. Luo skeema vasta, kun yhteys toimii. Katso [tukipyyntö #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) ja [Asennus](../getting-started/installation.md).
 
 ### Miksi asetusmuutoksella ei ole vaikutusta?
 
-Tarkista, että olet muokannut tämän käyttöönoton ja sivuston lataamaa tiedostoa `config.inc.php`. Myöhemmin määritetyt arvot ohittavat aiemmat. Olemassa oleville alueille tallennetut asetukset ovat tietokannassa; `areadefaults.inc.php` muuttaminen muuttaa oletusasetuksia vain uusille alueille. Vahvista valittu sivusto ja sen määritykset monipaikkatilassa. Lopuksi tyhjennä tai käynnistä uudelleen PHP opkoodin välimuisti tarvittaessa.
+Varmista, että muokkasit juuri tämän asennuksen ja sivuston lataamaa `config.inc.php`-tiedostoa. Myöhemmin määritetyt arvot ohittavat aiemmat. Olemassa olevien alueiden asetukset on tallennettu tietokantaan; tiedoston `areadefaults.inc.php` muuttaminen vaikuttaa vain uusien alueiden oletusarvoihin. Tarkista monisivustotilassa valittu sivusto ja sen määritykset. Tyhjennä tai käynnistä tarvittaessa uudelleen PHP:n tavukoodivälimuisti.
 
 Katso [config.inc.php perusteellisesti](../admin-guide/config-file.md) ja [Vianetsintä](../operations/troubleshooting.md).
 
-## Kirjaudu sisään ja LDAP
+## Kirjautuminen ja LDAP
 
-### Kuinka voin vaatia käyttäjiä kirjautumaan sisään ennen kuin he näkevät kalenterin?
+### Miten voin vaatia käyttäjiä kirjautumaan ennen kalenterin näyttämistä?
 
 Aseta:
 
@@ -44,40 +44,40 @@ Aseta:
 $auth['deny_public_access'] = true;
 ```
 
-Testaa uloskirjautuneena olevaa näkymää yksityisessä selainikkunassa. Tämä asetus estää julkisen kalenterin käytön; se ei valitse tai määritä todennuksen taustaohjelmaa. Katso [numero 3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) ja [Käyttäjät ja käyttöoikeudet](../admin-guide/users-and-permissions.md).
+Testaa uloskirjautuneen käyttäjän näkymä selaimen yksityisessä ikkunassa. Asetus estää kalenterin julkisen käytön; se ei valitse eikä määritä todennusmenetelmää. Katso [tukipyyntö #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) ja [Käyttäjät ja käyttöoikeudet](../admin-guide/users-and-permissions.md).
 
-### Miksi MRBS sanoo, että laajennus PHP LDAP puuttuu?
+### Miksi MRBS ilmoittaa, että PHP:n LDAP-laajennus puuttuu?
 
-Asenna tai ota käyttöön laajennus LDAP verkkopalvelimen käyttämälle suoritusajalle PHP, käynnistä sitten se suoritusaika uudelleen. Komentorivi PHP ja verkkopalvelin PHP voivat ladata erilaisia `php.ini` tiedostoja, joten tarkista web-ajoaika sen sijaan, että luotat vain numeroon `php -m`. Tarkka paketin nimi ja uudelleenkäynnistyskomento riippuvat käyttöjärjestelmästä ja PHP asennuksesta.
+Asenna tai ota LDAP-laajennus käyttöön siinä PHP-ajoympäristössä, jota verkkopalvelin käyttää, ja käynnistä kyseinen ympäristö uudelleen. Komentorivin PHP ja verkkopalvelimen PHP voivat ladata eri `php.ini`-tiedostot, joten tarkista verkkopalvelimen ajoympäristö äläkä luota pelkästään komentoon `php -m`. Paketin tarkka nimi ja uudelleenkäynnistyskomento riippuvat käyttöjärjestelmästä ja PHP-asennuksesta.
 
-Katso [numero 1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) ja [LDAP todennus](../authentication/ldap.md).
+Katso [tukipyyntö #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) ja [LDAP-todennus](../authentication/ldap.md).
 
-### Kuinka löydän oikean LDAP-perus-DN- ja käyttäjän DN-numeron?
+### Miten löydän oikean LDAP-perus-DN:n ja käyttäjän DN:n?
 
-Älä päättele hakemistopuuta organisaation nimestä. Tee kysely LDAP-asiakkaalla, kuten `ldapsearch`, käyttämällä samaa palvelinta, TLS-tilaa, perus-DN:ää, hakuidentiteettiä ja käyttäjänimiattribuuttia, joita MRBS käyttää. Active Directory käyttää yleisesti numeroa `sAMAccountName`; OpenLDAP käyttää yleisesti numeroa `uid`, mutta hakemistoskeema on määräävä.
+Älä päättele hakemistopuuta organisaation nimestä. Tee kysely LDAP-asiakasohjelmalla, kuten `ldapsearch`, käyttäen samaa palvelinta, TLS-tilaa, perus-DN:ää, hakutunnusta ja käyttäjänimiattribuuttia kuin MRBS. Active Directoryssa käytetään usein attribuuttia `sAMAccountName` ja OpenLDAPissa attribuuttia `uid`, mutta hakemiston skeema ratkaisee.
 
-Testaa hakuidentiteettiä erillään loppukäyttäjän sitomisesta äläkä koskaan julkaise sidossalasanoja. Väärä DN oli perimmäinen syy kohteessa [numero 1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
+Testaa hakutunnus erillään loppukäyttäjän sidonnasta äläkä koskaan julkaise sidonnassa käytettäviä salasanoja. Väärä DN oli [tukipyynnön #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083) perimmäinen syy.
 
-### Miten numeron LDAP käyttöoikeus voidaan rajoittaa ryhmään?
+### Miten LDAP-käyttöoikeus rajataan tiettyyn ryhmään?
 
-Käytä numeroa `$ldap_filter` päättääksesi, mitkä hakemiston käyttäjät voivat käyttää numeroa MRBS. Active Directory -asettelussa, jossa jäsenyys on tallennettu käyttäjäobjektiin, suodatin voi vastata arvoa `memberof`. Jos OpenLDAP-tyylinen asettelu, jossa jäsenyys on tallennettu ryhmäobjekteihin, määritä `$ldap_filter_base_dn`, `$ldap_filter_user_attr` ja sopiva `$ldap_filter`.
+Määritä `$ldap_filter` ratkaisemaan, ketkä hakemiston käyttäjät voivat käyttää MRBS:ää. Jos Active Directory tallentaa jäsenyyden käyttäjäobjektiin, suodatin voi kohdistua attribuuttiin `memberof`. OpenLDAP-tyylisessä rakenteessa jäsenyys voidaan tallentaa ryhmäobjekteihin; määritä silloin `$ldap_filter_base_dn`, `$ldap_filter_user_attr` ja sopiva `$ldap_filter`.
 
-Käytä täsmällisiä DN- ja määritteiden nimiä hakemistosta, testaa sallittua ja hylättyä tiliä ja vahvista sisäkkäisten ryhmien toiminta. Nämä käyttöoikeussuodattimet ovat erillisiä tunnuksesta `$ldap_admin_group_dn`, joka tunnistaa järjestelmänvalvojat MRBS. Katso [numero 2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) ja [LDAP todennus](../authentication/ldap.md).
+Käytä hakemiston täsmällisiä DN- ja attribuuttinimiä, testaa sekä sallittu että hylätty tili ja varmista sisäkkäisten ryhmien toiminta. Nämä käyttöoikeussuodattimet ovat eri asia kuin `$ldap_admin_group_dn`, jolla tunnistetaan MRBS-järjestelmänvalvojat. Katso [tukipyyntö #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) ja [LDAP-todennus](../authentication/ldap.md).
 
-### LDAP kirjautuminen toimii; miksi käyttäjä ei ole MRBS-järjestelmänvalvoja?
+### LDAP-kirjautuminen toimii – miksi käyttäjä ei ole MRBS-järjestelmänvalvoja?
 
 Kun `$ldap_admin_group_dn` on asetettu, MRBS käyttää kyseistä ryhmää ryhmän `$auth['admin']` sijaan. Vahvista:
 
-- koko ryhmä DN;
+- ryhmän täydellinen DN;
 - `$ldap_group_member_attrib` — `memberof` oletuksena;
-- että hakuidentiteetti LDAP voi lukea käyttäjän jäsenyysmääritteet; ja
+- että LDAP-hakutunnus voi lukea käyttäjän jäsenyysattribuutit; ja
 - palauttaako hakemisto suoran vai sisäkkäisen jäsenyyden.
 
-Ota LDAP-diagnostiikka väliaikaisesti käyttöön vain suojatussa testiympäristössä ja poista ne myöhemmin. Kohdassa [numero 3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943) hakuidentiteetti ei voinut aluksi lukea vaadittuja ryhmätietoja.
+Ota LDAP-diagnostiikka käyttöön vain tilapäisesti ja suojatussa testiympäristössä. Poista se testin jälkeen. [Tukipyynnössä #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943) hakutunnus ei aluksi pystynyt lukemaan tarvittavia ryhmätietoja.
 
-### Miksi LDAP voi epäonnistua MRBS päivityksen jälkeen, vaikka salasanan sidonta toimii?
+### Miksi LDAP voi lakata toimimasta MRBS-päivityksen jälkeen, vaikka salasanan sidonta onnistuu?
 
-Nykyinen MRBS saattaa joutua etsimään käyttäjän DN:ää ja määritteitä, kuten näyttönimeä tai sähköpostiosoitetta. Jos anonyymi haku ei ole käytettävissä, määritä:
+Nykyinen MRBS saattaa joutua hakemaan käyttäjän DN:n ja attribuutteja, kuten näyttönimen tai sähköpostiosoitteen. Jos anonyymi haku ei ole käytettävissä, määritä:
 
 ```php
 $ldap_dn_search_attrib = 'sAMAccountName'; // use the directory's real attribute
@@ -85,51 +85,51 @@ $ldap_dn_search_dn = 'search-account@example.org';
 $ldap_dn_search_password = 'read-from-a-protected-secret';
 ```
 
-Anna hakuidentiteetille vain sen tarvitsemat lukuoikeudet. Säilytä sen salasana asiakirjan juuren ulkopuolella ja sisällytä se suojatusta asetustiedostosta. Katso [numero 3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
+Anna hakutunnukselle vain sen tarvitsemat lukuoikeudet. Säilytä salasana verkkopalvelimen julkisen hakemiston ulkopuolella ja lue se suojatusta määritystiedostosta. Katso [tukipyyntö #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
 
-### Voiko MRBS etsiä useammasta kuin yhdestä LDAP hakemistosta?
+### Voiko MRBS tehdä hakuja useasta LDAP-hakemistosta?
 
 Kyllä. Monet LDAP-asetukset, mukaan lukien `$ldap_host`, `$ldap_port`, `$ldap_base_dn` ja hakuattribuutit, voivat olla taulukoita. Jos yksi taulukkoa tukeva LDAP-parametri on taulukko, jokaisessa taulukkoa tukevassa parametrissa on oltava sama määrä elementtejä, yksi hakemistoa kohden.
 
-Testaa jokaisen hakemiston kirjautumista, määritteiden hakua, pääsysuodattimia ja järjestelmänvalvojan kartoituksia. Katso [numero 3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) ja osio LDAP kohdassa `systemdefaults.inc.php`.
+Testaa jokaisen hakemiston kirjautuminen, attribuuttien haku, käyttöoikeussuodattimet ja järjestelmänvalvojien vastaavuudet. Katso [tukipyyntö #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) ja tiedoston `systemdefaults.inc.php` LDAP-osio.
 
-## Varaukset, huoneet ja luvat
+## Varaukset, huoneet ja käyttöoikeudet
 
 ### Miksi mukautettu varauskenttä toimii yhdellä varauksella, mutta epäonnistuu sarjassa?
 
-Jokaisen mukautetun varaussarakkeen on oltava sekä `entry`- että `repeat`-taulukossa ja sama nimi, tyyppi, pituus, mitätöittävyys ja oletusarvo. Käsittele molempia sarakkeita yhtenä skeeman muutoksena.
+Jokaisen mukautetun varaussarakkeen on oltava sekä `entry`- että `repeat`-taulussa. Nimen, tyypin, pituuden, NULL-arvon sallimisen ja oletusarvon on oltava samat. Käsittele sarakeparia yhtenä skeemamuutoksena.
 
-Katso [numero 3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) ja [Mukautetut kentät](../admin-guide/custom-fields.md).
+Katso [tukipyyntö #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) ja [Mukautetut kentät](../admin-guide/custom-fields.md).
 
 ### Estääkö huoneen kapasiteetti liian monen osallistujan varauksen?
 
-Ei. Huoneen `capacity` arvo on huoneen metatiedot, jonka näyttää MRBS; sitä ei verrata automaattisesti varauksen osallistujamäärään. Jos sivuston on pakotettava tämä sääntö, lisää identtinen osallistujamäärän mukautettu kenttä numeroihin `entry` ja `repeat` ja ota sitten käyttöön ja ylläpidä palvelinpuolen vahvistusta. Asiakaspuolen validointi ei yksin riitä.
+Ei. Huoneen `capacity`-arvo on MRBS:n näyttämää huoneen metatietoa, eikä sitä verrata automaattisesti varauksen osallistujamäärään. Jos sivuston on valvottava tätä sääntöä, lisää samanlainen osallistujamäärän mukautettu kenttä `entry`- ja `repeat`-tauluihin ja toteuta palvelinpuolen tarkistus. Pelkkä selaimessa tehtävä tarkistus ei riitä.
 
-Jos rekisteröinti on käytössä, sen tapahtumakapasiteetti ohjaa rekisteröintiä kyseiseen tapahtumaan. se ei valitse automaattisesti sopivan kokoista huonetta. Katso [numero 1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Alueet ja huoneet](../admin-guide/areas-and-rooms.md) ja [Mukautetut kentät](../admin-guide/custom-fields.md).
+Jos ilmoittautuminen on käytössä, tapahtuman kapasiteetti rajoittaa kyseiseen varaukseen ilmoittautumista. Se ei valitse automaattisesti sopivan kokoista huonetta. Katso [tukipyyntö #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Alueet ja huoneet](../admin-guide/areas-and-rooms.md) ja [Mukautetut kentät](../admin-guide/custom-fields.md).
 
 ### Voiko yksi alue käyttää 30 minuutin jaksoja aamulla ja 15 minuutin jaksoja myöhemmin?
 
-Ei vakioalueen konfiguroinnin kautta. Alueella on yksi aikaresoluutio. Käytä pienintä vaadittua resoluutiota koko päiväksi tai luo erilliset alueet, kun resurssit ja toimintamalli sen sallivat. Aikariippuvainen resoluutio vaatii ylläpidettyä koodin mukauttamista.
+Ei alueen vakioasetuksilla. Alueella on yksi aikajakson pituus. Käytä koko päivän ajan lyhintä tarvittavaa jaksoa tai luo erilliset alueet, jos resurssit ja toimintamalli sen sallivat. Kellonajan mukaan muuttuva jakson pituus edellyttää ylläpidettävää koodimuutosta.
 
-Katso [numero 4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
+Katso [tukipyyntö #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
 ### Miksi varauksen tekijä ei näe Muokkaa tai Poista?
 
-Tarkista nykyisen alueen varauskäytännöt numerosta **Huoneet**. Ennakko-/tulevaisuuden muokkausrajoitukset ja aiempien varausten säännöt voivat poistaa nämä toimet jopa sisällöntuottajalta. Vahvista myös kirjautuneen henkilöllisyys, omistajuus, järjestelmänvalvojan tila ja se, onko kohde yksi esiintymä vai sarja.
+Tarkista olemassa olevan alueen varauskäytännöt kohdasta **Huoneet**. Ennakkoaikaa ja tulevia muutoksia koskevat rajat sekä menneiden varausten säännöt voivat poistaa nämä toiminnot jopa varauksen tekijältä. Tarkista myös kirjautuneen käyttäjän henkilöllisyys, varauksen omistajuus, järjestelmänvalvojan asema ja se, onko kyseessä yksittäinen esiintymä vai sarja.
 
-Numeron `areadefaults.inc.php` muuttaminen ei päivitä olemassa olevaa aluetta. Katso [numero 3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) ja [Varauskäytännöt](../admin-guide/booking-policies.md).
+Tiedoston `areadefaults.inc.php` muuttaminen ei päivitä olemassa olevaa aluetta. Katso [tukipyyntö #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) ja [Varauskäytännöt](../admin-guide/booking-policies.md).
 
 ### Onko monihuonevarauksessa valitut huoneet pysyvästi linkitetty?
 
-Nro MRBS luo erilliset varausmerkinnät. Jos yhtä myöhemmin muokataan tai poistetaan, muut eivät ole pysyvä linkitetty ryhmä. Älä kopioi luotua luetteloa kaikista valituista huoneista jokaiseen kuvaukseen, ellei sivusto myös ylläpidä luetteloa luonti-, muokkaus- ja poistotoimintojen aikana.
+Eivät. MRBS luo erilliset varaukset. Jos yhtä niistä muokataan tai se poistetaan myöhemmin, muut eivät muodosta siihen pysyvästi linkitettyä ryhmää. Älä kopioi automaattisesti kaikkien valittujen huoneiden luetteloa jokaisen varauksen kuvaukseen, ellei sivuston mukautus myös ylläpidä luetteloa luomisen, muokkaamisen ja poistamisen yhteydessä.
 
-Katso [numero 2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
+Katso [tukipyyntö #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
 
 ### Voinko lisätä käyttöoikeustasoja tai antaa mukautetulle roolille vain raportin käyttöoikeuden?
 
-Vakio MRBS käyttää käyttöoikeustasoja 0, 1 ja 2. Numeeriset lisäroolit ja sivukohtaiset käyttöoikeudet edellyttävät paikallisen valtuutuksen mukauttamista, testejä ja tarkistusta jokaisen päivityksen jälkeen. Vanhan ongelman korjaustiedosto ei ole tuettu määritysvaihtoehto.
+MRBS:n vakioversio käyttää käyttöoikeustasoja 0, 1 ja 2. Uudet numeeriset roolit ja sivukohtaiset käyttöoikeudet edellyttävät paikallista valtuutuksen mukautusta, testejä ja tarkistusta jokaisen päivityksen jälkeen. Vanhaan tukipyyntöön liitetty korjaustiedosto ei ole tuettu määritysvaihtoehto.
 
-Suosittele tavallista alue/huoneen delegointia ja julkisia raportteja kapealla sallittulistalla, jos ne täyttävät vaatimuksen. Katso [numero 3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) ja [Käyttäjät ja käyttöoikeudet](../admin-guide/users-and-permissions.md).
+Suosi tavallista alue- tai huonekohtaista vastuunjakoa ja tarkasti rajatulla sallittujen kohteiden luettelolla julkaistuja raportteja, jos ne täyttävät tarpeen. Katso [tukipyyntö #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) ja [Käyttäjät ja käyttöoikeudet](../admin-guide/users-and-permissions.md).
 
 ## Sähköposti, kieli ja aika
 
@@ -144,41 +144,41 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Aseta ensimmäiselle vaihtoehdolle `$mail_settings['recipients']`. Alueiden ja huoneiden ylläpitäjät säilyttävät sähköpostiosoitteensa numerossa MRBS. LDAP käyttäjät tarvitsevat luettavan ja oikein yhdistetyn sähköpostiattribuutin, kun varaaja saa ilmoituksen. Testaa sitten tapahtumien luomista, muokkaamista ja poistamista erikseen.
+Määritä ensimmäistä vaihtoehtoa varten `$mail_settings['recipients']`. Pidä alueiden ja huoneiden ylläpitäjien sähköpostiosoitteet ajan tasalla MRBS:ssä. Jos varaajalle lähetetään ilmoitus, LDAP-käyttäjällä on oltava luettavissa oleva ja oikein yhdistetty sähköpostiattribuutti. Testaa sitten varausten luominen, muokkaaminen ja poistaminen erikseen.
 
-Katso [numero 3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) ja [Sähköposti-ilmoitukset](../admin-guide/email.md).
+Katso [tukipyyntö #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) ja [Sähköposti-ilmoitukset](../admin-guide/email.md).
 
-### Mitä arvoa minun pitäisi käyttää arvolle `$override_locale`?
+### Mitä arvoa `$override_locale`-asetuksessa pitäisi käyttää?
 
-Käytä BCP 47 -kielitunnistetta, kuten `en`, `en-GB`, `de`, `fr` tai `es`, älä käyttöjärjestelmän maa-asetusmerkkijonoa. Palvelimella on edelleen oltava sopivat aluetiedot. Unixin kaltaisissa järjestelmissä `locale -a` näyttää asennetut alueet.
+Käytä BCP 47 -kielitunnusta, kuten `en`, `en-GB`, `de`, `fr` tai `es`, älä käyttöjärjestelmän maa-asetusmerkkijonoa. Palvelimella on silti oltava asianmukaiset maa-asetustiedot. Unixin kaltaisissa järjestelmissä `locale -a` näyttää asennetut maa-asetukset.
 
-Jätä `$override_locale` tyhjäksi, jos haluat käyttää MRBS automaattista valintaa. Katso [numero 3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) ja [Teksti ja käännökset](../admin-guide/text-and-translations.md).
+Jätä `$override_locale` tyhjäksi, jos haluat käyttää MRBS:n automaattista valintaa. Katso [tukipyyntö #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) ja [Teksti ja käännökset](../admin-guide/text-and-translations.md).
 
 ### Miksi näytössä näkyvät kellonajat ovat tasan tunnin väärin?
 
 Tarkista, järjestyksessä:
 
 1. huoneen ja alueen aikavyöhyke;
-2. maailmanlaajuinen `$timezone`;
-3. PHP:n aikavyöhyke ja aikavyöhyke-datapaketti;
+2. yleinen `$timezone`-asetus;
+3. PHP:n aikavyöhyke ja aikavyöhyketietojen paketti;
 4. kyseisen päivämäärän kesäaikasiirtymä; ja
 5. onko tallennettu aikaleima vai vain sen näyttö väärä.
 
-Käytä aikavyöhykettä IANA, kuten `Europe/Berlin`, älä kiinteää UTC-poikkeamaa. Vanhoissa ongelmissa mainitaan versiokohtaiset muotoilun kiertotavat; `$force_strftime` ei ole asetus MRBS 1.12.2:ssa, eikä sitä saa kopioida tiedostosta [numero 3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Katso [Vianetsintä](../operations/troubleshooting.md).
+Käytä IANA-aikavyöhykettä, kuten `Europe/Berlin`, älä kiinteää UTC-poikkeamaa. Vanhoissa tukipyynnöissä mainitaan versiokohtaisia muotoilun kiertotapoja. `$force_strftime` ei ole MRBS 1.12.2:n asetus, eikä sitä pidä kopioida [tukipyynnöstä #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Katso [Vianetsintä](../operations/troubleshooting.md).
 
-### Kuinka voin mukauttaa tai kääntää ohjesivun ja käyttöliittymän tekstin?
+### Miten voin mukauttaa tai kääntää ohjesivun ja käyttöliittymän tekstejä?
 
-Sovelluksen sisäinen ohjesivu on ladattu numerosta `web/site_faq/`. Esimerkiksi espanja käyttää numeroa `site_faq_es.html`; aseta `$faqfilelang = 'es'`, kun kieli on valittava erikseen. Säilytä täydellinen käännetty tiedosto jokaiselle tuetulle kielelle.
+Sovelluksen sisäinen ohjesivu ladataan hakemistosta `web/site_faq/`. Esimerkiksi espanjankielinen tiedosto on `site_faq_es.html`; määritä `$faqfilelang = 'es'`, kun kieli on valittava erikseen. Ylläpidä jokaiselle tuetulle kielelle täydellistä käännettyä tiedostoa.
 
-Käytä lyhyitä käyttöliittymämuutoksia varten `$vocab_override[LANG][TOKEN]` kohdassa `config.inc.php` sen sijaan, että muokkaat `web/lang/lang.*`. Mukautetut tietokantakentät käyttävät tunnuksia, kuten `entry.catering`.
+Käytä yksittäisiin käyttöliittymämuutoksiin `$vocab_override[LANG][TOKEN]`-asetusta tiedostossa `config.inc.php` sen sijaan, että muokkaisit tiedostoja `web/lang/lang.*`. Mukautettujen tietokantakenttien tunnuksia ovat esimerkiksi `entry.catering`.
 
-Katso [numero 2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) ja [Teksti ja käännökset](../admin-guide/text-and-translations.md).
+Katso [tukipyyntö #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) ja [Teksti ja käännökset](../admin-guide/text-and-translations.md).
 
 ## Raportit, useat sivustot ja mukauttaminen
 
 ### Miten ajoitettu työ voi viedä raportin tai iCalendar-tiedot?
 
-Todentamattomat GET-raportit on oletuksena poistettu käytöstä. Jos tiedot saatetaan paljastaa tällä tavalla, ota ne käyttöön tarkoituksellisesti ja rajoita niitä seuraavilla tavoilla:
+Ilman todennusta tehtävät GET-raporttipyynnöt ovat oletusarvoisesti poissa käytöstä. Jos tietoja on julkaistava tällä tavalla, ota toiminto käyttöön harkitusti ja rajaa sitä seuraavilla asetuksilla:
 
 ```php
 $report_unauthenticated_get_enabled = true;
@@ -188,23 +188,23 @@ $report_open_areas = [1];
 $report_open_rooms = [];
 ```
 
-Käytä arvaamatonta avainta, kapeaa alueen/huoneen sallittujen luetteloa HTTPS ja suojattua ajastinta. Testaa tarkka tulos, kun olet kirjautunut ulos. Raportin URL-osoite on käytännössä valtuustieto, ja se voi vuotaa lokien tai historian läpi.
+Käytä vaikeasti arvattavaa avainta, tarkasti rajattua alueiden ja huoneiden sallittujen kohteiden luetteloa, HTTPS-yhteyttä ja suojattua ajastuspalvelua. Tarkista raportin tarkka sisältö uloskirjautuneena. Raportin URL-osoite toimii käytännössä tunnistetietona ja voi vuotaa lokien tai selainhistorian kautta.
 
-Katso [numero 3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) ja [Haku ja raportit](../user-guide/search-and-reports.md).
+Katso [tukipyyntö #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) ja [Haku ja raportit](../user-guide/search-and-reports.md).
 
 ### Voivatko useat MRBS-sivustot jakaa yhden taulukon?
 
-Ei, jos heidän varausten ja asetusten on oltava erillisiä. Jokainen sivusto tarvitsee omat MRBS-taulukot joko erillisessä tietokannassa tai ainutlaatuisella `$db_tbl_prefix`-taulukolla jaetussa tietokannassa. Koodi voidaan jakaa, mutta taulukkosarjat eivät saa mennä päällekkäin.
+Eivät, jos varausten ja asetusten on pysyttävä erillään. Jokainen sivusto tarvitsee omat MRBS-taulunsa joko erillisessä tietokannassa tai yhteisessä tietokannassa yksilöllisen `$db_tbl_prefix`-arvon avulla. Koodi voidaan jakaa, mutta taulujoukot eivät saa olla päällekkäisiä.
 
-Luo jokaisen sivuston taulukot MRBS-skeeman komentosarjoilla ja käytä sen etuliitettä johdonmukaisesti. Katso [numero 3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) ja [Monisivusto](../operations/multisite.md).
+Luo kunkin sivuston taulut MRBS:n skeemakomentosarjoilla ja käytä sen etuliitettä johdonmukaisesti. Katso [tukipyyntö #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) ja [Monisivusto](../operations/multisite.md).
 
 ### Onko jokainen pyydetty näkymä tai teema käytettävissä määrityksessä?
 
-Ei. Pyynnöt, kuten ylimääräisen huonetekstin lisääminen tiettyyn kalenteriasetteluun, muutoin itsenäisten varausten linkittäminen, käyttöoikeustasojen lisääminen tai teemaarkkitehtuurin korvaaminen voivat edellyttää koodimuutoksia. Ennen kuin asennat korjaustiedoston tukiongelmasta:
+Ei. Esimerkiksi ylimääräisen huonetekstin lisääminen tiettyyn kalenteriasetteluun, toisistaan riippumattomien varausten linkittäminen, käyttöoikeustasojen lisääminen tai teema-arkkitehtuurin korvaaminen voivat edellyttää koodimuutoksia. Ennen kuin otat käyttöön tukipyyntöön liitetyn korjaustiedoston:
 
-- tarkista, onko kohdassa 1.12.2 jo asetus- tai laajennuspiste;
-- pidä muutos luotujen ja toimittajatiedostojen ulkopuolella;
-- lisätä testejä luomista, muokkaamista, poistamista, yksityisyyttä ja käyttöoikeuksia varten; ja
-- tallentaa mukautukset seuraavaa päivitystä varten.
+- tarkista, tarjoaako versio 1.12.2 jo sopivan asetuksen tai laajennuskohdan;
+- pidä muutos automaattisesti luotujen tiedostojen ja ulkopuolisten riippuvuuksien ulkopuolella;
+- lisää testit luomiselle, muokkaamiselle, poistamiselle, yksityisyydelle ja käyttöoikeuksille; ja
+- dokumentoi mukautus seuraavaa päivitystä varten.
 
 Esimerkkejä ovat [mukautetun näkymän ongelma #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223) ja [teemapyyntö #22](https://github.com/meeting-room-booking-system/mrbs-code/issues/22).

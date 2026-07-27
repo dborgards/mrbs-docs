@@ -14,11 +14,11 @@ Kun toistuminen on saatavilla:
 
 Tarjotut tarkat kuviot riippuvat määritetystä kalenteritilasta.
 
-## Kuukausittaiset positiot
+## Kuukauden viikonpäivät
 
-MRBS erottaa numeroidun arkipäivän ja kuukauden viimeisen arkipäivän.
+MRBS erottaa kuukauden järjestysnumerolla määritetyn viikonpäivän kuukauden viimeisestä kyseisestä viikonpäivästä.
 
-- **Fifth Monday** luo esiintymän vain kuukausissa, joissa on viisi maanantaita.
+- **Viides maanantai** luo esiintymän vain kuukausina, joissa on viisi maanantaita.
 - **Viime maanantai** käyttää neljättä maanantaita, kun kuukaudessa on vain neljä.
 
 Sama ero pätee laskettaessa taaksepäin kuun lopusta.
@@ -28,17 +28,17 @@ Sama ero pätee laskettaessa taaksepäin kuun lopusta.
 Jokainen luotu esiintymä tarkistetaan. Sarja voi epäonnistua, kun:
 
 - yksi tai useampi päivämäärä on ristiriidassa olemassa olevan varauksen kanssa;
-- tapahtuma rikkoo aluepolitiikkaa;
+- esiintymä rikkoo alueen varauskäytäntöä;
 - sarja ylittää määritetyn merkintöjen enimmäismäärän; tai
 - pyydetty lopetuspäivä on sallitun varausikkunan ulkopuolella.
 
-MRBS 1.12.2 oletuksena on enintään 366 luotua merkintää. Järjestelmänvalvojat voivat muuttaa numeroa `$max_rep_entrys`, mutta heidän tulee pitää käytännöllinen rajoitus vahingossa tapahtuvien suurten sarjojen estämiseksi.
+MRBS 1.12.2 luo oletusarvoisesti enintään 366 varausta sarjaa kohden. Järjestelmänvalvojat voivat muuttaa asetusta `$max_rep_entrys`, mutta kohtuullinen raja kannattaa säilyttää, jotta vahingossa ei synny erittäin suuria sarjoja.
 
 ## Muuta tai poista sarja
 
 Kun muokkaat tai poistat toistuvaa varausta, MRBS erottaa yksittäisen esiintymän ja sarjan.
 
-Käytä kertaluonteista muutosta poikkeukseen, kuten siirrettyyn kokoukseen. Vaihda sarjaa, kun itse aikataulu on muuttunut.
+Tee yksittäiseen esiintymään kertaluonteinen muutos esimerkiksi silloin, kun yksi kokous siirretään. Muokkaa koko sarjaa, kun varsinainen aikataulu muuttuu.
 
 !!! warning
 

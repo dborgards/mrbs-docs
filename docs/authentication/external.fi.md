@@ -1,4 +1,4 @@
-# Ulkoiset identiteetin tarjoajat
+# Ulkoiset identiteetintarjoajat
 
 MRBS 1.12.2 voidaan integroida useisiin olemassa oleviin identiteettijärjestelmiin. Valitse organisaatiosi jo käyttämä ja tukema menetelmä.
 
@@ -18,7 +18,7 @@ Pidä palvelimen validointi käytössä tuotannossa.
 
 ## SAML
 
-SAML -tuki käyttää olemassa olevaa SimpleSAMLphp-asennusta. Määritä sen absoluuttinen polku, todennuslähde ja attribuuttien kartoitus:
+SAML-tuki käyttää olemassa olevaa SimpleSAMLphp-asennusta. Määritä sen absoluuttinen polku, todennuslähde ja attribuuttien vastaavuudet:
 
 ```php
 $auth["type"] = "saml";
@@ -27,21 +27,21 @@ $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
 ```
 
-Yhdistä muuttumaton, yksilöllinen identiteetti käyttäjätunnukseen MRBS. Testaa attribuutin puuttuminen ja muutokset sekä onnistunut polku.
+Yhdistä muuttumaton yksilöllinen tunniste MRBS-käyttäjätunnukseen. Testaa onnistuneen kirjautumisen lisäksi myös puuttuva ja muuttunut attribuutti.
 
 ## WordPress ja Joomla
 
 Nämä menetelmät lataavat ympäröivän sisällönhallintajärjestelmän ja käyttävät uudelleen sen tilejä ja rooleja. Määritä suhteellinen asennuspolku ja määritä käyttäjän ja järjestelmänvalvojan roolit erikseen.
 
-CMS:n päivitykset voivat vaikuttaa integrointikäyttäytymiseen. Testaa MRBS kirjautumista jokaisen CMS-päivityksen jälkeen.
+Sisällönhallintajärjestelmän päivitykset voivat vaikuttaa integraation toimintaan. Testaa MRBS-kirjautuminen jokaisen päivityksen jälkeen.
 
 ## Wix
 
-Wix-integraatio käyttää sivuston API-avainta ja merkkiä tai profiilitietoja. Pidä API-tunnistetiedot poissa arkistosta ja käytä kapeimpia saatavilla olevia käyttöoikeuksia.
+Wix-integraatio käyttää sivuston API-avainta sekä käyttöoikeustunnusta tai profiilitietoja. Älä tallenna API-tunnistetietoja lähdekoodivarastoon, ja myönnä niille vain välttämättömät käyttöoikeudet.
 
 ## Ulkoinen tietokanta
 
-`db_ext` lukee käyttäjiä erillisestä SQL-tietokannasta. Määritä erillinen vain luku -tietokantatili, jos mahdollista, ja valitse oikea salasanamuoto.
+`db_ext` lukee käyttäjät erillisestä SQL-tietokannasta. Käytä mahdollisuuksien mukaan erillistä tietokantatiliä, jolla on vain lukuoikeus, ja valitse oikea salasanamuoto.
 
 ## Ulkoinen ohjelma
 
@@ -49,9 +49,9 @@ Menetelmä `ext` siirtää todennustyön määritettyyn suoritettavaan tiedostoo
 
 ## Käyttöönoton tarkistuslista
 
-- Vahvista henkilöllisyyden tarjoaja TLS.
-- Kartan ylläpitäjät nimenomaisesti.
+- Vahvista identiteetintarjoajan TLS-yhteys.
+- Määritä järjestelmänvalvojat nimenomaisesti.
 - Testaa uloskirjautumista ja istunnon päättymistä.
-- Testaa käytöstä ja poistettuja käyttäjiä.
+- Testaa käytöstä poistetut ja poistetut käyttäjät.
 - Määritä käyttäytyminen palveluntarjoajan seisokkien aikana.
 - Säilytä palautusmenettely määritysvirheiden varalta.

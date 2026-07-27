@@ -4,7 +4,7 @@ MRBS-asennuksessa on kolme osaa: sovellustiedostot, tietokantataulukot ja sivust
 
 ## 1. Asenna sovellustiedostot
 
-Lataa versio MRBS 1.12.2 ja pura se verkkojuuren ulkopuolella. Julkaise sen hakemiston `web/` sisältö URL-osoitteessa, jossa MRBS pitäisi olla saatavilla.
+Lataa MRBS 1.12.2 ja pura se verkkopalvelimen julkisen hakemiston ulkopuolelle. Julkaise `web/`-hakemiston sisältö URL-osoitteessa, jossa MRBS:n on tarkoitus olla käytettävissä.
 
 Esimerkiksi:
 
@@ -13,11 +13,11 @@ tar -xzf mrbs-1.12.2.tar.gz
 cp -R mrbs-1.12.2/web /var/www/mrbs
 ```
 
-Määritä verkkopalvelin siten, että `/var/www/mrbs` on sovelluksen asiakirjan juuri tai se näkyy erillisenä poluna.
+Määritä verkkopalvelin siten, että `/var/www/mrbs` on sovelluksen dokumenttijuuri tai julkaistaan erillisenä polkuna.
 
 !!! warning "Julkaise vain sovellushakemisto"
 
-    Julkaisu sisältää tietokantakomentotiedostoja ja projektitiedostoja numeron `web/` ulkopuolella. Niiden ei tarvitse olla julkisesti saatavilla.
+    Jakelu sisältää tietokantaskriptejä ja projektitiedostoja `web/`-hakemiston ulkopuolella. Ne eivät saa olla julkisesti saatavilla.
 
 ## 2. Luo tietokanta
 
@@ -41,7 +41,7 @@ Määritä verkkopalvelin siten, että `/var/www/mrbs` on sovelluksen asiakirjan
 
     Tarkista `grant.pg.sql`, jos ajonaikaisen tietokannan tili tarvitsee nimenomaisia käyttöoikeuksia.
 
-Kaavakomentosarjat käyttävät taulukon etuliitettä `mrbs_`. Jos muutat `$db_tbl_prefix`, käytä samaa etuliitettä johdonmukaisesti skeemassa.
+Skeemaskriptit käyttävät taulujen etuliitettä `mrbs_`. Jos muutat `$db_tbl_prefix`-asetusta, käytä samaa etuliitettä johdonmukaisesti skeemassa.
 
 ## 3. Luo kokoonpano
 
@@ -65,7 +65,7 @@ $db_password = "replace-this-password";
 $db_tbl_prefix = "mrbs_";
 ```
 
-Käytä numeroa PostgreSQL varten:
+Käytä PostgreSQL:n kanssa:
 
 ```php
 $dbsys = "pgsql";
@@ -81,11 +81,11 @@ Käy määritetyssä URL-osoitteessa, esimerkiksi:
 https://rooms.example.org/
 ```
 
-Oletustodennusmenetelmällä `db` MRBS kehottaa sinua luomaan ensimmäisen järjestelmänvalvojan. Jatka numerolla [Ensimmäinen asennus](first-setup.md).
+Oletustodennusmenetelmällä `db` MRBS pyytää luomaan ensimmäisen järjestelmänvalvojan. Jatka kohtaan [Alkumääritykset](first-setup.md).
 
 ## Määrityksen omistajuus
 
-Älä muokkaa numeroita `systemdefaults.inc.php` tai `areadefaults.inc.php`. Kopioi vain ohitettavat asetukset kohtaan `config.inc.php`.
+Älä muokkaa tiedostoja `systemdefaults.inc.php` tai `areadefaults.inc.php`. Kopioi vain ohitettavat asetukset tiedostoon `config.inc.php`.
 
 Tällä erottelulla on merkitystä päivitysten aikana:
 

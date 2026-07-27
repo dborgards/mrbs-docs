@@ -1,4 +1,4 @@
-# Kokoonpano
+# Määritykset
 
 MRBS lataa oletusasetukset sovelluksesta ja käyttää sitten asennuskohtaisia ohituksia.
 
@@ -6,12 +6,12 @@ MRBS lataa oletusasetukset sovelluksesta ja käyttää sitten asennuskohtaisia o
 
 | Tiedosto | Tarkoitus | Muokkaa suoraan? |
 | --- | --- | --- |
-| `config.inc.php` | Sivustokohtaiset asetukset ja salaisuudet | Kyllä |
+| `config.inc.php` | Sivustokohtaiset asetukset ja arkaluontoiset tunnistetiedot | Kyllä |
 | `config.inc.php-sample` | Lähtökohta uudelle kokoonpanolle | Kopioi se |
 | `systemdefaults.inc.php` | Dokumentoidut sovelluksen oletusasetukset | Ei |
 | `areadefaults.inc.php` | Oletusasetukset äskettäin luoduille alueille | Ei |
 
-Jos haluat muuttaa asetusta, kopioi kyseinen tehtävä oletustiedostosta `config.inc.php` ja muuta sitten kopioitua arvoa.
+Jos haluat muuttaa asetusta, kopioi kyseinen asetus oletustiedostosta tiedostoon `config.inc.php` ja muuta kopioitua arvoa.
 
 ```php
 // Copied from systemdefaults.inc.php and overridden for this site.
@@ -20,9 +20,9 @@ $default_view = "week";
 
 !!! danger "Älä paljasta asetuksia"
 
-    `config.inc.php` sisältää tietokannan ja mahdollisesti sähköpostin tai henkilöllisyydentarjoajan tunnistetiedot. Rajoita tiedostojen käyttöä äläkä koskaan tee tuotantomäärityksiä.
+    `config.inc.php` sisältää tietokannan ja mahdollisesti sähköpostin tai identiteetintarjoajan tunnistetietoja. Rajoita tiedoston käyttöoikeuksia äläkä koskaan tallenna tuotantoasetuksia lähdekoodivarastoon.
 
-## Minimaalinen kokoonpano
+## Vähimmäismääritykset
 
 Uusi asennus vaatii yleensä:
 
@@ -67,7 +67,7 @@ Lisää lyhyt syy epäselville asetuksille. Vältä koko oletustiedoston kopioim
 
 1. Varmuuskopioi `config.inc.php`.
 2. Muuta yhtä liittyvää asetusryhmää.
-3. Tarkista PHP syntaksi:
+3. Tarkista PHP-syntaksi:
 
    ```console
    php -l config.inc.php
@@ -76,4 +76,4 @@ Lisää lyhyt syy epäselville asetuksille. Vältä koko oletustiedoston kopioim
 4. Testaa järjestelmänvalvojana, tavallisena käyttäjänä ja uloskirjautuneena vierailijana.
 5. Pidä kirjautumistiedot poissa lokeista, kuvakaappauksista ja ongelmaraporteista.
 
-Käytä numeroa [konfigurointiviittaus](../reference/configuration.md) löytääksesi oikean asetusryhmän. Katso täydellinen asennus- ja ylläpitotyönkulku kohdasta [`config.inc.php` perusteellisesti](config-file.md).
+Etsi oikea asetusryhmä [määritysviitteestä](../reference/configuration.md). Koko asennus- ja ylläpitotyönkulku kuvataan luvussa [`config.inc.php` perusteellisesti](config-file.md).

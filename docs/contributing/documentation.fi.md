@@ -1,6 +1,6 @@
 # Paranna tätä käsikirjaa
 
-Käsikirjaa ylläpidetään nimellä Markdown hakemistossa `docs/` ja se on rakennettu MkDocsilla.
+Käsikirjaa ylläpidetään Markdown-muodossa hakemistossa `docs/`, ja sivusto rakennetaan MkDocsilla.
 
 ## Paikallinen esikatselu
 
@@ -23,12 +23,12 @@ Ennen vetopyynnön avaamista:
 mkdocs build --strict
 ```
 
-Tiukka rakenne ilmoittaa puuttuvista navigointimerkinnöistä, MkDocsin havaitsemista virheellisistä linkeistä ja määritysvaroituksista.
+Tiukka rakennustila ilmoittaa puuttuvista navigointimerkinnöistä, MkDocsin havaitsemista virheellisistä linkeistä ja määritysvaroituksista.
 
 ## Kirjoittamisen periaatteet
 
 - Kirjoita tietylle tehtävälle ja yleisölle.
-- Ilmoita versio MRBS, kun toiminta on julkaisukohtaista.
+- Ilmoita MRBS-versio, kun toiminta riippuu julkaisusta.
 - Suosi testattuja esimerkkejä tyhjentävien luetteloiden sijaan.
 - Älä koskaan sisällytä oikeita valtuustietoja tai yksityisiä varaustietoja.
 - Linkitä toisiinsa liittyvät tehtävät suurten osien kopioimisen sijaan.
@@ -36,7 +36,7 @@ Tiukka rakenne ilmoittaa puuttuvista navigointimerkinnöistä, MkDocsin havaitse
 
 ## Käännökset
 
-Englanti on viiteteksti. Saksan-, ranskan- ja espanjankieliset sivut käyttävät samaa suhteellista polkua alueliitteen kanssa:
+Englanti on viiteteksti. Käännetyt sivut käyttävät samaa suhteellista polkua ja kielitunnuksen sisältävää tiedostonimeä:
 
 ```text
 installation.md

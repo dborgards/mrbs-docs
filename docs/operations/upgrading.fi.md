@@ -1,4 +1,4 @@
-# Päivitys
+# Päivittäminen
 
 Suunnittele MRBS-päivitys sovelluksen ja tietokannan muutoksena.
 
@@ -12,7 +12,7 @@ Suunnittele MRBS-päivitys sovelluksen ja tietokannan muutoksena.
 
 !!! warning
 
-    Älä korvaa asennusta ja oleta, että paikalliset muutokset säilyvät. Vertaa määrityksiäsi uuteen malliin ja ota tarkoitukselliset ohitukset uudelleen käyttöön.
+    Älä korvaa vanhaa asennusta olettaen, että paikalliset muutokset säilyvät. Vertaa asetuksiasi uuteen mallitiedostoon ja ota tarkoitukselliset ohitukset uudelleen käyttöön.
 
 ## Vaihda sovellustiedostot
 
@@ -20,8 +20,8 @@ Asenna puhdas kopio uudesta julkaisusta. Siirrä eteenpäin sivustokohtaisia ​
 
 Erityisesti:
 
-- aloita uudesta numerosta `config.inc.php-sample`;
-- siirtää vaaditut arvot vanhasta `config.inc.php`;
+- aloita uuden julkaisun tiedostosta `config.inc.php-sample`;
+- siirrä tarvittavat arvot vanhasta tiedostosta `config.inc.php`;
 - käytä uudelleen mukautettuja teemoja ja UKK-sisältöä tarkoituksella; ja
 - älä korvaa uusia oletustiedostoja vanhoilla kopioilla.
 
@@ -38,12 +38,12 @@ Testaa päivityksen jälkeen:
 - kirjautuminen ja uloskirjautuminen;
 - järjestelmänvalvojan käyttöoikeudet;
 - päivä-, viikko- ja kuukausinäkymät;
-- luoda, muokata ja poistaa;
+- varausten luominen, muokkaaminen ja poistaminen;
 - toistuvat varaukset;
 - hyväksyntä ja rekisteröinti, jos mahdollista;
 - haku, raportit ja vienti;
 - sähköpostin toimitus; ja
-- tausta- tai integrointipolut, kuten LDAP, SAML tai CMS-kirjautuminen.
+- todennus- ja integraatiopolut, kuten LDAP, SAML tai sisällönhallintajärjestelmän kirjautuminen.
 
 Tarkista järjestelmänvalvojan **Ohje**-sivulta odotetut MRBS- ja malliversiot.
 
