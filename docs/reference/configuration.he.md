@@ -30,8 +30,8 @@
 | משימה | הגדרה |
 | --- | --- |
 | בחר אימות | `$auth["type"]` |
-| בחר שיטת הפעלה | `$auth["session"]` |
-| דחיית גישה ליציאה | `$auth['deny_public_access']` |
+| בחר שיטת ניהול הפעלה | `$auth["session"]` |
+| חסום גישה למשתמשים שאינם מחוברים | `$auth['deny_public_access']` |
 | הגבל את ההזמנה למנהלים | `$auth['only_admin_can_book']` |
 | דרוש ממנהלי מערכת לציית למדיניות | `$auth['admin_must_obey_policies']` |
 | הגדר את LDAP | `$ldap_*` הגדרות |
@@ -41,10 +41,10 @@
 
 | משימה | הגדרה |
 | --- | --- |
-| בחר backend | `$mail_settings['admin_backend']` |
+| בחר מנגנון שליחה | `$mail_settings['admin_backend']` |
 | שולח | `$mail_settings['from']` |
 | נמעני ברירת מחדל | `$mail_settings['recipients']` |
-| הזמנת אירועים | `$mail_settings['on_new']`, `on_change`, `on_delete` |
+| אירועי הזמנה הגורמים לשליחת הודעה | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | חיבור SMTP | `$smtp_settings` |
 | צרף את iCalendar | `$mail_settings['icalendar']` |
 
