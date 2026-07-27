@@ -1,6 +1,6 @@
-# LDAP аутентификация
+# Аутентификация LDAP
 
-Аутентификация LDAP проверяет пользователей MRBS по каталогу LDAP, такому как OpenLDAP или Microsoft Active Directory.
+При аутентификации LDAP учетные данные пользователей MRBS проверяются по каталогу LDAP, например OpenLDAP или Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";

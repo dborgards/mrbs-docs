@@ -1400,7 +1400,7 @@ plugins:
             "Authentication": "Аутентификация"
             "Choose a method": "Выберите метод"
             "Database authentication": "Аутентификация базы данных"
-            "LDAP authentication": "LDAP аутентификация"
+            "LDAP authentication": "Аутентификация LDAP"
             "External identity providers": "Внешние поставщики удостоверений"
             "Operations": "Операции"
             "Security": "Безопасность"
