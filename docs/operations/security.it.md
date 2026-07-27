@@ -8,7 +8,7 @@ MRBS 1.12.2 contiene correzioni di sicurezza, comprese le protezioni contro i re
 
 Mantieni PHP, il database, il server web e il sistema operativo entro i cicli di vita dei fornitori supportati.
 
-## Proteggi la configurazione e il trasporto
+## Proteggi la configurazione e la trasmissione
 
 - Servire MRBS su HTTPS.
 - Limita l'accesso a `config.inc.php`.
@@ -18,7 +18,7 @@ Mantieni PHP, il database, il server web e il sistema operativo entro i cicli di
 
 ## Privilegi del database
 
-Utilizzare un account del database di runtime dedicato. Concedere solo i privilegi richiesti dall'applicazione. Utilizzare un account separato per la modifica dello schema per gli aggiornamenti laddove operativamente pratico.
+Utilizza un account del database dedicato all'applicazione e concedigli soltanto i privilegi necessari. Se possibile, usa un account distinto per le modifiche allo schema durante gli aggiornamenti.
 
 I backup contengono dati di prenotazione e utente e richiedono la stessa protezione del database di produzione.
 
@@ -52,7 +52,7 @@ $auth['log_credentials'] = false;
 Revisionare regolarmente:
 
 - account amministratore;
-- contatti dell'amministratore dell'area e della stanza;
+- contatti dell'amministratore dell'area e della sala;
 - chiavi di rapporto pubbliche;
 - segreti del provider di identità;
 - ripristino del backup;

@@ -1,6 +1,6 @@
 # Politiche di prenotazione
 
-La politica di prenotazione è configurata principalmente per area. Usalo per esprimere regole operative piuttosto che fare affidamento sugli utenti per ricordarle.
+Le regole di prenotazione vengono configurate principalmente per area. Utilizzale per applicare i requisiti operativi, senza affidarti alla memoria degli utenti.
 
 ## Confini temporali
 
@@ -21,7 +21,7 @@ Esistono limiti a livello di area e di ambito globale. Documentare la politica r
 
 ## Prenotazioni simultanee
 
-Per impostazione predefinita, una camera non può contenere prenotazioni sovrapposte. Una policy aggiuntiva può impedire a un utente di effettuare prenotazioni simultanee tra stanze o aree.
+Per impostazione predefinita, una sala non può contenere prenotazioni sovrapposte. Una policy aggiuntiva può impedire a un utente di effettuare prenotazioni simultanee tra sale o aree.
 
 ## Approvazione
 
@@ -33,9 +33,9 @@ Gli amministratori tradizionalmente ignorano alcune policy. MRBS 1.12.2 include 
 
 Utilizzare questa opzione quando la politica rappresenta un reale vincolo operativo o di sicurezza piuttosto che una regola di convenienza.
 
-## Esenzioni politiche
+## Eccezioni alle regole
 
-Tipi specifici di prenotazione possono essere esentati dai limiti selezionati. Mantenere le esenzioni limitate e documentare il motivo per cui esistono.
+Determinati tipi di prenotazione possono essere esclusi da alcuni limiti. Riduci le eccezioni al minimo e documentane il motivo.
 
 ## Testare i casi limite
 

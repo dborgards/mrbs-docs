@@ -6,7 +6,7 @@ MRBS utilizza tre livelli di accesso:
 | --- | --- | --- |
 | 0 | Utente sconosciuto | Visualizzare le informazioni consentite al pubblico |
 | 1 | Utente autenticato | Creare prenotazioni e gestire le proprie prenotazioni |
-| 2 | Amministratore | Gestisci stanze, aree, utenti e le prenotazioni di altri utenti |
+| 2 | Amministratore | Gestisci sale, aree, utenti e le prenotazioni di altri utenti |
 
 Le autorizzazioni esatte dipendono dalle impostazioni di autenticazione, sessione e politica di prenotazione.
 
@@ -20,9 +20,9 @@ Gli amministratori possono creare utenti, modificare i livelli di accesso, reimp
 
 Con LDAP, SAML, WordPress, Joomla o un altro fornitore esterno, le credenziali vengono gestite all'esterno di MRBS. MRBS necessita ancora di un modo per identificare gli amministratori, solitamente tramite configurazione, gruppi esterni, ruoli o attributi.
 
-Non creare credenziali locali duplicate quando la fonte della verità è il provider esterno.
+Non creare credenziali locali duplicate quando il provider esterno è la fonte autorevole delle identità.
 
-## Amministratori di aree e stanze
+## Amministratori di aree e sale
 
 I contatti di area e sala possono ricevere notifiche e, a seconda della policy, gestire le prenotazioni per le proprie risorse. Utilizza questi ruoli per delegare il lavoro quotidiano senza garantire l'amministrazione a livello di sistema.
 

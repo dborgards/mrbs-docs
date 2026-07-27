@@ -32,15 +32,15 @@ La configurazione del sito può anche sovrascrivere tema, autenticazione, posta 
 
 !!! warning
 
-    Il multisito è un codice applicativo condiviso, non un forte isolamento del tenant. Un errore di configurazione o una vulnerabilità dell'applicazione possono interessare più di un sito. Utilizzare distribuzioni separate laddove è richiesto un isolamento più forte.
+    La modalità multisito condivide il codice dell'applicazione e non garantisce un forte isolamento tra i tenant. Un errore di configurazione o una vulnerabilità dell'applicazione possono interessare più siti. Utilizza installazioni separate quando è necessario un isolamento più rigoroso.
 
 ## Considerazioni operative
 
 - Esegui il backup delle tabelle e della configurazione di ogni sito.
 - Applica gli aggiornamenti a tutti i siti insieme perché condividono il codice.
-- Testare l'autenticazione separatamente per ciascun sito.
+- Verifica l'autenticazione separatamente per ciascun sito.
 - Assicurati che i collegamenti generati mantengano la selezione del sito.
 - Verifica la modalità tutto schermo e i report pubblici in ogni contesto del sito.
-- Prefissi della tabella dei documenti per evitare la manutenzione accidentale tra siti.
+- Documenta i prefissi delle tabelle per evitare interventi accidentali sul sito sbagliato.
 
 L'autenticazione multisito di WordPress non è supportata dall'integrazione MRBS 1.12.2.

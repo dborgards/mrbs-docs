@@ -1,25 +1,25 @@
 # Calendario e navigazione
 
-MRBS presenta le prenotazioni per zona e camera. Utilizza le visualizzazioni del calendario per spostarti tra le date, confrontare la disponibilità e aprire i dettagli della prenotazione.
+MRBS presenta le prenotazioni per zona e sala. Utilizza le visualizzazioni del calendario per spostarti tra le date, confrontare la disponibilità e aprire i dettagli della prenotazione.
 
-## Scegli un'area e una stanza
+## Scegli un'area e una sala
 
-Un'area contiene una o più stanze o risorse. Seleziona prima un'area, quindi scegli una singola stanza o l'opzione per visualizzare tutte le stanze, ove disponibili.
+Un'area contiene una o più sale o risorse. Seleziona prima un'area, quindi scegli una singola sala o l'opzione per visualizzare tutte le sale, ove disponibili.
 
-L'installazione potrebbe ricordare l'ultima area, stanza e vista selezionata nel browser.
+L'installazione potrebbe ricordare l'ultima area, sala e vista selezionata nel browser.
 
 ## Viste del calendario
 
 | Visualizza | Meglio per |
 | --- | --- |
-| Giorno | Confronto delle stanze e ricerca di un orario disponibile |
-| Settimana | Revisione di una stanza nell'arco di diversi giorni |
+| Giorno | Confronto delle sale e ricerca di un orario disponibile |
+| Settimana | Revisione di una sala nell'arco di diversi giorni |
 | Mese | Visualizzazione della distribuzione delle prenotazioni e della disponibilità a lungo termine |
 | Anno | Pianificazione di alto livello ove abilitata |
 
 Utilizza i controlli della data e i mini-calendari per passare a un'altra data. I controlli esatti dipendono dal tema selezionato e dalle impostazioni dell'amministratore.
 
-## Leggi una prenotazione
+## Visualizza una prenotazione
 
 Seleziona una prenotazione per visualizzarne i dettagli. Ciò che puoi vedere dipende da:
 
@@ -33,7 +33,7 @@ I colori delle prenotazioni rappresentano comunemente i tipi di prenotazione. MR
 
 ## Modalità chiosco
 
-Gli amministratori possono abilitare una visualizzazione orientata al chiosco multimediale per schermi condivisi o pannelli della sala. La modalità Kiosk si aggiorna automaticamente e può esporre un codice QR per aprire l'interfaccia normale.
+Gli amministratori possono abilitare una modalità chiosco per schermi condivisi o pannelli collocati presso le sale. Questa modalità si aggiorna automaticamente e può mostrare un codice QR per aprire l'interfaccia normale.
 
 Non considerare la modalità tutto schermo come un limite di autenticazione. Le informazioni pubbliche e il comportamento di uscita devono comunque essere configurati in modo appropriato per l'ambiente.
 

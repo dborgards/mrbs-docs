@@ -27,7 +27,7 @@ $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
 ```
 
-Associa un'identità immutabile e univoca al nome utente MRBS. Testare l'assenza e le modifiche degli attributi, nonché il percorso di successo.
+Associa al nome utente MRBS un'identità univoca e immutabile. Verifica sia il corretto funzionamento sia il comportamento in caso di attributi mancanti o modificati.
 
 ## WordPress e Joomla
 
@@ -39,19 +39,19 @@ Gli aggiornamenti al CMS possono influire sul comportamento di integrazione. Tes
 
 L'integrazione Wix utilizza una chiave API del sito e informazioni sul badge o sul profilo. Mantieni le credenziali API fuori dal repository e utilizza le autorizzazioni più limitate disponibili.
 
-## Banca dati esterna
+## Database esterno
 
-`db_ext` legge gli utenti da un database SQL separato. Configura un account database dedicato di sola lettura, ove possibile, e seleziona il formato corretto della password.
+`db_ext` legge gli utenti da un database SQL separato. Se possibile, configura un account dedicato con accesso in sola lettura e seleziona il formato corretto delle password.
 
 ## Programma esterno
 
-Il metodo `ext` passa il lavoro di autenticazione a un eseguibile configurato. Trattare il programma e ogni argomento come sensibile alla sicurezza. Evita l'interpolazione della shell, limita i permessi del filesystem e non registrare mai le password.
+Il metodo `ext` delega l'autenticazione a un programma configurato. Considera sensibili il programma e tutti i suoi argomenti. Evita l'interpolazione nella shell, limita i permessi del file system e non registrare mai le password.
 
 ## Lista di controllo per l'implementazione
 
-- Verifica il provider di identità TLS.
-- Amministratori della mappa in modo esplicito.
-- Testare il logout e la scadenza della sessione.
-- Testare gli utenti disabilitati e rimossi.
+- Verifica il certificato TLS del provider di identità.
+- Mappa esplicitamente gli amministratori.
+- Verifica la disconnessione e la scadenza della sessione.
+- Verifica gli utenti disabilitati e rimossi.
 - Definire il comportamento durante i tempi di inattività del provider.
 - Mantenere una procedura di ripristino per errori di configurazione.

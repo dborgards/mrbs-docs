@@ -11,7 +11,7 @@ MRBS carica le impostazioni predefinite dall'applicazione, quindi applica le sos
 | `systemdefaults.inc.php` | Impostazioni predefinite dell'applicazione documentate | No |
 | `areadefaults.inc.php` | Impostazioni predefinite per le aree appena create | No |
 
-Per modificare un'impostazione, copiare l'assegnazione pertinente da un file predefinito in `config.inc.php`, quindi modificare il valore copiato.
+Per modificare un'impostazione, copia l'assegnazione pertinente da uno dei file predefiniti in `config.inc.php`, quindi cambia il valore copiato.
 
 ```php
 // Copied from systemdefaults.inc.php and overridden for this site.
@@ -43,7 +43,7 @@ Le impostazioni predefinite del sistema si applicano a livello globale a meno ch
 
 Per le aree esistenti, utilizzare l'interfaccia di amministrazione. Questa è una comune fonte di confusione: la modifica dell'impostazione predefinita di un'area non riscrive i record del database esistente.
 
-## Organizzare override locali
+## Organizzare le impostazioni locali
 
 Mantieni insieme le sostituzioni correlate:
 
@@ -61,11 +61,11 @@ $mail_settings['admin_backend'] = 'smtp';
 $smtp_settings['host'] = 'mail.example.org';
 ```
 
-Aggiungi una breve ragione per le impostazioni non ovvie. Evita di copiare l'intero file di default perché ciò rende più difficile la revisione degli aggiornamenti futuri.
+Aggiungi una breve motivazione per le impostazioni non ovvie. Evita di copiare l'intero file predefinito: renderebbe più difficile esaminare gli aggiornamenti futuri.
 
 ## Applicare le modifiche in modo sicuro
 
-1. Eseguire il backup `config.inc.php`.
+1. Esegui il backup di `config.inc.php`.
 2. Modifica un gruppo correlato di impostazioni.
 3. Controlla la sintassi PHP:
 
@@ -73,7 +73,7 @@ Aggiungi una breve ragione per le impostazioni non ovvie. Evita di copiare l'int
    php -l config.inc.php
    ```
 
-4. Test come amministratore, utente normale e visitatore disconnesso.
+4. Esegui le prove come amministratore, utente normale e visitatore non autenticato.
 5. Mantieni le credenziali fuori da registri, screenshot e rapporti sui problemi.
 
 Utilizza [riferimento alla configurazione](../reference/configuration.md) per trovare il giusto gruppo di impostazioni. Per un flusso di lavoro completo di configurazione e manutenzione, vedere [`config.inc.php` in modo approfondito](config-file.md).

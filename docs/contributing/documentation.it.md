@@ -1,6 +1,6 @@
 # Migliora questo manuale
 
-Il manuale è mantenuto come Markdown nella directory `docs/` e creato con MkDocs.
+Il manuale è scritto in Markdown nella directory `docs/` e generato con MkDocs.
 
 ## Anteprima locale
 
@@ -17,7 +17,7 @@ Apri l'indirizzo locale stampato da MkDocs. L'anteprima viene ricostruita quando
 
 ## Convalidare il sito
 
-Prima di aprire una richiesta pull:
+Prima di aprire una pull request:
 
 ```console
 mkdocs build --strict
@@ -45,7 +45,7 @@ installation.fr.md
 installation.es.md
 ```
 
-Quando manca una traduzione, il sito torna all'inglese. Una traduzione dovrebbe preservare il codice, impostare nomi, avvisi e collegamenti utilizzando la terminologia naturale nella lingua di destinazione.
+Quando manca una traduzione, il sito utilizza la pagina inglese. Una traduzione deve preservare il codice, i nomi delle impostazioni, gli avvisi e i collegamenti, usando una terminologia naturale nella lingua di destinazione.
 
 ## Ambito
 

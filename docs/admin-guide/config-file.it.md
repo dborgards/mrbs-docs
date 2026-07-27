@@ -1,4 +1,4 @@
-# `config.inc.php` in modo approfondito
+# Guida approfondita a `config.inc.php`
 
 `web/config.inc.php` è il file di configurazione di proprietà dell'installazione per MRBS. Contiene comportamenti specifici del sito e solitamente contiene segreti. Trattalo come una configurazione di produzione, non come un file sorgente dell'applicazione.
 
@@ -37,9 +37,9 @@ flowchart LR
 
     I valori dell'area già memorizzati nel database vengono modificati tramite **Sale**. La modifica di `areadefaults.inc.php` o una sostituzione in `config.inc.php` non riscrive le aree esistenti.
 
-## PHP sintassi
+## Sintassi PHP
 
-La configurazione è eseguibile PHP. Ogni istruzione termina con un punto e virgola. Le stringhe possono utilizzare virgolette singole o doppie:
+La configurazione è codice PHP eseguibile. Ogni istruzione termina con un punto e virgola. Le stringhe possono utilizzare virgolette singole o doppie:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -66,7 +66,7 @@ Non aggiungere un tag di chiusura `?>`. Può introdurre output accidentali e int
 
 ## Impostazioni minime
 
-Un nuovo sito normalmente necessita di un fuso orario della stanza e di una connessione al database:
+Un nuovo sito normalmente necessita di un fuso orario della sala e di una connessione al database:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -80,7 +80,7 @@ $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
 
-Utilizza il fuso orario in cui si trovano le stanze. Può differire dal fuso orario del server.
+Utilizza il fuso orario in cui si trovano le sale. Può differire dal fuso orario del server.
 
 ## Configurazione della banca dati
 
@@ -162,7 +162,7 @@ $auth['only_admin_can_book'] = false;
 $auth['admin_must_obey_policies'] = true;
 ```
 
-Esaminate insieme le impostazioni correlate. Un calendario pubblico, un rapporto pubblico, un chiosco multimediale e una prenotazione privata possono esporre informazioni diverse.
+Esamina insieme le impostazioni correlate. Un calendario pubblico, un report pubblico, la modalità chiosco e una prenotazione privata possono esporre informazioni diverse.
 
 ## Calendario e interfaccia
 
@@ -194,7 +194,7 @@ Testa le prenotazioni ricorrenti, multigiornaliere e di amministratore al limite
 
 ## E-mail
 
-Scegli un backend e configura mittente, destinatari, eventi e trasporto:
+Scegli un metodo di invio e configura mittente, destinatari, eventi e trasmissione:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ Le modifiche al database devono essere completate prima. Una colonna personalizz
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Il file incluso dovrebbe restituire o assegnare solo i valori attesi ed essere leggibile dal runtime PHP. Tienilo fuori dalla web root.
+Il file incluso deve restituire o assegnare solo i valori previsti ed essere leggibile dal processo PHP. Conservalo fuori dalla directory pubblica del server web.
 
 Le variabili d'ambiente possono anche essere lette esplicitamente:
 
@@ -309,12 +309,12 @@ Quindi verifica:
 
 - versioni dell'applicazione e del database su **Help**;
 - connessione al database e prefisso della tabella;
-- fuso orario della stanza e comportamento dell'ora legale;
+- fuso orario della sala e comportamento dell'ora legale;
 - login, logout, scadenza e mappatura amministratore;
 - opinioni pubbliche e private;
 - creare, modificare, eliminare, ricorrenza e limiti di policy;
 - mittente, destinatari e TLS dell'e-mail;
-- report, esportazioni, chiosco multimediale e multisito ove utilizzato; e
+- report, esportazioni, modalità chiosco e multisito, se utilizzati; e
 - log senza password o dati privati.
 
 ## Layout file consigliato

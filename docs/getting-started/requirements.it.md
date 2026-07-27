@@ -18,7 +18,7 @@ MRBS può essere eseguito su qualsiasi server Web supportato da PHP. Apache, ngi
 
     Questi sono i requisiti pubblicati con MRBS 1.12.2. Il sistema operativo e il fornitore del database potrebbero imporre versioni supportate più recenti.
 
-## PHP estensioni
+## Estensioni PHP
 
 Installa l'estensione per il database che intendi utilizzare, insieme alle estensioni richieste e consigliate di seguito.
 
@@ -49,13 +49,13 @@ Creare:
 - un account di database MRBS può essere utilizzato in fase di esecuzione; e
 - credenziali con diritti di modifica dello schema per l'installazione e gli aggiornamenti.
 
-L'account di aggiornamento può essere separato dall'account runtime con privilegi inferiori. Eseguire sempre il backup del database prima di un aggiornamento.
+L'account usato per gli aggiornamenti può essere distinto dall'account con privilegi ridotti utilizzato normalmente dall'applicazione. Esegui sempre il backup del database prima di un aggiornamento.
 
 ## Prima di continuare
 
 Dovresti sapere:
 
-- il fuso orario delle camere prenotate;
+- il fuso orario delle sale prenotate;
 - se utilizzerai MySQL/MariaDB o PostgreSQL;
 - l'host del database, il nome, il nome utente e la password;
 - l'URL pubblico al quale verrà servito MRBS; e

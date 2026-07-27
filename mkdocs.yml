@@ -552,8 +552,8 @@ plugins:
           name: Italiano
           build: true
           nav_translations:
-            "Home": "Casa"
-            "Getting started": "Iniziare"
+            "Home": "Pagina iniziale"
+            "Getting started": "Primi passi"
             "Requirements": "Requisiti"
             "Installation": "Installazione"
             "First setup": "Prima configurazione"
@@ -566,7 +566,7 @@ plugins:
             "Areas and rooms": "Aree e sale"
             "Users and permissions": "Utenti e permessi"
             "Configuration": "Configurazione"
-            "config.inc.php in depth": "config.inc.php in modo approfondito"
+            "config.inc.php in depth": "Guida approfondita a config.inc.php"
             "Custom fields": "Campi personalizzati"
             "Text and translations": "Testi e traduzioni"
             "Booking policies": "Politiche di prenotazione"
@@ -574,7 +574,7 @@ plugins:
             "Authentication": "Autenticazione"
             "Choose a method": "Scegli un metodo"
             "Database authentication": "Autenticazione del database"
-            "LDAP authentication": "LDAP autenticazione"
+            "LDAP authentication": "Autenticazione LDAP"
             "External identity providers": "Provider di identità esterni"
             "Operations": "Operazioni"
             "Security": "Sicurezza"

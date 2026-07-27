@@ -1,10 +1,10 @@
 # Aree e sale
 
-Aree e stanze sono il cuore di un'installazione MRBS.
+Aree e sale sono il cuore di un'installazione MRBS.
 
 ## Pianifica la gerarchia
 
-Utilizza un'area per le risorse che condividono il comportamento di pianificazione. I buoni confini dell'area includono:
+Utilizza un'area per raggruppare risorse che condividono le stesse regole di pianificazione. Un'area può corrispondere, ad esempio, a:
 
 - un edificio o un campus;
 - un fuso orario;
@@ -12,7 +12,7 @@ Utilizza un'area per le risorse che condividono il comportamento di pianificazio
 - un calendario o una risoluzione temporale; o
 - una politica comune di prenotazione e privacy.
 
-Utilizza le stanze per le risorse individuali riservate dalle persone.
+Utilizza le sale per rappresentare le singole risorse prenotabili.
 
 ## Impostazioni dell'area
 
@@ -33,22 +33,22 @@ Le impostazioni salvate per un'area esistente vengono archiviate nel database.
 
 !!! important
 
-    `areadefaults.inc.php` fornisce valori predefiniti per le aree **nuove**. La modifica non aggiorna le aree esistenti. Modifica le aree esistenti tramite **Sale**.
+    `areadefaults.inc.php` fornisce i valori predefiniti per le aree **nuove**. La sua modifica non aggiorna le aree esistenti, che devono essere modificate tramite **Sale**.
 
 ## Impostazioni della sala
 
-Dai ad ogni stanza un nome unico e riconoscibile. Le descrizioni possono includere istruzioni su capacità, attrezzatura, accessibilità o posizione.
+Dai ad ogni sala un nome unico e riconoscibile. Le descrizioni possono includere istruzioni su capacità, attrezzatura, accessibilità o posizione.
 
 I campi di contatto dell'amministratore possono essere utilizzati per la notifica e la gestione delegata. Mantieni aggiornati gli indirizzi, soprattutto quando gli amministratori di area o sala ricevono messaggi di prenotazione.
 
 ## Modalità periodo
 
-La modalità Periodo sostituisce gli orari dell'orologio con intervalli denominati, ad esempio lezioni o turni. Definire i periodi in configurazione prima di creare o modificare un'area che li utilizzi.
+La modalità periodo sostituisce gli orari con intervalli denominati, ad esempio lezioni o turni. Definisci i periodi nella configurazione prima di creare o modificare un'area che li utilizza.
 
 Le modifiche all'orario in tempo reale possono influenzare il modo in cui vengono visualizzate le prenotazioni esistenti. Pianificare e testare modifiche significative del periodo prima di applicarle in produzione.
 
 ## Campi personalizzati della sala
 
-MRBS può visualizzare colonne di database aggiuntive sulle stanze. I campi personalizzati richiedono una modifica dello schema e una configurazione per le etichette o le opzioni di selezione.
+MRBS può visualizzare colonne di database aggiuntive sulle sale. I campi personalizzati richiedono una modifica dello schema e una configurazione per le etichette o le opzioni di selezione.
 
-Eseguire prima il backup del database e seguire le regole dei campi personalizzati nel documento originale `INSTALL` per MRBS 1.12.2.
+Esegui prima il backup del database e segui le regole per i campi personalizzati riportate nel documento originale `INSTALL` di MRBS 1.12.2.

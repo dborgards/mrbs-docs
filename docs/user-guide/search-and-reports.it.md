@@ -13,7 +13,7 @@ I campi privati e i dettagli della prenotazione rimangono soggetti al controllo 
 I report possono essere filtrati per:
 
 - intervallo di date;
-- zona o stanza;
+- zona o sala;
 - tipologia di prenotazione;
 - creatore;
 - descrizione o altri campi di prenotazione; e
@@ -33,4 +33,4 @@ Gli amministratori possono esporre report selezionati senza la normale autentica
 
 !!! warning
 
-    L'accesso ai report pubblici può rivelare informazioni sulla prenotazione. Limita le aree e le stanze consentite, utilizza chiavi non identificabili e verifica il risultato mentre sei disconnesso prima di pubblicare un collegamento.
+    L'accesso ai report pubblici può rivelare informazioni sulla prenotazione. Limita le aree e le sale consentite, utilizza chiavi non identificabili e verifica il risultato mentre sei disconnesso prima di pubblicare un collegamento.

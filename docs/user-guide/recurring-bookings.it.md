@@ -14,12 +14,12 @@ Quando la ricorrenza è disponibile:
 
 I modelli esatti offerti dipendono dalla modalità calendario configurata.
 
-## Posizioni mensili
+## Posizione del giorno nel mese
 
-MRBS distingue tra un giorno feriale numerato e l'ultimo giorno feriale di un mese.
+MRBS distingue tra un giorno della settimana in posizione ordinale e l'ultimo giorno della settimana di un mese.
 
-- **Fifth Monday** crea un'occorrenza solo nei mesi che contengono cinque lunedì.
-- **Last Monday** utilizza il quarto lunedì quando un mese ne ha solo quattro.
+- **Quinto lunedì** crea un'occorrenza solo nei mesi che contengono cinque lunedì.
+- **Ultimo lunedì** utilizza il quarto lunedì nei mesi che ne hanno soltanto quattro.
 
 La stessa distinzione vale quando si conta all'indietro a partire dalla fine del mese.
 
@@ -32,7 +32,7 @@ Ogni occorrenza generata viene controllata. Una serie può fallire quando:
 - la serie supera il numero massimo di voci configurato; o
 - la data di fine richiesta non rientra nella finestra di prenotazione consentita.
 
-MRBS 1.12.2 ha come impostazione predefinita un massimo di 366 voci generate. Gli amministratori possono modificare `$max_rep_entrys`, ma dovrebbero mantenere un limite pratico per evitare serie accidentali di grandi dimensioni.
+Per impostazione predefinita, MRBS 1.12.2 genera al massimo 366 voci. Gli amministratori possono modificare `$max_rep_entrys`, ma è opportuno mantenere un limite ragionevole per evitare serie involontariamente molto lunghe.
 
 ## Modificare o eliminare una serie
 

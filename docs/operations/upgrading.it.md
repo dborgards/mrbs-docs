@@ -29,7 +29,7 @@ In particolare:
 
 MRBS aggiorna automaticamente gli schemi storici supportati alla prima esecuzione dell'applicazione. Potrebbe richiedere credenziali del database con diritti di alterazione delle tabelle.
 
-Utilizzare un account di aggiornamento dedicato se il normale account di runtime non può modificare lo schema.
+Utilizza un account dedicato agli aggiornamenti se il normale account del database dell'applicazione non può modificare lo schema.
 
 ## Verifica
 
@@ -43,9 +43,9 @@ Dopo l'aggiornamento, prova:
 - approvazione e registrazione ove abilitata;
 - ricerca, report ed esportazione;
 - consegna della posta elettronica; e
-- percorsi di background o di integrazione come LDAP, SAML o accesso CMS.
+- procedure di autenticazione o integrazione come LDAP, SAML o accesso tramite CMS.
 
-Controlla la pagina **Help** dell'amministratore per le versioni MRBS e schema previste.
+Controlla la pagina **Guida** dell'amministratore per verificare le versioni previste di MRBS e dello schema.
 
 ## Rollback
 

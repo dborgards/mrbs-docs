@@ -29,17 +29,17 @@ Determinare se l'errore riguarda la gestione della sessione o la verifica delle 
 - disponibilità del provider di identità e TLS;
 - filtri utente, ruoli, gruppi o attributi;
 - account disabilitati o scaduti; e
-- PHP estensioni richieste dal backend.
+- le estensioni PHP richieste dal metodo di autenticazione.
 
 Mantenere una procedura di ripristino separata per l'accesso come amministratore.
 
-## I tempi sono sbagliati
+## Gli orari visualizzati sono errati
 
-Verifica il fuso orario della stanza, il fuso orario dell'area, il fuso orario globale `$timezone`, PHP e la transizione all'ora legale. Utilizza il fuso orario delle stanze, non necessariamente quello del server o dell'amministratore.
+Verifica il fuso orario della sala, il fuso orario dell'area, il fuso orario globale `$timezone`, PHP e la transizione all'ora legale. Utilizza il fuso orario delle sale, non necessariamente quello del server o dell'amministratore.
 
 ## L'e-mail non arriva
 
-Verifica l'evento abilitato e il ruolo del destinatario, quindi controlla l'indirizzo del mittente, il backend, il trasporto SMTP, l'autenticazione, TLS e i log del server di posta. Prova a creare, modificare ed eliminare separatamente.
+Verifica che l'evento e il tipo di destinatario siano abilitati, quindi controlla l'indirizzo del mittente, il metodo di invio, la connessione SMTP, l'autenticazione, TLS e i registri del server di posta. Prova separatamente la creazione, la modifica e l'eliminazione.
 
 ## Una modifica alla configurazione non ha alcun effetto
 
@@ -48,7 +48,7 @@ Le cause comuni includono:
 - modifica di un file predefinito invece di `config.inc.php`;
 - modificare le impostazioni predefinite dell'area quando l'area esistente dispone di impostazioni del database;
 - modificare una distribuzione o un sito diverso in modalità multisito;
-- PHP caching del codice operativo; e
+- la cache opcode di PHP; e
 - un'assegnazione di configurazione successiva sovrascrive quella precedente.
 
 ## Raccogli dati diagnostici utili

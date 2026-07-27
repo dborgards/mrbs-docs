@@ -1,4 +1,4 @@
-# LDAP autenticazione
+# Autenticazione LDAP
 
 L'autenticazione LDAP verifica gli utenti MRBS rispetto a una directory LDAP come OpenLDAP o Microsoft Active Directory.
 

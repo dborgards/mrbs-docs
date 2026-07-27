@@ -41,7 +41,7 @@ Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in 
 
 | Compito | Collocamento |
 | --- | --- |
-| Seleziona il back-end | `$mail_settings['admin_backend']` |
+| Seleziona il metodo di invio | `$mail_settings['admin_backend']` |
 | Mittente | `$mail_settings['from']` |
 | Destinatari predefiniti | `$mail_settings['recipients']` |
 | Prenotazione eventi | `$mail_settings['on_new']`, `on_change`, `on_delete` |
@@ -55,7 +55,7 @@ Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in 
 | Intervallo di report predefinito | `$default_report_days` |
 | Separatori e codifica CSV | `$csv_*` impostazioni |
 | Chiavi di rapporto pubbliche | `$report_keys_enabled`, `$report_keys` |
-| Lista consentita per aree/stanze pubbliche | `$report_open_areas`, `$report_open_rooms` |
+| Lista consentita per aree/sale pubbliche | `$report_open_areas`, `$report_open_rooms` |
 
 ## Impostazioni predefinite dell'area
 

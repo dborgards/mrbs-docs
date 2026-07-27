@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Sale riunioni, senza documentazione cartacea
+# Prenotazione delle sale riunioni, senza moduli cartacei
 
 MRBS è un'applicazione gratuita basata sul Web per la prenotazione di sale riunioni e altre risorse condivise. Questo manuale riguarda **MRBS 1.12.2**.
 
@@ -30,7 +30,7 @@ MRBS è un'applicazione gratuita basata sul Web per la prenotazione di sale riun
 
     ---
 
-    Configura aree, stanze, utenti, autenticazione, e-mail e policy di prenotazione.
+    Configura aree, sale, utenti, autenticazione, e-mail e policy di prenotazione.
 
     [:octicons-arrow-right-24: Guida per l'amministratore](admin-guide/areas-and-rooms.md)
 
@@ -66,7 +66,7 @@ MRBS è un'applicazione gratuita basata sul Web per la prenotazione di sale riun
 
     Questo manuale descrive MRBS 1.12.2. Le impostazioni e il comportamento nel ramo di sviluppo o nelle versioni precedenti potrebbero differire.
 
-## Cosa fornisce MRBS
+## Cosa offre MRBS
 
 - Visualizzazioni del calendario per giorno, settimana, mese e anno
 - Prenotazioni ricorrenti flessibili

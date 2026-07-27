@@ -1,6 +1,6 @@
 # Campi personalizzati
 
-MRBS 1.12.2 può scoprire colonne aggiuntive del database e utilizzarle come campi per prenotazioni, camere e utenti. I campi personalizzati sono quindi estensioni dello schema, non impostazioni che creano colonne automaticamente.
+MRBS 1.12.2 può scoprire colonne aggiuntive del database e utilizzarle come campi per prenotazioni, sale e utenti. I campi personalizzati sono quindi estensioni dello schema, non impostazioni che creano colonne automaticamente.
 
 !!! warning "Prima fai il backup"
 
@@ -12,7 +12,7 @@ MRBS 1.12.2 può scoprire colonne aggiuntive del database e utilizzarle come cam
 | --- | --- | --- |
 | `entry` | Dati aggiuntivi per una prenotazione individuale | Aggiungi la colonna identica a `repeat` |
 | `repeat` | Dati del modello per una prenotazione ricorrente | Mantieni nome, tipo, lunghezza, annullabilità e impostazione predefinita identici a `entry` |
-| `room` | Proprietà di stanze o risorse aggiuntive | Visualizzato e modificato con i dati della camera |
+| `room` | Proprietà di sale o risorse aggiuntive | Visualizzato e modificato con i dati della sala |
 | `users` | Dati aggiuntivi del profilo utente | Utilizzato solo con l'autenticazione del database |
 
 Una colonna `entry` senza una colonna `repeat` identica causa il fallimento delle operazioni di prenotazione ricorrenti. Tratta la coppia come un cambiamento di schema.
@@ -21,13 +21,13 @@ Utilizza solo lettere, numeri e trattini bassi nel nome di una colonna. Per comp
 
 ## Tipi di database supportati
 
-| tipo SQL | MRBS controllo |
+| Tipo SQL | Controllo MRBS |
 | --- | --- |
 | `TEXT` | Testo su più righe |
 | `VARCHAR` | Inserimento di testo o testo su più righe, a seconda della sua lunghezza massima |
 | `DATE` | Inserimento della data |
 | `DECIMAL` / `NUMERIC` | Inserimento del numero |
-| `INT` | Ingresso intero |
+| `INT` | Inserimento di un numero intero |
 | `SMALLINT` / `TINYINT` | Casella di controllo, interpretata come valore booleano |
 
 Utilizza `SMALLINT` per i campi personalizzati booleani su PostgreSQL e `TINYINT` su MySQL. Altri tipi di colonne non sono supportati dalla gestione automatica dei campi personalizzati.
@@ -50,7 +50,7 @@ ALTER TABLE mrbs_repeat
 
 Entrambe le istruzioni funzionano con MySQL e PostgreSQL. Verificare le definizioni risultanti in entrambe le tabelle prima di aprire il modulo di prenotazione.
 
-### Casella di controllo della stanza
+### Casella di controllo della sala
 
 === "MySQL"
 
@@ -66,7 +66,7 @@ Entrambe le istruzioni funzionano con MySQL e PostgreSQL. Verificare le definizi
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-In MRBS 1.12.2, l'impostazione predefinita del database viene utilizzata quando viene creata una nuova riga. Scegli deliberatamente le impostazioni predefinite, in particolare per i campi e le caselle di controllo obbligatori.
+In MRBS 1.12.2, quando viene creata una nuova riga viene utilizzato il valore predefinito del database. Scegli questi valori con attenzione, in particolare per i campi obbligatori e le caselle di controllo.
 
 ## Assegna al campo un'etichetta tradotta
 
@@ -79,7 +79,7 @@ $vocab_override['fr']['entry.catering'] = 'Restauration';
 $vocab_override['es']['entry.catering'] = 'Catering';
 ```
 
-Per una coppia `entry`/`repeat`, definire solo `entry.catering`; non è necessario alcun token `repeat.catering`. I campi stanza e utente utilizzano token come `room.coffee_machine` e `users.phone`.
+Per una coppia `entry`/`repeat`, definire solo `entry.catering`; non è necessario alcun token `repeat.catering`. I campi sala e utente utilizzano token come `room.coffee_machine` e `users.phone`.
 
 Vedi [Testi e traduzioni](text-and-translations.md) per le sostituzioni del vocabolario, i file della lingua e le pagine della Guida tradotte.
 
@@ -213,7 +213,7 @@ Le didascalie delle opzioni in questo esempio rimangono le stesse in ogni lingua
 
 ## Cambia, rimuovi e aggiorna
 
-Prima di abbreviare una colonna o modificarne il tipo, controlla i valori esistenti e testa la conversione. Prima di rimuovere un campo, rimuovi i riferimenti alla configurazione, distribuisci la modifica, verifica che l'applicazione funzioni e solo dopo rilascia la colonna tramite il normale processo di modifica del database. Per i campi di prenotazione, modifica sia `entry` che `repeat`.
+Prima di ridurre la lunghezza di una colonna o modificarne il tipo, controlla i valori esistenti e prova la conversione. Prima di rimuovere un campo, elimina i riferimenti nella configurazione, distribuisci la modifica, verifica il funzionamento dell'applicazione e solo allora elimina la colonna con la normale procedura di modifica del database. Per i campi di prenotazione, modifica sia `entry` sia `repeat`.
 
 Registra ogni colonna personalizzata nella documentazione operativa del sito e ricontrollala dopo ogni aggiornamento MRBS. Gli script dello schema standard MRBS non possiedono queste colonne.
 

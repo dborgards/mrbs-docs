@@ -11,7 +11,7 @@ MRBS separa il vocabolario dell'applicazione, i termini specifici del sito, le p
 
 ## Sostituisci la formulazione per un sito
 
-Non modificare un file di lingua fornito semplicemente per rinominare "Stanza" o modificare il titolo del sito. Trova il token in `web/lang/lang.en`, quindi sovrascrivilo:
+Non modificare un file di lingua fornito semplicemente per rinominare "Sala" o modificare il titolo del sito. Trova il token in `web/lang/lang.en`, quindi sovrascrivilo:
 
 ```php
 $vocab_override['en']['mrbs'] = 'Resource Booking';
@@ -34,17 +34,17 @@ $vocab_override['en']['users.zip_code.oninvalid'] =
 $vocab_override['en']['type.C'] = 'Customer booking';
 ```
 
-I token con campo personalizzato sono descritti in [Campi personalizzati](custom-fields.md). Le descrizioni del tipo di prenotazione utilizzano `type.X`, dove `X` è il codice del tipo configurato.
+I token dei campi personalizzati sono descritti in [Campi personalizzati](custom-fields.md). Le descrizioni dei tipi di prenotazione utilizzano `type.X`, dove `X` è il codice del tipo configurato.
 
 Le sostituzioni sopravvivono a un aggiornamento perché risiedono nella configurazione del sito. Ricontrolla il loro significato se una versione modifica il token originale o il suo contesto.
 
-## Preservare i marcatori di sostituzione
+## Mantenere i segnaposto di formattazione
 
 Le stringhe linguistiche possono contenere marcatori `printf` come `%s`, `%d` o forme posizionali come `%1$d`. Conserva ogni indicatore e il suo tipo. Una traduzione può riordinare gli argomenti solo con la forma posizionale.
 
 Conserva anche i frammenti HTML intenzionali, la semantica della punteggiatura e gli spazi circostanti. Testare le stringhe con conteggi pari a zero, uno e molti, ove applicabile.
 
-## Seleziona la lingua di esecuzione
+## Selezionare la lingua dell'interfaccia
 
 Per impostazione predefinita, MRBS sceglie una lingua dal browser:
 
@@ -89,7 +89,7 @@ Quindi:
 php -l web/lang/lang.xx
 ```
 
-MRBS carica prima il riferimento inglese e poi la lingua selezionata, quindi i token mancanti ricadono nell'inglese.
+MRBS carica prima il vocabolario inglese e poi quello della lingua selezionata; i token mancanti vengono quindi mostrati in inglese.
 
 ### Controlla la completezza
 
@@ -133,7 +133,7 @@ docs/admin-guide/custom-fields.fr.md
 docs/admin-guide/custom-fields.es.md
 ```
 
-L'inglese è la documentazione di riserva. Questi file non influiscono sull'interfaccia utente dell'applicazione MRBS o sulla relativa pagina della Guida.
+L'inglese è la lingua di riserva della documentazione. Questi file non influiscono sull'interfaccia dell'applicazione MRBS né sulla relativa pagina della Guida.
 
 ## Flusso di lavoro sicuro per l'aggiornamento
 
@@ -143,12 +143,12 @@ L'inglese è la documentazione di riserva. Questi file non influiscono sull'inte
 4. Esegui `php -l` su ogni file di lingua modificato.
 5. Esegui `checklang.php` su un'istanza di sviluppo limitata.
 6. Esamina separatamente le modifiche alle domande frequenti.
-7. Testare tutte le lingue attive prima della distribuzione.
+7. Verifica tutte le lingue attive prima della distribuzione.
 
 ## Lista di controllo per la verifica
 
 - Il rilevamento del browser e l'impostazione predefinita forzata selezionano la lingua prevista.
-- I token mancanti ricadono nell'inglese comprensibile.
+- I token mancanti vengono mostrati in un inglese comprensibile.
 - La navigazione, i moduli, gli errori, le approvazioni e le pagine di amministrazione vengono visualizzati correttamente.
 - `%s`, `%d` e gli indicatori di posizione ricevono i valori corretti.
 - Date, ore, giorni feriali e fusi orari utilizzano le impostazioni internazionali previste.

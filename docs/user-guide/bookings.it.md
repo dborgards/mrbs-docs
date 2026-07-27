@@ -8,7 +8,7 @@ Compila il modulo di prenotazione:
 
 - titolo o breve descrizione;
 - data e ora di inizio e fine;
-- stanza;
+- sala;
 - tipologia di prenotazione;
 - descrizione ed eventuali campi personalizzati; e
 - opzioni di privacy, conferma o registrazione quando abilitate.
@@ -17,20 +17,20 @@ Salva la prenotazione. MRBS controlla la richiesta rispetto alle prenotazioni es
 
 !!! tip
 
-    Se più utenti tentano di prenotare la stessa camera e lo stesso orario, prevale la prima prenotazione valida salvata. Le richieste successive in conflitto vengono respinte.
+    Se più utenti tentano di prenotare la stessa sala e lo stesso orario, prevale la prima prenotazione valida salvata. Le richieste successive in conflitto vengono respinte.
 
 ## Modifica una prenotazione
 
 Apri la prenotazione e scegli l'azione di modifica. Un utente normale generalmente può modificare le proprie prenotazioni; gli amministratori possono gestire le prenotazioni di altri utenti a meno che la politica del sito non li limiti.
 
-La modifica della stanza, della data o della durata fa sì che MRBS controlli nuovamente i conflitti e le politiche.
+La modifica della sala, della data o della durata fa sì che MRBS controlli nuovamente i conflitti e le politiche.
 
 ## Elimina una prenotazione
 
 Apri la prenotazione e scegli Elimina. Normalmente devi essere:
 
 - l'utente che ha creato la prenotazione;
-- un amministratore della prenotazione per l'area o la camera; o
+- un amministratore della prenotazione per l'area o la sala; o
 - un amministratore di sistema.
 
 L'eliminazione di una prenotazione ricorrente può offrire la scelta tra un'occorrenza e la serie completa. Esamina attentamente la conferma.

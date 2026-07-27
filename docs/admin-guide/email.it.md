@@ -1,10 +1,10 @@
 # Notifiche e-mail
 
-MRBS può avvisare gli amministratori, i contatti delle stanze, i creatori delle prenotazioni e altri destinatari quando le prenotazioni cambiano.
+MRBS può avvisare gli amministratori, i contatti delle sale, i creatori delle prenotazioni e altri destinatari quando le prenotazioni cambiano.
 
-## Scegli un back-end
+## Scegli un metodo di invio
 
-MRBS 1.12.2 supporta i backend PHP mail, Sendmail, qmail e SMTP. SMTP è solitamente l'opzione più semplice da diagnosticare e proteggere.
+MRBS 1.12.2 supporta la funzione mail di PHP, Sendmail, qmail e SMTP. SMTP è in genere l'opzione più semplice da diagnosticare e proteggere.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -45,7 +45,7 @@ I messaggi possono includere:
 
 Considera la privacy prima di includere dettagli completi. La posta elettronica esce dal limite di controllo dell'accesso dell'applicazione.
 
-## Sicurezza dei trasporti
+## Sicurezza della trasmissione
 
 Mantieni abilitata la verifica del peer e del nome host per SMTP TLS:
 

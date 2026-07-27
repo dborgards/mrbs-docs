@@ -8,11 +8,11 @@ Il metodo di autenticazione predefinito è `db`. In una nuova installazione MRBS
 
 Utilizza un account univoco con una password complessa. Crea account non amministratori separati per le normali prenotazioni invece di utilizzare l'account amministratore per il lavoro quotidiano.
 
-Se hai selezionato un altro backend di autenticazione, definisci la mappatura dell'amministratore prima di continuare. Vedi [Autenticazione](../authentication/index.md).
+Se hai selezionato un altro metodo di autenticazione, definisci la mappatura degli amministratori prima di continuare. Vedi [Autenticazione](../authentication/index.md).
 
 ## Crea un'area
 
-Un'**area** raggruppa le stanze che condividono una posizione, un orario o una politica di prenotazione. Gli esempi includono un edificio, un ufficio, un campus o una raccolta di attrezzature.
+Un'**area** raggruppa le sale che condividono una posizione, un orario o una politica di prenotazione. Gli esempi includono un edificio, un ufficio, un campus o una raccolta di attrezzature.
 
 1. Accedi come amministratore.
 2. Apri **Sale**.
@@ -24,21 +24,21 @@ Le impostazioni dell'area memorizzate nel database si applicano a quell'area. Le
 
 ## Crea una sala
 
-Ogni risorsa prenotabile è rappresentata come una stanza.
+Ogni risorsa prenotabile è rappresentata come una sala.
 
 1. Apri l'area da **Sale**.
-2. Aggiungi una stanza.
+2. Aggiungi una sala.
 3. Dategli un nome e una descrizione chiari.
 4. Aggiungi i dettagli di contatto o l'indirizzo di un amministratore, se richiesto.
-5. Salva la stanza.
+5. Salva la sala.
 
-Le stanze possono rappresentare qualcosa di più di semplici sale riunioni fisiche, ad esempio veicoli, attrezzature, scrivanie o spazi didattici.
+Le sale possono rappresentare qualcosa di più di semplici sale riunioni fisiche, ad esempio veicoli, attrezzature, scrivanie o spazi didattici.
 
 ## Effettua una prenotazione di prova
 
 Apri una visualizzazione del calendario, scegli una fascia oraria disponibile e crea una breve prenotazione di prova. Verificare che:
 
-- la prenotazione appare nella camera e nel fuso orario previsti;
+- la prenotazione appare nella sala e nel fuso orario previsti;
 - un'altra prenotazione sovrapposta viene respinta;
 - l'ideatore può modificare o cancellare la prenotazione;
 - un amministratore può gestirlo; e

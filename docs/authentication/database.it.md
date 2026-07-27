@@ -7,7 +7,7 @@ $auth["type"] = "db";
 $auth["session"] = "php";
 ```
 
-## Amministratore iniziale
+## Primo amministratore
 
 In un'installazione vuota, MRBS richiede il primo account amministratore. Successivamente, gli amministratori gestiscono gli utenti tramite l'interfaccia web.
 
@@ -53,8 +53,8 @@ Ciò può preservare l'attribuzione e l'integrità del reporting. Decidi se la t
 
 ## Guida operativa
 
-- Dai a ogni persona un resoconto individuale.
+- Assegna a ogni persona un account individuale.
 - Non condividere le credenziali di amministratore.
 - Proteggi la consegna della posta utilizzata per la reimpostazione della password.
 - Esamina regolarmente gli account amministratore.
-- Eseguire il backup del database perché contiene l'archivio identità completo.
+- Esegui il backup del database, perché contiene l'intero archivio delle identità.

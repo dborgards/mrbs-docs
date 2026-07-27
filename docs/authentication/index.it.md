@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Livelli di accesso
 
-MRBS riconosce utenti sconosciuti, utenti autenticati e amministratori. L'autenticazione stabilisce l'identità; la configurazione o il backend selezionato determinano il livello di accesso.
+MRBS distingue tra utenti anonimi, utenti autenticati e amministratori. L'autenticazione stabilisce l'identità; la configurazione e il metodo scelto determinano il livello di accesso.
 
 ## Metodi disponibili in 1.12.2
 

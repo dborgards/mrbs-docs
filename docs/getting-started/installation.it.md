@@ -4,7 +4,7 @@ Un'installazione MRBS è composta da tre parti: file dell'applicazione, tabelle 
 
 ## 1. Installare i file dell'applicazione
 
-Scarica la versione MRBS 1.12.2 e decomprimila all'esterno della web root. Pubblica il contenuto della sua directory `web/` all'URL dove MRBS dovrebbe essere disponibile.
+Scarica MRBS 1.12.2 e decomprimilo al di fuori della directory pubblica del server web. Pubblica il contenuto della directory `web/` all'URL dal quale MRBS dovrà essere raggiungibile.
 
 Ad esempio:
 
@@ -39,7 +39,7 @@ Configurare il server Web in modo che `/var/www/mrbs` sia la radice del document
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Controlla `grant.pg.sql` se l'account del database di runtime necessita di autorizzazioni esplicite.
+    Controlla `grant.pg.sql` se l'account del database utilizzato dall'applicazione richiede autorizzazioni esplicite.
 
 Gli script dello schema utilizzano il prefisso della tabella `mrbs_`. Se modifichi `$db_tbl_prefix`, applica lo stesso prefisso in modo coerente allo schema.
 
