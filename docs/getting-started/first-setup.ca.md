@@ -18,19 +18,19 @@ An **zona** sales de grups que comparteixen una ubicació, un horari o una polí
 2. Obert **Habitacions**.
 3. Afegeix una àrea.
 4. Establiu la seva zona horària, l'horari d'obertura, la resolució horària i la política de reserves.
-5. Salva la zona.
+5. Deseu l'àrea.
 
 Els paràmetres d'àrea emmagatzemats a la base de dades s'apliquen a aquesta àrea. Canvis a `areadefaults.inc.php` o substitucions equivalents només afecten les àrees creades posteriorment.
 
-## Crea una habitació
+## Creeu una aula
 
 Cada recurs reservable es representa com una sala.
 
 1. Obriu la zona des de **Habitacions**.
-2. Afegeix una habitació.
+2. Afegiu una aula.
 3. Doneu-li un nom i una descripció clars.
 4. Afegiu dades de contacte o una adreça d'administrador si cal.
-5. Guarda l'habitació.
+5. Deseu l'aula.
 
 Les sales poden representar més que sales de reunions físiques, com ara vehicles, equipaments, escriptoris o espais d'ensenyament.
 

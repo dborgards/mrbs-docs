@@ -1,4 +1,4 @@
-# Zones i habitacions
+# Àrees i aules
 
 Les àrees i habitacions són el nucli d'una instal·lació MRBS.
 
@@ -35,7 +35,7 @@ La configuració desada per a una àrea existent s'emmagatzema a la base de dade
 
     `areadefaults.inc.php` proporciona valors predeterminats per a **nou** àrees. En canviar-lo, no s'actualitzen les àrees existents. Editeu les àrees existents mitjançant **Habitacions**.
 
-## Configuració de l'habitació
+## Configuració de l'aula
 
 Dóna a cada habitació un nom únic i reconeixible. Les descripcions poden incloure instruccions de capacitat, equipament, accessibilitat o ubicació.
 
@@ -47,7 +47,7 @@ El mode de període substitueix les hores del rellotge per espais amb nom, com a
 
 Els canvis en un horari en directe poden afectar com es mostren les reserves existents. Planificar i provar els canvis significatius del període abans d'aplicar-los a la producció.
 
-## Camps de sala personalitzats
+## Camps personalitzats de l'aula
 
 MRBS pot mostrar columnes de bases de dades addicionals a les sales. Els camps personalitzats requereixen un canvi d'esquema i una configuració per a les etiquetes o opcions de selecció.
 
