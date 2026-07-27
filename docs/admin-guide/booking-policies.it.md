@@ -10,7 +10,7 @@ Le aree possono definire:
 - preavviso minimo e massimo per la cancellazione di una prenotazione;
 - durata massima della prenotazione;
 - prima e ultima data di prenotazione consentita;
-- giorni feriali e festivi consentiti; E
+- giorni feriali e festivi consentiti; e
 - quando la prenotazione si apre in modalità periodo.
 
 ## Limiti di utilizzo

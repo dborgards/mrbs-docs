@@ -46,7 +46,7 @@ Il server web potrebbe utilizzare un'installazione PHP diversa. Dopo la configur
 Creare:
 
 - un database vuoto per MRBS;
-- un account di database MRBS può essere utilizzato in fase di esecuzione; E
+- un account di database MRBS può essere utilizzato in fase di esecuzione; e
 - credenziali con diritti di modifica dello schema per l'installazione e gli aggiornamenti.
 
 L'account di aggiornamento può essere separato dall'account runtime con privilegi inferiori. Eseguire sempre il backup del database prima di un aggiornamento.
@@ -58,7 +58,7 @@ Dovresti sapere:
 - il fuso orario delle camere prenotate;
 - se utilizzerai MySQL/MariaDB o PostgreSQL;
 - l'host del database, il nome, il nome utente e la password;
-- l'URL pubblico al quale verrà servito MRBS; E
+- l'URL pubblico al quale verrà servito MRBS; e
 - quale [metodo di autenticazione](../authentication/index.md) intendi utilizzare.
 
 Continua con [Installazione](installation.md).

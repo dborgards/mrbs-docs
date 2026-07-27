@@ -15,18 +15,18 @@ Se hai selezionato un altro backend di autenticazione, definisci la mappatura de
 Un'**area** raggruppa le stanze che condividono una posizione, un orario o una politica di prenotazione. Gli esempi includono un edificio, un ufficio, un campus o una raccolta di attrezzature.
 
 1. Accedi come amministratore.
-2. Apri **Camere**.
+2. Apri **Sale**.
 3. Aggiungi un'area.
 4. Imposta il fuso orario, gli orari di apertura, la risoluzione temporale e la politica di prenotazione.
-5. Salvare la zona.
+5. Salva l'area.
 
 Le impostazioni dell'area memorizzate nel database si applicano a quell'area. Le modifiche a `areadefaults.inc.php` o sostituzioni equivalenti influiscono solo sulle aree create successivamente.
 
-## Crea una stanza
+## Crea una sala
 
 Ogni risorsa prenotabile è rappresentata come una stanza.
 
-1. Apri l'area da **Rooms**.
+1. Apri l'area da **Sale**.
 2. Aggiungi una stanza.
 3. Dategli un nome e una descrizione chiari.
 4. Aggiungi i dettagli di contatto o l'indirizzo di un amministratore, se richiesto.

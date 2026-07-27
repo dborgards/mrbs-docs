@@ -42,7 +42,7 @@ Dopo l'aggiornamento, prova:
 - prenotazioni ricorrenti;
 - approvazione e registrazione ove abilitata;
 - ricerca, report ed esportazione;
-- consegna della posta elettronica; E
+- consegna della posta elettronica; e
 - percorsi di background o di integrazione come LDAP, SAML o accesso CMS.
 
 Controlla la pagina **Help** dell'amministratore per le versioni MRBS e schema previste.

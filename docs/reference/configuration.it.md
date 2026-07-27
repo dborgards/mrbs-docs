@@ -67,7 +67,7 @@ Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in 
 - limiti di utilizzo;
 - riservatezza;
 - approvazione, promemoria e conferma;
-- registrazione; E
+- registrazione; e
 - tipologie di prenotazione.
 
 Configura le aree esistenti tramite l'interfaccia web.

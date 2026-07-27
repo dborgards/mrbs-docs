@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    I valori dell'area già memorizzati nel database vengono modificati tramite **Rooms**. La modifica di `areadefaults.inc.php` o una sostituzione in `config.inc.php` non riscrive le aree esistenti.
+    I valori dell'area già memorizzati nel database vengono modificati tramite **Sale**. La modifica di `areadefaults.inc.php` o una sostituzione in `config.inc.php` non riscrive le aree esistenti.
 
 ## PHP sintassi
 
@@ -314,7 +314,7 @@ Quindi verifica:
 - opinioni pubbliche e private;
 - creare, modificare, eliminare, ricorrenza e limiti di policy;
 - mittente, destinatari e TLS dell'e-mail;
-- report, esportazioni, chiosco multimediale e multisito ove utilizzato; E
+- report, esportazioni, chiosco multimediale e multisito ove utilizzato; e
 - log senza password o dati privati.
 
 ## Layout file consigliato

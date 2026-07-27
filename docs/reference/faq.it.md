@@ -115,7 +115,7 @@ Vedi [numero 4011](https://github.com/meeting-room-booking-system/mrbs-code/issu
 
 ### Perché un creatore di prenotazioni non può vedere Modifica o Elimina?
 
-Controlla la politica di prenotazione dell'area esistente tramite **Rooms**. I limiti e le regole di modifica anticipata/futura per le prenotazioni passate possono rimuovere tali azioni anche dal creatore. Conferma inoltre l'identità di accesso, la proprietà, lo stato di amministratore e se l'elemento è un'occorrenza o una serie.
+Controlla la politica di prenotazione dell'area esistente tramite **Sale**. I limiti e le regole di modifica anticipata/futura per le prenotazioni passate possono rimuovere tali azioni anche dal creatore. Conferma inoltre l'identità di accesso, la proprietà, lo stato di amministratore e se l'elemento è un'occorrenza o una serie.
 
 La modifica di `areadefaults.inc.php` non aggiorna un'area esistente. Vedi [numero 3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) e [Politiche di prenotazione](../admin-guide/booking-policies.md).
 

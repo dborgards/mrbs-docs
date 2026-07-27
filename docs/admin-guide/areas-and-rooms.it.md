@@ -1,4 +1,4 @@
-# Aree e stanze
+# Aree e sale
 
 Aree e stanze sono il cuore di un'installazione MRBS.
 
@@ -9,7 +9,7 @@ Utilizza un'area per le risorse che condividono il comportamento di pianificazio
 - un edificio o un campus;
 - un fuso orario;
 - un dipartimento con propri amministratori;
-- un calendario o una risoluzione temporale; O
+- un calendario o una risoluzione temporale; o
 - una politica comune di prenotazione e privacy.
 
 Utilizza le stanze per le risorse individuali riservate dalle persone.
@@ -26,16 +26,16 @@ L'amministrazione dell'area controlla le impostazioni come:
 - durata massima della prenotazione e limiti di utilizzo;
 - riservatezza;
 - approvazione, promemoria e conferma;
-- registrazione; E
+- registrazione; e
 - tipo di prenotazione predefinito.
 
 Le impostazioni salvate per un'area esistente vengono archiviate nel database.
 
 !!! important
 
-    `areadefaults.inc.php` fornisce valori predefiniti per le aree **new**. La modifica non aggiorna le aree esistenti. Modifica le aree esistenti tramite **Rooms**.
+    `areadefaults.inc.php` fornisce valori predefiniti per le aree **nuove**. La modifica non aggiorna le aree esistenti. Modifica le aree esistenti tramite **Sale**.
 
-## Impostazioni della stanza
+## Impostazioni della sala
 
 Dai ad ogni stanza un nome unico e riconoscibile. Le descrizioni possono includere istruzioni su capacità, attrezzatura, accessibilità o posizione.
 
@@ -47,7 +47,7 @@ La modalità Periodo sostituisce gli orari dell'orologio con intervalli denomina
 
 Le modifiche all'orario in tempo reale possono influenzare il modo in cui vengono visualizzate le prenotazioni esistenti. Pianificare e testare modifiche significative del periodo prima di applicarle in produzione.
 
-## Campi della stanza personalizzati
+## Campi personalizzati della sala
 
 MRBS può visualizzare colonne di database aggiuntive sulle stanze. I campi personalizzati richiedono una modifica dello schema e una configurazione per le etichette o le opzioni di selezione.
 

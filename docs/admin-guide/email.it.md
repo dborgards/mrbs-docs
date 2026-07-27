@@ -40,7 +40,7 @@ Puoi abilitare in modo indipendente i messaggi per le prenotazioni nuove, modifi
 I messaggi possono includere:
 
 - dettagli della prenotazione;
-- formattazione HTML; E
+- formattazione HTML; e
 - un allegato iCalendar.
 
 Considera la privacy prima di includere dettagli completi. La posta elettronica esce dal limite di controllo dell'accesso dell'applicazione.
@@ -65,7 +65,7 @@ Crea, modifica ed elimina una prenotazione di prova. Controllo:
 - destinatari A e Cc;
 - consegna all'amministratore di area e sala;
 - Rendering HTML e testo semplice;
-- Comportamento degli allegati iCalendar; E
+- Comportamento degli allegati iCalendar; e
 - il server di posta registra quando un messaggio non arriva.
 
 Abilita `$mail_settings['debug']` solo temporaneamente e assicurati che l'output di debug non possa esporre le credenziali agli utenti.
