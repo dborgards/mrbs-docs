@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Nilai area yang sudah disimpan dalam database diedit melalui **Rooms**. Mengubah `areadefaults.inc.php` atau menimpa `config.inc.php` tidak menulis ulang area yang sudah ada.
+    Nilai area yang sudah disimpan dalam database diedit melalui **Ruangan**. Mengubah `areadefaults.inc.php` atau menimpa `config.inc.php` tidak menulis ulang area yang sudah ada.
 
 ## PHP sintaksis
 

@@ -18,7 +18,7 @@ Jika Anda memilih backend autentikasi lain, tentukan pemetaan administratornya s
 2. Buka **Ruangan**.
 3. Tambahkan area.
 4. Tetapkan zona waktu, jam buka, resolusi waktu, dan kebijakan pemesanan.
-5. Selamatkan area tersebut.
+5. Simpan area tersebut.
 
 Pengaturan area yang disimpan dalam database berlaku untuk area tersebut. Perubahan pada `areadefaults.inc.php` atau penggantian yang setara hanya memengaruhi area yang dibuat kemudian.
 
@@ -26,7 +26,7 @@ Pengaturan area yang disimpan dalam database berlaku untuk area tersebut. Peruba
 
 Setiap sumber daya yang dapat dipesan direpresentasikan sebagai sebuah ruangan.
 
-1. Buka area dari **Rooms**.
+1. Buka area dari **Ruangan**.
 2. Tambahkan ruangan.
 3. Berikan nama dan deskripsi yang jelas.
 4. Tambahkan detail kontak atau alamat administrator jika diperlukan.

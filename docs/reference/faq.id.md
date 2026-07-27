@@ -115,7 +115,7 @@ Lihat [edisi #4011](https://github.com/meeting-room-booking-system/mrbs-code/iss
 
 ### Mengapa pembuat pemesanan tidak dapat melihat Edit atau Hapus?
 
-Periksa kebijakan pemesanan area yang ada melalui **Rooms**. Batasan dan aturan pengeditan di muka/di masa mendatang untuk pemesanan sebelumnya dapat menghapus tindakan tersebut bahkan dari pembuatnya. Konfirmasikan juga identitas masuk, kepemilikan, status administrator, dan apakah item tersebut merupakan satu kejadian atau serangkaian.
+Periksa kebijakan pemesanan area yang ada melalui **Ruangan**. Batasan dan aturan pengeditan di muka/di masa mendatang untuk pemesanan sebelumnya dapat menghapus tindakan tersebut bahkan dari pembuatnya. Konfirmasikan juga identitas masuk, kepemilikan, status administrator, dan apakah item tersebut merupakan satu kejadian atau serangkaian.
 
 Mengubah `areadefaults.inc.php` tidak memperbarui area yang ada. Lihat [edisi #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) dan [Kebijakan pemesanan](../admin-guide/booking-policies.md).
 

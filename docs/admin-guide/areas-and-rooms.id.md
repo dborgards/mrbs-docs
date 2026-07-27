@@ -14,7 +14,7 @@ Gunakan area untuk sumber daya yang berbagi perilaku penjadwalan. Batasan wilaya
 
 Gunakan ruang untuk sumber daya individu yang dicadangkan orang.
 
-## Pengaturan wilayah
+## Pengaturan area
 
 Pengaturan kontrol administrasi wilayah seperti:
 
@@ -33,7 +33,7 @@ Pengaturan yang disimpan untuk area yang ada disimpan dalam database.
 
 !!! important
 
-    `areadefaults.inc.php` memasok default untuk area **baru**. Mengubahnya tidak memperbarui area yang ada. Edit area yang ada melalui **Rooms**.
+    `areadefaults.inc.php` memasok default untuk area **baru**. Mengubahnya tidak memperbarui area yang ada. Edit area yang ada melalui **Ruangan**.
 
 ## Pengaturan ruangan
 
@@ -47,7 +47,7 @@ Mode periode menggantikan waktu jam dengan slot bernama, seperti pelajaran atau 
 
 Perubahan pada jadwal langsung dapat memengaruhi tampilan pemesanan yang ada. Rencanakan dan uji perubahan periode yang signifikan sebelum menerapkannya dalam produksi.
 
-## Bidang ruang khusus
+## Bidang ruangan khusus
 
 MRBS dapat menampilkan kolom database tambahan pada ruangan. Bidang khusus memerlukan perubahan skema dan konfigurasi untuk label atau opsi pilihan.
 
