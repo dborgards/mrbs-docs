@@ -1,6 +1,6 @@
 # Vlastní pole
 
-MRBS 1.12.2 může objevit další sloupce databáze a použít je jako pole pro rezervace, pokoje a uživatele. Vlastní pole jsou tedy rozšíření schématu, nikoli nastavení, která automaticky vytvářejí sloupce.
+MRBS 1.12.2 dokáže rozpoznat další databázové sloupce a použít je jako pole rezervací, místností a uživatelů. Vlastní pole jsou rozšířením databázového schématu; pouhé nastavení v konfiguraci sloupec nevytvoří.
 
 !!! warning "Nejdříve zálohujte"
 
@@ -10,31 +10,31 @@ MRBS 1.12.2 může objevit další sloupce databáze a použít je jako pole pro
 
 | Databázová tabulka | Účel | Důležité pravidlo |
 | --- | --- | --- |
-| `entry` | Další údaje pro individuální rezervaci | Přidejte stejný sloupec k `repeat` |
-| `repeat` | Údaje šablony pro opakovanou rezervaci | Udržujte název, typ, délku, možnost null a výchozí identické s `entry` |
+| `entry` | Další údaje jednotlivé rezervace | Přidejte stejný sloupec do `repeat` |
+| `repeat` | Údaje šablony opakované rezervace | Název, typ, délka, možnost hodnoty NULL a výchozí hodnota musejí být shodné s `entry` |
 | `room` | Další vlastnosti místnosti nebo zdroje | Zobrazuje se a upravuje s daty místnosti |
-| `users` | Extra data uživatelského profilu | Používá se pouze s ověřením databáze |
+| `users` | Další údaje uživatelského profilu | Používá se pouze při ověřování pomocí databáze |
 
-Sloupec `entry` bez identického sloupce `repeat` způsobí selhání opakujících se operací rezervace. Považujte pár za jednu změnu schématu.
+Pokud ke sloupci v tabulce `entry` neexistuje shodný sloupec v tabulce `repeat`, operace s opakovanými rezervacemi selžou. Oba sloupce proto považujte za jedinou změnu schématu.
 
 V názvu sloupce používejte pouze písmena, čísla a podtržítka. Pro kompatibilitu s PostgreSQL jej začněte písmenem nebo podtržítkem. Preferujte stabilní jména s malými písmeny, jako je `participant_count` nebo `catering`.
 
 ## Podporované typy databází
 
-| Typ SQL | MRBS ovládání |
+| Typ SQL | Ovládací prvek v MRBS |
 | --- | --- |
 | `TEXT` | Víceřádkový text |
 | `VARCHAR` | Zadávání textu nebo víceřádkový text v závislosti na jeho maximální délce |
 | `DATE` | Zadání data |
 | `DECIMAL` / `NUMERIC` | Zadání čísla |
-| `INT` | Vstup celého čísla |
+| `INT` | Zadání celého čísla |
 | `SMALLINT` / `TINYINT` | Zaškrtávací políčko, interpretováno jako logická hodnota |
 
 Použijte `SMALLINT` pro booleovská vlastní pole na PostgreSQL a `TINYINT` na MySQL. Jiné typy sloupců nejsou podporovány automatickým zpracováním vlastních polí.
 
 ## Přidejte pole do schématu
 
-Příklady předpokládají výchozí předponu tabulky `mrbs_`. Nahraďte jej, pokud má `$db_tbl_prefix` jinou hodnotu.
+Příklady předpokládají výchozí předponu tabulek `mrbs_`. Pokud má `$db_tbl_prefix` jinou hodnotu, předponu odpovídajícím způsobem změňte.
 
 ### Rezervační pole
 
@@ -50,7 +50,7 @@ ALTER TABLE mrbs_repeat
 
 Oba příkazy pracují s MySQL a PostgreSQL. Před otevřením rezervačního formuláře ověřte výsledné definice v obou tabulkách.
 
-### Zaškrtávací políčko místnosti
+### Zaškrtávací pole místnosti
 
 === "MySQL"
 
@@ -66,11 +66,11 @@ Oba příkazy pracují s MySQL a PostgreSQL. Před otevřením rezervačního fo
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-V MRBS 1.12.2 se při vytvoření nového řádku použije výchozí nastavení databáze. Výchozí hodnoty volte záměrně, zejména pro povinná pole a zaškrtávací políčka.
+Při vytvoření nového řádku použije MRBS 1.12.2 výchozí hodnotu databáze. Volte ji uvážlivě, zejména u povinných a zaškrtávacích polí.
 
-## Dejte poli přeložený štítek
+## Přeložený popisek pole
 
-Bez přepsání MRBS odvozuje popisek z názvu sloupce. Definujte jeden štítek na aktivní jazyk v `config.inc.php`:
+Pokud popisek nenastavíte, MRBS jej odvodí z názvu sloupce. V souboru `config.inc.php` definujte popisek pro každý aktivní jazyk:
 
 ```php
 $vocab_override['en']['entry.catering'] = 'Catering';
@@ -79,15 +79,15 @@ $vocab_override['fr']['entry.catering'] = 'Restauration';
 $vocab_override['es']['entry.catering'] = 'Catering';
 ```
 
-Pro pár `entry`/`repeat` definujte pouze `entry.catering`; není potřeba žádný token `repeat.catering`. Místnost a uživatelská pole používají tokeny jako `room.coffee_machine` a `users.phone`.
+Pro dvojici `entry`/`repeat` stačí definovat `entry.catering`; token `repeat.catering` není potřeba. Pole místností a uživatelů používají tokeny jako `room.coffee_machine` a `users.phone`.
 
-Viz [Texty a překlady](text-and-translations.md) pro přepsání slovní zásoby, jazykové soubory a přeložené stránky nápovědy.
+Změny terminologie, jazykové soubory a přeložené stránky nápovědy popisuje kapitola [Texty a překlady](text-and-translations.md).
 
-## Vyberte chování vstupu
+## Volba způsobu zadávání
 
 ### Pevné volby
 
-`$select_options` nahradí volný vstup výběrovým seznamem:
+`$select_options` nahradí volné textové pole výběrovým seznamem:
 
 ```php
 $select_options['entry.catering'] = array(
@@ -98,15 +98,15 @@ $select_options['entry.catering'] = array(
 );
 ```
 
-Pro asociativní pole MRBS ukládá klíč (`c`) a zobrazuje, vyhledává a hlásí hodnotu (`Coffee`). To umožňuje změnu znění bez přepisování uložených dat.
+U asociativního pole MRBS ukládá klíč (`c`), ale zobrazuje a vyhledává hodnotu (`Coffee`) a používá ji v sestavách. Text tak lze změnit bez přepsání uložených dat.
 
-Vyhněte se klíčům, které se skládají pouze z číslic: PHP převádí klíče řetězce podobné celému číslu na celá čísla, takže MRBS může pole interpretovat jako indexované. Zahrňte prázdnou volbu, když povinný výběr musí začít nevybraný.
+Nepoužívejte klíče složené pouze z číslic. PHP převádí řetězcové klíče, které vypadají jako celá čísla, na čísla, takže MRBS může pole vyhodnotit jako indexované. Má-li povinné pole začínat bez zvolené hodnoty, přidejte prázdnou možnost.
 
 `$select_options` je podporováno pro `entry.name`, `entry.description`, vlastní pole `entry` a vlastní pole `users`. Konfigurované titulky možností jsou řetězce pro celý web; samotný štítek pole lze přeložit pomocí `$vocab_override`.
 
-### Návrhy s volným vstupem
+### Návrhy s možností volného zadání
 
-Použijte `$datalist_options` pro návrhy a zároveň přijměte jinou hodnotu:
+Pomocí `$datalist_options` nabídnete návrhy, ale současně povolíte zadání jiné hodnoty:
 
 ```php
 $datalist_options['entry.catering'] = array(
@@ -132,7 +132,7 @@ Nebo pouze v oblastech s ID databáze 1 a 3:
 $is_mandatory_field['entry.catering'] = array(1, 3);
 ```
 
-Povinná pravidla specifická pro oblast se vztahují pouze na pole `entry`. Před odesláním musí být zaškrtnuto povinné zaškrtávací políčko.
+Povinnost omezená na konkrétní oblasti se vztahuje pouze na pole `entry`. Povinné zaškrtávací pole musí být před odesláním zaškrtnuto.
 
 Soukromá vlastní pole jsou podporována pro `entry` a `users`:
 
@@ -141,7 +141,7 @@ $is_private_field['entry.internal_notes'] = true;
 $is_private_field['users.phone'] = true;
 ```
 
-To chrání hodnotu pouze v případě, že jsou povoleny a nakonfigurovány soukromé rezervace. Otestujte každou relevantní roli; nepoužívejte soukromí uživatelského rozhraní jako náhradu za minimalizaci citlivých dat.
+Hodnota je tak chráněna pouze tehdy, jsou-li povoleny a správně nastaveny soukromé rezervace. Otestujte všechny relevantní role; skrytí v uživatelském rozhraní nenahrazuje omezení množství ukládaných citlivých údajů.
 
 Ověření vzoru je v současnosti omezeno na vlastní textová pole `users`:
 
@@ -151,18 +151,18 @@ $vocab_override['en']['users.zip_code.oninvalid'] =
     'Enter a ZIP code such as 12345 or 12345-6789';
 ```
 
-Vstupní textová pole mohou mít přeložené zástupné symboly:
+Textová vstupní pole mohou mít přeložené zástupné texty:
 
 ```php
 $vocab_override['en']['entry.catering.placeholder'] =
     'State allergies or special requirements';
 ```
 
-Vzory na straně klienta zlepšují zpětnou vazbu, ale nemění pole v bezpečné místo pro tajemství nebo nedůvěryhodné označení.
+Kontrola vzoru v prohlížeči zlepšuje zpětnou vazbu, ale nečiní z pole bezpečné místo pro citlivé údaje ani nedůvěryhodný značkovací kód.
 
-## Kontrolní pořadí polí
+## Určení pořadí polí
 
-Umístěte rezervační pole explicitně na stránky vytváření a prohlížení:
+Pořadí polí rezervace na stránkách pro vytvoření a zobrazení určete výslovně:
 
 ```php
 $edit_entry_field_order = array(
@@ -209,11 +209,11 @@ $report_search_field_order = array(
 );
 ```
 
-Popisky možností v tomto příkladu zůstávají stejné ve všech jazycích uživatelského rozhraní. Pokud jsou požadavkem přeložené titulky možností, navrhněte a otestujte rozšíření specifické pro daný web místo toho, abyste předpokládali, že je `$select_options` přeloží automaticky.
+Texty možností v tomto příkladu zůstávají ve všech jazycích uživatelského rozhraní stejné. Pokud potřebujete překládat i je, navrhněte a otestujte rozšíření pro konkrétní instalaci; `$select_options` je automaticky nepřekládá.
 
-## Změňte, odstraňte a upgradujte
+## Změny, odstraňování a aktualizace
 
-Před zkrácením sloupce nebo změnou jeho typu zkontrolujte existující hodnoty a otestujte převod. Před odebráním pole odstraňte jeho konfigurační odkazy, nasaďte tuto změnu, ověřte, zda aplikace funguje, a teprve poté sloupec zrušte běžným procesem změny databáze. U rezervačních polí změňte `entry` i `repeat`.
+Před zkrácením sloupce nebo změnou jeho typu zkontrolujte existující hodnoty a otestujte převod. Chcete-li pole odstranit, nejprve odstraňte odkazy v konfiguraci, změnu nasaďte a ověřte funkčnost aplikace. Teprve potom sloupec odstraňte standardním postupem pro změny databáze. U polí rezervací měňte tabulky `entry` i `repeat`.
 
 Zaznamenejte každý vlastní sloupec do provozní dokumentace webu a znovu jej zkontrolujte po každém upgradu MRBS. Standardní skripty schémat MRBS tyto sloupce nevlastní.
 
@@ -221,9 +221,9 @@ Zaznamenejte každý vlastní sloupec do provozní dokumentace webu a znovu jej 
 
 - Definice `entry` a `repeat` jsou identické pro každé rezervační pole.
 - Vytváření, úpravy, prohlížení, kopírování a mazání rezervace funguje.
-- Opakující se řadu a jeden výskyt lze správně upravit.
+- Opakovanou sérii i jednotlivý výskyt lze správně upravit.
 - Na nové záznamy se použijí výchozí hodnoty databáze.
-- Povinné, soukromé, výběrové, datové a ověřovací chování funguje podle role a oblasti.
+- Povinná a soukromá pole, výběrové seznamy, seznamy návrhů a validace fungují podle role a oblasti.
 - Štítky se zobrazují ve všech nakonfigurovaných jazycích.
 - Vyhledávání, sestavy, e-mail, export kalendáře a import/export zobrazují bezpečné hodnoty.
 - Správa místností a uživatelů zobrazuje pouze zamýšlená pole.

@@ -1,6 +1,6 @@
 # Kalendář a navigace
 
-MRBS představuje rezervace podle oblasti a pokoje. Pomocí zobrazení kalendáře se můžete pohybovat mezi daty, porovnávat dostupnost a otevírat podrobnosti o rezervaci.
+MRBS zobrazuje rezervace podle oblastí a místností. V kalendáři můžete přecházet mezi daty, porovnávat dostupnost a otevírat podrobnosti rezervací.
 
 ## Vyberte oblast a místnost
 
@@ -12,8 +12,8 @@ Vaše instalace si může pamatovat poslední vybranou oblast, místnost a zobra
 
 | Zobrazit | Nejlepší pro |
 | --- | --- |
-| den | Porovnání pokojů a nalezení volného času |
-| týden | Kontrola jednoho pokoje během několika dní |
+| den | Porovnání místností a hledání volného času |
+| týden | Kontrola jedné místnosti v průběhu několika dní |
 | měsíc | Zobrazení distribuce rezervací a dlouhodobé dostupnosti |
 | rok | Plánování na vysoké úrovni, pokud je povoleno |
 
@@ -26,19 +26,19 @@ Vyberte rezervaci pro zobrazení jejích podrobností. Co můžete vidět, závi
 - zda jste přihlášeni;
 - zda je rezervace soukromá;
 - úroveň vašeho přístupu;
-- oblastní politika; a
+- pravidla oblasti;
 - vlastní pole specifická pro instalaci.
 
-Barvy rezervace běžně představují typy rezervace. MRBS ve výchozím nastavení definuje interní a externí typy, ale administrátoři mohou změnit štítky i barvy.
+Barvy rezervací obvykle označují jejich typ. MRBS ve výchozím nastavení definuje interní a externí typ, správci však mohou změnit názvy i barvy.
 
 ## Kiosk režim
 
-Správci mohou povolit zobrazení orientované na kiosky pro sdílené obrazovky nebo panely místností. Režim veřejného terminálu se automaticky obnovuje a může odhalit QR kód pro otevření běžného rozhraní.
+Správci mohou pro sdílené obrazovky nebo panely u místností povolit zobrazení určené pro kiosky. Režim kiosku se automaticky obnovuje a může zobrazit QR kód pro otevření běžného rozhraní.
 
-Nepovažujte režim veřejného terminálu za hranici ověřování. Veřejné informace a chování při ukončení musí být stále vhodně nakonfigurovány pro dané prostředí.
+Režim kiosku sám o sobě nezajišťuje ochranu přístupu. Veřejně zobrazované údaje i chování při opuštění režimu proto nastavte s ohledem na dané prostředí.
 
 ## Další kroky
 
 - [Vytvářejte a spravujte rezervace](bookings.md)
 - [Opakující se rezervace](recurring-bookings.md)
-- [Vyhledávání a zprávy](search-and-reports.md)
+- [Vyhledávání a sestavy](search-and-reports.md)

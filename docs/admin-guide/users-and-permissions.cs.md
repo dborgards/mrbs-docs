@@ -4,29 +4,29 @@ MRBS používá tři úrovně přístupu:
 
 | Úroveň | Význam | Typické schopnosti |
 | --- | --- | --- |
-| 0 | Neznámý uživatel | Zobrazení informací povolených veřejnosti |
-| 1 | Ověřený uživatel | Vytvářejte rezervace a spravujte své vlastní rezervace |
-| 2 | Správce | Spravujte pokoje, oblasti, uživatele a rezervace ostatních uživatelů |
+| 0 | Nepřihlášený uživatel | Zobrazení veřejně dostupných informací |
+| 1 | Ověřený uživatel | Vytváření a správa vlastních rezervací |
+| 2 | Správce | Správa místností, oblastí, uživatelů a rezervací ostatních uživatelů |
 
-Přesná oprávnění závisí na ověření, relaci a nastavení zásad rezervace.
+Konkrétní oprávnění závisejí na nastavení ověřování, relací a pravidel rezervací.
 
 ## Uživatelé databáze
 
-Při výchozí autentizační metodě `db` jsou uživatelé a úrovně přístupu uloženy v databázi MRBS a spravovány prostřednictvím uživatelského administračního rozhraní.
+Při výchozí metodě ověřování `db` jsou uživatelé a úrovně přístupu uloženi v databázi MRBS a spravují se v administračním rozhraní.
 
 Správci mohou vytvářet uživatele, měnit úrovně přístupu, resetovat hesla a spravovat chráněná pole profilu.
 
 ## Externí uživatelé
 
-Pomocí LDAP, SAML, WordPress, Joomla nebo jiného externího poskytovatele jsou přihlašovací údaje spravovány mimo MRBS. MRBS stále potřebuje způsob, jak identifikovat správce, obvykle prostřednictvím konfigurace, externích skupin, rolí nebo atributů.
+Při použití LDAP, SAML, WordPressu, Joomly nebo jiného externího poskytovatele se přihlašovací údaje spravují mimo MRBS. MRBS však stále potřebuje určit, kdo je správce — obvykle pomocí konfigurace, externích skupin, rolí nebo atributů.
 
-Nevytvářejte duplicitní místní přihlašovací údaje, pokud je zdrojem pravdy externí poskytovatel.
+Pokud je autoritativním zdrojem externí poskytovatel, nevytvářejte duplicitní místní přihlašovací údaje.
 
 ## Správci oblastí a místností
 
-Oblastní a místní kontakty mohou přijímat oznámení a v závislosti na zásadách spravovat rezervace svých zdrojů. Pomocí těchto rolí můžete delegovat každodenní práci bez udělování správy v rámci celého systému.
+Kontaktní osoby oblastí a místností mohou přijímat oznámení a podle nastavených pravidel spravovat rezervace příslušných zdrojů. Tyto role umožňují delegovat každodenní správu bez udělení oprávnění k celému systému.
 
-## Omezit schopnosti
+## Omezení oprávnění
 
 MRBS 1.12.2 obsahuje nastavení pro omezení:
 
@@ -34,12 +34,12 @@ MRBS 1.12.2 obsahuje nastavení pro omezení:
 - kdo může vytvářet rezervace;
 - opakované, vícedenní nebo vícepokojové rezervace;
 - kopírování rezervací jiných uživatelů;
-- viditelnost ostatních uživatelů a registrujících se;
+- viditelnost ostatních uživatelů a přihlášených účastníků;
 - registrace jménem jiného uživatele;
-- výjimky správce z rezervačních zásad; a
-- typy rezervací vyhrazené pro administrátory.
+- výjimky správců z pravidel rezervací;
+- typy rezervací vyhrazené pro správce.
 
-Zkontrolujte tyto ovládací prvky společně, nikoli je povolujte samostatně.
+Tato nastavení posuzujte společně, nikoli každé odděleně.
 
 ## Princip nejmenšího privilegia
 
@@ -47,4 +47,4 @@ Zkontrolujte tyto ovládací prvky společně, nikoli je povolujte samostatně.
 - Kde je to možné, používejte oddělené účty správce a normální účty.
 - Jakmile se změní povinnosti, okamžitě odeberte přístup.
 - Chraňte reset hesla a nastavení e-mailu.
-- Testujte veřejné a ověřené pohledy samostatně.
+- Veřejné zobrazení a zobrazení po přihlášení testujte odděleně.

@@ -4,19 +4,19 @@ Oblasti a místnosti jsou jádrem instalace MRBS.
 
 ## Naplánujte si hierarchii
 
-Použijte oblast pro prostředky, které sdílejí chování plánování. Mezi dobré hranice oblasti patří:
+Do jedné oblasti seskupte zdroje, které mají společná pravidla plánování. Oblast může být vymezena například podle:
 
 - budova nebo kampus;
 - časové pásmo;
 - oddělení s vlastními správci;
-- harmonogram nebo časové rozlišení; nebo
-- společné zásady rezervace a ochrany osobních údajů.
+- rozvrhu nebo časového rozlišení;
+- společných pravidel rezervací a ochrany osobních údajů.
 
 Použijte místnosti pro jednotlivé zdroje, které si lidé rezervují.
 
-## Nastavení oblasti
+## Nastavení oblastí
 
-Správa oblasti řídí nastavení, jako jsou:
+V nastavení oblasti lze určit například:
 
 - časové pásmo;
 - plánování na základě času nebo období;
@@ -33,22 +33,22 @@ Nastavení uložená pro existující oblast jsou uložena v databázi.
 
 !!! important
 
-    `areadefaults.inc.php` výchozí dodávky pro **nové** oblasti. Jeho změna neaktualizuje stávající oblasti. Upravte stávající oblasti pomocí **Pokoje**.
+    Soubor `areadefaults.inc.php` poskytuje výchozí hodnoty pro **nové** oblasti. Jeho změnou se stávající oblasti neaktualizují. Ty upravte v části **Místnosti**.
 
 ## Nastavení místnosti
 
-Dejte každému pokoji jedinečný, rozpoznatelný název. Popisy mohou zahrnovat pokyny pro kapacitu, vybavení, dostupnost nebo umístění.
+Každé místnosti dejte jedinečný a snadno rozpoznatelný název. V popisu můžete uvést kapacitu, vybavení, bezbariérový přístup nebo umístění.
 
-Kontaktní pole správce lze použít pro oznámení a delegovanou správu. Udržujte adresy aktuální, zvláště když správci oblastí nebo místností dostávají zprávy o rezervaci.
+Kontaktní údaje správce lze použít pro oznámení a delegovanou správu. Udržujte je aktuální, zejména pokud správci oblastí nebo místností dostávají zprávy o rezervacích.
 
 ## Režim období
 
-Režim období nahrazuje hodiny pojmenovanými sloty, jako jsou lekce nebo směny. Definujte období v konfiguraci před vytvořením nebo změnou oblasti, která je používá.
+Režim období nahrazuje konkrétní časy pojmenovanými bloky, například vyučovacími hodinami nebo směnami. Období definujte v konfiguraci dříve, než vytvoříte nebo upravíte oblast, která je používá.
 
-Změny v aktuálním jízdním řádu mohou ovlivnit způsob zobrazení stávajících rezervací. Naplánujte a otestujte významné změny období před jejich použitím ve výrobě.
+Změny používaného rozvrhu mohou ovlivnit zobrazení stávajících rezervací. Významné změny období proto před nasazením do produkčního prostředí naplánujte a otestujte.
 
 ## Vlastní pole místnosti
 
-MRBS může zobrazit další databázové sloupce v místnostech. Vlastní pole vyžadují změnu schématu a konfiguraci pro štítky nebo možnosti výběru.
+MRBS může u místností zobrazovat další databázové sloupce. Vlastní pole vyžadují změnu schématu a nastavení popisků nebo možností výběru.
 
 Nejprve zálohujte databázi a postupujte podle pravidel pro vlastní pole v původním dokumentu `INSTALL` pro MRBS 1.12.2.

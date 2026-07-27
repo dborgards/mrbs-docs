@@ -1,45 +1,45 @@
 # Odstraňování problémů
 
-Začněte příznakem a poté ověřte příslušnou vrstvu bez odhalení přihlašovacích údajů.
+Začněte pozorovaným příznakem a poté zkontrolujte příslušnou vrstvu, aniž byste zveřejnili přihlašovací údaje.
 
 ## Prázdná stránka nebo chyba serveru
 
-1. Zkontrolujte webový server a PHP protokoly chyb.
-2. Potvrďte, že verze PHP splňuje požadavek.
+1. Zkontrolujte chybové protokoly webového serveru a PHP.
+2. Ověřte, že verze PHP splňuje požadavky.
 3. Zkontrolujte syntaxi PHP:
 
    ```console
    php -l config.inc.php
    ```
 
-4. Ověřte oprávnění k souboru a cestu k PHP.
-5. Potvrďte, že jsou načtena požadovaná rozšíření.
+4. Ověřte oprávnění souborů a cestu k PHP.
+5. Ověřte, že jsou načtena požadovaná rozšíření.
 
 ## Připojení k databázi se nezdařilo
 
-Zkontrolujte `$dbsys`, hostitele, port, název databáze, uživatelské jméno, heslo a předponu tabulky. Potvrďte, že je nainstalován odpovídající ovladač PDO a otestujte přístup k síti nebo soketu z hostitele aplikace.
+Zkontrolujte `$dbsys`, server, port, název databáze, uživatelské jméno, heslo a předponu tabulek. Ověřte instalaci odpovídajícího ovladače PDO a ze serveru aplikace vyzkoušejte síťové připojení nebo přístup k soketu.
 
-Nevkládejte produkční pověření do problému.
+Do hlášení problému nevkládejte produkční přihlašovací údaje.
 
 ## Přihlášení se nezdařilo
 
-Zjistěte, zda je chyba ve zpracování relace nebo ověření pověření. Poté zkontrolujte:
+Zjistěte, zda chyba vzniká při práci s relací, nebo při ověřování přihlašovacích údajů. Poté zkontrolujte:
 
 - nakonfigurované `$auth["session"]` a `$auth["type"]`;
 - dostupnost poskytovatele identity a TLS;
 - uživatelské filtry, role, skupiny nebo atributy;
 - deaktivované nebo vypršené účty; a
-- PHP rozšíření vyžadovaná backendem.
+- rozšíření PHP vyžadovaná zvolenou metodou.
 
 Pro přístup správce si ponechte samostatný postup obnovení.
 
 ## Časy jsou špatné
 
-Ověřte časové pásmo místnosti, časové pásmo oblasti, globální časové pásmo `$timezone`, PHP a přechod na letní čas. Použijte časové pásmo místností, ne nutně server nebo správce.
+Ověřte časové pásmo místnosti a oblasti, globální nastavení `$timezone`, časové pásmo PHP a přechod na letní čas. Použijte časové pásmo místnosti; nemusí se shodovat s pásmem serveru ani správce.
 
-## Email nepřichází
+## E-mail nepřichází
 
-Ověřte povolenou událost a roli příjemce, poté zkontrolujte adresu odesílatele, backend, přenos SMTP, autentizaci, TLS a protokoly poštovního serveru. Vytvořit, změnit a odstranit samostatně otestujte.
+Ověřte, zda je daná událost a role příjemce povolena. Poté zkontrolujte adresu odesílatele, způsob odesílání, přenos SMTP, ověřování, TLS a protokoly poštovního serveru. Vytvoření, změnu a odstranění rezervace testujte samostatně.
 
 ## Změna konfigurace nemá žádný účinek
 
@@ -48,9 +48,9 @@ Mezi běžné příčiny patří:
 - editace výchozího souboru místo `config.inc.php`;
 - změna výchozích hodnot oblasti, když má stávající oblast nastavení databáze;
 - úprava jiného nasazení nebo webu v režimu více míst;
-- PHP mezipaměť operačních kódů; a
-- pozdější přiřazení konfigurace přepíše dřívější.
+- mezipaměť opcode PHP;
+- pozdější přiřazení v konfiguraci, které přepíše dřívější hodnotu.
 
 ## Sbírejte užitečnou diagnostiku
 
-Zaznamenejte verzi MRBS, verzi PHP, typ databáze, seznam relevantních rozšíření, přesnou chybu, dotčenou stránku a minimální reprodukci. Upravte přihlašovací údaje, identifikátory relací, e-mailové adresy a údaje o soukromých rezervacích.
+Zaznamenejte verzi MRBS a PHP, typ databáze, seznam relevantních rozšíření, přesné znění chyby, dotčenou stránku a minimální postup reprodukce. Přihlašovací údaje, identifikátory relací, e-mailové adresy a údaje ze soukromých rezervací odstraňte nebo anonymizujte.

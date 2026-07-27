@@ -1,6 +1,6 @@
 # Opakující se rezervace
 
-Opakované rezervace vytvářejí sérii z jednoho rezervačního formuláře. Jsou užitečné pro týdenní týmové schůzky, měsíční recenze, výuková období a další pravidelné akce.
+Opakovaná rezervace vytvoří z jednoho formuláře celou sérii. Hodí se pro týdenní týmové schůzky, měsíční porady, výukové bloky a další pravidelné události.
 
 ## Vytvořte sérii
 
@@ -12,7 +12,7 @@ Když je k dispozici opakování:
 4. Nastavte datum ukončení série.
 5. Zkontrolujte vygenerovaná data a uložte.
 
-Přesné nabízené vzory závisí na nakonfigurovaném režimu kalendáře.
+Nabídka způsobů opakování závisí na nastaveném režimu kalendáře.
 
 ## Měsíční pozice
 
@@ -25,20 +25,20 @@ Stejné rozlišení platí při počítání zpětně od konce měsíce.
 
 ## Konflikty a limity
 
-Každý vygenerovaný výskyt je kontrolován. Série může selhat, když:
+Každý vygenerovaný výskyt se kontroluje samostatně. Vytvoření série může selhat, pokud:
 
 - jedno nebo více dat je v konfliktu s existující rezervací;
-- událost porušuje politiku oblasti;
+- událost porušuje pravidla dané oblasti;
 - série překračuje nakonfigurovaný maximální počet záznamů; nebo
 - požadované datum ukončení je mimo povolené okno rezervace.
 
-MRBS 1.12.2 výchozí maximální počet 366 generovaných záznamů. Správci mohou změnit `$max_rep_entrys`, ale měli by zachovat praktický limit, aby se zabránilo náhodným velkým sériím.
+MRBS 1.12.2 ve výchozím nastavení vytváří nejvýše 366 záznamů. Správci mohou hodnotu `$max_rep_entrys` změnit, měli by však zachovat rozumný limit, aby uživatelé omylem nevytvářeli příliš rozsáhlé série.
 
 ## Změňte nebo odstraňte sérii
 
 Při editaci nebo mazání opakované rezervace MRBS rozlišuje mezi jedním výskytem a sérií.
 
-Pro výjimku, jako je přesunutá schůzka, použijte změnu s jedním výskytem. Změňte sérii, když se změní samotný plán.
+U výjimky, například přesunuté schůzky, upravte pouze jeden výskyt. Celou sérii změňte tehdy, když se mění samotný rozvrh.
 
 !!! warning
 

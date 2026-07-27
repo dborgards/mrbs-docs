@@ -1,6 +1,6 @@
 # Požadavky
 
-MRBS 1.12.2 je aplikace PHP podporovaná MySQL, MariaDB nebo PostgreSQL. Před instalací souborů připravte aplikační server a databázi.
+MRBS 1.12.2 je aplikace napsaná v PHP, která podporuje databáze MySQL, MariaDB a PostgreSQL. Před instalací připravte webový server a databázi.
 
 ## Podporovaná platforma
 
@@ -8,7 +8,7 @@ MRBS 1.12.2 je aplikace PHP podporovaná MySQL, MariaDB nebo PostgreSQL. Před i
 | --- | --- | --- |
 | PHP | 7.2.5 | Aktuálně podporované vydání PHP |
 | MySQL | 5.5.3 | 5.7.5 nebo novější |
-| MariaDB | Kompatibilní vydání MySQL | 10.0.2 nebo novější |
+| MariaDB | Verze kompatibilní s MySQL | 10.0.2 nebo novější |
 | PostgreSQL | 8.2 | Aktuálně podporované vydání PostgreSQL |
 | Prohlížeč | Moderní prohlížeč | JavaScript povolen |
 
@@ -16,7 +16,7 @@ MRBS může běžet pod jakýmkoli webovým serverem podporovaným PHP. Apache, 
 
 !!! note "Rozsah verze"
 
-    Toto jsou požadavky zveřejněné s MRBS 1.12.2. Váš operační systém a dodavatel databáze mohou vyžadovat novější podporované verze.
+    Zde jsou uvedeny požadavky zveřejněné pro MRBS 1.12.2. Váš operační systém nebo poskytovatel databáze může vyžadovat novější podporované verze.
 
 ## PHP rozšíření
 
@@ -30,35 +30,35 @@ Nainstalujte rozšíření pro databázi, kterou chcete používat, spolu s pož
 | `intl` | Doporučeno | Formátování a řazení podle národního prostředí |
 | `mbstring` | Doporučeno | Manipulace s vícebajtovými řetězci |
 
-Další funkce mohou vyžadovat další rozšíření. LDAP potřeby autentizace `ldap`; Vyžaduje autentizaci IMAP `imap`; a některé integrace mají své vlastní požadavky.
+Některé funkce vyžadují další rozšíření. Pro ověřování přes LDAP je nutné rozšíření `ldap`, pro ověřování přes IMAP rozšíření `imap`; jednotlivé integrace mohou mít vlastní požadavky.
 
-Zkontrolujte aktivní instalaci příkazového řádku PHP pomocí:
+Aktivní instalaci PHP pro příkazový řádek zkontrolujte příkazy:
 
 ```console
 php --version
 php --modules
 ```
 
-Webový server může používat jinou instalaci PHP. Po nastavení může správce otevřít **Help** v MRBS a zobrazit verzi PHP a načtená rozšíření používaná webovou aplikací.
+Webový server může používat jinou instalaci PHP. Po dokončení nastavení může správce na stránce **Nápověda** v MRBS zobrazit verzi PHP a rozšíření načtená webovou aplikací.
 
 ## Přístup k databázi
 
-Vytvořit:
+Připravte:
 
 - prázdná databáze pro MRBS;
-- databázový účet MRBS lze používat za běhu; a
-- přihlašovací údaje s právy ke změně schématu pro instalaci a upgrady.
+- databázový účet, který bude MRBS používat za běhu;
+- přihlašovací údaje s oprávněním měnit schéma při instalaci a aktualizacích.
 
-Upgradovací účet může být oddělený od méně privilegovaného runtime účtu. Před upgradem vždy zálohujte databázi.
+Účet pro aktualizace může být oddělen od účtu s nižšími oprávněními, který používá běžící aplikace. Před každou aktualizací databázi zálohujte.
 
 ## Než budete pokračovat
 
 Měli byste vědět:
 
-- časové pásmo rezervovaných pokojů;
+- časové pásmo rezervovaných místností;
 - zda budete používat MySQL/MariaDB nebo PostgreSQL;
-- hostitele databáze, jméno, uživatelské jméno a heslo;
-- veřejné URL, na kterém bude MRBS obsluhováno; a
-- které [autentizační metoda](../authentication/index.md) hodláte použít.
+- server databáze, název databáze, uživatelské jméno a heslo;
+- veřejnou adresu URL, na které bude MRBS dostupné;
+- kterou [metodu ověřování](../authentication/index.md) chcete použít.
 
-Pokračujte s [Instalace](installation.md).
+Pokračujte [instalací](installation.md).

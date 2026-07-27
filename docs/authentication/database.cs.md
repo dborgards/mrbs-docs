@@ -1,6 +1,6 @@
-# Ověření databáze
+# Ověřování pomocí databáze
 
-Výchozí metoda `db` ukládá uživatele, hash hesel, pole profilu a úrovně přístupu do databáze MRBS.
+Výchozí metoda `db` ukládá do databáze MRBS uživatele, hodnoty hash hesel, profilová pole a úrovně přístupu.
 
 ```php
 $auth["type"] = "db";
@@ -31,15 +31,15 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
-## Obnovení hesla
+## Obnova hesla
 
-Obnovení hesla závisí na platné uživatelské e-mailové adrese a správně nakonfigurované odchozí poště. Resetovací klíč má omezenou životnost:
+Obnova hesla vyžaduje platnou e-mailovou adresu uživatele a správně nastavené odesílání pošty. Klíč pro obnovení má omezenou platnost:
 
 ```php
 $auth['db']['reset_key_expiry'] = 60 * 60 * 24;
 ```
 
-Než se na něj spolehnete při obnovení účtu, otestujte celý proces resetování.
+Než tento postup začnete používat k obnově účtů, celý jej otestujte.
 
 ## Smazání uživatele
 
@@ -49,12 +49,12 @@ MRBS může zabránit smazání uživatelů, na které odkazují rezervace:
 $auth['db']['prevent_deletion_of_users_in_bookings'] = true;
 ```
 
-To může zachovat integritu atribuce a přehledů. Rozhodněte se, zda vaše zásady uchovávání a ochrany osobních údajů upřednostňují zachování záznamu účtu nebo odstranění osobních údajů.
+Tím lze zachovat správné přiřazení rezervací a úplnost sestav. Podle pravidel uchovávání dat a ochrany soukromí rozhodněte, zda je důležitější zachovat záznam účtu, nebo odstranit osobní údaje.
 
-## Provozní vedení
+## Provozní doporučení
 
 - Dejte každé osobě individuální účet.
 - Nesdílejte přihlašovací údaje správce.
 - Chraňte doručování pošty používané pro resetování hesla.
-- Pravidelně kontrolujte administrátorské účty.
+- Pravidelně kontrolujte účty správců.
 - Zálohujte databázi, protože obsahuje úplné úložiště identit.

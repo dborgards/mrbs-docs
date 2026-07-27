@@ -1,4 +1,4 @@
-# Vytvářejte a spravujte rezervace
+# Vytváření a správa rezervací
 
 ## Vytvořte rezervaci
 
@@ -8,22 +8,22 @@ Vyplňte rezervační formulář:
 
 - název nebo stručný popis;
 - datum a čas začátku a konce;
-- pokoj;
+- místnost;
 - typ rezervace;
 - popis a jakákoli uživatelská pole; a
 - možnosti ochrany osobních údajů, potvrzení nebo registrace, pokud jsou povoleny.
 
-Uložte rezervaci. MRBS porovná požadavek s existujícími rezervacemi a zásadami rezervace oblasti, než jej zapíše do databáze.
+Uložte rezervaci. Než ji MRBS zapíše do databáze, porovná požadavek s existujícími rezervacemi a pravidly dané oblasti.
 
 !!! tip
 
-    Pokud se několik uživatelů pokusí zarezervovat stejný pokoj a čas, vyhrává první uložená platná rezervace. Pozdější konfliktní požadavky jsou zamítnuty.
+    Pokud se několik uživatelů pokusí rezervovat stejnou místnost ve stejnou dobu, uspěje první platná uložená rezervace. Pozdější kolidující požadavky budou zamítnuty.
 
 ## Upravit rezervaci
 
-Otevřete rezervaci a vyberte akci úprav. Normální uživatel může obecně upravovat své vlastní rezervace; administrátoři mohou spravovat rezervace ostatních uživatelů, pokud je zásady webu neomezují.
+Otevřete rezervaci a zvolte úpravu. Běžný uživatel zpravidla může upravovat vlastní rezervace; správci mohou spravovat rezervace ostatních uživatelů, pokud to pravidla instalace neomezují.
 
-Změna místnosti, data nebo trvání způsobí, že MRBS znovu zkontroluje konflikty a zásady.
+Po změně místnosti, data nebo délky MRBS znovu zkontroluje konflikty a pravidla.
 
 ## Smazat rezervaci
 
@@ -39,14 +39,14 @@ Smazání opakované rezervace může nabídnout výběr mezi jedním výskytem 
 
 Když jsou povoleny soukromé rezervace, mohou být podrobnosti skryty před uživateli, kteří nejsou tvůrcem ani správcem. Kalendář může stále ukazovat, že je čas obsazený.
 
-Chování ochrany soukromí je nakonfigurováno pro jednotlivé oblasti a může být pro konkrétní uživatele povinné, volitelné nebo přepsané.
+Ochrana soukromí se nastavuje pro jednotlivé oblasti a pro konkrétní uživatele může být povinná, volitelná nebo změněná.
 
-## Schválení a potvrzení
+## Schvalování a potvrzování
 
-Oblasti mohou vyžadovat schválení rezervace. Nevyřízená rezervace je zaznamenána, ale zůstává schválena odpovědným správcem.
+V některých oblastech může být vyžadováno schválení rezervace. Čekající rezervace je zaznamenána, ale musí ji schválit odpovědný správce.
 
 Potvrzení je samostatná funkce. V závislosti na konfiguraci mohou být uživatelé požádáni o potvrzení rezervace nebo mohou administrátoři zasílat upomínky.
 
 ## Registrace
 
-Když je registrace povolena, rezervace může přijímat účastníky až do nastaveného limitu a v rámci volitelného registračního okna. Tvůrce rezervace a administrátoři kontrolují, zda jsou registrace viditelné a kdo může registrovat další uživatele.
+Je-li povoleno přihlašování účastníků, lze se k rezervaci přihlásit až do stanoveného počtu míst a případně jen během určeného období. Autor rezervace a správci určují viditelnost přihlášek i to, kdo smí přihlašovat další uživatele.

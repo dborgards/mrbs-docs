@@ -1,6 +1,6 @@
 # Externí poskytovatelé identity
 
-MRBS 1.12.2 lze integrovat s několika existujícími systémy identity. Upřednostněte metodu, kterou již vaše organizace provozuje a podporuje.
+MRBS 1.12.2 lze propojit s několika existujícími systémy správy identit. Přednost dejte řešení, které již vaše organizace provozuje a podporuje.
 
 ## CAS
 
@@ -14,7 +14,7 @@ $auth['cas']['context'] = '/cas';
 $auth['cas']['ca_cert_path'] = '/path/to/ca-chain.pem';
 ```
 
-Ponechte v produkci povolenou validaci serveru.
+V produkčním prostředí ponechte ověřování serveru zapnuté.
 
 ## SAML
 
@@ -27,31 +27,31 @@ $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
 ```
 
-Mapujte neměnnou, jedinečnou identitu na uživatelské jméno MRBS. Otestujte nepřítomnost a změny atributu i úspěšnou cestu.
+Jako uživatelské jméno MRBS použijte neměnný a jedinečný identifikátor. Otestujte úspěšné přihlášení i situace, kdy atribut chybí nebo se změní.
 
 ## WordPress a Joomla
 
-Tyto metody načítají okolní CMS a znovu používají jeho účty a role. Nakonfigurujte relativní instalační cestu a explicitně namapujte uživatelské a administrátorské role.
+Tyto metody načítají nadřazený redakční systém a používají jeho účty a role. Nastavte relativní cestu k instalaci a výslovně přiřaďte uživatelské role a role správců.
 
 Upgrady na CMS mohou ovlivnit integrační chování. Otestujte přihlášení MRBS po každém upgradu CMS.
 
 ## Wix
 
-Integrace Wix používá klíč API webu a odznak nebo informace o profilu. Udržujte přihlašovací údaje API mimo úložiště a používejte nejužší dostupná oprávnění.
+Integrace s Wixem používá klíč API webu a údaje o odznaku nebo profilu. Přihlašovací údaje API neukládejte do repozitáře a přidělte jim co nejmenší potřebná oprávnění.
 
 ## Externí databáze
 
-`db_ext` čte uživatele ze samostatné databáze SQL. Kde je to možné, nakonfigurujte vyhrazený databázový účet pouze pro čtení a vyberte správný formát hesla.
+Metoda `db_ext` načítá uživatele ze samostatné databáze SQL. Pokud je to možné, použijte zvláštní databázový účet pouze pro čtení a zvolte správný formát hesel.
 
 ## Externí program
 
-Metoda `ext` předává autentizační práci nakonfigurovanému spustitelnému souboru. Považujte program a každý argument za citlivý na zabezpečení. Vyhněte se interpolaci shellu, omezte oprávnění souborového systému a nikdy nezaznamenávejte hesla.
+Metoda `ext` předává ověřování nastavenému spustitelnému programu. Program i všechny jeho argumenty považujte za bezpečnostně citlivé. Vyhněte se rozšiřování výrazů shellem, omezte oprávnění v souborovém systému a nikdy nezapisujte hesla do protokolu.
 
 ## Kontrolní seznam zavádění
 
-- Ověřte poskytovatele identity TLS.
-- Správci map explicitně.
-- Testovací odhlášení a vypršení platnosti relace.
-- Test zakázán a odebrání uživatelé.
+- Ověřte připojení TLS k poskytovateli identity.
+- Role správců přiřaďte výslovně.
+- Otestujte odhlášení a vypršení relace.
+- Otestujte zakázané a odstraněné uživatele.
 - Definujte chování během výpadku poskytovatele.
 - Pro chyby konfigurace si ponechte postup obnovy.

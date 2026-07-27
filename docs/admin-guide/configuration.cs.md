@@ -1,26 +1,26 @@
 # Konfigurace
 
-MRBS načte výchozí hodnoty z aplikace a poté použije přepisy specifické pro instalaci.
+MRBS nejprve načte výchozí hodnoty aplikace a poté použije hodnoty upravené pro konkrétní instalaci.
 
 ## Konfigurační soubory
 
 | Soubor | Účel | Upravit přímo? |
 | --- | --- | --- |
-| `config.inc.php` | Nastavení a tajemství specifická pro daný web | Ano |
-| `config.inc.php-sample` | Výchozí bod pro novou konfiguraci | Zkopírujte to |
+| `config.inc.php` | Nastavení a citlivé údaje konkrétní instalace | Ano |
+| `config.inc.php-sample` | Výchozí soubor pro novou konfiguraci | Zkopírovat |
 | `systemdefaults.inc.php` | Dokumentované výchozí hodnoty aplikace | Ne |
 | `areadefaults.inc.php` | Výchozí pro nově vytvořené oblasti | Ne |
 
-Chcete-li změnit nastavení, zkopírujte příslušné přiřazení ze souboru výchozích nastavení do `config.inc.php` a poté zkopírovanou hodnotu změňte.
+Chcete-li nastavení změnit, zkopírujte příslušné přiřazení ze souboru s výchozími hodnotami do `config.inc.php` a upravte jeho hodnotu.
 
 ```php
 // Copied from systemdefaults.inc.php and overridden for this site.
 $default_view = "week";
 ```
 
-!!! danger "Nevystavovat konfiguraci"
+!!! danger "Konfiguraci nezveřejňujte"
 
-    `config.inc.php` obsahuje databázi a případně přihlašovací údaje poskytovatele pošty nebo identity. Omezit přístup k souborům a nikdy nepotvrdit produkční konfiguraci.
+    Soubor `config.inc.php` obsahuje údaje k databázi a případně také přihlašovací údaje k poště nebo poskytovateli identity. Omezte přístup k souboru a produkční konfiguraci nikdy neukládejte do verzovacího systému.
 
 ## Minimální konfigurace
 
@@ -39,13 +39,13 @@ $db_tbl_prefix = "mrbs_";
 
 ## Výchozí nastavení systému a oblasti
 
-Výchozí nastavení systému platí globálně, pokud není přepsáno. Výchozí oblasti inicializují nové záznamy oblastí.
+Výchozí systémová nastavení platí globálně, pokud je konfigurace nepřepíše. Výchozí hodnoty oblastí se používají při vytváření nových oblastí.
 
-Pro existující oblasti použijte administrační rozhraní. Toto je běžný zdroj nejasností: změna výchozího nastavení oblasti nepřepíše existující záznamy databáze.
+Stávající oblasti upravujte v administračním rozhraní. To bývá častým zdrojem nedorozumění: změna výchozích hodnot oblastí nezmění existující záznamy v databázi.
 
 ## Uspořádejte místní přepisy
 
-Udržujte související přepsání pohromadě:
+Související změny seskupujte:
 
 ```php
 /******************
@@ -61,9 +61,9 @@ $mail_settings['admin_backend'] = 'smtp';
 $smtp_settings['host'] = 'mail.example.org';
 ```
 
-Přidejte krátký důvod pro nesrozumitelná nastavení. Vyhněte se kopírování celého výchozího souboru, protože to ztěžuje kontrolu budoucích upgradů.
+U méně zřejmých nastavení stručně uveďte důvod změny. Nekopírujte celý soubor s výchozími hodnotami, protože by se tím ztížila kontrola při budoucích aktualizacích.
 
-## Aplikujte změny bezpečně
+## Bezpečné provádění změn
 
 1. Zálohujte `config.inc.php`.
 2. Změňte jednu související skupinu nastavení.
@@ -73,7 +73,7 @@ Přidejte krátký důvod pro nesrozumitelná nastavení. Vyhněte se kopírová
    php -l config.inc.php
    ```
 
-4. Testujte jako správce, normální uživatel a nepřihlášený návštěvník.
+4. Otestujte změnu jako správce, běžný uživatel i nepřihlášený návštěvník.
 5. Udržujte přihlašovací údaje mimo protokoly, snímky obrazovky a hlášení problémů.
 
-Použijte [odkaz na konfiguraci](../reference/configuration.md) k nalezení správné skupiny nastavení. Kompletní pracovní postup nastavení a údržby viz [`config.inc.php` do hloubky](config-file.md).
+Správnou skupinu nastavení vyhledejte v [referenční příručce konfigurace](../reference/configuration.md). Úplný postup nastavení a údržby popisuje kapitola [Podrobný průvodce souborem `config.inc.php`](config-file.md).

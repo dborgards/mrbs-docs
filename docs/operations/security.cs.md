@@ -4,21 +4,21 @@ Zabezpečení závisí na webovém serveru, PHP, databázi, konfiguraci MRBS a v
 
 ## Udržujte software aktuální
 
-MRBS 1.12.2 obsahuje opravy zabezpečení, včetně ochrany proti otevřenému přesměrování a padělání požadavků na straně serveru. Sledování pozdějších vydání a bezpečnostních doporučení místo toho, aby bylo 1.12.2 považováno za trvale aktuální.
+MRBS 1.12.2 obsahuje bezpečnostní opravy, mimo jiné ochranu proti otevřenému přesměrování a padělání požadavků na straně serveru. Sledujte novější vydání a bezpečnostní upozornění; verzi 1.12.2 nepovažujte za trvale aktuální.
 
 Udržujte PHP, databázi, webový server a operační systém v rámci podporovaných životních cyklů dodavatele.
 
-## Chraňte konfiguraci a přepravu
+## Ochrana konfigurace a přenosu
 
-- Podávejte MRBS více než HTTPS.
-- Omezit přístup na `config.inc.php`.
-- Udržujte databázi, SMTP, LDAP a přihlašovací údaje API mimo kontrolu zdroje.
-- Ověřte TLS vrstevníky a názvy hostitelů.
-- Otočte přihlašovací údaje po podezření na expozici.
+- Zpřístupňujte MRBS pouze přes HTTPS.
+- Omezte přístup k souboru `config.inc.php`.
+- Přihlašovací údaje k databázi, SMTP, LDAP a API neukládejte do verzovacího systému.
+- Ověřujte protistranu TLS a název serveru.
+- Při podezření na únik přihlašovací údaje změňte.
 
 ## Oprávnění k databázi
 
-Použijte vyhrazený účet runtime databáze. Udělte pouze oprávnění, která aplikace vyžaduje. Pokud je to z provozního hlediska praktické, použijte pro upgrady samostatný účet pro změnu schématu.
+Pro běžící aplikaci použijte samostatný databázový účet a udělte mu pouze nezbytná oprávnění. Pokud je to provozně možné, používejte pro aktualizace zvláštní účet s právem měnit schéma.
 
 Zálohy obsahují rezervační a uživatelská data a vyžadují stejnou ochranu jako produkční databáze.
 
@@ -28,12 +28,12 @@ Explicitně zkontrolujte chování při odhlášení:
 
 - viditelnost detailů rezervace;
 - soukromé rezervace;
-- vyhledávání a veřejné zprávy;
+- vyhledávání a veřejné sestavy;
 - režim kiosku;
 - export kalendářů; a
 - registrační jména.
 
-Použijte `$auth['deny_public_access']`, pokud by veškerý přístup měl vyžadovat relaci.
+Pokud má veškerý přístup vyžadovat přihlášení, použijte nastavení `$auth['deny_public_access']`.
 
 ## Instalační soubory
 
@@ -41,7 +41,7 @@ Nevystavujte testovací nástroje, skripty SQL, zálohy, protokoly nebo kopie ko
 
 ## Logování
 
-Protokolujte provozní chyby bez přihlašovacích údajů nebo obsahu soukromých rezervací. Protokolování pověření je ve výchozím nastavení zakázáno a mělo by zůstat zakázáno:
+Provozní chyby protokolujte bez přihlašovacích údajů a bez obsahu soukromých rezervací. Zapisování přihlašovacích údajů je ve výchozím nastavení vypnuto a mělo by tak zůstat:
 
 ```php
 $auth['log_credentials'] = false;
@@ -51,10 +51,10 @@ $auth['log_credentials'] = false;
 
 Pravidelně kontrolujte:
 
-- administrátorské účty;
+- účty správců;
 - kontakty na správce oblasti a místnosti;
-- klíče veřejné zprávy;
-- tajemství poskytovatele identity;
+- klíče veřejných sestav;
+- citlivé údaje poskytovatele identity;
 - obnovení zálohy;
 - aktualizace závislostí a vydání; a
 - webové a aplikační protokoly pro neočekávaný přístup.

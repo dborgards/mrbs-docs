@@ -1,34 +1,34 @@
-# První nastavení
+# Počáteční nastavení
 
 Než otevřete MRBS běžným uživatelům, proveďte tyto kroky.
 
 ## Vytvořte prvního správce
 
-Výchozí metoda ověřování je `db`. Při nové instalaci vás MRBS vyzve k vytvoření prvního administrátorského účtu.
+Výchozí metoda ověřování je `db`. Při nové instalaci vás MRBS vyzve k vytvoření prvního účtu správce.
 
-Použijte jedinečný účet se silným heslem. Místo použití účtu správce pro každodenní práci vytvořte samostatné účty bez administrátora pro běžné rezervace.
+Použijte samostatný účet se silným heslem. Pro běžné rezervace vytvořte standardní uživatelské účty a účet správce nepoužívejte ke každodenní práci.
 
-Pokud jste vybrali jiný autentizační backend, definujte jeho mapování administrátora, než budete pokračovat. Viz [Autentizace](../authentication/index.md).
+Pokud jste zvolili jiný způsob ověřování, nastavte před pokračováním přiřazení role správce. Viz kapitola [Ověřování](../authentication/index.md).
 
 ## Vytvořte oblast
 
-**oblast** seskupuje pokoje, které sdílejí umístění, rozvrh nebo zásady rezervace. Mezi příklady patří budova, kancelář, kampus nebo sbírka zařízení.
+**Oblast** sdružuje místnosti se společným umístěním, rozvrhem nebo pravidly rezervací. Může představovat například budovu, kancelář, kampus nebo skupinu zařízení.
 
 1. Přihlaste se jako správce.
 2. Otevřete **Místnosti**.
 3. Přidejte oblast.
-4. Nastavte jeho časové pásmo, otevírací dobu, časové rozlišení a zásady rezervace.
+4. Nastavte její časové pásmo, provozní dobu, časové rozlišení a pravidla rezervací.
 5. Uložte oblast.
 
-Nastavení oblasti uložené v databázi platí pro tuto oblast. Změny `areadefaults.inc.php` nebo ekvivalentní přepsání ovlivní pouze oblasti vytvořené později.
+Nastavení oblasti uložená v databázi platí právě pro tuto oblast. Změny v souboru `areadefaults.inc.php` nebo odpovídající změny v konfiguraci ovlivní pouze oblasti vytvořené později.
 
 ## Vytvořte místnost
 
 Každý rezervovatelný zdroj je reprezentován jako místnost.
 
-1. Otevřete oblast z **Pokoje**.
+1. V části **Místnosti** otevřete příslušnou oblast.
 2. Přidejte místnost.
-3. Dejte mu jasný název a popis.
+3. Zadejte srozumitelný název a popis.
 4. V případě potřeby přidejte kontaktní údaje nebo adresu správce.
 5. Uložte místnost.
 
@@ -41,24 +41,24 @@ Otevřete zobrazení kalendáře, vyberte dostupný časový úsek a vytvořte k
 - rezervace se objeví v očekávané místnosti a časovém pásmu;
 - jiná překrývající se rezervace je zamítnuta;
 - tvůrce může rezervaci upravit nebo smazat;
-- správce jej může spravovat; a
+- správce může rezervaci spravovat;
 - nakonfigurovaní příjemci e-mailu obdrží zprávu.
 
 Po dokončení ověření testovací rezervaci smažte.
 
-## Zkontrolujte instalaci
+## Ověřte instalaci
 
-Jako správce otevřete **Help** a potvrďte:
+Jako správce otevřete stránku **Nápověda** a ověřte, že:
 
 - MRBS uvádí verzi 1.12.2;
 - očekávaný databázový systém je připojen;
 - zamýšlené metody ověřování a relace jsou aktivní;
 - čas serveru a časové pásmo místnosti jsou správné; a
-- jsou načteny požadované PHP rozšíření.
+- jsou načtena požadovaná rozšíření PHP.
 
-Pak zkontroluj:
+Poté zkontrolujte:
 
 - [Bezpečnost](../operations/security.md)
 - [Uživatelé a oprávnění](../admin-guide/users-and-permissions.md)
-- [Zásady rezervace](../admin-guide/booking-policies.md)
+- [Pravidla rezervací](../admin-guide/booking-policies.md)
 - [Upozornění e-mailem](../admin-guide/email.md)

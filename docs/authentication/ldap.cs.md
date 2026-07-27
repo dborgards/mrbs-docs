@@ -1,17 +1,17 @@
-# LDAP ověření
+# Ověřování pomocí LDAP
 
-Ověření LDAP ověřuje MRBS uživatele proti adresáři LDAP, jako je OpenLDAP nebo Microsoft Active Directory.
+Při ověřování pomocí LDAP kontroluje MRBS uživatele v adresářové službě, například OpenLDAP nebo Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";
 $auth["session"] = "php";
 ```
 
-Musí být nainstalováno rozšíření PHP LDAP.
+Musí být nainstalováno rozšíření LDAP pro PHP.
 
-## Nastavení připojení
+## Nastavení připojení LDAP
 
-Nakonfigurujte adresářové servery, verzi protokolu, zabezpečení přenosu, základní rozlišovací název a vyhledávací filtry v `config.inc.php`. Před změnou zkopírujte příslušná nastavení LDAP z `systemdefaults.inc.php`.
+V souboru `config.inc.php` nastavte adresářové servery, verzi protokolu, zabezpečení přenosu, základní rozlišovací název (DN) a vyhledávací filtry. Příslušná nastavení LDAP nejprve zkopírujte ze souboru `systemdefaults.inc.php`.
 
 Preferujte šifrovaný přenos:
 
@@ -22,7 +22,7 @@ Nainstalujte a ověřte řetězec certifikátů adresářového serveru. Pokud c
 
 ## Vyhledávání uživatelů
 
-Přihlašovací jméno se nachází pomocí nakonfigurovaného uživatelského atributu a filtru. Rozvržení adresářů se liší, takže otestujte:
+Přihlašovací jméno se vyhledává podle nastaveného atributu uživatele a filtru. Struktura adresářů se liší, proto otestujte:
 
 - normální uživatel;
 - správce;
@@ -32,7 +32,7 @@ Přihlašovací jméno se nachází pomocí nakonfigurovaného uživatelského a
 
 ## Skupiny a správci
 
-MRBS může používat atributy adresáře a členství ve skupinách k identifikaci nebo popisu uživatelů. Zajistěte, aby chování vnořené skupiny odpovídalo vašemu adresáři a dokumentu, které skupiny udělují správu MRBS.
+MRBS může k identifikaci a popisu uživatelů používat atributy adresáře a členství ve skupinách. Ověřte, že práce s vnořenými skupinami odpovídá vašemu adresáři, a zdokumentujte skupiny, které udělují oprávnění správce MRBS.
 
 ## Mapování atributů
 
@@ -48,6 +48,6 @@ Názvy atributů a vrácené formáty se mezi implementacemi LDAP liší.
 
 ## Bezpečné odstraňování problémů
 
-LDAP možnosti ladění mohou odhalit podrobnosti o adresáři. Povolte je pouze pro omezený test, omezte přístup k výstupu a ihned poté je deaktivujte.
+Ladicí volby LDAP mohou zpřístupnit podrobnosti o adresáři. Zapínejte je pouze na dobu nezbytně nutného testu, omezte přístup k výstupu a poté je ihned vypněte.
 
 Když se přihlášení nezdaří, před změnou vyhledávacích filtrů nebo přihlašovacích údajů zkontrolujte přenos a certifikáty.

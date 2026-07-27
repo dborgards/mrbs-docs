@@ -1,9 +1,9 @@
-# Vyberte metodu ověření
+# Volba metody ověřování
 
-Autentizace odpovídá na dvě samostatné otázky:
+Ověřování řeší dvě samostatné otázky:
 
-1. **Metoda relace:** jak MRBS získá a zapamatuje si identitu uživatele.
-2. **Metoda ověření:** jak MRBS ověřuje přihlašovací údaje.
+1. **Metoda relace:** jak MRBS získá a uchová identitu uživatele.
+2. **Metoda ověřování:** jak MRBS ověří přihlašovací údaje.
 
 Výchozí hodnoty jsou PHP relace a ověřování databáze:
 
@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Úrovně přístupu
 
-MRBS rozpozná neznámé uživatele, ověřené uživatele a správce. Autentizace stanoví identitu; konfigurace nebo vybraný backend určuje úroveň přístupu.
+MRBS rozlišuje nepřihlášené uživatele, ověřené uživatele a správce. Ověřování určí identitu, zatímco konfigurace nebo zvolený systém určuje úroveň přístupu.
 
 ## Dostupné metody v 1.12.2
 
@@ -29,7 +29,7 @@ MRBS rozpozná neznámé uživatele, ověřené uživatele a správce. Autentiza
 | `joomla`, `wordpress`, `wix` | MRBS by měl používat existující identitu webu |
 | `config` | Stačí malý, místně nakonfigurovaný seznam uživatelů |
 | `ext` | Důvěryhodný externí program provádí ověření |
-| `none` | Není vyžadováno žádné ověření pověření |
+| `none` | Nevyžaduje se žádné ověření přihlašovacích údajů |
 
 !!! warning
 
@@ -37,14 +37,14 @@ MRBS rozpozná neznámé uživatele, ověřené uživatele a správce. Autentiza
 
 ## Průvodce rozhodováním
 
-- Pro samostatnou instalaci začněte s [autentizace databáze](database.md).
-- Pro adresář spravované organizace použijte [LDAP](ldap.md).
+- Pro samostatnou instalaci začněte [ověřováním pomocí databáze](database.md).
+- Pro centrálně spravovaný adresář organizace použijte [LDAP](ldap.md).
 - Zavedené jednotné přihlášení viz [externí poskytovatelé identity](external.md).
 - Vyhněte se `config` pro rozsáhlé instalace nebo instalace směřující k internetu.
-- Používejte `none` pouze tam, kde jsou akce rezervace záměrně neomezené a jiné ovládací prvky poskytují adekvátní hranici.
+- Metodu `none` používejte pouze tam, kde rezervace záměrně nejsou omezeny přihlášením a přístup dostatečně chrání jiná opatření.
 
 ## Otestujte před spuštěním
 
-Ověřte úspěšné a neúspěšné přihlášení, odhlášení, vypršení platnosti relace, deaktivované účty, mapování administrátora a chování, když je poskytovatel identity nedostupný.
+Ověřte úspěšné i neúspěšné přihlášení, odhlášení, vypršení relace, deaktivované účty, přiřazení role správce a chování při nedostupnosti poskytovatele identity.
 
 Udržujte zdokumentovanou cestu obnovy, aby chyba konfigurace poskytovatele identity trvale nezablokovala všechny správce.

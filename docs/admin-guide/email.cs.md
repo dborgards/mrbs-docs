@@ -1,10 +1,10 @@
-# Upozornění e-mailem
+# E-mailová oznámení
 
-MRBS může upozornit administrátory, kontakty na místnosti, tvůrce rezervací a další příjemce, když se rezervace změní.
+MRBS může při změně rezervace upozornit správce, kontaktní osoby místností, autora rezervace a další příjemce.
 
-## Vyberte backend
+## Volba způsobu odesílání
 
-MRBS 1.12.2 podporuje PHP mail, Sendmail, qmail a backendy SMTP. SMTP je obvykle nejjednodušší možností diagnostiky a zabezpečení.
+MRBS 1.12.2 podporuje funkci PHP mail, Sendmail, qmail a SMTP. SMTP se obvykle nejsnáze diagnostikuje a zabezpečuje.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -17,7 +17,7 @@ $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
 
-Nezveřejňujte poštovní pověření.
+Přihlašovací údaje k poštovnímu serveru nezveřejňujte.
 
 ## Nakonfigurujte odesílatele a příjemce
 
@@ -43,11 +43,11 @@ Zprávy mohou obsahovat:
 - formátování HTML; a
 - přílohu iCalendar.
 
-Před uvedením úplných podrobností zvažte soukromí. E-mail opouští hranici řízení přístupu aplikace.
+Než do zprávy zahrnete všechny podrobnosti, zvažte ochranu soukromí. Po odeslání e-mailu již údaje nechrání řízení přístupu v aplikaci.
 
-## Zabezpečení dopravy
+## Zabezpečení přenosu
 
-Ponechte ověření partnera a názvu hostitele povolené pro SMTP TLS:
+Při použití SMTP přes TLS ponechte zapnuté ověřování protistrany a názvu serveru:
 
 ```php
 $smtp_settings['ssl_verify_peer'] = true;
@@ -55,17 +55,17 @@ $smtp_settings['ssl_verify_peer_name'] = true;
 $smtp_settings['ssl_allow_self_signed'] = false;
 ```
 
-Místo deaktivace ověřování nainstalujte správnou certifikační autoritu.
+Místo vypnutí ověřování nainstalujte správný certifikát certifikační autority.
 
-## Testovací oznámení
+## Otestování oznámení
 
-Vytvořte, změňte a odstraňte zkušební rezervaci. Kontrola:
+Vytvořte, upravte a odstraňte zkušební rezervaci. Zkontrolujte:
 
 - adresy odesílatele a odpovědi;
-- určené příjemcům a příjemcům kopie;
-- dodávka správce oblasti a místnosti;
-- HTML a vykreslování prostého textu;
-- Chování přílohy iCalendar; a
-- mail-server protokoluje, když zpráva nedorazí.
+- adresáty v polích Komu a Kopie;
+- doručení správcům oblasti a místnosti;
+- zobrazení verze HTML i prostého textu;
+- přílohu iCalendar;
+- protokoly poštovního serveru, pokud zpráva nedorazí.
 
 Povolte `$mail_settings['debug']` pouze dočasně a zajistěte, aby výstup ladění nemohl odhalit přihlašovací údaje uživatelům.

@@ -1,17 +1,17 @@
 # Texty a překlady
 
-MRBS odděluje slovní zásobu aplikací, formulace specifické pro web, stránky nápovědy a tento manuál MkDocs. Vyberte správnou vrstvu, aby bylo možné upgrady zvládnout.
+MRBS odděluje slovník aplikace, texty konkrétní instalace, stránky nápovědy a tuto příručku MkDocs. Změnu proveďte ve správné vrstvě, aby ji bylo možné zachovat při aktualizacích.
 
 | Úkol | Správné umístění |
 | --- | --- |
 | Přejmenujte štítek pro jednu instalaci | `$vocab_override` v `config.inc.php` |
 | Přidejte nebo vylepšete jazyk uživatelského rozhraní MRBS | `web/lang/lang.<language>` |
 | Přeložte nebo přizpůsobte stránku nápovědy v aplikaci | `web/site_faq/site_faq_<language>.html` |
-| Přeložte tento návod | Soubor s jazykovou příponou níže `docs/` |
+| Přeložte tuto příručku | Soubor s jazykovou příponou v adresáři `docs/` |
 
-## Přepsat znění pro jeden web
+## Změna textu pro jednu instalaci
 
-Neupravujte dodaný jazykový soubor pouze za účelem přejmenování „Místnosti“ nebo změny názvu webu. Najděte token v `web/lang/lang.en` a přepište jej:
+Dodávaný jazykový soubor neupravujte jen kvůli přejmenování položky „Místnosti“ nebo změně názvu webu. Najděte token v souboru `web/lang/lang.en` a změňte jej v konfiguraci:
 
 ```php
 $vocab_override['en']['mrbs'] = 'Resource Booking';
@@ -20,7 +20,7 @@ $vocab_override['fr']['mrbs'] = 'Réservation de ressources';
 $vocab_override['es']['mrbs'] = 'Reserva de recursos';
 ```
 
-Pořadí indexu je vždy jazyk, potom token: `$vocab_override[LANG][TOKEN]`.
+Pořadí indexů je vždy jazyk a potom token: `$vocab_override[LANG][TOKEN]`.
 
 Mezi užitečné tokeny definované webem patří:
 
@@ -36,15 +36,15 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 Tokeny vlastních polí jsou popsány v [Vlastní pole](custom-fields.md). Popisy typu rezervace používají `type.X`, kde `X` je nakonfigurovaný typový kód.
 
-Přepisy přežijí upgrade, protože žijí v konfiguraci webu. Znovu zkontrolujte jejich význam, pokud vydání změní původní token nebo jeho kontext.
+Tyto změny zůstanou při aktualizaci zachovány, protože jsou součástí místní konfigurace. Pokud nová verze změní původní token nebo jeho kontext, ověřte znovu jejich význam.
 
-## Zachovejte substituční markery
+## Zachování zástupných značek
 
-Jazykové řetězce mohou obsahovat značky `printf`, jako je `%s`, `%d`, nebo poziční tvary, jako je `%1$d`. Zachovejte každou značku a její typ. Překlad může změnit pořadí argumentů pouze s poziční formou.
+Jazykové řetězce mohou obsahovat značky funkce `printf`, například `%s`, `%d` nebo poziční zápis `%1$d`. Zachovejte každou značku i její typ. Pořadí argumentů lze v překladu změnit pouze pomocí pozičního zápisu.
 
-Zachovejte také záměrné fragmenty HTML, sémantiku interpunkce a okolní mezery. Testovací řetězce s počty nula, jedna a mnoho tam, kde je to možné.
+Zachovejte také záměrné fragmenty HTML, význam interpunkce a okolní mezery. Pokud je to možné, vyzkoušejte řetězce s nulovým, jednotným i množným počtem.
 
-## Vyberte jazyk běhu
+## Volba jazyka za běhu
 
 Ve výchozím nastavení MRBS vybírá jazyk z prohlížeče:
 
@@ -52,7 +52,7 @@ Ve výchozím nastavení MRBS vybírá jazyk z prohlížeče:
 $disable_automatic_language_changing = false;
 ```
 
-Vynucení jednoho jazyka:
+Chcete-li vynutit jeden jazyk:
 
 ```php
 $disable_automatic_language_changing = true;
@@ -66,9 +66,9 @@ $override_locale = 'de-DE';
 $cli_language = 'de';
 ```
 
-`$override_locale` musí být podporováno také operačním systémem serveru. `$cli_language` ovládá příkazy spouštěné mimo prohlížeč. Pro diagnostiku zapisuje `$language_debug = true` informace o jazyce a lokalitě do protokolu chyb; po odstranění závady jej znovu deaktivujte.
+Hodnotu `$override_locale` musí podporovat také operační systém serveru. `$cli_language` určuje jazyk příkazů spouštěných mimo prohlížeč. Při diagnostice zapisuje `$language_debug = true` informace o jazyce a národním prostředí do chybového protokolu; po odstranění problému tuto volbu opět vypněte.
 
-## Přidejte nebo udržujte jazyk aplikace
+## Přidání a údržba jazyka aplikace
 
 Referenčním a záložním souborem je anglický soubor. Chcete-li vytvořit jazyk, jehož detekovaný token je `xx`:
 
@@ -76,12 +76,12 @@ Referenčním a záložním souborem je anglický soubor. Chcete-li vytvořit ja
 cp web/lang/lang.en web/lang/lang.xx
 ```
 
-pak:
+Poté:
 
 1. Ponechte úvodní řádek PHP a každý klíč `$vocab`.
 2. Překládejte hodnoty řetězců, nikoli názvy tokenů.
 3. Uložte soubor jako UTF-8.
-4. Nepoužívejte HTML entity kromě `&nbsp;`; psát znaky UTF-8 přímo.
+4. Kromě `&nbsp;` nepoužívejte entity HTML; znaky zapisujte přímo v UTF-8.
 5. Zachovejte substituční značky a záměrné označení.
 6. Ověřte syntaxi PHP.
 
@@ -89,7 +89,7 @@ pak:
 php -l web/lang/lang.xx
 ```
 
-MRBS nejprve načte anglickou referenci a poté vybraný jazyk, takže chybějící tokeny se vrátí do angličtiny.
+MRBS nejprve načte referenční angličtinu a potom zvolený jazyk. Chybějící tokeny proto zůstanou v angličtině.
 
 ### Zkontrolujte úplnost
 
@@ -99,11 +99,11 @@ MRBS nejprve načte anglickou referenci a poté vybraný jazyk, takže chybějí
 https://example.invalid/mrbs/checklang.php?lang[]=xx
 ```
 
-Bez výběru jazyka nabízí všechny nainstalované jazykové soubory. Volitelná funkce aktualizace zapisuje soubory, a proto vyžaduje přístup pro zápis; vyhnout se tomu ve výrobě a zkontrolovat generované změny. Po dokončení kontroly omezte nebo odeberte tento vývojový nástroj z veřejného nasazení.
+Bez výběru jazyka nástroj nabídne všechny nainstalované jazykové soubory. Volitelná aktualizační funkce soubory zapisuje, a proto vyžaduje oprávnění k zápisu. V produkčním prostředí ji nepoužívejte a vygenerované změny vždy zkontrolujte. Po dokončení kontroly přístup k tomuto vývojovému nástroji omezte nebo jej z veřejného nasazení odstraňte.
 
 Kontrola syntaxe a `checklang.php` zachycují různé problémy: použijte obojí.
 
-## Přeložte stránku nápovědy v aplikaci
+## Překlad stránky nápovědy v aplikaci
 
 Text nápovědy nepochází z `$vocab`. Je uložen samostatně:
 
@@ -120,9 +120,9 @@ Vyberte příponu bez podtržítka:
 $faqfilelang = 'de';
 ```
 
-Starší hodnoty jako `'_de'` jsou přijímány z důvodu kompatibility, ale jsou zastaralé. Nastavení je nezávislé na jazyce prohlížeče, proto otestujte, zda vybrané časté dotazy odpovídají zamýšlenému publiku. Místní úpravy dodaných souborů FAQ musí být zaznamenány a znovu aplikovány nebo sloučeny během upgradu.
+Starší hodnoty, například `'_de'`, jsou kvůli zpětné kompatibilitě stále přijímány, ale již se nedoporučují. Nastavení je nezávislé na jazyce prohlížeče, proto ověřte, že vybraná stránka nápovědy odpovídá cílovému publiku. Místní úpravy dodaných souborů FAQ zdokumentujte a při aktualizaci je znovu použijte nebo slučte.
 
-## Přeložte tento návod
+## Překlad této příručky
 
 Webová stránka s dokumentací používá soubory s příponou:
 
@@ -135,24 +135,24 @@ docs/admin-guide/custom-fields.es.md
 
 Angličtina je záložní dokumentace. Tyto soubory neovlivňují uživatelské rozhraní aplikace MRBS ani její stránku nápovědy.
 
-## Pracovní postup bezpečný pro upgrade
+## Postup odolný vůči aktualizacím
 
-1. Do `$vocab_override` vložte formulaci pouze pro stránky.
+1. Texty určené jen pro konkrétní instalaci ukládejte do `$vocab_override`.
 2. Udržujte si seznam místně spravovaných jazykových souborů a souborů FAQ.
 3. Porovnejte nový `lang.en` s předchozí verzí pro přidané nebo změněné tokeny.
 4. Spusťte `php -l` v každém změněném jazykovém souboru.
-5. Spusťte `checklang.php` na instanci omezeného vývoje.
+5. Spusťte `checklang.php` v neveřejné vývojové instanci.
 6. Prohlédněte si změny FAQ samostatně.
 7. Před nasazením otestujte všechny aktivní jazyky.
 
 ## Kontrolní seznam pro ověření
 
 - Detekce prohlížeče a vynucené výchozí nastavení vyberou očekávaný jazyk.
-- Chybějící tokeny se vrátí do srozumitelné angličtiny.
+- Chybějící tokeny se zobrazí ve srozumitelné angličtině.
 - Navigace, formuláře, chyby, schválení a stránky administrace se vykreslují správně.
 - `%s`, `%d` a poziční značky obdrží správné hodnoty.
 - Data, časy, dny v týdnu a časová pásma používají zamýšlené národní prostředí.
 - Předměty a těla e-mailů, sestavy, exporty a úlohy příkazového řádku používají zamýšlený jazyk.
 - Vlastní pole, typy rezervací, zástupné symboly a ověřovací zprávy jsou přeloženy.
 - Stránka nápovědy používá očekávaný soubor `site_faq`.
-- Protokoly neobsahují žádné trvalé ladění jazyka ani citlivé hodnoty formulářů.
+- V protokolech nezůstává trvale zapnuté ladění jazyka ani citlivé hodnoty z formulářů.

@@ -1,12 +1,12 @@
 # Často kladené otázky
 
-Tento FAQ zhušťuje opakující se otázky z otevřených a uzavřených problémů podpory MRBS. Odpovědi byly zkontrolovány podle MRBS 1.12.2; staré řešení není zahrnuto pouze proto, že se jednou objevilo v problému.
+Tato stránka shrnuje opakující se dotazy z otevřených i uzavřených požadavků na podporu. Odpovědi byly ověřeny pro MRBS 1.12.2; starší postup zde není uveden jen proto, že se kdysi objevil v některém hlášení.
 
-## Jak byl vybrán tento FAQ
+## Jak byly otázky vybrány
 
-Recenze se týkala problémů s alespoň jedním z těchto štítků: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, a `custom view help`.
+Kontrola zahrnovala hlášení s alespoň jedním z těchto štítků: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` a `custom view help`.
 
-Dne 26. července 2026 obsahoval samotný štítek `support request` 3 076 vydání: 1 590 otevřených a 1 486 uzavřených. Mnohé z nich jsou importované historické případy, jednorázové úpravy, požadavky na funkce nebo otázky bez potvrzené odpovědi. Níže jsou uvedeny pouze opakující se otázky s odpovědí, která je stále užitečná pro 1.12.2. Odkazy na vydání poskytují původ, nikoli náhradu za aktuální konfigurační odkaz.
+K 26. červenci 2026 obsahoval samotný štítek `support request` 3 076 hlášení: 1 590 otevřených a 1 486 uzavřených. Mnohá z nich představují importované historické případy, jednorázové úpravy, požadavky na nové funkce nebo otázky bez potvrzené odpovědi. Níže jsou uvedeny pouze opakující se dotazy s odpovědí, která je stále použitelná pro verzi 1.12.2. Odkazy na hlášení dokládají původ informací, nenahrazují však aktuální referenční příručku konfigurace.
 
 ## Instalace a diagnostika
 
@@ -14,27 +14,27 @@ Dne 26. července 2026 obsahoval samotný štítek `support request` 3 076 vydá
 
 Nejprve si přečtěte protokoly chyb webového serveru a PHP. Prázdná stránka je pouze viditelným příznakem; užitečná chyba je obvykle v protokolu. Poté zkontrolujte:
 
-1. podporovaná verze PHP a požadovaná rozšíření;
-2. `config.inc.php` s `php -l config.inc.php`;
-3. konektivita databáze a odpovídající ovladač PDO;
-4. oprávnění k souboru a aktivní konfiguraci PHP; a
+1. podporovanou verzi PHP a požadovaná rozšíření;
+2. syntaxi souboru `config.inc.php` příkazem `php -l config.inc.php`;
+3. připojení k databázi a odpovídající ovladač PDO;
+4. oprávnění souborů a aktivní konfiguraci PHP;
 5. zda neúspěšný požadavek dosáhne zamýšlené instalace MRBS.
 
-Nepovolujte veřejné zobrazení chyb PHP v produkčním systému a nevkládejte přihlašovací údaje do problému. Viz [Odstraňování problémů](../operations/troubleshooting.md). Původní [podpůrný případ #1007](https://github.com/meeting-room-booking-system/mrbs-code/issues/1007) neměl žádnou potvrzenou opravu specifickou pro produkt, a proto tato odpověď začíná důkazy z místních protokolů.
+V produkčním systému nezapínejte veřejné zobrazování chyb PHP a do hlášení nevkládejte přihlašovací údaje. Viz kapitola [Odstraňování problémů](../operations/troubleshooting.md). Původní [požadavek na podporu #1007](https://github.com/meeting-room-booking-system/mrbs-code/issues/1007) neměl potvrzenou opravu specifickou pro produkt, proto je nutné nejprve vycházet z místních protokolů.
 
 ### Proč selže přihlášení k databázi na cPanelu nebo sdíleném hostingu?
 
-Použijte přesnou databázi a uživatelské jméno vytvořené ovládacím panelem hostingu. cPanel často předponuje oběma jménem hostitelského účtu. Také ověřte, zda má uživatel oprávnění k této databázi. `SQLSTATE[28000]` nebo „Přístup odepřen uživateli“ je chyba ověření databáze nebo udělení, nikoli chyba tabulky MRBS.
+Použijte přesný název databáze a uživatelské jméno vytvořené v ovládacím panelu hostingu. cPanel před ně často přidává název hostingového účtu. Ověřte také, že uživatel má k dané databázi potřebná oprávnění. Chyba `SQLSTATE[28000]` nebo „Access denied for user“ znamená problém s ověřením či oprávněním databázového účtu, nikoli chybu tabulek MRBS.
 
-Udržujte `$db_database`, `$db_login` a `$db_password` konzistentní s hodnotami na ovládacím panelu. Vytvořte schéma až po úspěšném připojení. Viz [vydání #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) a [Instalace](../getting-started/installation.md).
+Hodnoty `$db_database`, `$db_login` a `$db_password` musí přesně odpovídat údajům v ovládacím panelu. Schéma načtěte až po úspěšném navázání připojení. Viz [hlášení #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) a kapitola [Instalace](../getting-started/installation.md).
 
 ### Proč nemá změna konfigurace žádný účinek?
 
-Zkontrolujte, zda jste upravili `config.inc.php` načtené tímto nasazením a webem. Hodnoty přiřazené později přepíší dřívější. Nastavení uložená pro existující oblasti jsou aktivní v databázi; změna `areadefaults.inc.php` změní výchozí hodnoty pouze pro nové oblasti. V režimu více míst potvrďte vybrané místo a jeho konfiguraci. Nakonec vymažte nebo restartujte PHP mezipaměť operačních kódů, pokud je to možné.
+Ověřte, že jste upravili soubor `config.inc.php`, který skutečně načítá dané nasazení a web. Později přiřazené hodnoty přepisují dřívější. Nastavení existujících oblastí jsou uložena v databázi; změna souboru `areadefaults.inc.php` ovlivní pouze nově vytvořené oblasti. V režimu více webů zkontrolujte vybraný web a jeho konfiguraci. Nakonec případně vyprázdněte nebo restartujte mezipaměť opcode v prostředí PHP.
 
-Viz [config.inc.php do hloubky](../admin-guide/config-file.md) a [Odstraňování problémů](../operations/troubleshooting.md).
+Viz [podrobný průvodce souborem config.inc.php](../admin-guide/config-file.md) a kapitola [Odstraňování problémů](../operations/troubleshooting.md).
 
-## Přihlaste se a LDAP
+## Přihlašování a LDAP
 
 ### Jak mohu vyžadovat, aby se uživatelé před zobrazením kalendáře přihlásili?
 
@@ -44,38 +44,38 @@ Nastavit:
 $auth['deny_public_access'] = true;
 ```
 
-Otestujte zobrazení bez přihlášení v soukromém okně prohlížeče. Toto nastavení blokuje přístup k veřejnému kalendáři; nevybírá ani nekonfiguruje backend ověřování. Viz [vydání #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) a [Uživatelé a oprávnění](../admin-guide/users-and-permissions.md).
+Zobrazení bez přihlášení otestujte v anonymním okně prohlížeče. Toto nastavení blokuje přístup k veřejnému kalendáři, neurčuje však metodu ověřování ani její konfiguraci. Viz [hlášení #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) a kapitola [Uživatelé a oprávnění](../admin-guide/users-and-permissions.md).
 
-### Proč MRBS říká, že chybí přípona PHP LDAP?
+### Proč MRBS hlásí, že chybí rozšíření LDAP pro PHP?
 
-Nainstalujte nebo povolte rozšíření LDAP pro běhové prostředí PHP používané webovým serverem, pak restartujte běhové prostředí. Příkazový řádek PHP a webový server PHP mohou načítat různé soubory `php.ini`, takže raději ověřte běhové prostředí webu, než se spoléhat pouze na `php -m`. Přesný název balíčku a příkaz restart závisí na operačním systému a instalaci PHP.
+Nainstalujte nebo povolte rozšíření LDAP v prostředí PHP používaném webovým serverem a poté prostředí PHP restartujte. PHP pro příkazový řádek a webový server mohou načítat různé soubory `php.ini`; ověřte proto přímo webové prostředí a nespoléhejte pouze na výstup `php -m`. Přesný název balíčku i příkaz k restartu závisejí na operačním systému a způsobu instalace PHP.
 
-Viz [vydání #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) a [LDAP ověření](../authentication/ldap.md).
+Viz [hlášení #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) a kapitola [Ověřování pomocí LDAP](../authentication/ldap.md).
 
 ### Jak najdu správné LDAP základní DN a uživatelské DN?
 
-Neodvozujte strom adresářů z názvu organizace. Dotazujte se pomocí klienta LDAP, jako je `ldapsearch`, pomocí stejného serveru, režimu TLS, základního DN, identity vyhledávání a atributu uživatelského jména, které použije MRBS. Active Directory běžně používá `sAMAccountName`; OpenLDAP běžně používá `uid`, ale směrodatné je adresářové schéma.
+Strukturu adresáře neodvozujte z názvu organizace. Proveďte dotaz klientem LDAP, například `ldapsearch`, a použijte stejný server, režim TLS, základní DN, vyhledávací účet a atribut uživatelského jména jako MRBS. Active Directory často používá `sAMAccountName` a OpenLDAP atribut `uid`, rozhodující je však skutečné schéma vašeho adresáře.
 
-Testujte identitu vyhledávání odděleně od vazby koncového uživatele a nikdy nepublikujte hesla vazby. Nesprávné DN bylo hlavní příčinou v [vydání #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
+Vyhledávací účet testujte odděleně od přihlášení koncového uživatele a jeho heslo nikdy nezveřejňujte. Nesprávné DN bylo hlavní příčinou v [hlášení #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
 
 ### Jak může být přístup LDAP omezen na skupinu?
 
-Použijte `$ldap_filter` k rozhodnutí, ke kterému adresáři mohou uživatelé přistupovat MRBS. Pro rozložení Active Directory, kde je členství uloženo v objektu uživatele, může filtr odpovídat `memberof`. Pro rozvržení ve stylu OpenLDAP, kde je členství uloženo na skupinových objektech, nakonfigurujte `$ldap_filter_base_dn`, `$ldap_filter_user_attr` a odpovídající `$ldap_filter`.
+Pomocí `$ldap_filter` určete, kteří uživatelé adresáře smějí přistupovat k MRBS. V Active Directory, kde je členství uloženo v objektu uživatele, může filtr pracovat s atributem `memberof`. U adresářů typu OpenLDAP, kde je členství uloženo v objektech skupin, nastavte `$ldap_filter_base_dn`, `$ldap_filter_user_attr` a odpovídající `$ldap_filter`.
 
-Použijte přesné DN a názvy atributů z adresáře, otestujte povolený a odmítnutý účet a ověřte, jak se chovají vnořené skupiny. Tyto přístupové filtry jsou oddělené od `$ldap_admin_group_dn`, které identifikuje MRBS administrátory. Viz [vydání #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) a [LDAP ověření](../authentication/ldap.md).
+Použijte přesné DN a názvy atributů z adresáře, otestujte povolený i odmítnutý účet a ověřte chování vnořených skupin. Tyto přístupové filtry jsou nezávislé na `$ldap_admin_group_dn`, které určuje správce MRBS. Viz [hlášení #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) a kapitola [Ověřování pomocí LDAP](../authentication/ldap.md).
 
 ### LDAP přihlášení funguje; proč uživatel není správcem MRBS?
 
-Když je nastaveno `$ldap_admin_group_dn`, MRBS používá tuto skupinu místo `$auth['admin']`. Potvrdit:
+Je-li nastaveno `$ldap_admin_group_dn`, MRBS používá tuto skupinu místo `$auth['admin']`. Ověřte:
 
 - celá skupina DN;
 - `$ldap_group_member_attrib` — `memberof` standardně;
 - že vyhledávací identita LDAP může číst atributy členství uživatele; a
 - zda adresář vrátí přímé nebo vnořené členství.
 
-Dočasně povolte diagnostiku LDAP pouze v chráněném testovacím prostředí a poté je odstraňte. V [vydání #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943) nemohla vyhledávací identita zpočátku přečíst požadované informace o skupině.
+Diagnostiku LDAP zapínejte jen dočasně v chráněném testovacím prostředí a poté ji opět vypněte. V [hlášení #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943) neměl vyhledávací účet zpočátku oprávnění číst potřebné údaje o skupině.
 
-### Proč může LDAP selhat po upgradu MRBS, ačkoli vazba hesla funguje?
+### Proč může LDAP po aktualizaci MRBS selhat, přestože ověření hesla funguje?
 
 Aktuální MRBS může potřebovat vyhledat DN uživatele a atributy, jako je zobrazované jméno nebo e-mail. Pokud není anonymní vyhledávání dostupné, nakonfigurujte:
 
@@ -85,57 +85,57 @@ $ldap_dn_search_dn = 'search-account@example.org';
 $ldap_dn_search_password = 'read-from-a-protected-secret';
 ```
 
-Dejte vyhledávací identitě pouze oprávnění ke čtení, která potřebuje. Uchovávejte jeho heslo mimo kořen dokumentu a zahrňte ho z chráněného konfiguračního souboru. Viz [vydání #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
+Vyhledávacímu účtu udělte pouze nezbytná oprávnění ke čtení. Jeho heslo uchovávejte mimo kořenový adresář webu a načítejte je z chráněného konfiguračního souboru. Viz [hlášení #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
 
-### Může MRBS prohledávat více než jeden LDAP adresář?
+### Může MRBS prohledávat více než jeden adresář LDAP?
 
-Ano. Mnoho nastavení LDAP, včetně `$ldap_host`, `$ldap_port`, `$ldap_base_dn` a vyhledávacích atributů, mohou být pole. Pokud je jeden parametr schopný pole LDAP pole, každý parametr schopný pole musí mít stejný počet prvků, jeden na adresář.
+Ano. Řada nastavení LDAP, včetně `$ldap_host`, `$ldap_port`, `$ldap_base_dn` a vyhledávacích atributů, může být zadána jako pole. Pokud jedno takové nastavení použijete jako pole, musejí mít všechna nastavení podporující pole stejný počet prvků — jeden pro každý adresář.
 
-Otestujte přihlášení, vyhledávání atributů, přístupové filtry a mapování správce pro každý adresář. Viz [vydání #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) a část LDAP v `systemdefaults.inc.php`.
+Pro každý adresář LDAP otestujte přihlášení, načítání atributů, přístupové filtry a přiřazení role správce. Viz [hlášení #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) a část LDAP v souboru `systemdefaults.inc.php`.
 
-## Rezervace, pokoje a oprávnění
+## Rezervace, místnosti a oprávnění
 
-### Proč vlastní rezervační pole funguje pro jednu rezervaci, ale selhává u série?
+### Proč vlastní pole funguje pro jednu rezervaci, ale selhává u série?
 
-Každý sloupec vlastní rezervace musí existovat v tabulkách `entry` a `repeat` se stejným názvem, typem, délkou, možností null a výchozím nastavením. Považujte oba sloupce za jednu změnu schématu.
+Každý vlastní sloupec rezervace musí existovat v tabulkách `entry` i `repeat` se stejným názvem, typem, délkou, možností hodnoty NULL a výchozí hodnotou. Oba sloupce považujte za jedinou změnu schématu.
 
-Viz [vydání #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) a [Vlastní pole](../admin-guide/custom-fields.md).
+Viz [hlášení #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) a kapitola [Vlastní pole](../admin-guide/custom-fields.md).
 
-### Zabraňuje kapacita pokoje rezervaci s příliš velkým počtem účastníků?
+### Zabrání kapacita místnosti rezervaci pro příliš mnoho účastníků?
 
-Ne. Hodnota místnosti `capacity` jsou metadata místnosti zobrazená pomocí MRBS; není automaticky porovnáván s počtem účastníků rezervace. Pokud web musí toto pravidlo vynutit, přidejte identické vlastní pole počtu účastníků k `entry` a `repeat`, poté implementujte a udržujte ověření na straně serveru. Samotné ověření na straně klienta nestačí.
+Ne. Hodnota `capacity` je pouze zobrazovaný údaj o místnosti; MRBS ji automaticky neporovnává s počtem účastníků rezervace. Potřebujete-li toto pravidlo vynucovat, přidejte do tabulek `entry` a `repeat` shodné vlastní pole pro počet účastníků a implementujte kontrolu na straně serveru. Samotná kontrola v prohlížeči nestačí.
 
-Pokud je registrace povolena, její kapacita události řídí registraci pro tuto událost; nevybere automaticky vhodnou velikost místnosti. Viz [vydání #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Oblasti a místnosti](../admin-guide/areas-and-rooms.md) a [Vlastní pole](../admin-guide/custom-fields.md).
+Je-li povoleno přihlašování účastníků, kapacita události omezuje počet přihlášek k dané události; automaticky však nevybere místnost odpovídající velikosti. Viz [hlášení #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Oblasti a místnosti](../admin-guide/areas-and-rooms.md) a [Vlastní pole](../admin-guide/custom-fields.md).
 
 ### Může jedna oblast využívat 30minutové sloty ráno a 15minutové sloty později?
 
-Ne prostřednictvím standardní konfigurace oblasti. Oblast má jednorázové rozlišení. Použijte nejmenší požadované rozlišení na celý den nebo vytvořte samostatné oblasti, pokud to zdroje a provozní model dovolí. Časově závislé rozlišení vyžaduje udržované přizpůsobení kódu.
+Standardní konfigurace oblasti to neumožňuje. Každá oblast má jediné časové rozlišení. Použijte nejmenší potřebný interval pro celý den, nebo vytvořte samostatné oblasti, pokud to uspořádání zdrojů a provoz dovolují. Proměnlivé časové rozlišení vyžaduje vlastní úpravu kódu, kterou budete muset dlouhodobě udržovat.
 
-Viz [vydání #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
+Viz [hlášení #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
 ### Proč tvůrce rezervace nevidí Upravit nebo Smazat?
 
-Podívejte se na zásady rezervace stávající oblasti prostřednictvím **Místnosti**. Předběžné/budoucí limity úprav a pravidla pro minulé rezervace mohou tyto akce odstranit i od tvůrce. Potvrďte také přihlášenou identitu, vlastnictví, stav správce a zda se jedná o jeden výskyt nebo sérii.
+V části **Místnosti** zkontrolujte pravidla rezervací pro danou oblast. Omezení předstihu pro úpravy a pravidla pro minulé rezervace mohou tlačítka skrýt i autorovi rezervace. Ověřte také identitu přihlášeného uživatele, vlastnictví rezervace, roli správce a to, zda jde o jednotlivý výskyt, nebo celou sérii.
 
-Změna `areadefaults.inc.php` neaktualizuje existující oblast. Viz [vydání #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) a [Zásady rezervace](../admin-guide/booking-policies.md).
+Změna souboru `areadefaults.inc.php` stávající oblast neaktualizuje. Viz [hlášení #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) a kapitola [Pravidla rezervací](../admin-guide/booking-policies.md).
 
-### Jsou pokoje vybrané v rezervaci pro více místností trvale propojeny?
+### Zůstanou místnosti vybrané v rezervaci více místností trvale propojeny?
 
-č. MRBS vytváří samostatné položky rezervace. Pokud je jedna později upravena nebo odstraněna, ostatní nebudou trvale propojenou skupinou. Nekopírujte vygenerovaný seznam všech vybraných místností do každého popisu, pokud web také tento seznam neuchovává během operací vytváření, úprav a odstraňování.
+Ne. MRBS vytvoří samostatné záznamy rezervací. Když později jeden z nich upravíte nebo odstraníte, ostatní netvoří trvale propojenou skupinu. Nevkládejte automaticky seznam všech vybraných místností do popisu každé rezervace, pokud instalace tento seznam současně neudržuje při vytváření, úpravách a odstraňování.
 
-Viz [vydání #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
+Viz [hlášení #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
 
 ### Mohu přidat další úrovně přístupu nebo udělit vlastní roli pouze přístup k přehledům?
 
-Standard MRBS používá úrovně přístupu 0, 1 a 2. Další číselné role a oprávnění specifická pro stránky vyžadují přizpůsobení místní autorizace, testy a kontrolu po každém upgradu. Oprava ze starého problému není podporovanou možností konfigurace.
+Standardní MRBS používá úrovně přístupu 0, 1 a 2. Další číselné role a oprávnění omezená na určité stránky vyžadují vlastní úpravu autorizace, testy a kontrolu po každé aktualizaci. Záplata ze starého hlášení není podporovanou konfigurační volbou.
 
-Upřednostňujte standardní delegování oblasti/místnosti a veřejné zprávy s úzkými seznamy povolených, pokud splňují požadavek. Viz [vydání #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) a [Uživatelé a oprávnění](../admin-guide/users-and-permissions.md).
+Pokud to požadavek splní, dejte přednost standardnímu delegování správy oblastí či místností a veřejným sestavám s úzce omezeným seznamem povolených položek. Viz [hlášení #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) a kapitola [Uživatelé a oprávnění](../admin-guide/users-and-permissions.md).
 
 ## E-mail, jazyk a čas
 
-### Proč ladění e-mailů hlásí „Žádní příjemci“?
+### Proč ladění e-mailu hlásí „No recipients“?
 
-Povolit alespoň jednu roli zamýšleného příjemce:
+Povolte alespoň jednu roli zamýšleného příjemce:
 
 ```php
 $mail_settings['admin_on_bookings'] = true;
@@ -144,19 +144,19 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Pro první možnost nastavte `$mail_settings['recipients']`. Pro správce oblastí a místností udržujte jejich e-mailové adresy v MRBS. LDAP uživatelé potřebují čitelný a správně namapovaný atribut e-mailu, když je rezervující upozorněn. Poté otestujte vytváření, úpravy a odstraňování událostí samostatně.
+Pro první možnost nastavte `$mail_settings['recipients']`. U správců oblastí a místností udržujte v MRBS aktuální e-mailové adresy. Má-li být upozorněn uživatel ověřovaný přes LDAP, musí mít MRBS přístup k jeho správně namapovanému e-mailovému atributu. Vytvoření, změnu a odstranění rezervace poté otestujte samostatně.
 
-Viz [vydání #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) a [Upozornění e-mailem](../admin-guide/email.md).
+Viz [hlášení #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) a kapitola [E-mailová oznámení](../admin-guide/email.md).
 
 ### Jakou hodnotu mám použít pro `$override_locale`?
 
-Použijte značku jazyka BCP 47, jako je `en`, `en-GB`, `de`, `fr` nebo `es`, nikoli řetězec národního prostředí operačního systému. Server musí mít stále vhodná data o lokalitě. Na systémech podobných Unixu `locale -a` zobrazuje nainstalované lokality.
+Použijte jazykovou značku BCP 47, například `en`, `en-GB`, `de`, `fr` nebo `es`, nikoli řetězec národního prostředí operačního systému. Server přesto musí obsahovat odpovídající data národního prostředí. Na unixových systémech vypíše nainstalovaná prostředí příkaz `locale -a`.
 
-Chcete-li použít automatický výběr MRBS, nechte `$override_locale` prázdné. Viz [vydání #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) a [Texty a překlady](../admin-guide/text-and-translations.md).
+Chcete-li použít automatický výběr MRBS, ponechte `$override_locale` prázdné. Viz [hlášení #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) a kapitola [Texty a překlady](../admin-guide/text-and-translations.md).
 
 ### Proč se špatně zobrazují časy přesně o jednu hodinu?
 
-Zkontrolujte, v pořadí:
+V uvedeném pořadí zkontrolujte:
 
 1. časové pásmo místnosti a oblasti;
 2. globální `$timezone`;
@@ -164,21 +164,21 @@ Zkontrolujte, v pořadí:
 4. přechod dotčeného data na letní čas; a
 5. zda je chybné uložené časové razítko nebo pouze jeho zobrazení.
 
-Použijte časové pásmo IANA, například `Europe/Berlin`, nikoli pevný offset UTC. Staré problémy zmiňují zástupná řešení formátování pro konkrétní verzi; `$force_strftime` není nastavení v MRBS 1.12.2 a nesmí být zkopírováno z [vydání #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Viz [Odstraňování problémů](../operations/troubleshooting.md).
+Použijte časové pásmo databáze IANA, například `Europe/Berlin`, nikoli pevný posun vůči UTC. Stará hlášení zmiňují dočasná řešení formátování pro konkrétní verze; `$force_strftime` není nastavením MRBS 1.12.2 a nesmí se kopírovat z [hlášení #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Viz kapitola [Odstraňování problémů](../operations/troubleshooting.md).
 
 ### Jak přizpůsobím nebo přeložím stránku nápovědy a text rozhraní?
 
-Stránka nápovědy v aplikaci se načítá z `web/site_faq/`. Například španělština používá `site_faq_es.html`; nastavte `$faqfilelang = 'es'`, když musí být jazyk vybrán explicitně. Uschovejte si úplný přeložený soubor pro každý podporovaný jazyk.
+Stránka nápovědy v aplikaci se načítá z adresáře `web/site_faq/`. Španělština například používá soubor `site_faq_es.html`; má-li být jazyk zvolen výslovně, nastavte `$faqfilelang = 'es'`. Pro každý podporovaný jazyk udržujte úplný přeložený soubor.
 
 Pro krátké změny rozhraní použijte `$vocab_override[LANG][TOKEN]` v `config.inc.php` místo úpravy `web/lang/lang.*`. Vlastní databázová pole používají tokeny, jako je `entry.catering`.
 
-Viz [vydání #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) a [Texty a překlady](../admin-guide/text-and-translations.md).
+Viz [hlášení #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) a kapitola [Texty a překlady](../admin-guide/text-and-translations.md).
 
-## Reporty, multisite a přizpůsobení
+## Sestavy, více webů a vlastní úpravy
 
 ### Jak může naplánovaná úloha exportovat sestavu nebo data iCalendar?
 
-Neověřené přehledy GET jsou ve výchozím nastavení zakázány. Pokud mohou být informace vystaveny tímto způsobem, povolte je záměrně a omezte je pomocí:
+Sestavy načítané požadavkem GET bez přihlášení jsou ve výchozím nastavení vypnuty. Pokud lze údaje tímto způsobem bezpečně zpřístupnit, funkci zapněte vědomě a omezte ji pomocí:
 
 ```php
 $report_unauthenticated_get_enabled = true;
@@ -188,23 +188,23 @@ $report_open_areas = [1];
 $report_open_rooms = [];
 ```
 
-Použijte neuhádnutelný klíč, úzký seznam povolených oblastí/místností, HTTPS a chráněný plánovač. Otestujte přesný výstup bez přihlášení. Adresa URL sestavy je ve skutečnosti pověření a může unikat prostřednictvím protokolů nebo historie.
+Použijte obtížně uhodnutelný klíč, co nejužší seznam povolených oblastí a místností, HTTPS a chráněný plánovač úloh. Přesný výstup otestujte bez přihlášení. Adresa URL sestavy je ve skutečnosti přístupovým údajem a může uniknout prostřednictvím protokolů nebo historie prohlížeče.
 
-Viz [vydání #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) a [Vyhledávání a zprávy](../user-guide/search-and-reports.md).
+Viz [hlášení #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) a kapitola [Vyhledávání a sestavy](../user-guide/search-and-reports.md).
 
-### Může více stránek MRBS sdílet jednu sadu tabulek?
+### Může více webů MRBS sdílet jednu sadu tabulek?
 
 Ne, pokud jejich rezervace a nastavení musí být oddělené. Každý web potřebuje své vlastní tabulky MRBS, buď v samostatné databázi, nebo s jedinečným `$db_tbl_prefix` ve sdílené databázi. Kód lze sdílet, ale sady tabulek se nesmí překrývat.
 
-Vytvořte tabulky každého webu pomocí skriptů schématu MRBS a konzistentně aplikujte jeho předponu. Viz [vydání #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) a [Multisite](../operations/multisite.md).
+Tabulky každého webu vytvořte pomocí skriptů schématu MRBS a důsledně používejte jeho předponu. Viz [hlášení #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) a kapitola [Provoz více webů](../operations/multisite.md).
 
 ### Je každé požadované zobrazení nebo motiv dostupné prostřednictvím konfigurace?
 
-Ne. Požadavky jako vložení dalšího textu místnosti do konkrétního rozvrhu kalendáře, propojení jinak nezávislých rezervací, přidání úrovní přístupu nebo nahrazení architektury motivu mohou vyžadovat změny kódu. Před použitím opravy z problému podpory:
+Ne. Požadavky jako přidání dalšího textu místnosti do určitého zobrazení kalendáře, propojení jinak nezávislých rezervací, doplnění úrovní přístupu nebo zásadní změna motivu mohou vyžadovat úpravu kódu. Než použijete záplatu z požadavku na podporu:
 
 - zkontrolujte, zda 1.12.2 již má bod nastavení nebo rozšíření;
-- ponechat změnu mimo generované soubory a soubory dodavatele;
-- přidat testy pro vytváření, úpravy, mazání, soukromí a oprávnění; a
-- zaznamenejte přizpůsobení pro příští upgrade.
+- udržujte změnu mimo generované soubory a soubory třetích stran;
+- přidejte testy vytváření, úprav, odstraňování, soukromí a oprávnění;
+- zdokumentujte vlastní úpravu pro příští aktualizaci.
 
 Příklady zahrnují [problém s vlastním zobrazením #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223) a [žádost o téma #22](https://github.com/meeting-room-booking-system/mrbs-code/issues/22).

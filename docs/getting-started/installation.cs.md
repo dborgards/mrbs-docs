@@ -1,10 +1,10 @@
 # Instalace
 
-Instalace MRBS má tři části: aplikační soubory, databázové tabulky a konfiguraci webu.
+Instalace MRBS se skládá ze tří částí: souborů aplikace, databázových tabulek a konfigurace webového serveru.
 
 ## 1. Nainstalujte soubory aplikace
 
-Stáhněte si vydání MRBS 1.12.2 a rozbalte jej mimo webový kořenový adresář. Zveřejněte obsah jeho adresáře `web/` na URL, kde by mělo být MRBS dostupné.
+Stáhněte MRBS 1.12.2 a rozbalte jej mimo kořenový adresář webu. Obsah adresáře `web/` zpřístupněte na adrese URL, na které má být MRBS dostupné.
 
 Například:
 
@@ -13,11 +13,11 @@ tar -xzf mrbs-1.12.2.tar.gz
 cp -R mrbs-1.12.2/web /var/www/mrbs
 ```
 
-Nakonfigurujte webový server tak, aby `/var/www/mrbs` byl kořen dokumentu aplikace nebo byl vystaven jako vyhrazená cesta.
+Nakonfigurujte webový server tak, aby adresář `/var/www/mrbs` sloužil jako kořenový adresář aplikace nebo byl dostupný pod samostatnou cestou.
 
-!!! warning "Publikovat pouze adresář aplikace"
+!!! warning "Zveřejněte pouze adresář aplikace"
 
-    Vydání obsahuje databázové skripty a soubory projektu mimo `web/`. Nemusí být veřejně přístupné.
+    Balíček obsahuje databázové skripty a další soubory projektu mimo adresář `web/`. Ty nesmějí být veřejně přístupné.
 
 ## 2. Vytvořte databázi
 
@@ -39,9 +39,9 @@ Nakonfigurujte webový server tak, aby `/var/www/mrbs` byl kořen dokumentu apli
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Zkontrolujte `grant.pg.sql`, zda účet runtime databáze potřebuje explicitní oprávnění.
+    Pokud databázový účet používaný aplikací potřebuje výslovná oprávnění, použijte soubor `grant.pg.sql`.
 
-Skripty schématu používají předponu tabulky `mrbs_`. Pokud změníte `$db_tbl_prefix`, použijte stejnou předponu konzistentně na schéma.
+Skripty schématu používají předponu tabulek `mrbs_`. Pokud změníte hodnotu `$db_tbl_prefix`, použijte stejnou předponu důsledně v celém schématu.
 
 ## 3. Vytvořte konfiguraci
 
@@ -71,7 +71,7 @@ Pro PostgreSQL použijte:
 $dbsys = "pgsql";
 ```
 
-Udržujte `config.inc.php` čitelné pouze pro účet webového serveru a důvěryhodné administrátory, protože obsahuje přihlašovací údaje.
+Soubor `config.inc.php` obsahuje přihlašovací údaje, a proto jej smí číst pouze účet webového serveru a důvěryhodní správci.
 
 ## 4. Otevřete MRBS
 
@@ -81,14 +81,14 @@ Navštivte nakonfigurovanou adresu URL, například:
 https://rooms.example.org/
 ```
 
-S výchozí metodou ověřování `db` vás MRBS vyzve k vytvoření prvního správce. Pokračujte s [První nastavení](first-setup.md).
+Při výchozí metodě ověřování `db` vás MRBS vyzve k vytvoření prvního správce. Poté pokračujte [počátečním nastavením](first-setup.md).
 
 ## Vlastnictví konfigurace
 
-Neupravujte `systemdefaults.inc.php` nebo `areadefaults.inc.php`. Do `config.inc.php` zkopírujte pouze nastavení, která potřebujete přepsat.
+Soubory `systemdefaults.inc.php` ani `areadefaults.inc.php` neupravujte. Do souboru `config.inc.php` zkopírujte pouze nastavení, jejichž výchozí hodnoty potřebujete změnit.
 
 Toto oddělení je důležité během upgradů:
 
 - `systemdefaults.inc.php` obsahuje výchozí hodnoty aplikace;
 - `areadefaults.inc.php` obsahuje výchozí hodnoty pro nově vytvořené oblasti;
-- `config.inc.php` obsahuje přepisy specifické pro vaši instalaci.
+- `config.inc.php` obsahuje hodnoty upravené pro konkrétní instalaci.

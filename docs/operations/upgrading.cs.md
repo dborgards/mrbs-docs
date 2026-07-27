@@ -1,6 +1,6 @@
-# Upgrade
+# Aktualizace
 
-Naplánujte upgrade MRBS jako změnu aplikace a databáze.
+Aktualizaci MRBS plánujte jako změnu aplikace i databáze.
 
 ## Před upgradem
 
@@ -12,22 +12,22 @@ Naplánujte upgrade MRBS jako změnu aplikace a databáze.
 
 !!! warning
 
-    Nepřepisujte instalaci a předpokládejte, že místní změny přetrvají. Porovnejte svou konfiguraci s novým vzorem a znovu použijte záměrná přepsání.
+    Nepřepisujte stávající instalaci s předpokladem, že místní změny zůstanou zachovány. Porovnejte svou konfiguraci s novou ukázkou a znovu do ní přeneste záměrné úpravy.
 
 ## Nahraďte soubory aplikace
 
-Nainstalujte čistou kopii nového vydání. Přenášejte soubory specifické pro web, nikoli soubory starých aplikací.
+Nainstalujte čistou kopii nové verze. Přeneste pouze soubory konkrétní instalace, nikoli staré soubory aplikace.
 
 Zejména:
 
-- začít od nového `config.inc.php-sample`;
-- přenést požadované hodnoty ze starého `config.inc.php`;
-- záměrně znovu použít vlastní témata a obsah častých dotazů; a
+- vycházejte z nového souboru `config.inc.php-sample`;
+- přeneste potřebné hodnoty ze starého souboru `config.inc.php`;
+- vědomě znovu použijte vlastní motivy a obsah často kladených dotazů;
 - nenahrazujte nové výchozí soubory starými kopiemi.
 
 ## Upgrade databáze
 
-MRBS upgrady podporovaných historických schémat automaticky při prvním spuštění aplikace. Může vyžadovat pověření databáze s právy ke změně tabulek.
+MRBS při prvním spuštění automaticky aktualizuje podporovaná starší databázová schémata. K tomu může potřebovat databázový účet s oprávněním měnit tabulky.
 
 Pokud normální běhový účet nemůže změnit schéma, použijte vyhrazený účet pro upgrade.
 
@@ -36,17 +36,17 @@ Pokud normální běhový účet nemůže změnit schéma, použijte vyhrazený 
 Po upgradu otestujte:
 
 - přihlášení a odhlášení;
-- administrátorský přístup;
+- přístup správce;
 - zobrazení dne, týdne a měsíce;
-- vytvářet, upravovat a mazat;
+- vytváření, úpravu a odstraňování rezervací;
 - opakované rezervace;
 - schválení a registrace tam, kde je povolena;
-- vyhledávání, zprávy a export;
+- vyhledávání, sestavy a export;
 - doručování e-mailem; a
-- pozadí nebo integrační cesty, jako je LDAP, SAML nebo přihlášení do CMS.
+- podpůrné služby a integrace, například LDAP, SAML nebo přihlášení přes CMS.
 
-Na stránce **Help** správce zkontrolujte očekávané verze MRBS a schématu.
+Jako správce zkontrolujte na stránce **Nápověda**, zda jsou uvedeny očekávané verze MRBS a databázového schématu.
 
-## Vrátit zpět
+## Návrat k předchozí verzi
 
 Vrácení zpět vyžaduje soubory předchozí aplikace i kompatibilní zálohu databáze. Obnovení pouze souborů může nechat starou aplikaci připojenou k novějšímu schématu.

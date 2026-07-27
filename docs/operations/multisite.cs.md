@@ -1,6 +1,6 @@
-# Multisite
+# Provoz více webů
 
-Režim více míst umožňuje, aby jedna instalace kódu MRBS obsluhovala několik logicky oddělených míst.
+Režim více webů umožňuje, aby jedna instalace kódu MRBS obsluhovala několik logicky oddělených webů.
 
 ```php
 $multisite = true;
@@ -14,13 +14,13 @@ sites/
     └── config.inc.php
 ```
 
-Stránky se vybírají pomocí řetězce dotazu:
+Web se vybírá parametrem v adrese URL:
 
 ```text
 https://rooms.example.org/?site=example
 ```
 
-## Izolační model
+## Způsob oddělení webů
 
 Každý web by měl používat vlastní předponu tabulky minimálně:
 
@@ -28,19 +28,19 @@ Každý web by měl používat vlastní předponu tabulky minimálně:
 $db_tbl_prefix = 'example_';
 ```
 
-Konfigurace webu může také přepsat nastavení motivu, ověřování, pošty a dalších.
+Konfigurace webu může také změnit nastavení vzhledu, ověřování, pošty a dalších funkcí.
 
 !!! warning
 
-    Multisite je sdílený kód aplikace, nikoli silná izolace tenantů. Chyba konfigurace nebo zranitelnost aplikace může ovlivnit více než jeden web. Pokud je vyžadována silnější izolace, použijte samostatná nasazení.
+    V režimu více webů se sdílí kód aplikace; nejde o silné oddělení jednotlivých instancí. Chyba konfigurace nebo zranitelnost aplikace může zasáhnout více webů. Potřebujete-li silnější izolaci, použijte samostatná nasazení.
 
 ## Provozní úvahy
 
 - Zálohujte tabulky a konfiguraci každého webu.
-- Používejte upgrady na všechny weby společně, protože sdílejí kód.
-- Otestujte autentizaci zvlášť pro každý web.
+- Aktualizujte všechny weby společně, protože sdílejí stejný kód.
+- Ověřování otestujte pro každý web zvlášť.
 - Zajistěte, aby vygenerované odkazy zachovaly výběr webu.
-- Ověřte režim veřejného terminálu a veřejné zprávy v kontextu každého webu.
-- Předpony tabulek dokumentů, aby se zabránilo náhodné údržbě mezi pracovišti.
+- Ověřte režim kiosku a veřejné sestavy v kontextu každého webu.
+- Zdokumentujte předpony tabulek, aby při údržbě nedošlo k záměně webů.
 
-Vícemístná autentizace WordPress není podporována integrací MRBS 1.12.2.
+Integrace MRBS 1.12.2 nepodporuje ověřování prostřednictvím sítě webů WordPress Multisite.
