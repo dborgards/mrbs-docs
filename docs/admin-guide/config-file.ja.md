@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    データベースに既に保存されている面積値は、**Rooms** を通じて編集されます。 `areadefaults.inc.php` を変更したり、`config.inc.php` をオーバーライドしても、既存の領域は上書きされません。
+    データベースに既に保存されている面積値は、**部屋** を通じて編集されます。 `areadefaults.inc.php` を変更したり、`config.inc.php` をオーバーライドしても、既存の領域は上書きされません。
 
 ## PHP 構文
 

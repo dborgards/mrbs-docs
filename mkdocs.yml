@@ -1609,7 +1609,7 @@ plugins:
             "Recurring bookings": "定期的な予約"
             "Search and reports": "検索とレポート"
             "Administrator guide": "管理者ガイド"
-            "Areas and rooms": "エリアと部屋"
+            "Areas and rooms": "部署と部屋"
             "Users and permissions": "ユーザーと権限"
             "Configuration": "構成"
             "config.inc.php in depth": "config.inc.phpの詳細"
