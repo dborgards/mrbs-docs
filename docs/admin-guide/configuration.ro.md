@@ -1,6 +1,6 @@
 # Configurare
 
-MRBS încarcă valorile implicite din aplicație, apoi aplică modificări specifice instalării.
+MRBS încarcă valorile implicite ale aplicației, apoi aplică setările specifice instalării.
 
 ## Fișiere de configurare
 

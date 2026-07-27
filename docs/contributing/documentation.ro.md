@@ -1,6 +1,6 @@
 # Îmbunătățiți acest manual
 
-Manualul este menținut ca Markdown în directorul `docs/` și construit cu MkDocs.
+Manualul este scris în format Markdown în directorul `docs/` și generat cu MkDocs.
 
 ## Previzualizare locală
 

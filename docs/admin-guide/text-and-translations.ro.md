@@ -1,11 +1,11 @@
 # Text și traduceri
 
-MRBS separă vocabularul aplicației, formularea specifică site-ului, paginile de ajutor și acest manual MkDocs. Alegeți stratul corect, astfel încât upgrade-urile să rămână gestionabile.
+MRBS separă vocabularul aplicației, textele specifice site-ului, paginile de ajutor și acest manual MkDocs. Alegeți nivelul potrivit, pentru ca actualizările să rămână ușor de gestionat.
 
 | Sarcină | Locația corectă |
 | --- | --- |
 | Redenumiți o etichetă pentru o instalare | `$vocab_override` în `config.inc.php` |
-| Adăugați sau îmbunătățiți o limbă UI MRBS | `web/lang/lang.<language>` |
+| Adăugați sau îmbunătățiți o limbă a interfeței MRBS | `web/lang/lang.<language>` |
 | Traduceți sau personalizați pagina de ajutor din aplicație | `web/site_faq/site_faq_<language>.html` |
 | Traduceți acest manual | Un fișier cu sufix de limbă de mai jos `docs/` |
 

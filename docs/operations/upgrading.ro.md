@@ -1,8 +1,8 @@
 # Actualizare
 
-Planificați o actualizare MRBS ca modificare a aplicației și a bazei de date.
+Tratați actualizarea MRBS ca pe o modificare atât a aplicației, cât și a bazei de date.
 
-## Înainte de upgrade
+## Înainte de actualizare
 
 1. Citiți notele de lansare pentru fiecare versiune încrucișată.
 2. Faceți o copie de rezervă a bazei de date și verificați dacă poate fi restaurată.

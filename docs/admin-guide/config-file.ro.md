@@ -1,10 +1,10 @@
 # `config.inc.php` în profunzime
 
-`web/config.inc.php` este fișierul de configurare deținut de instalare pentru MRBS. Conține un comportament specific site-ului și de obicei conține secrete. Tratați-l ca configurație de producție, nu ca fișier sursă a aplicației.
+`web/config.inc.php` este fișierul de configurare propriu fiecărei instalări MRBS. Acesta definește comportamentul specific site-ului și conține de obicei date confidențiale. Tratați-l ca pe o configurație de producție, nu ca pe un fișier sursă al aplicației.
 
 ## Creați fișierul
 
-MRBS livrează `web/config.inc.php-sample`, dar nu trimite în mod deliberat un `config.inc.php` activ.
+MRBS include `web/config.inc.php-sample`, dar nu furnizează în mod intenționat un fișier `config.inc.php` activ.
 
 ```console
 cd /var/www/mrbs
@@ -194,7 +194,7 @@ Testați rezervările recurente, pe mai multe zile și ale administratorului la 
 
 ## E-mail
 
-Alegeți un backend și configurați expeditorul, destinatarii, evenimentele și transportul:
+Alegeți metoda de trimitere și configurați expeditorul, destinatarii, evenimentele și conexiunea:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ Modificările bazei de date trebuie finalizate mai întâi. O coloană personali
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Fișierul inclus ar trebui să returneze sau să atribuie numai valorile așteptate și să poată fi citit de PHP. Păstrați-l în afara rădăcinii web.
+Fișierul inclus ar trebui să returneze sau să atribuie numai valorile așteptate și să poată fi citit de PHP. Păstrați-l în afara rădăcinii documentelor web.
 
 Variabilele de mediu pot fi citite și în mod explicit:
 

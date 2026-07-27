@@ -5,7 +5,7 @@ Autentificarea răspunde la două întrebări separate:
 1. **Metoda sesiunii:** cum MRBS obține și reține identitatea utilizatorului.
 2. **Metoda de autentificare:** cum verifică MRBS acreditările.
 
-Valorile implicite sunt PHP sesiuni și autentificarea bazei de date:
+În mod implicit se folosesc sesiuni PHP și autentificarea prin baza de date:
 
 ```php
 $auth["session"] = "php";
@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Niveluri de acces
 
-MRBS recunoaște utilizatorii necunoscuți, utilizatorii autentificați și administratorii. Autentificarea stabilește identitatea; configurația sau backend-ul selectat determină nivelul de acces.
+MRBS recunoaște utilizatorii necunoscuți, utilizatorii autentificați și administratorii. Autentificarea stabilește identitatea; configurația sau metoda selectat determină nivelul de acces.
 
 ## Metode disponibile în 1.12.2
 

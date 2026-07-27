@@ -1,4 +1,4 @@
-# MRBS 1.12.2 note de lansare
+# Note de lansare pentru MRBS 1.12.2
 
 MRBS 1.12.2 a fost lansat pe 26 mai 2026. Acest manual este scris pentru acea versiune.
 

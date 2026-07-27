@@ -1,6 +1,6 @@
 # Furnizori externi de identitate
 
-MRBS 1.12.2 se poate integra cu mai multe sisteme de identitate existente. Preferați metoda deja operată și susținută de organizația dvs.
+MRBS 1.12.2 se poate integra cu mai multe sisteme de identitate existente. Folosiți de preferință metoda deja administrată și acceptată de organizația dumneavoastră.
 
 ## CAS
 

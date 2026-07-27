@@ -1,6 +1,6 @@
 # Depanare
 
-Începeți cu simptomul, apoi verificați stratul relevant fără a expune acreditările.
+Porniți de la simptom, apoi verificați componenta relevantă fără a divulga datele de autentificare.
 
 ## Pagina goală sau eroare de server
 
@@ -29,7 +29,7 @@ Determinați dacă eșecul este în gestionarea sesiunii sau verificarea acredit
 - disponibilitatea furnizorului de identitate și TLS;
 - filtre de utilizator, roluri, grupuri sau atribute;
 - conturi dezactivate sau expirate; şi
-- PHP extensii cerute de backend.
+- extensiile PHP cerute de metoda de autentificare.
 
 Păstrați o procedură de recuperare separată pentru accesul administratorului.
 
@@ -39,7 +39,7 @@ Verificați fusul orar al camerei, fusul orar al zonei, fusul orar global `$time
 
 ## E-mailul nu ajunge
 
-Verificați evenimentul activat și rolul destinatarului, apoi verificați adresa expeditorului, backend-ul, transportul SMTP, autentificarea, TLS și jurnalele serverului de e-mail. Testați crearea, modificarea și ștergerea separat.
+Verificați evenimentul activat și rolul destinatarului, apoi verificați adresa expeditorului, metoda, transportul SMTP, autentificarea, TLS și jurnalele serverului de e-mail. Testați crearea, modificarea și ștergerea separat.
 
 ## O modificare a configurației nu are efect
 

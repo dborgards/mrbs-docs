@@ -1,6 +1,6 @@
 # Prima configurare
 
-Parcurgeți acești pași înainte de a deschide MRBS utilizatorilor obișnuiți.
+Parcurgeți acești pași înainte de a pune MRBS la dispoziția utilizatorilor obișnuiți.
 
 ## Creați primul administrator
 
@@ -8,7 +8,7 @@ Metoda implicită de autentificare este `db`. La o nouă instalare, MRBS vă sol
 
 Utilizați un cont unic cu o parolă puternică. Creați conturi separate pentru non-administratori pentru rezervările normale în loc să utilizați contul de administrator pentru munca zilnică.
 
-Dacă ați selectat un alt backend de autentificare, definiți maparea administratorului acestuia înainte de a continua. Vezi [Autentificare](../authentication/index.md).
+Dacă ați selectat o altă metodă de autentificare, definiți asocierea administratorilor înainte de a continua. Consultați [Autentificare](../authentication/index.md).
 
 ## Creați o zonă
 

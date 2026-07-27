@@ -1,13 +1,13 @@
-# Documentatie originala
+# Documentația originală
 
-Acest manual reorganizează documentația livrată cu MRBS 1.12.2. Fișierele originale rămân valoroase ca surse istorice și tehnice detaliate.
+Acest manual reorganizează documentația inclusă în MRBS 1.12.2. Fișierele originale rămân surse valoroase de informații istorice și tehnice detaliate.
 
 | Fișier | Conținut |
 | --- | --- |
 | `README` | Prezentare generală a proiectului și cerințe de bază |
 | `INSTALL` | Instalare, configurare, câmpuri personalizate, limbă, perioade și multisite |
 | `UPGRADE` | Instrucțiuni istorice de actualizare |
-| `AUTHENTICATION` | Concepte de autentificare și setări specifice backend-ului |
+| `AUTHENTICATION` | Concepte de autentificare și setări specifice metodei |
 | `LANGUAGE` | Întreținerea fișierelor de traducere |
 | `NEWS` | Istoricul complet al lansărilor |
 | `README.sqlapi` | Informații despre abstracția bazei de date |

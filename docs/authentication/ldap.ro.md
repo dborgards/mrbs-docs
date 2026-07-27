@@ -1,6 +1,6 @@
-# LDAP autentificare
+# Autentificare LDAP
 
-Autentificarea LDAP verifică utilizatorii MRBS cu un director LDAP, cum ar fi OpenLDAP sau Microsoft Active Directory.
+Autentificarea LDAP verifică utilizatorii MRBS într-un director LDAP, precum OpenLDAP sau Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";

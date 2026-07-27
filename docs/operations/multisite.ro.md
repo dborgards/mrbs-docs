@@ -1,6 +1,6 @@
 # Multisite
 
-Modul multisite permite instalarea unui cod MRBS să servească mai multe site-uri separate logic.
+Modul multisite permite unei singure instalări a codului MRBS să deservească mai multe site-uri separate logic.
 
 ```php
 $multisite = true;

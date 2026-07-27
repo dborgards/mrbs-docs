@@ -2,11 +2,11 @@
 
 MRBS utilizează trei niveluri de acces:
 
-| Nivel | Sens | Capabilitati tipice |
+| Nivel | Semnificație | Permisiuni obișnuite |
 | --- | --- | --- |
 | 0 | Utilizator necunoscut | Vizualizați informațiile permise publicului |
-| 1 | Utilizator autentificat | Creați rezervări și gestionați propriile rezervări |
-| 2 | Administrator | Gestionați camerele, zonele, utilizatorii și rezervările altor utilizatori |
+| 1 | Utilizator autentificat | Creează rezervări și își gestionează propriile rezervări |
+| 2 | Administrator | Gestionează sălile, zonele, utilizatorii și rezervările altor utilizatori |
 
 Permisiunile exacte depind de setările de autentificare, sesiune și politici de rezervare.
 
@@ -20,7 +20,7 @@ Administratorii pot crea utilizatori, pot modifica nivelurile de acces, pot rese
 
 Cu LDAP, SAML, WordPress, Joomla sau alt furnizor extern, acreditările sunt gestionate în afara MRBS. MRBS mai are nevoie de o modalitate de a identifica administratorii, de obicei prin configurație, grupuri externe, roluri sau atribute.
 
-Nu creați acreditări locale duplicate atunci când furnizorul extern este sursa adevărului.
+Nu creați acreditări locale duplicate atunci când furnizorul extern este sursa oficială.
 
 ## Administratori de zonă și cameră
 

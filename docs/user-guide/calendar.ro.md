@@ -1,6 +1,6 @@
 # Calendar și navigare
 
-MRBS prezintă rezervări pe zonă și cameră. Utilizați vizualizările calendarului pentru a vă deplasa între date, a compara disponibilitatea și a deschide detaliile rezervării.
+MRBS afișează rezervările pe zone și săli. Folosiți vizualizările calendarului pentru a naviga între date, a compara disponibilitatea și a deschide detaliile rezervărilor.
 
 ## Alegeți o zonă și o cameră
 

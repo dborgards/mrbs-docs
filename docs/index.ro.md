@@ -4,9 +4,9 @@ hide:
   - toc
 ---
 
-# Săli de ședințe, fără urme de hârtie
+# Rezervarea sălilor, fără hârtii
 
-MRBS este o aplicație gratuită, bazată pe web, pentru rezervarea sălilor de întâlnire și a altor resurse partajate. Acest manual acoperă **MRBS 1.12.2**.
+MRBS este o aplicație web gratuită pentru rezervarea sălilor de ședință și a altor resurse comune. Acest manual descrie **MRBS 1.12.2**.
 
 <div class="grid cards" markdown>
 
@@ -72,7 +72,7 @@ MRBS este o aplicație gratuită, bazată pe web, pentru rezervarea sălilor de 
 - Rezervări recurente flexibile
 - Prevenirea conflictelor și politici de rezervare configurabile
 - Asistență MySQL și PostgreSQL
-- Mai multe backend-uri de autentificare și niveluri de acces
+- Mai multe metode de autentificare și niveluri de acces
 - Notificări prin e-mail, rapoarte și export de calendar
 - Mai multe limbi și configurație pe zonă
 

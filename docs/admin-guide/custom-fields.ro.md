@@ -1,8 +1,8 @@
 # Câmpuri personalizate
 
-MRBS 1.12.2 poate descoperi coloane suplimentare ale bazei de date și le poate folosi ca câmpuri pentru rezervări, camere și utilizatori. Câmpurile personalizate sunt, prin urmare, extensii de schemă, nu setări care creează automat coloane.
+MRBS 1.12.2 poate detecta coloane suplimentare în baza de date și le poate folosi drept câmpuri pentru rezervări, săli și utilizatori. Prin urmare, câmpurile personalizate sunt extensii ale schemei, nu setări care creează automat coloane.
 
-!!! warning „Fă înapoi mai întâi”
+!!! warning "Creați mai întâi o copie de rezervă"
 
     Faceți o copie de rezervă a bazei de date și testați modificarea pe o instanță care nu este de producție. Upgrade-urile MRBS nu creează, migrează sau elimină coloane specifice site-ului.
 

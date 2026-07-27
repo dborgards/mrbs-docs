@@ -1,12 +1,12 @@
 # Întrebări frecvente
 
-Această întrebare frecventă condensează întrebările recurente din problemele de asistență deschise și închise MRBS. Răspunsurile au fost verificate cu MRBS 1.12.2; o soluție veche nu este inclusă doar pentru că a apărut odată într-o problemă.
+Acest FAQ sintetizează întrebările recurente din issue-urile de asistență MRBS, atât deschise, cât și închise. Răspunsurile au fost verificate pentru MRBS 1.12.2; o soluție veche nu este inclusă doar pentru că a apărut într-un issue.
 
-## Cum a fost selectată această întrebare frecventă
+## Cum au fost selectate întrebările
 
 Examinarea a acoperit probleme care poartă cel puțin una dintre aceste etichete: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, și `custom view help`.
 
-La 26 iulie 2026, doar eticheta `support request` conținea 3.076 de numere: 1.590 deschise și 1.486 închise. Multe sunt cazuri istorice importate, personalizări unice, solicitări de funcții sau întrebări fără un răspuns confirmat. Doar întrebările recurente cu un răspuns care este încă util pentru 1.12.2 sunt incluse mai jos. Legăturile pentru probleme oferă proveniența, nu un înlocuitor pentru referința de configurare curentă.
+La 26 iulie 2026, doar eticheta `support request` conținea 3.076 de issue-uri: 1.590 deschise și 1.486 închise. Multe sunt cazuri istorice importate, personalizări unice, solicitări de funcții sau întrebări fără un răspuns confirmat. Doar întrebările recurente cu un răspuns care este încă util pentru 1.12.2 sunt incluse mai jos. Legăturile pentru probleme oferă proveniența, nu un înlocuitor pentru referința de configurare curentă.
 
 ## Instalare si diagnosticare
 
@@ -26,7 +26,7 @@ Nu activați afișarea publică a erorilor PHP pe un sistem de producție și nu
 
 Utilizați baza de date exactă și numele de utilizator create de panoul de control al găzduirii. cPanel prefixează adesea ambele nume de cont de găzduire. De asemenea, verificați dacă utilizatorul are privilegii pe acea bază de date. `SQLSTATE[28000]` sau „Acces refuzat utilizatorului” este o eroare de autentificare sau acordare a bazei de date, nu o eroare de tabel MRBS.
 
-Păstrați `$db_database`, `$db_login` și `$db_password` în concordanță cu valorile panoului de control. Creați schema numai după ce conexiunea reușește. Vezi [problema #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) și [Instalare](../getting-started/installation.md).
+Păstrați `$db_database`, `$db_login` și `$db_password` în concordanță cu valorile panoului de control. Creați schema numai după ce conexiunea reușește. Vezi [issue-ul #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) și [Instalare](../getting-started/installation.md).
 
 ### De ce o modificare de configurare nu are efect?
 
@@ -44,27 +44,27 @@ Set:
 $auth['deny_public_access'] = true;
 ```
 
-Testați vizualizarea deconectată într-o fereastră de browser privată. Această setare blochează accesul la calendarul public; nu alege sau configurează backend-ul de autentificare. Vezi [problema #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) și [Utilizatori și permisiuni](../admin-guide/users-and-permissions.md).
+Testați vizualizarea deconectată într-o fereastră de browser privată. Această setare blochează accesul la calendarul public; nu alege sau configurează metoda de autentificare. Vezi [issue-ul #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) și [Utilizatori și permisiuni](../admin-guide/users-and-permissions.md).
 
 ### De ce MRBS spune că extensia PHP LDAP lipsește?
 
-Instalați sau activați extensia LDAP pentru runtime-ul PHP utilizat de serverul web, apoi reporniți acel timp de execuție. Linia de comandă PHP și serverul web PHP pot încărca fișiere diferite `php.ini`, deci verificați timpul de execuție web în loc să vă bazați doar pe `php -m`. Numele exact al pachetului și comanda de repornire depind de sistemul de operare și de instalarea PHP.
+Instalați sau activați extensia LDAP pentru mediul PHP utilizat de serverul web, apoi reporniți acel mediu. Versiunea PHP din linia de comandă și instanța PHP folosită de serverul web pot încărca fișiere `php.ini` diferite; verificați, așadar, mediul serverului web, nu doar rezultatul comenzii `php -m`. Numele exact al pachetului și comanda de repornire depind de sistemul de operare și de instalarea PHP.
 
-Vezi [problema #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) și [LDAP autentificare](../authentication/ldap.md).
+Vezi [issue-ul #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) și [Autentificare LDAP](../authentication/ldap.md).
 
 ### Cum găsesc DN-ul de bază și DN-ul utilizatorului corect LDAP?
 
 Nu deduceți arborele de director din numele unei organizații. Interogați-l cu un client LDAP, cum ar fi `ldapsearch`, folosind același server, modul TLS, DN de bază, identitatea de căutare și atributul nume de utilizator pe care MRBS îl va folosi. Active Directory folosește de obicei `sAMAccountName`; OpenLDAP folosește în mod obișnuit `uid`, dar schema de director este autorizată.
 
-Testați identitatea de căutare separat de legarea utilizatorului final și nu publicați niciodată parolele de legătură. Un DN greșit a fost cauza principală în [problema #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
+Testați identitatea de căutare separat de legarea utilizatorului final și nu publicați niciodată parolele de legătură. Un DN greșit a fost cauza principală în [issue-ul #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
 
 ### Cum poate fi limitat accesul LDAP la un grup?
 
 Utilizați `$ldap_filter` pentru a decide ce director ar putea accesa utilizatorii MRBS. Pentru un aspect Active Directory în care apartenența este stocată pe obiectul utilizator, un filtru poate corespunde `memberof`. Pentru un aspect în stil OpenLDAP în care apartenența este stocată pe obiecte de grup, configurați `$ldap_filter_base_dn`, `$ldap_filter_user_attr` și un `$ldap_filter` corespunzător.
 
-Utilizați DN-ul exact și numele atributelor din director, testați un cont permis și unul respins și confirmați cum se comportă grupurile imbricate. Aceste filtre de acces sunt separate de `$ldap_admin_group_dn`, care identifică administratorii MRBS. Vezi [problema #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) și [LDAP autentificare](../authentication/ldap.md).
+Utilizați DN-ul exact și numele atributelor din director, testați un cont permis și unul respins și confirmați cum se comportă grupurile imbricate. Aceste filtre de acces sunt separate de `$ldap_admin_group_dn`, care identifică administratorii MRBS. Vezi [issue-ul #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) și [Autentificare LDAP](../authentication/ldap.md).
 
-### LDAP autentificare funcționează; de ce utilizatorul nu este un administrator MRBS?
+### Autentificare LDAP funcționează; de ce utilizatorul nu este un administrator MRBS?
 
 Când `$ldap_admin_group_dn` este setat, MRBS folosește acel grup în loc de `$auth['admin']`. Confirma:
 
@@ -73,7 +73,7 @@ Când `$ldap_admin_group_dn` este setat, MRBS folosește acel grup în loc de `$
 - că identitatea de căutare LDAP poate citi atributele de membru ale utilizatorului; şi
 - dacă directorul returnează apartenența directă sau imbricată.
 
-Activați temporar diagnosticarea LDAP numai într-un mediu de testare protejat și eliminați-le ulterior. În [problema #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943), identitatea de căutare nu a putut citi inițial informațiile de grup necesare.
+Activați temporar diagnosticarea LDAP numai într-un mediu de testare protejat și eliminați-le ulterior. În [issue-ul #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943), identitatea de căutare nu a putut citi inițial informațiile de grup necesare.
 
 ### De ce poate eșua LDAP după o actualizare MRBS, deși legarea parolei funcționează?
 
@@ -85,13 +85,13 @@ $ldap_dn_search_dn = 'search-account@example.org';
 $ldap_dn_search_password = 'read-from-a-protected-secret';
 ```
 
-Oferiți identității de căutare doar permisiunile de citire de care are nevoie. Păstrați parola în afara rădăcinii documentului și includeți-o dintr-un fișier de configurare protejat. Vezi [problema #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
+Oferiți identității de căutare doar permisiunile de citire de care are nevoie. Păstrați parola în afara rădăcinii documentului și includeți-o dintr-un fișier de configurare protejat. Vezi [issue-ul #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
 
 ### Poate MRBS să caute mai multe directoare LDAP?
 
 Da. Multe setări LDAP, inclusiv `$ldap_host`, `$ldap_port`, `$ldap_base_dn` și atribute de căutare, pot fi matrice. Dacă un parametru LDAP capabil de matrice este o matrice, fiecare parametru capabil de matrice trebuie să aibă același număr de elemente, unul pe director.
 
-Testați autentificarea, căutarea atributelor, filtrele de acces și maparea administratorului pentru fiecare director. Consultați [problema #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) și secțiunea LDAP din `systemdefaults.inc.php`.
+Testați autentificarea, căutarea atributelor, filtrele de acces și maparea administratorului pentru fiecare director. Consultați [issue-ul #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) și secțiunea LDAP din `systemdefaults.inc.php`.
 
 ## Rezervări, camere și permisiuni
 
@@ -99,37 +99,37 @@ Testați autentificarea, căutarea atributelor, filtrele de acces și maparea ad
 
 Fiecare coloană de rezervare personalizată trebuie să existe în ambele tabele `entry` și `repeat` cu același nume, tip, lungime, nullabilitate și implicit. Tratați ambele coloane ca o singură modificare a schemei.
 
-Vezi [problema #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) și [Câmpuri personalizate](../admin-guide/custom-fields.md).
+Vezi [issue-ul #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) și [Câmpuri personalizate](../admin-guide/custom-fields.md).
 
 ### Capacitatea camerei împiedică o rezervare cu prea mulți participanți?
 
 Nu. Valoarea camerei `capacity` este metadatele camerei afișate de MRBS; nu este comparat automat cu numărul de participanți al unei rezervări. Dacă un site trebuie să aplice această regulă, adăugați un câmp personalizat identic pentru numărul de participanți la `entry` și `repeat`, apoi implementați și mențineți validarea pe server. Numai validarea din partea clientului este insuficientă.
 
-Dacă înregistrarea este activată, capacitatea sa de eveniment controlează înregistrarea pentru acel eveniment; nu selectează automat o cameră de dimensiuni adecvate. Consultați [problema #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Zone si camere](../admin-guide/areas-and-rooms.md) și [Câmpuri personalizate](../admin-guide/custom-fields.md).
+Dacă înregistrarea este activată, capacitatea sa de eveniment controlează înregistrarea pentru acel eveniment; nu selectează automat o cameră de dimensiuni adecvate. Consultați [issue-ul #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Zone si camere](../admin-guide/areas-and-rooms.md) și [Câmpuri personalizate](../admin-guide/custom-fields.md).
 
 ### O zonă poate folosi sloturi de 30 de minute dimineața și sloturi de 15 minute mai târziu?
 
 Nu prin configurația standard a zonei. O zonă are o rezoluție unică. Utilizați cea mai mică rezoluție necesară pentru întreaga zi sau creați zone separate atunci când resursele și modelul de operare permit acest lucru. O rezoluție dependentă de timp necesită o personalizare menținută a codului.
 
-Vezi [problema #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
+Vezi [issue-ul #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
 ### De ce un creator de rezervări nu poate vedea Editare sau Ștergere?
 
 Verificați politica de rezervare a zonei existente prin **Camere**. Limitele și regulile de editare în avans/viitoare pentru rezervările anterioare pot elimina acele acțiuni chiar și de la creator. De asemenea, confirmați identitatea conectată, calitatea de proprietar, starea de administrator și dacă articolul este o apariție sau o serie.
 
-Schimbarea `areadefaults.inc.php` nu actualizează o zonă existentă. Vedeți [problema #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) și [Politici de rezervare](../admin-guide/booking-policies.md).
+Schimbarea `areadefaults.inc.php` nu actualizează o zonă existentă. Vedeți [issue-ul #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) și [Politici de rezervare](../admin-guide/booking-policies.md).
 
 ### Camerele selectate într-o rezervare cu mai multe camere sunt conectate permanent?
 
-Nr. MRBS creează intrări separate de rezervare. Dacă unul este ulterior editat sau șters, celelalte nu sunt un grup de legătură durabil. Nu copiați o listă generată a tuturor camerelor selectate în fiecare descriere decât dacă site-ul menține, de asemenea, acea listă pe parcursul operațiunilor de creare, editare și ștergere.
+Nu. MRBS creează intrări separate de rezervare. Dacă unul este ulterior editat sau șters, celelalte nu sunt un grup de legătură durabil. Nu copiați o listă generată a tuturor camerelor selectate în fiecare descriere decât dacă site-ul menține, de asemenea, acea listă pe parcursul operațiunilor de creare, editare și ștergere.
 
-Vezi [problema #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
+Vezi [issue-ul #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
 
 ### Pot să adaug mai multe niveluri de acces sau să acord doar un rol personalizat acces la raport?
 
 Standardul MRBS folosește nivelurile de acces 0, 1 și 2. Rolurile numerice suplimentare și permisiunile specifice paginii necesită personalizare, teste și revizuire locale după fiecare actualizare. Un patch dintr-o problemă veche nu este o opțiune de configurare acceptată.
 
-Preferați delegarea zonei/sălii standard și rapoartele publice cu liste de permise înguste, acolo unde acestea îndeplinesc cerințele. Vezi [problema #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) și [Utilizatori și permisiuni](../admin-guide/users-and-permissions.md).
+Preferați delegarea zonei/sălii standard și rapoartele publice cu liste de permise înguste, acolo unde acestea îndeplinesc cerințele. Vezi [issue-ul #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) și [Utilizatori și permisiuni](../admin-guide/users-and-permissions.md).
 
 ## E-mail, limbă și oră
 
@@ -146,13 +146,13 @@ $mail_settings['booker'] = true;
 
 Pentru prima opțiune, setați `$mail_settings['recipients']`. Pentru administratorii de zone și camere, păstrați-le adresele de e-mail în MRBS. LDAP utilizatorii au nevoie de un atribut de e-mail care poate fi citit și mapat corect atunci când persoana care face rezervări este notificată. Apoi testați separat crearea, editarea și ștergerea evenimentelor.
 
-Vezi [problema #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) și [Notificări prin e-mail](../admin-guide/email.md).
+Vezi [issue-ul #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) și [Notificări prin e-mail](../admin-guide/email.md).
 
 ### Ce valoare ar trebui să folosesc pentru `$override_locale`?
 
 Folosiți o etichetă de limbă BCP 47, cum ar fi `en`, `en-GB`, `de`, `fr` sau `es`, nu un șir local al sistemului de operare. Serverul trebuie să aibă în continuare date locale adecvate. Pe sisteme asemănătoare Unix, `locale -a` arată localurile instalate.
 
-Lăsați `$override_locale` gol pentru a utiliza selecția automată MRBS. Vezi [problema #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) și [Text și traduceri](../admin-guide/text-and-translations.md).
+Lăsați `$override_locale` gol pentru a utiliza selecția automată MRBS. Vezi [issue-ul #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) și [Text și traduceri](../admin-guide/text-and-translations.md).
 
 ### De ce orele afișate sunt greșite cu exact o oră?
 
@@ -164,7 +164,7 @@ Verifica, in ordine:
 4. trecerea la ora de vară a datei afectate; şi
 5. dacă marca temporală stocată sau numai afișarea acesteia este greșită.
 
-Folosiți un fus orar IANA, cum ar fi `Europe/Berlin`, nu un decalaj UTC fix. Problemele vechi menționează soluții de formatare specifice versiunii; `$force_strftime` nu este o setare în MRBS 1.12.2 și nu trebuie copiat din [problema #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Vezi [Depanare](../operations/troubleshooting.md).
+Folosiți un fus orar IANA, cum ar fi `Europe/Berlin`, nu un decalaj UTC fix. Problemele vechi menționează soluții de formatare specifice versiunii; `$force_strftime` nu este o setare în MRBS 1.12.2 și nu trebuie copiat din [issue-ul #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Vezi [Depanare](../operations/troubleshooting.md).
 
 ### Cum personalizez sau traduc pagina de ajutor și textul interfeței?
 
@@ -172,7 +172,7 @@ Pagina de ajutor în aplicație este încărcată de la `web/site_faq/`. De exem
 
 Pentru modificări scurte ale interfeței, utilizați `$vocab_override[LANG][TOKEN]` în `config.inc.php` în loc să editați `web/lang/lang.*`. Câmpurile personalizate ale bazei de date folosesc token-uri precum `entry.catering`.
 
-Vezi [problema #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) și [Text și traduceri](../admin-guide/text-and-translations.md).
+Vezi [issue-ul #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) și [Text și traduceri](../admin-guide/text-and-translations.md).
 
 ## Rapoarte, multisite și personalizare
 
@@ -190,13 +190,13 @@ $report_open_rooms = [];
 
 Folosiți o cheie de neghicit, o listă îngustă pentru zonă/camera, HTTPS și un programator protejat. Testați rezultatul exact când sunteți deconectat. O adresă URL a raportului este efectiv o acreditare și poate trece prin jurnalele sau istoricul.
 
-Vezi [problema #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) și [Căutare și rapoarte](../user-guide/search-and-reports.md).
+Vezi [issue-ul #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) și [Căutare și rapoarte](../user-guide/search-and-reports.md).
 
 ### Pot mai multe site-uri MRBS să partajeze un set de tabele?
 
 Nu, nu dacă rezervările și setările lor trebuie să fie separate. Fiecare site are nevoie de propriile tabele MRBS, fie într-o bază de date separată, fie cu un `$db_tbl_prefix` unic într-o bază de date partajată. Codul poate fi partajat, dar seturile de tabele nu trebuie să se suprapună.
 
-Creați tabelele fiecărui site cu scripturile de schemă MRBS și aplicați-i prefixul în mod consecvent. Vezi [problema #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) și [Multisite](../operations/multisite.md).
+Creați tabelele fiecărui site cu scripturile de schemă MRBS și aplicați-i prefixul în mod consecvent. Vezi [issue-ul #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) și [Multisite](../operations/multisite.md).
 
 ### Fiecare vizualizare sau temă solicitată este disponibilă prin configurare?
 

@@ -1,6 +1,6 @@
 # Rezervări recurente
 
-Rezervările recurente creează o serie dintr-un singur formular de rezervare. Sunt utile pentru întâlnirile săptămânale ale echipei, recenziile lunare, perioadele de predare și alte evenimente regulate.
+O rezervare recurentă creează o serie pe baza unui singur formular. Această funcție este utilă pentru ședințe săptămânale, evaluări lunare, cursuri și alte evenimente periodice.
 
 ## Creați o serie
 

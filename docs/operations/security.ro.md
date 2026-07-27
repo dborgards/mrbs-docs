@@ -1,6 +1,6 @@
 # Securitate
 
-Securitatea depinde de serverul web, PHP, baza de date, configurația MRBS și furnizorul de identitate selectat.
+Securitatea depinde de serverul web, PHP, baza de date, configurația MRBS și furnizorul de identitate ales.
 
 ## Păstrați software-ul la zi
 
@@ -8,7 +8,7 @@ MRBS 1.12.2 conține remedieri de securitate, inclusiv protecții împotriva red
 
 Păstrați PHP, baza de date, serverul web și sistemul de operare în ciclurile de viață acceptate ale furnizorului.
 
-## Protejați configurația și transportul
+## Protejați configurația și comunicațiile
 
 - Serviți MRBS peste HTTPS.
 - Restricționați accesul la `config.inc.php`.

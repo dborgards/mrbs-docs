@@ -1,6 +1,6 @@
 # Referință de configurare
 
-Această pagină mapează sarcinile comune la grupul de setări relevant din MRBS 1.12.2. Valorile implicite autorizate și comentariile detaliate rămân în `web/systemdefaults.inc.php` și `web/areadefaults.inc.php` din versiunea 1.12.2.
+Această pagină asociază sarcinile uzuale cu grupurile de setări relevante din MRBS 1.12.2. Valorile implicite oficiale și explicațiile detaliate se află în `web/systemdefaults.inc.php` și `web/areadefaults.inc.php` din versiunea 1.12.2.
 
 ## Setări de bază
 
@@ -41,7 +41,7 @@ Această pagină mapează sarcinile comune la grupul de setări relevant din MRB
 
 | Sarcină | Setare |
 | --- | --- |
-| Selectați backend | `$mail_settings['admin_backend']` |
+| Alegeți metoda de trimitere | `$mail_settings['admin_backend']` |
 | Expeditorul | `$mail_settings['from']` |
 | Destinatari impliciti | `$mail_settings['recipients']` |
 | Rezervarea evenimentelor | `$mail_settings['on_new']`, `on_change`, `on_delete` |

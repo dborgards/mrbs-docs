@@ -2,9 +2,9 @@
 
 ## Creați o rezervare
 
-Selectați o oră disponibilă în vizualizarea zi sau săptămână. De asemenea, puteți trage printr-o serie de celule atunci când selecția de glisare este activată.
+Selectați un interval disponibil în vizualizarea zilnică sau săptămânală. Dacă selectarea prin glisare este activată, puteți trage și peste un grup de celule.
 
-Completează formularul de rezervare:
+Completați formularul de rezervare:
 
 - titlu sau scurtă descriere;
 - data și ora de începere și de sfârșit;

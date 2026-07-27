@@ -1,10 +1,10 @@
 # Notificări prin e-mail
 
-MRBS poate notifica administratorii, persoanele de contact din camere, creatorii de rezervări și alți destinatari atunci când rezervările se modifică.
+MRBS poate anunța administratorii, persoanele de contact ale sălilor, autorii rezervărilor și alți destinatari atunci când se modifică o rezervare.
 
-## Alegeți un backend
+## Alegeți metoda de trimitere
 
-MRBS 1.12.2 acceptă PHP mail, Sendmail, qmail și backend SMTP. SMTP este de obicei cea mai ușoară opțiune de diagnosticat și securizat.
+MRBS 1.12.2 poate trimite mesaje prin PHP mail, Sendmail, qmail sau SMTP. SMTP este de regulă opțiunea cel mai ușor de diagnosticat și securizat.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

@@ -1,6 +1,6 @@
 # Zone și săli
 
-Zonele și încăperile sunt nucleul unei instalații MRBS.
+Zonele și sălile alcătuiesc structura de bază a unei instalări MRBS.
 
 ## Planificați ierarhia
 

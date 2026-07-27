@@ -1,6 +1,6 @@
 # Politici de rezervare
 
-Politica de rezervare este configurată în primul rând pe zonă. Folosiți-l pentru a exprima reguli operaționale, în loc să vă bazați pe utilizatori pentru a le aminti.
+Politicile de rezervare se configurează în principal pentru fiecare zonă. Folosiți-le pentru a defini reguli de funcționare, în loc să vă bazați pe faptul că utilizatorii și le vor aminti.
 
 ## Limite de timp
 

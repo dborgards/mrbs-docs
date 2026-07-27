@@ -1,10 +1,10 @@
 # Instalare
 
-O instalare MRBS are trei părți: fișierele aplicației, tabelele bazei de date și configurarea site-ului.
+O instalare MRBS are trei componente: fișierele aplicației, tabelele bazei de date și configurația site-ului.
 
 ## 1. Instalați fișierele aplicației
 
-Descărcați versiunea MRBS 1.12.2 și despachetați-o în afara rădăcinii web. Publicați conținutul directorului său `web/` la adresa URL unde ar trebui să fie disponibil MRBS.
+Descărcați MRBS 1.12.2 și dezarhivați-l în afara rădăcinii documentelor web. Publicați conținutul directorului `web/` la adresa la care doriți să fie disponibil MRBS.
 
 De exemplu:
 
@@ -39,7 +39,7 @@ Configurați serverul web astfel încât `/var/www/mrbs` să fie rădăcina docu
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Examinați `grant.pg.sql` dacă contul bazei de date runtime are nevoie de permisiuni explicite.
+    Examinați `grant.pg.sql` dacă utilizatorul bazei de date folosit de aplicație are nevoie de permisiuni explicite.
 
 Scripturile de schemă folosesc prefixul de tabel `mrbs_`. Dacă modificați `$db_tbl_prefix`, aplicați același prefix în mod constant schemei.
 

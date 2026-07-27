@@ -1,6 +1,6 @@
-# Autentificarea bazei de date
+# Autentificare prin baza de date
 
-Metoda implicită `db` stochează utilizatorii, hash-urile parolelor, câmpurile de profil și nivelurile de acces în baza de date MRBS.
+Metoda implicită `db` stochează utilizatorii, valorile hash ale parolelor, câmpurile de profil și nivelurile de acces în baza de date MRBS.
 
 ```php
 $auth["type"] = "db";

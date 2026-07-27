@@ -1,6 +1,6 @@
 # Căutare și rapoarte
 
-Căutarea îi ajută pe utilizatori să găsească rezervări. Rapoartele oferă rezultate structurate pentru un interval de date și pot fi exportate.
+Căutarea îi ajută pe utilizatori să găsească rezervări, iar rapoartele oferă rezultate structurate pentru un interval de date, care pot fi exportate.
 
 ## Caută
 
