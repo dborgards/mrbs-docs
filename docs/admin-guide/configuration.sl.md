@@ -1,6 +1,6 @@
 # Konfiguracija
 
-MRBS naloži privzete nastavitve iz aplikacije, nato pa uporabi preglasitve, specifične za namestitev.
+MRBS najprej naloži privzete vrednosti aplikacije, nato pa uporabi nastavitve posamezne namestitve.
 
 ## Konfiguracijske datoteke
 

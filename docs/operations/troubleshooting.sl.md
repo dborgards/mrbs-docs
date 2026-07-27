@@ -1,6 +1,6 @@
 # Odpravljanje težav
 
-Začnite s simptomom, nato preverite ustrezno plast, ne da bi razkrili poverilnice.
+Začnite z opaženim simptomom, nato preverite ustrezno komponento, ne da bi razkrili poverilnice.
 
 ## Prazna stran ali napaka strežnika
 
@@ -29,7 +29,7 @@ Ugotovite, ali je napaka pri obravnavanju seje ali preverjanju poverilnic. Nato 
 - razpoložljivost ponudnika identitete in TLS;
 - uporabniški filtri, vloge, skupine ali atributi;
 - onemogočeni ali potečeni računi; in
-- PHP razširitve, ki jih zahteva zaledje.
+- razširitve PHP, ki jih zahteva izbrani način preverjanja pristnosti.
 
 Ohranite ločen postopek obnovitve za skrbniški dostop.
 
@@ -39,7 +39,7 @@ Preverite časovni pas sobe, časovni pas območja, globalni časovni pas `$time
 
 ## E-pošta ne prispe
 
-Preverite omogočen dogodek in vlogo prejemnika, nato pa preverite naslov pošiljatelja, zaledje, SMTP transport, preverjanje pristnosti, TLS in dnevnike poštnega strežnika. Ločeno preizkusite ustvarjanje, spreminjanje in brisanje.
+Preverite omogočen dogodek in vlogo prejemnika. Nato preverite naslov pošiljatelja, način pošiljanja, povezavo SMTP, preverjanje pristnosti, TLS in dnevnike poštnega strežnika. Ustvarjanje, spreminjanje in brisanje preizkusite ločeno.
 
 ## Sprememba konfiguracije nima učinka
 

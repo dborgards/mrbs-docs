@@ -1,6 +1,6 @@
-# LDAP avtentikacija
+# Preverjanje pristnosti LDAP
 
-Preverjanje pristnosti LDAP preveri uporabnike MRBS glede na imenik LDAP, kot sta OpenLDAP ali Microsoft Active Directory.
+Preverjanje pristnosti LDAP preveri uporabnike MRBS v imeniku LDAP, kot sta OpenLDAP ali Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";

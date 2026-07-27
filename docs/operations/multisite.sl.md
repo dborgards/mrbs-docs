@@ -1,6 +1,6 @@
 # Multisite
 
-Večstranski način omogoča, da ena namestitev kode MRBS služi več logično ločenim mestom.
+Večmestni način omogoča, da ena namestitev MRBS uporablja več logično ločenih spletnih mest.
 
 ```php
 $multisite = true;

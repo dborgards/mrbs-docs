@@ -2,7 +2,7 @@
 
 ## Ustvarite rezervacijo
 
-Izberite razpoložljivi čas v dnevnem ali tedenskem pogledu. Povlečete lahko tudi čez obseg celic, ko je omogočena izbira vlečenja.
+V dnevnem ali tedenskem pogledu izberite prost termin. Če je omogočeno izbiranje z vlečenjem, lahko označite tudi strnjen obseg celic.
 
 Izpolnite obrazec za rezervacijo:
 

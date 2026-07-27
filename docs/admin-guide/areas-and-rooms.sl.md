@@ -1,6 +1,6 @@
 # Področja in prostori
 
-Območja in sobe so jedro instalacije MRBS.
+Območja in sobe tvorijo osnovno strukturo vsake namestitve MRBS.
 
 ## Načrtujte hierarhijo
 

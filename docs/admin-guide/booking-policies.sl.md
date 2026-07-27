@@ -1,6 +1,6 @@
 # Pravila rezervacije
 
-Politika rezervacij je primarno konfigurirana glede na območje. Uporabite ga za izražanje operativnih pravil, namesto da bi se zanašali na to, da si jih bodo uporabniki zapomnili.
+Pravila rezervacij se nastavljajo predvsem za posamezno območje. Z njimi določite način uporabe, namesto da se zanašate na to, da si bodo uporabniki pravila zapomnili.
 
 ## Časovne meje
 

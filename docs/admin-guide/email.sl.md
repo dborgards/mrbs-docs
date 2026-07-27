@@ -1,10 +1,10 @@
 # E-poštna obvestila
 
-MRBS lahko obvesti skrbnike, stike v sobi, ustvarjalce rezervacij in druge prejemnike, ko se rezervacije spremenijo.
+Ob spremembi rezervacije lahko MRBS obvesti skrbnike, kontaktne osebe sob, avtorja rezervacije in druge prejemnike.
 
-## Izberite zaledje
+## Izberite način pošiljanja
 
-MRBS 1.12.2 podpira zaledja PHP mail, Sendmail, qmail in SMTP. SMTP je običajno najlažja možnost za diagnosticiranje in zaščito.
+MRBS 1.12.2 lahko pošilja pošto prek PHP mail, Sendmail, qmail ali SMTP. SMTP je navadno najlažje diagnosticirati in varno nastaviti.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

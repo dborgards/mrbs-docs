@@ -1,6 +1,6 @@
 # `config.inc.php` v globino
 
-`web/config.inc.php` je konfiguracijska datoteka v lasti namestitve za MRBS. Vsebuje vedenje, specifično za spletno mesto, in običajno vsebuje skrivnosti. Obravnavajte jo kot produkcijsko konfiguracijo, ne kot izvorno datoteko aplikacije.
+`web/config.inc.php` je konfiguracijska datoteka posamezne namestitve MRBS. Določa vedenje spletnega mesta in navadno vsebuje občutljive podatke. Obravnavajte jo kot produkcijsko konfiguracijo, ne kot izvorno datoteko aplikacije.
 
 ## Ustvarite datoteko
 
@@ -194,7 +194,7 @@ Preizkusite ponavljajoče se, večdnevne in skrbniške rezervacije na meji pravi
 
 ## E-pošta
 
-Izberite zaledje in konfigurirajte pošiljatelja, prejemnike, dogodke in prevoz:
+Izberite način pošiljanja ter nastavite pošiljatelja, prejemnike, dogodke in povezavo:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

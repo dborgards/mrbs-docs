@@ -1,6 +1,6 @@
 # Izberite način preverjanja pristnosti
 
-Preverjanje pristnosti odgovarja na dve ločeni vprašanji:
+Preverjanje pristnosti obsega dve ločeni vprašanji:
 
 1. **Metoda seje:** kako MRBS pridobi in si zapomni uporabniško identiteto.
 2. **Metoda avtentikacije:** kako MRBS preverja poverilnice.
@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Ravni dostopa
 
-MRBS prepozna neznane uporabnike, overjene uporabnike in skrbnike. Avtentikacija ugotavlja identiteto; konfiguracija ali izbrano zaledje določa raven dostopa.
+MRBS razlikuje neznane uporabnike, prijavljene uporabnike in skrbnike. Preverjanje pristnosti določi identiteto, konfiguracija in izbrana metoda pa raven dostopa.
 
 ## Metode, ki so na voljo v 1.12.2
 

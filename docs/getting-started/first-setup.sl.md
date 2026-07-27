@@ -1,6 +1,6 @@
 # Prva postavitev
 
-Izvedite te korake, preden odprete MRBS običajnim uporabnikom.
+Preden MRBS omogočite običajnim uporabnikom, izvedite naslednje korake.
 
 ## Ustvarite prvega skrbnika
 
@@ -8,7 +8,7 @@ Privzeti način preverjanja pristnosti je `db`. Pri novi namestitvi MRBS od vas 
 
 Uporabite edinstven račun z močnim geslom. Ustvarite ločene neskrbniške račune za običajne rezervacije namesto uporabe skrbniškega računa za vsakodnevno delo.
 
-Če ste izbrali drugo zaledje za preverjanje pristnosti, pred nadaljevanjem definirajte njegovo skrbniško preslikavo. Glej [Preverjanje pristnosti](../authentication/index.md).
+Če ste izbrali drug način preverjanja pristnosti, pred nadaljevanjem določite preslikavo skrbnikov. Glej [Preverjanje pristnosti](../authentication/index.md).
 
 ## Ustvarite območje
 

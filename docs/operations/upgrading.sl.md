@@ -1,6 +1,6 @@
 # Nadgradnja
 
-Načrtujte nadgradnjo MRBS kot spremembo aplikacije in baze podatkov.
+Nadgradnjo MRBS obravnavajte kot spremembo aplikacije in podatkovne zbirke.
 
 ## Pred nadgradnjo
 
@@ -43,7 +43,7 @@ Po nadgradnji preizkusite:
 - odobritev in registracija, kjer sta omogočeni;
 - iskanje, poročila in izvoz;
 - dostava elektronske pošte; in
-- ozadje ali integracijske poti, kot je LDAP, SAML ali prijava v CMS.
+- postopke preverjanja pristnosti ali povezovanja, kot so LDAP, SAML ali prijava prek CMS.
 
 Preverite skrbniško stran **Help** za pričakovane različice MRBS in sheme.
 

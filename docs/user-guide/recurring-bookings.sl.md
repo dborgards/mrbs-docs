@@ -1,6 +1,6 @@
 # Ponavljajoče se rezervacije
 
-Ponavljajoče se rezervacije ustvarijo niz iz enega obrazca za rezervacijo. Uporabni so za tedenske timske sestanke, mesečne preglede, obdobja poučevanja in druge redne dogodke.
+Ponavljajoča se rezervacija iz enega obrazca ustvari niz terminov. Primerna je za tedenske sestanke ekipe, mesečna srečanja, pouk in druge redne dogodke.
 
 ## Ustvari serijo
 

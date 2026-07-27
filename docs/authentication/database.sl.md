@@ -1,6 +1,6 @@
 # Preverjanje pristnosti baze podatkov
 
-Privzeta metoda `db` shranjuje uporabnike, zgoščene vrednosti gesel, polja profila in ravni dostopa v bazi podatkov MRBS.
+Privzeta metoda `db` v podatkovni zbirki MRBS shranjuje uporabnike, zgoščene vrednosti gesel, profilna polja in ravni dostopa.
 
 ```php
 $auth["type"] = "db";

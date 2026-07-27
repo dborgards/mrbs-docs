@@ -1,6 +1,6 @@
 # Koledar in navigacija
 
-MRBS predstavlja rezervacije po predelih in sobah. Uporabite poglede koledarja za premikanje med datumi, primerjavo razpoložljivosti in odpiranje podrobnosti rezervacije.
+MRBS prikazuje rezervacije po območjih in sobah. Koledarski pogledi omogočajo premikanje med datumi, primerjavo razpoložljivosti in odpiranje podrobnosti rezervacij.
 
 ## Izberite območje in sobo
 

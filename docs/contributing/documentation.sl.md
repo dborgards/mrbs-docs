@@ -1,6 +1,6 @@
 # Izboljšajte ta priročnik
 
-Priročnik se vzdržuje kot Markdown v imeniku `docs/` in zgrajen z MkDocs.
+Izvorno besedilo priročnika je v obliki Markdown v imeniku `docs/`, spletno mesto pa se gradi z MkDocs.
 
 ## Lokalni predogled
 

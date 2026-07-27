@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Sejne sobe, brez papirne sledi
+# Rezervacija sejnih sob brez papirja
 
 MRBS je brezplačna spletna aplikacija za rezervacijo sejnih sob in drugih skupnih virov. Ta priročnik zajema **MRBS 1.12.2**.
 

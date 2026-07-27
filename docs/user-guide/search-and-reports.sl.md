@@ -1,6 +1,6 @@
 # Iskanje in poročila
 
-Iskanje uporabnikom pomaga najti rezervacije. Poročila zagotavljajo strukturirane rezultate za časovno obdobje in jih je mogoče izvoziti.
+Iskanje pomaga uporabnikom najti rezervacije, poročila pa ponujajo strukturirane rezultate za izbrano obdobje, ki jih je mogoče izvoziti.
 
 ## Iskanje
 

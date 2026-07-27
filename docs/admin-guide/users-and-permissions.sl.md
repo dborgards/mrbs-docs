@@ -1,6 +1,6 @@
 # Uporabniki in dovoljenja
 
-MRBS uporablja tri ravni dostopa:
+MRBS razlikuje med tremi ravnmi dostopa:
 
 | Raven | Pomen | Tipične zmogljivosti |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Skrbniki lahko ustvarijo uporabnike, spremenijo ravni dostopa, ponastavijo gesla
 
 Pri LDAP, SAML, WordPress, Joomla ali drugem zunanjem ponudniku se poverilnice upravljajo zunaj MRBS. MRBS še vedno potrebuje način za identifikacijo skrbnikov, običajno prek konfiguracije, zunanjih skupin, vlog ali atributov.
 
-Ne ustvarjajte podvojenih lokalnih poverilnic, če je zunanji ponudnik vir resnice.
+Če je zunanji ponudnik uradni vir uporabniških podatkov, ne ustvarjajte podvojenih lokalnih poverilnic.
 
 ## Skrbniki območja in prostorov
 

@@ -1,6 +1,6 @@
 # MRBS Opombe ob izdaji 1.12.2
 
-MRBS 1.12.2 je bil izdan 26. maja 2026. Ta priročnik je napisan za to izdajo.
+MRBS 1.12.2 je izšel 26. maja 2026. Ta priročnik opisuje prav to različico.
 
 ## Varnost
 

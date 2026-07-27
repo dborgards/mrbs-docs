@@ -1,6 +1,6 @@
 # Besedilo in prevodi
 
-MRBS ločuje besedišče aplikacije, besedilo, specifično za spletno mesto, strani s pomočjo in ta priročnik za MkDocs. Izberite pravilno plast, da bodo nadgradnje še vedno obvladljive.
+MRBS ločuje besedišče aplikacije, besedila posameznega spletnega mesta, strani s pomočjo in ta priročnik MkDocs. Izberite pravo raven sprememb, da bodo nadgradnje ostale obvladljive.
 
 | Naloga | Pravilna lokacija |
 | --- | --- |

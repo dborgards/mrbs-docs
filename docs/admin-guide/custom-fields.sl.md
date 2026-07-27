@@ -1,6 +1,6 @@
 # Polja po meri
 
-MRBS 1.12.2 lahko odkrije dodatne stolpce zbirke podatkov in jih uporabi kot polja za rezervacije, sobe in uporabnike. Polja po meri so torej razširitve sheme in ne nastavitve, ki samodejno ustvarijo stolpce.
+MRBS 1.12.2 lahko zazna dodatne stolpce podatkovne zbirke in jih uporabi kot polja rezervacij, sob in uporabnikov. Polja po meri so zato razširitev sheme, ne nastavitve, ki bi samodejno ustvarile stolpce.
 
 !!! warning »Najprej varnostno kopiraj«
 

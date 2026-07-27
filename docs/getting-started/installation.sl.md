@@ -1,6 +1,6 @@
 # Namestitev
 
-Namestitev MRBS ima tri dele: datoteke aplikacije, tabele baze podatkov in konfiguracijo mesta.
+Namestitev MRBS sestavljajo trije deli: datoteke aplikacije, tabele podatkovne zbirke in konfiguracija spletnega mesta.
 
 ## 1. Namestite datoteke aplikacije
 

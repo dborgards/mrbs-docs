@@ -1,6 +1,6 @@
 # Referenca konfiguracije
 
-Ta stran preslika skupna opravila v ustrezno skupino nastavitev v MRBS 1.12.2. Veljavne privzete nastavitve in podrobni komentarji ostajajo v `web/systemdefaults.inc.php` in `web/areadefaults.inc.php` iz izdaje 1.12.2.
+Ta stran povezuje pogosta opravila z ustreznimi skupinami nastavitev MRBS 1.12.2. Uradne privzete vrednosti in podrobni komentarji so v datotekah `web/systemdefaults.inc.php` in `web/areadefaults.inc.php` različice 1.12.2.
 
 ## Osnovne nastavitve
 
@@ -41,7 +41,7 @@ Ta stran preslika skupna opravila v ustrezno skupino nastavitev v MRBS 1.12.2. V
 
 | Naloga | Nastavitev |
 | --- | --- |
-| Izberite zaledje | `$mail_settings['admin_backend']` |
+| Izberite način pošiljanja | `$mail_settings['admin_backend']` |
 | Pošiljatelj | `$mail_settings['from']` |
 | Privzeti prejemniki | `$mail_settings['recipients']` |
 | Rezervacija dogodkov | `$mail_settings['on_new']`, `on_change`, `on_delete` |

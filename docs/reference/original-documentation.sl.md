@@ -1,13 +1,13 @@
 # Originalna dokumentacija
 
-Ta priročnik reorganizira dokumentacijo, poslano z MRBS 1.12.2. Izvirne datoteke ostajajo dragocene kot podrobni zgodovinski in tehnični viri.
+Ta priročnik dokumentacijo, priloženo MRBS 1.12.2, ureja v novo strukturo. Izvirne datoteke ostajajo dragocen vir podrobnih tehničnih in zgodovinskih informacij.
 
 | Datoteka | Vsebina |
 | --- | --- |
 | `README` | Pregled projekta in osnovne zahteve |
 | `INSTALL` | Namestitev, konfiguracija, polja po meri, jezik, obdobja in več mest |
 | `UPGRADE` | Navodila za zgodovinsko nadgradnjo |
-| `AUTHENTICATION` | Koncepti avtentikacije in nastavitve, specifične za zaledje |
+| `AUTHENTICATION` | Koncepti in nastavitve posameznih načinov preverjanja pristnosti |
 | `LANGUAGE` | Vzdrževanje prevodnih datotek |
 | `NEWS` | Celotna zgodovina izdaj |
 | `README.sqlapi` | Podatki o abstrakciji baze podatkov |

@@ -1,6 +1,6 @@
 # Zunanji ponudniki identitet
 
-MRBS 1.12.2 se lahko integrira z več obstoječimi sistemi identitete. Dajte prednost metodi, ki jo vaša organizacija že uporablja in podpira.
+MRBS 1.12.2 je mogoče povezati z več obstoječimi sistemi za upravljanje identitet. Prednost dajte metodi, ki jo vaša organizacija že uporablja in podpira.
 
 ## CAS
 

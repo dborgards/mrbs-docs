@@ -1,6 +1,6 @@
 # Varnost
 
-Varnost je odvisna od spletnega strežnika, PHP, baze podatkov, konfiguracije MRBS in izbranega ponudnika identitete.
+Varnost sistema je odvisna od spletnega strežnika, PHP, podatkovne zbirke, konfiguracije MRBS in izbranega ponudnika identitete.
 
 ## Naj bo programska oprema posodobljena
 

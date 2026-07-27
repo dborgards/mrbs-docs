@@ -1069,7 +1069,7 @@ plugins:
             "Authentication": "Preverjanje pristnosti"
             "Choose a method": "Izberite način"
             "Database authentication": "Preverjanje pristnosti baze podatkov"
-            "LDAP authentication": "LDAP avtentikacija"
+            "LDAP authentication": "Preverjanje pristnosti LDAP"
             "External identity providers": "Zunanji ponudniki identitet"
             "Operations": "Operacije"
             "Security": "Varnost"
