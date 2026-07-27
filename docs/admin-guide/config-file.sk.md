@@ -1,6 +1,6 @@
 # `config.inc.php` do hĺbky
 
-`web/config.inc.php` je konfiguračný súbor pre MRBS vlastnený inštaláciou. Obsahuje správanie špecifické pre danú lokalitu a zvyčajne obsahuje tajomstvá. Považujte ho za produkčnú konfiguráciu, nie ako zdrojový súbor aplikácie.
+`web/config.inc.php` je konfiguračný súbor konkrétnej inštalácie MRBS. Určuje správanie danej lokality a zvyčajne obsahuje citlivé údaje. Považujte ho za produkčnú konfiguráciu, nie za zdrojový súbor aplikácie.
 
 ## Vytvorte súbor
 
@@ -194,7 +194,7 @@ Otestujte opakujúce sa, viacdňové rezervácie a rezervácie správcu na hrani
 
 ## Email
 
-Vyberte backend a nakonfigurujte odosielateľa, príjemcov, udalosti a prenos:
+Vyberte spôsob odosielania a nakonfigurujte odosielateľa, príjemcov, udalosti a pripojenie:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ Najprv je potrebné vykonať zmeny databázy. Vlastný stĺpec `entry` vyžaduje
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Zahrnutý súbor by mal vrátiť alebo priradiť iba očakávané hodnoty a mal by byť čitateľný v runtime PHP. Udržujte ho mimo koreňa webu.
+Vložený súbor má vracať alebo priraďovať iba očakávané hodnoty a musí byť čitateľný pre proces PHP. Uchovávajte ho mimo verejného koreňového adresára webu.
 
 Premenné prostredia možno čítať aj explicitne:
 

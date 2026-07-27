@@ -1,10 +1,10 @@
 # E-mailové upozornenia
 
-MRBS môže upozorniť administrátorov, kontakty miestností, tvorcov rezervácií a iných príjemcov pri zmene rezervácie.
+Pri zmene rezervácie môže MRBS upozorniť správcov, kontaktné osoby miestností, autora rezervácie a ďalších príjemcov.
 
-## Vyberte backend
+## Vyberte spôsob odosielania
 
-MRBS 1.12.2 podporuje backendy PHP mail, Sendmail, qmail a SMTP. SMTP je zvyčajne najjednoduchšia možnosť diagnostiky a zabezpečenia.
+MRBS 1.12.2 môže odosielať poštu cez PHP mail, Sendmail, qmail alebo SMTP. SMTP sa zvyčajne najľahšie diagnostikuje a bezpečne nastavuje.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

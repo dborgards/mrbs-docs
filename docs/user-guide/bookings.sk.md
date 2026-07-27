@@ -2,7 +2,7 @@
 
 ## Vytvorte rezerváciu
 
-Vyberte dostupný čas v zobrazení dňa alebo týždňa. Keď je povolený výber ťahaním, môžete ťahať cez rozsah buniek.
+Vyberte voľný čas v dennom alebo týždennom zobrazení. Ak je zapnutý výber ťahaním, môžete označiť aj súvislý rozsah buniek.
 
 Vyplňte rezervačný formulár:
 

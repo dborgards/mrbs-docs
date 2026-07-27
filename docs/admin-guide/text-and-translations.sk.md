@@ -1,6 +1,6 @@
 # Text a preklady
 
-MRBS oddeľuje slovnú zásobu aplikácie, znenie špecifické pre danú lokalitu, stránky pomocníka a túto príručku MkDocs. Vyberte správnu vrstvu, aby sa inovácie dali zvládnuť.
+MRBS oddeľuje slovník aplikácie, texty konkrétnej lokality, stránky pomocníka a túto príručku MkDocs. Zvoľte správnu úroveň úprav, aby zostali aktualizácie zvládnuteľné.
 
 | Úloha | Správna poloha |
 | --- | --- |

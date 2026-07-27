@@ -1,6 +1,6 @@
 # Konfigurácia
 
-MRBS načíta predvolené nastavenia z aplikácie a potom použije prepisy špecifické pre inštaláciu.
+MRBS najprv načíta predvolené hodnoty aplikácie a potom použije nastavenia konkrétnej inštalácie.
 
 ## Konfiguračné súbory
 

@@ -1,6 +1,6 @@
 # Vylepšite túto príručku
 
-Manuál je udržiavaný ako Markdown v adresári `docs/` a vytvorený pomocou MkDocs.
+Zdrojové texty príručky sú vo formáte Markdown v adresári `docs/`; webová lokalita sa vytvára pomocou MkDocs.
 
 ## Miestny náhľad
 

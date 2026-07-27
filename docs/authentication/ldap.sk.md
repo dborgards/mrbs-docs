@@ -1,6 +1,6 @@
 # LDAP overenie
 
-Autentifikácia LDAP overuje používateľov MRBS oproti adresáru LDAP, ako je OpenLDAP alebo Microsoft Active Directory.
+Autentifikácia LDAP overuje používateľov MRBS v adresári LDAP, napríklad OpenLDAP alebo Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";

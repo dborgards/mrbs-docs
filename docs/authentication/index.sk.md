@@ -1,6 +1,6 @@
 # Vyberte metódu overenia
 
-Autentifikácia odpovedá na dve samostatné otázky:
+Overovanie používateľov zahŕňa dve samostatné otázky:
 
 1. **Metóda relácie:** ako MRBS získa a zapamätá si identitu používateľa.
 2. **Metóda overenia:** ako MRBS overuje poverenia.
@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Úrovne prístupu
 
-MRBS rozpoznáva neznámych používateľov, overených používateľov a správcov. Autentifikácia vytvára identitu; konfigurácia alebo zvolený backend určuje úroveň prístupu.
+MRBS rozlišuje neznámych používateľov, autentifikovaných používateľov a správcov. Autentifikácia určí identitu; konfigurácia a zvolená metóda určia úroveň prístupu.
 
 ## Dostupné metódy v 1.12.2
 

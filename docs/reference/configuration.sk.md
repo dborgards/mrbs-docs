@@ -1,6 +1,6 @@
 # Odkaz na konfiguráciu
 
-Táto stránka mapuje bežné úlohy na príslušnú skupinu nastavení v MRBS 1.12.2. Autoritatívne predvolené nastavenia a podrobné komentáre zostávajú v `web/systemdefaults.inc.php` a `web/areadefaults.inc.php` z vydania 1.12.2.
+Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MRBS 1.12.2. Oficiálne predvolené hodnoty a podrobné komentáre nájdete v súboroch `web/systemdefaults.inc.php` a `web/areadefaults.inc.php` verzie 1.12.2.
 
 ## Nastavenia jadra
 
@@ -41,7 +41,7 @@ Táto stránka mapuje bežné úlohy na príslušnú skupinu nastavení v MRBS 1
 
 | Úloha | Nastavenie |
 | --- | --- |
-| Vyberte backend | `$mail_settings['admin_backend']` |
+| Vyberte spôsob odosielania | `$mail_settings['admin_backend']` |
 | odosielateľ | `$mail_settings['from']` |
 | Predvolení príjemcovia | `$mail_settings['recipients']` |
 | Rezervácia podujatí | `$mail_settings['on_new']`, `on_change`, `on_delete` |

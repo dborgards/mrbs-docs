@@ -1,6 +1,6 @@
 # Požiadavky
 
-MRBS 1.12.2 je aplikácia PHP podporovaná MySQL, MariaDB alebo PostgreSQL. Pred inštaláciou súborov pripravte aplikačný server a databázu.
+MRBS 1.12.2 je aplikácia PHP, ktorá používa MySQL, MariaDB alebo PostgreSQL. Pred inštaláciou pripravte webový server a databázu.
 
 ## Podporovaná platforma
 
@@ -49,7 +49,7 @@ Vytvoriť:
 - databázový účet MRBS možno použiť za behu; a
 - poverenia s právami na zmenu schémy pre inštaláciu a aktualizácie.
 
-Konto inovácie môže byť oddelené od menej privilegovaného účtu runtime. Pred inováciou vždy zálohujte databázu.
+Účet na aktualizáciu môže byť oddelený od účtu aplikácie s nižšími oprávneniami. Pred aktualizáciou databázu vždy zálohujte.
 
 ## Pred pokračovaním
 

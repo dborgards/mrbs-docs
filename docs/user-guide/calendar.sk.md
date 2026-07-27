@@ -1,6 +1,6 @@
 # Kalendár a navigácia
 
-MRBS predstavuje rezervácie podľa oblasti a miestnosti. Pomocou zobrazení kalendára sa môžete presúvať medzi dátumami, porovnávať dostupnosť a otvárať podrobnosti rezervácie.
+MRBS zobrazuje rezervácie podľa oblastí a miestností. Kalendárové zobrazenia slúžia na prechod medzi dátumami, porovnanie dostupnosti a otvorenie podrobností rezervácie.
 
 ## Vyberte oblasť a miestnosť
 

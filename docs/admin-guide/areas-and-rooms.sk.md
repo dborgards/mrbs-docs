@@ -1,6 +1,6 @@
 # Oblasti a zdroje
 
-Priestory a miestnosti sú jadrom inštalácie MRBS.
+Oblasti a miestnosti tvoria základ každej inštalácie MRBS.
 
 ## Naplánujte si hierarchiu
 

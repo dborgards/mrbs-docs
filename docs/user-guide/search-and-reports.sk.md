@@ -1,6 +1,6 @@
 # Vyhľadávanie a prehľady
 
-Vyhľadávanie pomáha používateľom nájsť rezervácie. Prehľady poskytujú štruktúrované výsledky pre rozsah dátumov a možno ich exportovať.
+Vyhľadávanie pomáha nájsť rezervácie. Zostavy poskytujú štruktúrované výsledky za zvolené obdobie a možno ich exportovať.
 
 ## Hľadať
 

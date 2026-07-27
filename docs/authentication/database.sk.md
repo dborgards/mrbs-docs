@@ -1,6 +1,6 @@
 # Autentifikácia databázy
 
-Predvolená metóda `db` ukladá používateľov, hodnoty hash hesiel, polia profilu a úrovne prístupu do databázy MRBS.
+Predvolená metóda `db` ukladá používateľov, haše hesiel, profilové polia a úrovne prístupu do databázy MRBS.
 
 ```php
 $auth["type"] = "db";

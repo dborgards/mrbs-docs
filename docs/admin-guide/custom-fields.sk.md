@@ -1,6 +1,6 @@
 # Vlastné polia
 
-MRBS 1.12.2 môže objaviť ďalšie stĺpce databázy a použiť ich ako polia pre rezervácie, izby a používateľov. Vlastné polia sú teda rozšíreniami schémy, nie nastaveniami, ktoré vytvárajú stĺpce automaticky.
+MRBS 1.12.2 dokáže rozpoznať ďalšie databázové stĺpce a použiť ich ako polia rezervácií, miestností a používateľov. Vlastné polia sú preto rozšírením schémy, nie nastavením, ktoré automaticky vytvorí stĺpce.
 
 !!! warning "Najprv zálohujte"
 

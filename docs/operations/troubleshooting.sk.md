@@ -1,6 +1,6 @@
 # Riešenie problémov
 
-Začnite príznakom a potom overte príslušnú vrstvu bez odhalenia poverení.
+Začnite pozorovaným príznakom a potom skontrolujte príslušnú súčasť bez zverejnenia prihlasovacích údajov.
 
 ## Prázdna stránka alebo chyba servera
 
@@ -29,7 +29,7 @@ Zistite, či je chyba v spracovaní relácie alebo overení poverení. Potom sko
 - dostupnosť poskytovateľa identity a TLS;
 - používateľské filtre, roly, skupiny alebo atribúty;
 - deaktivované alebo vypršané účty; a
-- PHP rozšírení požadovaných backendom.
+- rozšírení PHP vyžadovaných zvolenou metódou autentifikácie.
 
 Pre prístup správcu si ponechajte samostatný postup obnovy.
 
@@ -39,7 +39,7 @@ Overte si časové pásmo miestnosti, časové pásmo oblasti, globálne časov�
 
 ## Email neprichádza
 
-Overte povolenú udalosť a rolu príjemcu, potom skontrolujte adresu odosielateľa, backend, prenos SMTP, autentifikáciu, TLS a protokoly poštového servera. Samostatne otestujte vytvorenie, zmenu a odstránenie.
+Overte povolenú udalosť a rolu príjemcu. Potom skontrolujte adresu odosielateľa, spôsob odosielania, pripojenie SMTP, autentifikáciu, TLS a protokoly poštového servera. Vytvorenie, zmenu a odstránenie otestujte samostatne.
 
 ## Zmena konfigurácie nemá žiadny účinok
 

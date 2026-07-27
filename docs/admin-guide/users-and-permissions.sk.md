@@ -1,6 +1,6 @@
 # Používatelia a povolenia
 
-MRBS používa tri úrovne prístupu:
+MRBS rozlišuje tri úrovne prístupu:
 
 | úroveň | Význam | Typické schopnosti |
 | --- | --- | --- |

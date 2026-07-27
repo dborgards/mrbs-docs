@@ -1,6 +1,6 @@
 # Zásady rezervácie
 
-Zásady rezervácie sa primárne konfigurujú podľa oblasti. Použite ho na vyjadrenie prevádzkových pravidiel, namiesto toho, aby ste sa spoliehali na to, že si ich používatelia zapamätajú.
+Pravidlá rezervovania sa nastavujú predovšetkým pre jednotlivé oblasti. Definujte nimi prevádzkové obmedzenia namiesto toho, aby ste sa spoliehali na pamäť používateľov.
 
 ## Časové hranice
 

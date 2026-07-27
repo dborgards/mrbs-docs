@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Zasadacie miestnosti bez papierovej stopy
+# Rezervácia zasadacích miestností bez papiera
 
 MRBS je bezplatná webová aplikácia na rezerváciu zasadacích miestností a iných zdieľaných zdrojov. Táto príručka sa vzťahuje na **MRBS 1.12.2**.
 

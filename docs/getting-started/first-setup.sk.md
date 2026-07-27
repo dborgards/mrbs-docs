@@ -1,6 +1,6 @@
 # Prvé nastavenie
 
-Pred otvorením MRBS bežným používateľom vykonajte tieto kroky.
+Pred sprístupnením MRBS bežným používateľom vykonajte nasledujúce kroky.
 
 ## Vytvorte prvého správcu
 

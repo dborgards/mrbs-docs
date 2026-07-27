@@ -1,6 +1,6 @@
 # Bezpečnosť
 
-Bezpečnosť závisí od webového servera, PHP, databázy, konfigurácie MRBS a vybraného poskytovateľa identity.
+Bezpečnosť systému závisí od webového servera, PHP, databázy, konfigurácie MRBS a zvoleného poskytovateľa identity.
 
 ## Udržujte softvér aktuálny
 
@@ -18,7 +18,7 @@ Udržujte PHP, databázu, webový server a operačný systém v rámci podporova
 
 ## Privilégiá databázy
 
-Použite vyhradený runtime databázový účet. Udeľte iba privilégiá, ktoré aplikácia vyžaduje. Ak je to prevádzkovo praktické, použite samostatný účet so zmenou schémy na aktualizácie.
+Použite vyhradený databázový účet aplikácie a udeľte mu iba potrebné oprávnenia. Ak je to z prevádzkového hľadiska možné, na zmeny schémy pri aktualizácii použite samostatný účet.
 
 Zálohy obsahujú rezervačné a používateľské údaje a vyžadujú rovnakú ochranu ako produkčná databáza.
 

@@ -1,6 +1,6 @@
 # Inovácia
 
-Naplánujte si upgrade MRBS ako zmenu aplikácie a databázy.
+Aktualizáciu MRBS považujte za zmenu aplikácie aj databázy.
 
 ## Pred inováciou
 
@@ -29,7 +29,7 @@ Konkrétne:
 
 MRBS aktualizuje podporované historické schémy automaticky pri prvom spustení aplikácie. Môže požadovať poverenia databázy s právami na zmenu tabuliek.
 
-Ak bežný účet runtime nemôže zmeniť schému, použite vyhradený účet inovácie.
+Ak bežný účet aplikácie nemôže meniť schému, použite vyhradený účet na aktualizáciu.
 
 ## Overenie
 

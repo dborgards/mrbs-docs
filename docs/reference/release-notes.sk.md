@@ -1,6 +1,6 @@
 # Poznámky k vydaniu MRBS 1.12.2
 
-MRBS 1.12.2 bola vydaná 26. mája 2026. Táto príručka je napísaná pre toto vydanie.
+MRBS 1.12.2 bol vydaný 26. mája 2026. Táto príručka opisuje práve túto verziu.
 
 ## Bezpečnosť
 

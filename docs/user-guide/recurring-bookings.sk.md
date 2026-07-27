@@ -1,6 +1,6 @@
 # Opakujúce sa rezervácie
 
-Opakované rezervácie vytvárajú sériu z jedného rezervačného formulára. Sú užitočné pre týždenné tímové stretnutia, mesačné hodnotenia, vyučovacie obdobia a iné pravidelné udalosti.
+Opakovaná rezervácia vytvorí sériu z jedného formulára. Hodí sa na týždenné tímové stretnutia, mesačné porady, vyučovanie a ďalšie pravidelné udalosti.
 
 ## Vytvorte sériu
 

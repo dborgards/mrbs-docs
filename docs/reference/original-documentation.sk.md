@@ -1,13 +1,13 @@
 # Originál dokumentácie
 
-Táto príručka reorganizuje dokumentáciu dodávanú s MRBS 1.12.2. Originálne súbory zostávajú cenné ako podrobné historické a technické pramene.
+Táto príručka usporadúva dokumentáciu dodávanú s MRBS 1.12.2 do novej štruktúry. Pôvodné súbory zostávajú cenným zdrojom podrobných technických a historických informácií.
 
 | Súbor | Obsah |
 | --- | --- |
 | `README` | Prehľad projektu a základné požiadavky |
 | `INSTALL` | Inštalácia, konfigurácia, vlastné polia, jazyk, obdobia a viacero lokalít |
 | `UPGRADE` | Historické pokyny na aktualizáciu |
-| `AUTHENTICATION` | Koncepty autentifikácie a nastavenia špecifické pre backend |
+| `AUTHENTICATION` | Koncepty autentifikácie a nastavenia jednotlivých metód |
 | `LANGUAGE` | Údržba prekladového súboru |
 | `NEWS` | Kompletná história vydaní |
 | `README.sqlapi` | Informácie o abstrakcii databázy |

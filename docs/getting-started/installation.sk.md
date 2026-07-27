@@ -1,6 +1,6 @@
 # Inštalácia
 
-Inštalácia MRBS má tri časti: aplikačné súbory, databázové tabuľky a konfiguráciu lokality.
+Inštalácia MRBS pozostáva z troch častí: súborov aplikácie, databázových tabuliek a konfigurácie lokality.
 
 ## 1. Nainštalujte súbory aplikácie
 
@@ -39,7 +39,7 @@ Nakonfigurujte webový server tak, aby `/var/www/mrbs` bol koreň dokumentu apli
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Skontrolujte `grant.pg.sql`, či databázový účet runtime potrebuje explicitné povolenia.
+    Ak databázový účet aplikácie potrebuje výslovné oprávnenia, skontrolujte `grant.pg.sql`.
 
 Skripty schém používajú predponu tabuľky `mrbs_`. Ak zmeníte `$db_tbl_prefix`, použite rovnakú predponu konzistentne na schému.
 
