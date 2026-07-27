@@ -1,6 +1,6 @@
 # Aktualizacja
 
-Zaplanuj aktualizację MRBS jako zmianę aplikacji i bazy danych.
+Traktuj aktualizację MRBS jako zaplanowaną zmianę zarówno aplikacji, jak i bazy danych.
 
 ## Przed aktualizacją
 

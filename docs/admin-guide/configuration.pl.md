@@ -1,6 +1,6 @@
 # Konfiguracja
 
-MRBS ładuje ustawienia domyślne z aplikacji, a następnie stosuje zastąpienia specyficzne dla instalacji.
+MRBS najpierw ładuje domyślne ustawienia aplikacji, a następnie stosuje wartości właściwe dla danej instalacji.
 
 ## Pliki konfiguracyjne
 

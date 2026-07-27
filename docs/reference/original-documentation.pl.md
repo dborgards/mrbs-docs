@@ -1,6 +1,6 @@
 # Oryginalna dokumentacja
 
-Niniejsza instrukcja reorganizuje dokumentację dostarczoną z MRBS 1.12.2. Oryginalne pliki pozostają cenne jako szczegółowe źródła historyczne i techniczne.
+Niniejszy podręcznik porządkuje dokumentację dostarczoną z MRBS 1.12.2. Oryginalne pliki nadal są cennym, szczegółowym źródłem informacji historycznych i technicznych.
 
 | Plik | Treść |
 | --- | --- |

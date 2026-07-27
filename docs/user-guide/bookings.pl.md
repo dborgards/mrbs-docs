@@ -2,7 +2,7 @@
 
 ## Utwórz rezerwację
 
-Wybierz dostępny czas w widoku dnia lub tygodnia. Jeśli zaznaczenie przeciągania jest włączone, możesz także przeciągać przez zakres komórek.
+Wybierz wolny termin w widoku dnia lub tygodnia. Jeżeli włączono wybór przez przeciąganie, możesz również zaznaczyć zakres komórek.
 
 Wypełnij formularz rezerwacji:
 

@@ -1,6 +1,6 @@
 # Wiele witryn
 
-Tryb wielostanowiskowy pozwala, aby jedna instalacja kodu MRBS obsługiwała kilka logicznie oddzielnych witryn.
+Tryb wielu witryn umożliwia obsługę kilku logicznie odrębnych witryn przez jedną instalację kodu MRBS.
 
 ```php
 $multisite = true;

@@ -1,6 +1,6 @@
 # Bezpieczeństwo
 
-Bezpieczeństwo zależy od serwera WWW, PHP, bazy danych, konfiguracji MRBS i wybranego dostawcy tożsamości.
+Bezpieczeństwo zależy od serwera WWW, PHP, bazy danych, konfiguracji MRBS oraz wybranego dostawcy tożsamości.
 
 ## Dbaj o aktualność oprogramowania
 

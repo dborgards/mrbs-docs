@@ -18,7 +18,7 @@ MRBS może działać na dowolnym serwerze internetowym obsługiwanym przez PHP. 
 
     Oto wymagania opublikowane w wersji MRBS 1.12.2. Twój system operacyjny i dostawca bazy danych mogą narzucić nowsze obsługiwane wersje.
 
-## PHP rozszerzenia
+## rozszerzenia PHP
 
 Zainstaluj rozszerzenie dla bazy danych, z której zamierzasz korzystać, wraz z wymaganymi i zalecanymi rozszerzeniami poniżej.
 
@@ -30,7 +30,7 @@ Zainstaluj rozszerzenie dla bazy danych, z której zamierzasz korzystać, wraz z
 | `intl` | Zalecony | Formatowanie i sortowanie uwzględniające ustawienia regionalne |
 | `mbstring` | Zalecony | Obsługa ciągów wielobajtowych |
 
-Inne funkcje mogą wymagać dodatkowych rozszerzeń. LDAP potrzeby uwierzytelniania `ldap`; Wymaga uwierzytelniania IMAP `imap`; a niektóre integracje mają swoje własne wymagania.
+Inne funkcje mogą wymagać dodatkowych rozszerzeń. Uwierzytelnianie LDAP wymaga `ldap`, uwierzytelnianie IMAP wymaga `imap`, a niektóre integracje mają własne wymagania.
 
 Sprawdź aktywną instalację PHP z wiersza poleceń za pomocą:
 
@@ -46,7 +46,7 @@ Serwer WWW może używać innej instalacji PHP. Po konfiguracji administrator mo
 Tworzyć:
 
 - pusta baza danych dla MRBS;
-- konto bazy danych MRBS, z którego można korzystać w czasie wykonywania; i
+- konto bazy danych, z którego będzie korzystać aplikacja MRBS; i
 - poświadczenia z uprawnieniami do zmiany schematu na potrzeby instalacji i aktualizacji.
 
 Konto uaktualnienia może być oddzielone od konta środowiska wykonawczego o niższych uprawnieniach. Zawsze twórz kopię zapasową bazy danych przed aktualizacją.

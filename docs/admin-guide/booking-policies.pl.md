@@ -1,6 +1,6 @@
 # Zasady rezerwacji
 
-Zasady rezerwacji są konfigurowane głównie według obszaru. Używaj go do wyrażania zasad operacyjnych, zamiast polegać na tym, że użytkownicy je zapamiętają.
+Zasady rezerwacji konfiguruje się głównie dla poszczególnych obszarów. Stosuj je do egzekwowania reguł operacyjnych, zamiast oczekiwać, że użytkownicy będą o nich pamiętać.
 
 ## Granice czasu
 

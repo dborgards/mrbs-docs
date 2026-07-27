@@ -41,7 +41,7 @@ Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.12.
 
 | Zadanie | Ustawienie |
 | --- | --- |
-| Wybierz zaplecze | `$mail_settings['admin_backend']` |
+| Wybierz metodę wysyłania | `$mail_settings['admin_backend']` |
 | Nadawca | `$mail_settings['from']` |
 | Domyślni odbiorcy | `$mail_settings['recipients']` |
 | Rezerwacja wydarzeń | `$mail_settings['on_new']`, `on_change`, `on_delete` |
@@ -62,7 +62,7 @@ Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.12.
 `web/areadefaults.inc.php` zawiera domyślne ustawienia nowego obszaru dla:
 
 - tryb czasu lub okresu;
-- uchwała i godziny otwarcia;
+- rozdzielczość czasowa i godziny otwarcia;
 - limity zaliczki i czasu trwania;
 - limity użytkowania;
 - prywatność;

@@ -2,7 +2,7 @@
 
 MRBS wykorzystuje trzy poziomy dostępu:
 
-| Poziom | Znaczenie | Typowe możliwości |
+| Poziom | Znaczenie | Typowe uprawnienia |
 | --- | --- | --- |
 | 0 | Nieznany użytkownik | Wyświetlanie informacji dozwolonych publicznie |
 | 1 | Uwierzytelniony użytkownik | Twórz rezerwacje i zarządzaj własnymi rezerwacjami |

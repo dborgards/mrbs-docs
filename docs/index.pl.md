@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Sale konferencyjne, bez śladu papieru
+# Rezerwacja sal konferencyjnych bez papierowych formularzy
 
 MRBS to bezpłatna aplikacja internetowa służąca do rezerwacji sal konferencyjnych i innych współdzielonych zasobów. Niniejsza instrukcja dotyczy **MRBS 1.12.2**.
 

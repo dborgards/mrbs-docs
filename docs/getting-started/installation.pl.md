@@ -1,6 +1,6 @@
 # Instalacja
 
-Instalacja MRBS składa się z trzech części: plików aplikacji, tabel bazy danych i konfiguracji witryny.
+Instalacja MRBS składa się z trzech elementów: plików aplikacji, tabel bazy danych oraz konfiguracji witryny.
 
 ## 1. Zainstaluj pliki aplikacji
 

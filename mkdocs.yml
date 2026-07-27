@@ -772,7 +772,7 @@ plugins:
           name: Polski
           build: true
           nav_translations:
-            "Home": "Dom"
+            "Home": "Strona główna"
             "Getting started": "Rozpoczęcie"
             "Requirements": "Wymagania"
             "Installation": "Instalacja"
@@ -783,7 +783,7 @@ plugins:
             "Recurring bookings": "Rezerwacje powtarzające się"
             "Search and reports": "Wyszukiwanie i raporty"
             "Administrator guide": "Przewodnik administratora"
-            "Areas and rooms": "Strefy i pokoje"
+            "Areas and rooms": "Obszary i pokoje"
             "Users and permissions": "Użytkownicy i uprawnienia"
             "Configuration": "Konfiguracja"
             "config.inc.php in depth": "config.inc.php szczegółowo"
@@ -796,12 +796,12 @@ plugins:
             "Database authentication": "Uwierzytelnianie bazy danych"
             "LDAP authentication": "Uwierzytelnianie LDAP"
             "External identity providers": "Zewnętrzni dostawcy tożsamości"
-            "Operations": "Operacje"
+            "Operations": "Eksploatacja"
             "Security": "Bezpieczeństwo"
             "Upgrading": "Aktualizacja"
             "Multisite": "Wiele witryn"
             "Troubleshooting": "Rozwiązywanie problemów"
-            "Reference": "Odniesienie"
+            "Reference": "Dokumentacja"
             "Configuration reference": "Informacje o konfiguracji"
             "Frequently asked questions": "Często zadawane pytania"
             "Release notes": "Informacje o wydaniu"

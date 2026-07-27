@@ -1,6 +1,6 @@
 # Pola niestandardowe
 
-MRBS 1.12.2 może odkryć dodatkowe kolumny bazy danych i używać ich jako pól dla rezerwacji, pokojów i użytkowników. Pola niestandardowe są zatem rozszerzeniami schematu, a nie ustawieniami, które automatycznie tworzą kolumny.
+MRBS 1.12.2 wykrywa dodatkowe kolumny bazy danych i może używać ich jako pól rezerwacji, pokoi oraz użytkowników. Pola niestandardowe są więc rozszerzeniem schematu; sama konfiguracja nie tworzy kolumn automatycznie.
 
 !!! warning „Najpierw wykonaj kopię zapasową”
 

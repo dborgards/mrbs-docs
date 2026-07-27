@@ -1,6 +1,6 @@
-# `config.inc.php` dogłębnie
+# Szczegółowy opis `config.inc.php`
 
-`web/config.inc.php` to plik konfiguracyjny należący do instalacji dla MRBS. Zawiera zachowanie specyficzne dla witryny i zwykle zawiera tajemnice. Traktuj go jako konfigurację produkcyjną, a nie jako plik źródłowy aplikacji.
+`web/config.inc.php` to plik konfiguracyjny zarządzany przez daną instalację MRBS. Określa zachowanie witryny i zwykle zawiera dane poufne. Traktuj go jako konfigurację produkcyjną, a nie plik źródłowy aplikacji.
 
 ## Utwórz plik
 
@@ -194,7 +194,7 @@ Testuj rezerwacje cykliczne, wielodniowe i administracyjne na granicy zasad.
 
 ## E-mail
 
-Wybierz backend i skonfiguruj nadawcę, odbiorców, zdarzenia i transport:
+Wybierz metodę wysyłania i skonfiguruj nadawcę, odbiorców, zdarzenia oraz połączenie:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

@@ -44,7 +44,7 @@ $ldap_email_attrib = 'mail';
 $ldap_name_attrib = 'cn';
 ```
 
-Nazwy atrybutów i zwracane formaty różnią się w zależności od LDAP implementacji.
+Nazwy atrybutów i zwracane formaty różnią się w zależności od implementacji LDAP.
 
 ## Bezpieczne rozwiązywanie problemów
 

@@ -1,6 +1,6 @@
 # Popraw tę instrukcję
 
-Podręcznik jest utrzymywany jako Markdown w katalogu `docs/` i zbudowany przy użyciu MkDocs.
+Podręcznik zapisano w formacie Markdown w katalogu `docs/`; witryna jest budowana za pomocą MkDocs.
 
 ## Podgląd lokalny
 

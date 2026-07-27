@@ -1,6 +1,6 @@
 # Rezerwacje powtarzające się
 
-Rezerwacje cykliczne tworzą serię z jednego formularza rezerwacji. Są przydatne podczas cotygodniowych spotkań zespołu, miesięcznych przeglądów, okresów nauczania i innych regularnych wydarzeń.
+Rezerwacja cykliczna pozwala utworzyć całą serię za pomocą jednego formularza. Przydaje się na przykład do cotygodniowych spotkań zespołu, comiesięcznych przeglądów i regularnych zajęć.
 
 ## Utwórz serię
 

@@ -1,6 +1,6 @@
 # Uwierzytelnianie bazy danych
 
-Domyślna metoda `db` przechowuje użytkowników, skróty haseł, pola profili i poziomy dostępu w bazie danych MRBS.
+Domyślna metoda `db` przechowuje użytkowników, skróty haseł, pola profilu i poziomy dostępu w bazie MRBS.
 
 ```php
 $auth["type"] = "db";

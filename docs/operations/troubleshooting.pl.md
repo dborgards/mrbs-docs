@@ -29,7 +29,7 @@ Określ, czy błąd dotyczy obsługi sesji, czy weryfikacji poświadczeń. Nast�
 - dostępność dostawcy tożsamości i TLS;
 - filtry użytkownika, role, grupy lub atrybuty;
 - konta wyłączone lub wygasłe; i
-- PHP rozszerzenia wymagane przez backend.
+- rozszerzenia PHP wymagane przez metodę uwierzytelniania.
 
 Zachowaj osobną procedurę odzyskiwania dla dostępu administratora.
 
@@ -39,7 +39,7 @@ Sprawdź strefę czasową pokoju, strefę czasową obszaru, globalną strefę cz
 
 ## E-mail nie dociera
 
-Sprawdź włączone zdarzenie i rolę odbiorcy, a następnie sprawdź adres nadawcy, zaplecze, transport SMTP, uwierzytelnianie, TLS i logi serwera pocztowego. Przetestuj tworzenie, zmianę i usuwanie osobno.
+Sprawdź włączone zdarzenie i typ odbiorcy, a następnie adres nadawcy, metodę wysyłania, połączenie SMTP, uwierzytelnianie, TLS i dzienniki serwera pocztowego. Osobno przetestuj tworzenie, zmianę i usuwanie.
 
 ## Zmiana konfiguracji nie ma żadnego wpływu
 
@@ -48,7 +48,7 @@ Typowe przyczyny obejmują:
 - edytowanie pliku ustawień domyślnych zamiast `config.inc.php`;
 - zmiana domyślnych ustawień obszaru, gdy istniejący obszar ma ustawienia bazy danych;
 - edytowanie innego wdrożenia lub witryny w trybie wielu lokalizacji;
-- PHP buforowanie kodu operacji; i
+- pamięć podręczna opcode PHP; i
 - późniejsze przypisanie konfiguracji zastępuje wcześniejsze.
 
 ## Zbierz użyteczną diagnostykę

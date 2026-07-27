@@ -1,6 +1,6 @@
 # Pierwsza konfiguracja
 
-Wykonaj te kroki przed otwarciem MRBS zwykłym użytkownikom.
+Wykonaj poniższe czynności, zanim udostępnisz MRBS zwykłym użytkownikom.
 
 ## Utwórz pierwszego administratora
 

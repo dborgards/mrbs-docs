@@ -1,6 +1,6 @@
 # Kalendarz i nawigacja
 
-MRBS przedstawia rezerwacje według obszaru i pokoju. Użyj widoków kalendarza, aby poruszać się między datami, porównywać dostępność i otwierać szczegóły rezerwacji.
+MRBS wyświetla rezerwacje według obszaru i pokoju. Widoki kalendarza służą do zmiany daty, porównywania dostępności i otwierania szczegółów rezerwacji.
 
 ## Wybierz obszar i pokój
 

@@ -15,10 +15,10 @@ Wydanie zawiera:
 
 Godne uwagi zmiany obejmują:
 
-- PHP Poprawki zgodności 8.5;
+- poprawki zgodności z PHP 8.5;
 - poprawione wykrywanie brakujących sterowników PDO;
 - rekomendacje dla rozszerzeń `intl` i `mbstring`;
-- Aktualizacje PHPMailera;
+- aktualizacje PHPMailera;
 - ulepszenia obsługi ustawień regionalnych i językowych; i
 - zaktualizowane dane adresu URL strefy czasowej.
 
@@ -37,4 +37,4 @@ Aby zapoznać się z pełną historią zmian, przeczytaj plik `NEWS` dostarczony
 
 !!! note
 
-    Informacje o wersji podsumowują zmiany; nie zastępują one [procedura aktualizacji](../operations/upgrading.md) ani przeglądu konfiguracji lokalnej.
+    Informacje o wydaniu podsumowują zmiany, ale nie zastępują [procedury aktualizacji](../operations/upgrading.md) ani przeglądu lokalnej konfiguracji.

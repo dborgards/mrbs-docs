@@ -1,6 +1,6 @@
 # Zewnętrzni dostawcy tożsamości
 
-MRBS 1.12.2 można zintegrować z kilkoma istniejącymi systemami tożsamości. Preferuj metodę już stosowaną i obsługiwaną przez Twoją organizację.
+MRBS 1.12.2 można zintegrować z kilkoma istniejącymi systemami tożsamości. Najlepiej wybrać metodę, którą organizacja już stosuje i obsługuje.
 
 ## CAS
 

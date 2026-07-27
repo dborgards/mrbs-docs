@@ -1,6 +1,6 @@
 # Wyszukiwanie i raporty
 
-Wyszukiwanie pomaga użytkownikom znaleźć rezerwacje. Raporty dostarczają uporządkowanych wyników dla zakresu dat i można je eksportować.
+Wyszukiwanie ułatwia odnajdywanie rezerwacji. Raporty przedstawiają uporządkowane wyniki z wybranego zakresu dat i można je eksportować.
 
 ## Szukaj
 
@@ -15,7 +15,7 @@ Raporty można filtrować według:
 - zakres dat;
 - obszar lub pokój;
 - rodzaj rezerwacji;
-- twórca;
+- autor;
 - opis lub inne pola rezerwacji; i
 - niestandardowe pola dodane do bazy danych.
 

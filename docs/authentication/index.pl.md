@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Poziomy dostępu
 
-MRBS rozpoznaje nieznanych użytkowników, użytkowników uwierzytelnionych i administratorów. Uwierzytelnienie ustanawia tożsamość; konfiguracja lub wybrany backend określa poziom dostępu.
+MRBS rozróżnia użytkowników anonimowych, uwierzytelnionych i administratorów. Uwierzytelnianie ustala tożsamość, a konfiguracja i wybrana metoda uwierzytelniania określają poziom dostępu.
 
 ## Dostępne metody w 1.12.2
 

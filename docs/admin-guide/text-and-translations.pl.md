@@ -1,6 +1,6 @@
 # Tekst i tłumaczenia
 
-MRBS oddziela słownictwo dotyczące aplikacji, sformułowania specyficzne dla witryny, strony pomocy i ten podręcznik MkDocs. Wybierz odpowiednią warstwę, aby możliwe było zarządzanie aktualizacjami.
+MRBS oddziela słownictwo aplikacji, teksty właściwe dla witryny, strony pomocy oraz niniejszy podręcznik MkDocs. Wybierz odpowiednią warstwę, aby ułatwić późniejsze aktualizacje.
 
 | Zadanie | Prawidłowa lokalizacja |
 | --- | --- |

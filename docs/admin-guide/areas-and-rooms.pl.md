@@ -1,6 +1,6 @@
-# Strefy i pokoje
+# Obszary i pokoje
 
-Obszary i pomieszczenia stanowią rdzeń instalacji MRBS.
+Obszary i pokoje stanowią podstawę każdej instalacji MRBS.
 
 ## Zaplanuj hierarchię
 
