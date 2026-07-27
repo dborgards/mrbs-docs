@@ -1307,7 +1307,10 @@ def validate_language(code: str, paths: list[Path]) -> None:
             raise RuntimeError(f"{target.relative_to(REPO)}: placeholder remains")
         if original == translated:
             raise RuntimeError(f"{target.relative_to(REPO)}: content was not translated")
-        for marker in ("**Rooms**", "**area**", "**Area**", "**new**"):
+        untranslated_ui_markers = ["**Rooms**", "**new**"]
+        if str(MANUAL_TERMS[code]["area"]).casefold() != "area":
+            untranslated_ui_markers.extend(("**area**", "**Area**"))
+        for marker in untranslated_ui_markers:
             if marker in translated:
                 raise RuntimeError(
                     f"{target.relative_to(REPO)}: untranslated UI term {marker!r}"
