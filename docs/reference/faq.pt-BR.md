@@ -115,7 +115,7 @@ Consulte [edição #4011](https://github.com/meeting-room-booking-system/mrbs-co
 
 ### Por que um criador de reservas não consegue ver Editar ou Excluir?
 
-Consulte a política de reservas da área existente através do **Rooms**. Limites e regras de edição antecipada/futura para reservas anteriores podem remover essas ações até mesmo do criador. Confirme também a identidade do login, a propriedade, o status do administrador e se o item é uma ocorrência ou uma série.
+Consulte a política de reservas da área existente através do **Salas**. Limites e regras de edição antecipada/futura para reservas anteriores podem remover essas ações até mesmo do criador. Confirme também a identidade do login, a propriedade, o status do administrador e se o item é uma ocorrência ou uma série.
 
 Alterar `areadefaults.inc.php` não atualiza uma área existente. Consulte [edição #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) e [Políticas de reserva](../admin-guide/booking-policies.md).
 

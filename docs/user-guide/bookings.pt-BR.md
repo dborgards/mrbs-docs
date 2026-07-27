@@ -8,7 +8,7 @@ Preencha o formulário de reserva:
 
 - título ou breve descrição;
 - data e hora de início e término;
-- quarto;
+- sala;
 - tipo de reserva;
 - descrição e quaisquer campos personalizados; e
 - opções de privacidade, confirmação ou registro quando ativadas.
@@ -17,7 +17,7 @@ Salve a reserva. MRBS verifica a solicitação em relação às reservas existen
 
 !!! tip
 
-    Se vários usuários tentarem reservar o mesmo quarto e horário, a primeira reserva válida salva será a vencedora. Solicitações conflitantes posteriores são rejeitadas.
+    Se vários usuários tentarem reservar o mesma sala e horário, a primeira reserva válida salva será a vencedora. Solicitações conflitantes posteriores são rejeitadas.
 
 ## Editar uma reserva
 
@@ -30,7 +30,7 @@ Alterar a sala, data ou duração faz com que MRBS verifique novamente os confli
 Abra a reserva e escolha excluir. Você normalmente precisa ser:
 
 - o usuário que criou a reserva;
-- um administrador de reservas da área ou quarto; ou
+- um administrador de reservas da área ou sala; ou
 - um administrador do sistema.
 
 A exclusão de uma reserva recorrente pode oferecer a escolha entre uma ocorrência e a série completa. Revise a confirmação com atenção.

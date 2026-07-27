@@ -13,7 +13,7 @@ Os campos privados e os dados da reserva permanecem sujeitos a controlo de acess
 Os relatórios podem ser filtrados por:
 
 - intervalo de datas;
-- área ou quarto;
+- área ou sala;
 - tipo de reserva;
 - criador;
 - descrição ou outros campos de reserva; e
