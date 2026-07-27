@@ -1,4 +1,4 @@
-# Eremuak eta gelak
+# Baliabide motak eta baliabideak
 
 Eremuak eta gelak MRBS instalazio baten muina dira.
 
@@ -14,7 +14,7 @@ Erabili programazioaren portaera partekatzen duten baliabideetarako eremu bat. E
 
 Erabili gelak jendeak erreserbatzen dituen baliabide indibidualetarako.
 
-## Eremuaren ezarpenak
+## Baliabide motaren ezarpenak
 
 Arloko administrazioak kontrolatzen ditu ezarpenak, hala nola:
 
@@ -35,7 +35,7 @@ Lehendik dagoen eremu baterako gordetako ezarpenak datu-basean gordetzen dira.
 
     `areadefaults.inc.php` **berri** eremuetarako lehenetsiak hornitzen ditu. Aldatzeak ez ditu lehendik dauden eremuak eguneratzen. Editatu lehendik dauden eremuak **Gelak** bidez.
 
-## Gelaren ezarpenak
+## Baliabidearen ezarpenak
 
 Eman gela bakoitzari izen berezi eta ezagugarri bat. Deskribapenek edukiera, ekipamendua, irisgarritasuna edo kokapenaren argibideak izan ditzakete.
 
@@ -47,7 +47,7 @@ Aldi-moduak erloju-orduak izendun zirrikituekin ordezkatzen ditu, hala nola, ika
 
 Zuzeneko ordutegian egindako aldaketek lehendik dauden erreserbak bistaratzeko moduan eragin dezakete. Planifikatu eta probatu aldiko aldaketa esanguratsuak ekoizpenean aplikatu aurretik.
 
-## Gelako eremu pertsonalizatuak
+## Baliabidearen eremu pertsonalizatuak
 
 MRBS datu-baseko zutabe gehigarriak bistaratu ditzake geletan. Eremu pertsonalizatuek eskema-aldaketa eta konfigurazioa eskatzen dute etiketen edo hautapen-aukeretarako.
 

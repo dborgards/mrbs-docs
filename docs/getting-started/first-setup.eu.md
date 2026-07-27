@@ -12,17 +12,17 @@ Beste autentifikazio backend bat hautatu baduzu, definitu bere administratzailea
 
 ## Sortu eremu bat
 
-**area** talde batek kokapena, ordutegia edo erreserba-politika partekatzen duten gelak biltzen ditu. Adibideak eraikina, bulegoa, campusa edo ekipamendu-bilduma dira.
+**baliabide mota** talde batek kokapena, ordutegia edo erreserba-politika partekatzen duten gelak biltzen ditu. Adibideak eraikina, bulegoa, campusa edo ekipamendu-bilduma dira.
 
 1. Hasi saioa administratzaile gisa.
-2. Ireki **Logelak**.
+2. Ireki **Baliabideak**.
 3. Gehitu eremu bat.
 4. Ezarri bere ordu-eremua, ordutegia, orduaren ebazpena eta erreserba-politika.
 5. Gorde eremua.
 
 Datu-basean gordetako eremu-ezarpenak eremu horri aplikatzen zaizkio. `areadefaults.inc.php` edo baliokideen gainidatzeek geroago sortutako eremuei bakarrik eragiten diete.
 
-## Sortu gela bat
+## Sortu baliabide bat
 
 Erreserba daitekeen baliabide bakoitza gela gisa irudikatzen da.
 

@@ -454,7 +454,7 @@ plugins:
             "Recurring bookings": "Erreserba errepikatuak"
             "Search and reports": "Bilaketa eta txostenak"
             "Administrator guide": "Administratzailearen gida"
-            "Areas and rooms": "Eremuak eta gelak"
+            "Areas and rooms": "Baliabide motak eta baliabideak"
             "Users and permissions": "Erabiltzaileak eta baimenak"
             "Configuration": "Konfigurazioa"
             "config.inc.php in depth": "config.inc.php sakonean"
