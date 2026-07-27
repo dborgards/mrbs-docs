@@ -1554,7 +1554,7 @@ plugins:
             "Recurring bookings": "반복 예약"
             "Search and reports": "검색 및 신고"
             "Administrator guide": "관리자 가이드"
-            "Areas and rooms": "면적 및 객실"
+            "Areas and rooms": "지역 및 회의실"
             "Users and permissions": "사용자 및 권한"
             "Configuration": "구성"
             "config.inc.php in depth": "config.inc.php 심층 분석"

@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    데이터베이스에 이미 저장된 면적 값은 **Rooms**를 통해 편집됩니다. `areadefaults.inc.php`를 변경하거나 `config.inc.php`를 재정의해도 기존 영역을 다시 쓰지 않습니다.
+    데이터베이스에 이미 저장된 면적 값은 **회의실**를 통해 편집됩니다. `areadefaults.inc.php`를 변경하거나 `config.inc.php`를 재정의해도 기존 영역을 다시 쓰지 않습니다.
 
 ## PHP 구문
 
