@@ -1,12 +1,12 @@
 # 常見問題
 
-此常見問題解答濃縮了開放式和封閉式 MRBS 支援問題中反覆出現的問題。答案已根據 MRBS 1.12.2 進行檢查；舊的解決方法不會僅僅因為它曾經出現在問題中而被包含在內。
+本 FAQ 彙整了 MRBS 已開啟和已關閉支援 issues 中反覆出現的問題。答案已針對 MRBS 1.12.2 核實；舊的解決方法不會只因曾在某個 issue 中出現就被收錄。
 
 ## 如何選擇此常見問題解答
 
 該審查涵蓋至少帶有以下標籤之一的問題：`Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, 和`custom view help`。
 
-截至 2026 年 7 月 26 日，僅`support request`標籤就包含 3,076 期：1,590 期未決，1,486 期已關閉。許多是導入的歷史案例、一次性自訂、功能請求或沒有確認答案的問題。以下僅包含重複出現的問題以及對 1.12.2 仍然有用的答案。問題連結提供出處，而不是目前配置參考的替代品。
+截至 2026 年 7 月 26 日，僅`support request`標籤就包含 3,076 個 issue：1,590 個尚未關閉，1,486 個已關閉。許多是導入的歷史案例、一次性自訂、功能請求或沒有確認答案的問題。以下僅包含重複出現的問題以及對 1.12.2 仍然有用的答案。問題連結提供出處，而不是目前設定參考的替代品。
 
 ## 安裝與診斷
 
@@ -17,7 +17,7 @@
 1. 支援的PHP版本和所需的擴展；
 2. `config.inc.php` 與 `php -l config.inc.php`；
 3. 資料庫連接和匹配的PDO驅動程式；
-4. 文件權限和活動的PHP配置；和
+4. 文件權限和活動的PHP設定；和
 5. 失敗的請求是否到達預期的 MRBS 安裝。
 
 不要在生產系統上啟用公共 PHP 錯誤顯示，也不要將憑證貼到問題中。請參閱[故障排除](../operations/troubleshooting.md)。原始的[支持案例#1007](https://github.com/meeting-room-booking-system/mrbs-code/issues/1007)沒有經過確認的特定於產品的修復，這就是為什麼這個答案從本地日誌的證據開始。
@@ -28,9 +28,9 @@
 
 保持 `$db_database`、`$db_login` 和 `$db_password` 與控制面板值一致。僅在連線成功後才建立架構。請參閱[問題#3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801)和[安裝](../getting-started/installation.md)。
 
-### 為什麼配置更改沒有效果？
+### 為什麼設定更改沒有效果？
 
-檢查您是否編輯了此部署和網站載入的 `config.inc.php`。後來被指派的值會覆寫之前的值。為現有區域儲存的設定存在於資料庫中；變更 `areadefaults.inc.php` 僅變更新區域的預設值。在多站點模式下，確認所選站點及其配置。最後，在適用的情況下清除或重新啟動 PHP 操作碼快取。
+檢查您是否編輯了此部署和網站載入的 `config.inc.php`。後來被指派的值會覆寫之前的值。為現有區域儲存的設定存在於資料庫中；變更 `areadefaults.inc.php` 僅變更新區域的預設值。在多網站模式下，確認所選網站及其設定。最後，在適用的情況下清除或重新啟動 PHP 操作碼快取。
 
 請參閱[深入了解 config.inc.php](../admin-guide/config-file.md)和[故障排除](../operations/troubleshooting.md)。
 
@@ -44,11 +44,11 @@
 $auth['deny_public_access'] = true;
 ```
 
-在私人瀏覽器視窗中測試註銷視圖。此設定阻止公共日曆存取；它不選擇或配置身份驗證後端。請參閱[問題#3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979)和[使用者和權限](../admin-guide/users-and-permissions.md)。
+請在瀏覽器的隱私視窗中測試未登入使用者看到的頁面。此設定會阻止存取公開日曆，但不會選擇或設定身分驗證方法。請參閱[問題 #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979)和[使用者和權限](../admin-guide/users-and-permissions.md)。
 
 ### 為什麼MRBS說缺少PHPLDAP副檔名？
 
-安裝或啟用 Web 伺服器使用的 PHP 運行時的 LDAP 擴展, 然後重新啟動該運行時。命令列PHP和網頁伺服器PHP可以載入不同的`php.ini`文件, 因此，請驗證 Web 運行時，而不是僅依賴 `php -m`。確切的軟體包名稱和重新啟動命令取決於作業系統和PHP安裝。
+在 Web 伺服器使用的 PHP 環境中安裝或啟用 LDAP 擴充功能，然後重新啟動該環境。命令列 PHP 和 Web 伺服器的 PHP 可能載入不同的 `php.ini` 檔案，因此應檢查 Web 環境，不能只依賴 `php -m`。實際的套件名稱和重新啟動命令取決於作業系統和 PHP 安裝方式。
 
 請參閱[問題#1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022)和[LDAP認證](../authentication/ldap.md)。
 
@@ -60,7 +60,7 @@ $auth['deny_public_access'] = true;
 
 ### 如何將LDAP的存取權限限制為一個群組？
 
-使用`$ldap_filter`決定使用者可以存取MRBS哪一個目錄。對於成員資格儲存在使用者物件上的 Active Directory 佈局，篩選器可以符合 `memberof`。對於將成員資格儲存在群組物件上的 OpenLDAP 樣式佈局，請配置 `$ldap_filter_base_dn`、`$ldap_filter_user_attr` 和適當的 `$ldap_filter`。
+使用`$ldap_filter`決定使用者可以存取MRBS哪一個目錄。對於成員資格儲存在使用者物件上的 Active Directory 佈局，篩選器可以符合 `memberof`。對於將成員資格儲存在群組物件上的 OpenLDAP 樣式佈局，請設定 `$ldap_filter_base_dn`、`$ldap_filter_user_attr` 和適當的 `$ldap_filter`。
 
 使用目錄中的確切 DN 和屬性名稱，測試允許和拒絕的帳戶，並確認嵌套群組的行為。這些存取過濾器與 `$ldap_admin_group_dn` 分開，後者標識 MRBS 管理員。請參閱[問題#2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033)和[LDAP認證](../authentication/ldap.md)。
 
@@ -99,17 +99,17 @@ $ldap_dn_search_password = 'read-from-a-protected-secret';
 
 每個自訂預訂欄位必須同時存在於 `entry` 和 `repeat` 表中，且具有相同的名稱、類型、長度、可為空性和預設值。將兩列視為一個架構變更。
 
-請參閱[問題#3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986)和[自訂字段](../admin-guide/custom-fields.md)。
+請參閱[問題#3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986)和[自訂欄位](../admin-guide/custom-fields.md)。
 
 ### 房間容量是否會妨礙預訂過多的參與者？
 
 否，房間`capacity`值為MRBS顯示的房間元資料；它不會自動與預訂的與會者人數進行比較。如果網站必須強制執行此規則，請將相同的參與者計數自訂欄位新增至 `entry` 和 `repeat`，然後實施和維護伺服器端驗證。僅客戶端驗證是不夠的。
 
-如果啟用註冊，則其事件容量控制該事件的註冊；它不會自動選擇大小合適的房間。請參閱 [問題 #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055)、[區域和房間](../admin-guide/areas-and-rooms.md) 和 [自訂字段](../admin-guide/custom-fields.md)。
+如果啟用註冊，則其事件容量控制該事件的註冊；它不會自動選擇大小合適的房間。請參閱 [問題 #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055)、[區域和房間](../admin-guide/areas-and-rooms.md) 和 [自訂欄位](../admin-guide/custom-fields.md)。
 
 ### 一個區域可以在早上使用 30 分鐘的時段，然後再使用 15 分鐘的時段嗎？
 
-不通過標準區域配置。一個區域只有一次解析度。使用全天所需的最小分辨率，或在資源和營運模型允許的情況下創建單獨的區域。與時間相關的解決方案需要維護程式碼客製化。
+不通過標準區域設定。一個區域只有一次解析度。使用全天所需的最小分辨率，或在資源和營運模型允許的情況下創建單獨的區域。與時間相關的解決方案需要維護程式碼客製化。
 
 請參閱[問題 #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011)。
 
@@ -127,7 +127,7 @@ MRBS 建立單獨的預訂條目。如果其中一個群組後來被編輯或刪
 
 ### 我可以添加更多存取等級或僅授予自訂角色報告存取權限嗎？
 
-標準 MRBS 使用存取等級 0、1 和 2。其他數位角色和頁面特定權限需要在每次升級後進行本地授權自訂、測試和審核。舊問題的補丁不是受支援的配置選項。
+標準 MRBS 使用存取等級 0、1 和 2。其他數位角色和頁面特定權限需要在每次升級後進行本地授權自訂、測試和審核。舊問題的補丁不是受支援的設定選項。
 
 在滿足要求的情況下，偏好標準區域/房間授權和具有狹窄許可名單的公開報告。請參閱[問題#3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999)和[使用者和權限](../admin-guide/users-and-permissions.md)。
 
@@ -174,11 +174,11 @@ $mail_settings['booker'] = true;
 
 請參閱[問題#2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432)和[文字和翻譯](../admin-guide/text-and-translations.md)。
 
-## 報告、多站點和定制
+## 報告、多網站和定制
 
 ### 計畫作業如何匯出報表或 iCalendar 資料？
 
-預設情況下停用未經身份驗證的 GET 報告。如果資訊可能以這種方式暴露，請故意啟用它們並透過以下方式限制它們：
+預設情況下停用未經身分驗證的 GET 報告。如果資訊可能以這種方式暴露，請故意啟用它們並透過以下方式限制它們：
 
 ```php
 $report_unauthenticated_get_enabled = true;
@@ -192,13 +192,13 @@ $report_open_rooms = [];
 
 請參閱[問題#3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742)和[搜尋和報告](../user-guide/search-and-reports.md)。
 
-### 多個MRBS站點可以共享一組表嗎？
+### 多個MRBS網站可以共享一組表嗎？
 
-不，如果他們的預訂和設置必須分開，則不行。每個站點都需要自己的 MRBS 表，可以在單獨的資料庫中，也可以在共享資料庫中具有唯一的 `$db_tbl_prefix`。代碼可以共享，但表集不能重疊。
+不，如果他們的預訂和設置必須分開，則不行。每個網站都需要自己的 MRBS 表，可以在單獨的資料庫中，也可以在共享資料庫中具有唯一的 `$db_tbl_prefix`。程式碼可以共享，但表集不能重疊。
 
-使用 MRBS 架構腳本建立每個網站的表並一致地應用其前綴。請參閱[問題#3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917)和[多站點](../operations/multisite.md)。
+使用 MRBS 架構腳本建立每個網站的表並一致地應用其前綴。請參閱[問題#3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917)和[多網站](../operations/multisite.md)。
 
-### 每個請求的視圖或主題是否都可以透過配置來獲得？
+### 每個請求的視圖或主題是否都可以透過設定來獲得？
 
 不需要。諸如將附加房間文字插入特定日曆佈局、連結其他獨立預訂、新增存取等級或替換主題架構等請求可能需要更改程式碼。在應用支援問題的補丁之前：
 

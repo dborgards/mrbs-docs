@@ -1,6 +1,6 @@
 # LDAP認證
 
-LDAP 驗證根據 LDAP 目錄（例如 OpenLDAP 或 Microsoft Active Directory）驗證 MRBS 使用者。
+LDAP 驗證會依據 LDAP 目錄（例如 OpenLDAP 或 Microsoft Active Directory）驗證 MRBS 使用者。
 
 ```php
 $auth["type"] = "ldap";
@@ -20,11 +20,11 @@ $auth["session"] = "php";
 
 安裝並驗證目錄伺服器的憑證鏈。不要禁用驗證來解決證書問題。
 
-## 用戶尋找
+## 使用者尋找
 
-使用配置的使用者屬性和篩選器來定位登入名稱。目錄佈局不同，因此測試：
+使用設定的使用者屬性和篩選器來定位登入名稱。目錄佈局不同，因此測試：
 
-- 普通用戶；
+- 普通使用者；
 - 管理員；
 - 允許的組織單位以外的使用者；
 - 禁用帳戶；和

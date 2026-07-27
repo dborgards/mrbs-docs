@@ -1,6 +1,6 @@
-# 配置參考
+# 設定參考
 
-此頁面將常見任務對應到MRBS 1.12.2 中的相關設定群組。權威預設值和詳細註解保留在 1.12.2 版本的`web/systemdefaults.inc.php`和`web/areadefaults.inc.php`中。
+本頁將常見工作對應到 MRBS 1.12.2 的相關設定群組。正式的預設值和詳細註解位於 1.12.2 版本的 `web/systemdefaults.inc.php` 和 `web/areadefaults.inc.php` 中。
 
 ## 核心設定
 
@@ -8,10 +8,10 @@
 | --- | --- |
 | 設定安裝時區 | `$timezone` |
 | 選擇MySQL或PostgreSQL | `$dbsys` |
-| 配置資料庫存取 | `$db_host`, `$db_port`, `$db_database`, `$db_login`, `$db_password` |
+| 設定資料庫存取 | `$db_host`, `$db_port`, `$db_database`, `$db_login`, `$db_password` |
 | 更改表前綴 | `$db_tbl_prefix` |
 | 設定基本 URL 行為 | `$url_base`及相關URL設置 |
-| 啟用多站點 | `$multisite` |
+| 啟用多網站 | `$multisite` |
 
 ## 日曆及顯示
 
@@ -25,23 +25,23 @@
 | 日期和時間格式 | `$datetime_formats` |
 | 資訊亭模式 | `$kiosk_mode_enabled` |
 
-## 身份驗證和訪問
+## 身分驗證和訪問
 
 | 任務 | 設定 |
 | --- | --- |
-| 選擇身份驗證 | `$auth["type"]` |
+| 選擇身分驗證 | `$auth["type"]` |
 | 選擇會話方法 | `$auth["session"]` |
 | 拒絕登出訪問 | `$auth['deny_public_access']` |
 | 限管理員預訂 | `$auth['only_admin_can_book']` |
 | 要求管理員遵守政策 | `$auth['admin_must_obey_policies']` |
-| 配置LDAP | `$ldap_*`設置 |
-| 配置SAML | `$auth['saml']`設置 |
+| 設定LDAP | `$ldap_*`設置 |
+| 設定SAML | `$auth['saml']`設置 |
 
 ## 電子郵件
 
 | 任務 | 設定 |
 | --- | --- |
-| 選擇後端 | `$mail_settings['admin_backend']` |
+| 選擇郵件傳送方式 | `$mail_settings['admin_backend']` |
 | 寄件人 | `$mail_settings['from']` |
 | 預設收件者 | `$mail_settings['recipients']` |
 | 預約活動 | `$mail_settings['on_new']`, `on_change`, `on_delete` |
@@ -70,4 +70,4 @@
 - 註冊；和
 - 預訂類型。
 
-透過 Web 介面配置現有區域。
+透過 Web 介面設定現有區域。

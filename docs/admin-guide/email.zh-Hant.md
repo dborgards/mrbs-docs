@@ -1,10 +1,10 @@
 # 電子郵件通知
 
-MRBS 可以在預訂變更時通知管理員、房間聯絡人、預訂建立者和其他接收者。
+預訂變更時，MRBS 可以通知管理員、房間聯絡人、預訂建立者及其他收件者。
 
-## 選擇後端
+## 選擇傳送方式
 
-MRBS 1.12.2 支援PHP 郵件、Sendmail、qmail 和SMTP 後端。 SMTP 通常是最容易診斷和保護的選項。
+MRBS 1.12.2 可透過 PHP mail、Sendmail、qmail 或 SMTP 傳送郵件。SMTP 通常最容易排除問題並進行安全設定。
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -19,7 +19,7 @@ $smtp_settings['password'] = 'replace-this-password';
 
 不要發布郵件憑證。
 
-## 配置寄件者和收件者
+## 設定寄件者和收件者
 
 設定有效的寄件者地址並決定哪些角色接收訊息：
 

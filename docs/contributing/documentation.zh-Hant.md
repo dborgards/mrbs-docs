@@ -1,6 +1,6 @@
 # 改進本手冊
 
-手冊以 Markdown 形式保存在 `docs/` 目錄中，並使用 MkDocs 建置。
+本手冊的 Markdown 原始檔保存在 `docs/` 目錄中，網站則使用 MkDocs 建置。
 
 ## 本地預覽
 
@@ -23,7 +23,7 @@ mkdocs serve
 mkdocs build --strict
 ```
 
-嚴格建置報告缺少導覽條目、MkDocs 偵測到的無效連結以及配置警告。
+嚴格模式建置會報告缺少的導覽項目、MkDocs 偵測到的無效連結以及設定警告。
 
 ## 寫作原則
 

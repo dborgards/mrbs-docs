@@ -1,13 +1,13 @@
-# 配置
+# 設定
 
-MRBS 從應用程式載入預設值，然後套用特定於安裝的覆蓋。
+MRBS 會先載入應用程式的預設值，再套用目前安裝執行個體的專用設定。
 
 ## 設定檔
 
 | 文件 | 目的 | 直接編輯？ |
 | --- | --- | --- |
-| `config.inc.php` | 特定於站點的設定和秘密 | 是的 |
-| `config.inc.php-sample` | 新配置的起點 | 複製它 |
+| `config.inc.php` | 特定於網站的設定和秘密 | 是的 |
+| `config.inc.php-sample` | 新設定的起點 | 複製它 |
 | `systemdefaults.inc.php` | 記錄的應用程式預設值 | 不 |
 | `areadefaults.inc.php` | 新建立區域的預設值 | 不 |
 
@@ -18,11 +18,11 @@ MRBS 從應用程式載入預設值，然後套用特定於安裝的覆蓋。
 $default_view = "week";
 ```
 
-!!! danger “不要暴露配置”
+!!! danger “不要暴露設定”
 
-    `config.inc.php` 包含資料庫以及可能的郵件或身分識別提供者憑證。限製文件存取並且從不提交生產配置。
+    `config.inc.php` 包含資料庫以及可能的郵件或身分識別提供者憑證。限製文件存取並且從不提交生產設定。
 
-## 最低配置
+## 最低設定
 
 新安裝通常需要：
 
@@ -76,4 +76,4 @@ $smtp_settings['host'] = 'mail.example.org';
 4. 以管理員、一般使用者和登出訪客身分進行測試。
 5. 將憑證保留在日誌、螢幕截圖和問題報告之外。
 
-使用 [配置參考](../reference/configuration.md) 找到正確的設定組。有關完整的設定和維護工作流程，請參閱[`config.inc.php`深入](config-file.md)。
+使用 [設定參考](../reference/configuration.md) 找到正確的設定組。有關完整的設定和維護工作流程，請參閱[`config.inc.php`深入](config-file.md)。
