@@ -1,27 +1,27 @@
-# Erreserba politikak
+# Erreserba-politikak
 
-Erreserba-politika eremu bakoitzeko konfiguratuta dago batez ere. Erabili funtzionamendu-arauak adierazteko, erabiltzaileek haiek gogoratzeko fidatu beharrean.
+Erreserba-politika eremu bakoitzerako konfiguratzen da nagusiki. Erabili funtzionamendu-arauak ezartzeko, erabiltzaileek arauak gogoratuko dituztela espero beharrean.
 
 ## Denbora-mugak
 
 Eremuak defini ditzakete:
 
-- erreserba sortzeko gutxieneko eta gehienezko jakinarazpena;
-- erreserba ezabatzeko gutxieneko eta gehienezko jakinarazpena;
+- erreserba sortzeko gutxieneko eta gehieneko aurrerapena;
+- erreserba ezabatzeko gutxieneko eta gehieneko aurrerapena;
 - erreserbaren gehienezko iraupena;
 - baimendutako erreserba-datarik aurreratuena eta azkena;
 - baimendutako astegunak eta jaiegunak; eta
-- erreserba aldi moduan irekitzen denean.
+- erreserbak aldi-moduan irekitzen diren unea.
 
 ## Erabilera mugak
 
-MRBS erabiltzaileak erreserba-kopurua edo erreserbatutako denbora guztira muga dezake egun, aste, hilabete, urte edo etorkizuneko erreserba guztietan.
+MRBSk erabiltzaile baten erreserba-kopurua edo guztira erreserbatutako denbora muga dezake eguneko, asteko, hileko, urteko edo etorkizuneko erreserba guztietarako.
 
 Mugak eremuan eta esparru globalean daude. Erabiltzaileentzako sortutako politika dokumentatu, batez ere hainbat muga aldi berean aplikatzen direnean.
 
 ## Aldibereko erreserbak
 
-Lehenespenez, gela batek ezin du gainjarritako erreserbarik izan. Gidalerro gehigarriek erabiltzaile batek geletan edo eremuetan aldi berean erreserbak edukitzea eragotzi diezaioke.
+Lehenespenez, gela batek ezin du gainjarritako erreserbarik izan. Politika gehigarriek erabiltzaile batek hainbat gela edo eremutan aldi bereko erreserbak izatea eragotz dezakete.
 
 ## Onarpena
 
@@ -29,7 +29,7 @@ Onarpena gaituta dagoenean, administratzaile arduradunek erreserbak berrikusten 
 
 ## Administratzailearen portaera
 
-Administratzaileek politika batzuk saihestu ohi dituzte. MRBS 1.12.2-k konfigurazioa barne hartzen du administratzaileek erreserba-politika ere bete dezaten eskatzeko.
+Administratzaileek politika batzuen salbuespena izan ohi dute. MRBS 1.12.2 bertsioak administratzaileek ere erreserba-politika bete behar izatea ezartzeko aukera du.
 
 Erabili hau politikak erosotasun-arau bat baino funtzionamendu- edo segurtasun-murriztapen erreala adierazten duenean.
 

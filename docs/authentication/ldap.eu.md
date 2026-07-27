@@ -1,6 +1,6 @@
 # LDAP autentifikazioa
 
-LDAP autentifikazioak MRBS erabiltzaileak OpenLDAP edo Microsoft Active Directory bezalako LDAP direktorio baten aurka egiaztatzen ditu.
+LDAP autentifikazioak MRBSko erabiltzaileak LDAP direktorio batean egiaztatzen ditu, hala nola OpenLDAP edo Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";
@@ -18,11 +18,11 @@ Nahiago enkriptatutako garraioa:
 - LDAPS onartzen den tokian; edo
 - LDAP StartTLS-rekin.
 
-Instalatu eta egiaztatu direktorioa zerbitzariaren ziurtagiri-katea. Ez desgaitu egiaztapena ziurtagiriaren arazo bati aurre egiteko.
+Instalatu eta egiaztatu direktorio-zerbitzariaren ziurtagiri-katea. Ez desgaitu egiaztapena ziurtagiri-arazo bati aurre egiteko.
 
 ## Erabiltzaileen bilaketa
 
-Saioa hasteko izena konfiguratutako erabiltzailearen atributu eta iragazkia erabiliz kokatzen da. Direktorio-diseinuak desberdinak dira, beraz, proba honekin:
+Saioa hasteko izena konfiguratutako erabiltzaile-atributua eta iragazkia erabiliz bilatzen da. Direktorioen egiturak desberdinak dira; beraz, probatu hauekin:
 
 - erabiltzaile arrunta;
 - administratzaile bat;
@@ -32,7 +32,7 @@ Saioa hasteko izena konfiguratutako erabiltzailearen atributu eta iragazkia erab
 
 ## Taldeak eta administratzaileak
 
-MRBS direktorio-atributuak eta talde-kidetasuna erabil ditzake erabiltzaileak identifikatzeko edo deskribatzeko. Ziurtatu habiaraturiko taldeen portaera zure direktorio eta dokumentuarekin bat datorrela MRBS administrazioa duten taldeek.
+MRBSk direktorio-atributuak eta talde-kidetasuna erabil ditzake erabiltzaileak identifikatzeko edo deskribatzeko. Ziurtatu habiaratutako taldeen portaera zure direktorioarekin bat datorrela, eta dokumentatu zein taldek ematen duten MRBS administratzeko baimena.
 
 ## Atributuen mapak
 
@@ -48,6 +48,6 @@ Atributuen izenak eta itzultzen diren formatuak aldatzen dira LDAP inplementazio
 
 ## Arazoak modu seguruan konpontzea
 
-LDAP arazketa-aukerek direktorioaren xehetasunak azal ditzakete. Gaitu proba mugatu baterako soilik, mugatu irteerarako sarbidea eta desgaitu berehala.
+LDAP arazketa-aukerek direktorioaren xehetasunak agerian utz ditzakete. Gaitu proba mugatu baterako soilik, mugatu irteerarako sarbidea eta desgaitu berehala.
 
-Saioak huts egiten duenean, egiaztatu garraioa eta ziurtagiriak bilaketa-iragazkiak edo kredentzialak aldatu aurretik.
+Konexioak huts egiten duenean, egiaztatu garraioa eta ziurtagiriak bilaketa-iragazkiak edo kredentzialak aldatu aurretik.

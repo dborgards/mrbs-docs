@@ -4,7 +4,7 @@ MRBS 1.12.2-k datu-baseko zutabe gehigarriak aurki ditzake eta erreserbak, gelak
 
 !!! warning "Babeskopia egin lehenik"
 
-    Egin datu-basearen babeskopiak eta probatu aldaketa ekoizpena ez den instantzia batean. MRBS eguneratzeek ez dituzte guneko zutabe espezifikoak sortzen, migratzen edo kentzen.
+    Egin datu-basearen babeskopia, eta probatu aldaketa produkziokoa ez den instalazio batean. MRBS eguneratzeek ez dituzte gune jakin bateko zutabeak sortzen, migratzen edo kentzen.
 
 ## Eremu pertsonalizatuak onartzen diren tokietan
 
@@ -24,7 +24,7 @@ Erabili hizkiak, zenbakiak eta azpimarra soilik zutabe-izen batean. PostgreSQL-r
 | SQL mota | MRBS kontrola |
 | --- | --- |
 | `TEXT` | Lerro anitzeko testua |
-| `VARCHAR` | Testua idaztea edo lerro anitzeko testua, gehienezko luzeraren arabera |
+| `VARCHAR` | Testu-eremua edo lerro anitzeko testua, gehieneko luzeraren arabera |
 | `DATE` | Data sarrera |
 | `DECIMAL` / `NUMERIC` | Zenbakiaren sarrera |
 | `INT` | Zenbaki osoen sarrera |
@@ -70,7 +70,7 @@ MRBS 1.12.2-n, datu-basearen lehenetsia erabiltzen da errenkada berri bat sortze
 
 ## Eman eremuari etiketa itzulia
 
-Gainditzerik gabe, MRBS etiketa zutabe-izenetik ateratzen du. Definitu etiketa bat hizkuntza aktibo bakoitzeko `config.inc.php`-n:
+Gainidazketarik gabe, MRBSk zutabe-izenetik eratortzen du etiketa. Definitu etiketa bat hizkuntza aktibo bakoitzeko `config.inc.php` fitxategian:
 
 ```php
 $vocab_override['en']['entry.catering'] = 'Catering';
@@ -98,11 +98,11 @@ $select_options['entry.catering'] = array(
 );
 ```
 
-Array elkartu baterako, MRBS gakoa gordetzen du (`c`) eta balioa bistaratu, bilatu eta jakinarazi (`Coffee`). Horri esker, hitza alda daiteke gordetako datuak berridatzi gabe.
+Array asoziatibo batean, MRBSk gakoa gordetzen du (`c`), eta balioa (`Coffee`) bistaratzen, bilatzen eta txostenetan erabiltzen du. Horri esker, formulazioa alda daiteke gordetako datuak berridatzi gabe.
 
-Saihestu zifraz soilik osatutako gakoak: PHP zenbaki osoen antzeko kate-gakoak zenbaki oso bihurtzen ditu, beraz, MRBS-k array indexatu gisa interpretatu dezake. Sartu aukera huts bat derrigorrezko hautaketa bat hautatu gabe hasi behar denean.
+Saihestu zifraz soilik osatutako gakoak: PHPk zenbaki osoen itxurako kate-gakoak zenbaki oso bihurtzen ditu; beraz, MRBSk array indexatu gisa interpreta dezake. Sartu aukera huts bat derrigorrezko hautaketa bat hautatu gabe hasi behar denean.
 
-`$select_options` `entry.name`, `entry.description`, `entry` eremu pertsonalizatuak eta `users` eremu pertsonalizatuak onartzen dira. Konfiguratutako aukeren epigrafeak gune osoko kateak dira; eremuaren etiketa bera `$vocab_override`-rekin itzul daiteke.
+`$select_options` erabil daiteke `entry.name`, `entry.description`, `entry` eremu pertsonalizatuetan eta `users` eremu pertsonalizatuetan. Konfiguratutako aukera-izenak gune osorako kateak dira; eremuaren etiketa bera `$vocab_override` erabiliz itzul daiteke.
 
 ### Doako sarrera duten iradokizunak
 
@@ -151,14 +151,14 @@ $vocab_override['en']['users.zip_code.oninvalid'] =
     'Enter a ZIP code such as 12345 or 12345-6789';
 ```
 
-Sarrerako testu-eremuek leku-markak izan ditzakete:
+Erreserbaren testu-eremuek itzulitako leku-markak izan ditzakete:
 
 ```php
 $vocab_override['en']['entry.catering.placeholder'] =
     'State allergies or special requirements';
 ```
 
-Bezeroaren alboko ereduek feedbacka hobetzen dute, baina ez dute eremu bat sekretuetarako edo fidagarritasunik gabeko markarako leku seguru bihurtzen.
+Bezeroaren aldeko patroiek erabiltzailearen informazioa hobetzen dute, baina ez dute eremua datu sentikorrak edo fidagaitza den markaketa gordetzeko leku seguru bihurtzen.
 
 ## Kontrolatu eremuen ordena
 
@@ -209,13 +209,13 @@ $report_search_field_order = array(
 );
 ```
 
-Adibide honetako aukera-oinek berdinak izaten jarraitzen dute UI hizkuntza guztietan. Itzulitako aukeren epigrafeak baldintza baldin badira, diseinatu eta probatu guneko luzapen espezifikoa `$select_options` automatikoki itzultzen dituela suposatu beharrean.
+Adibide honetako aukera-izenak berdinak dira interfazearen hizkuntza guztietan. Aukeren izenak itzuli behar badira, diseinatu eta probatu gunerako luzapen berezi bat, `$select_options` aukerak automatikoki itzultzen dituela pentsatu beharrean.
 
 ## Aldatu, kendu eta berritu
 
 Zutabe bat laburtu edo mota aldatu aurretik, ikuskatu lehendik dauden balioak eta probatu bihurketa. Eremu bat kendu aurretik, kendu bere konfigurazio-erreferentziak, zabaldu aldaketa hori, berretsi aplikazioa funtzionatzen duela eta, ondoren, zutabea askatu datu-basearen aldaketa prozesu arruntean. Erreserba eremuetarako, aldatu `entry` eta `repeat`.
 
-Grabatu pertsonalizatutako zutabe guztiak guneko eragiketen dokumentazioan eta egiaztatu berriro MRBS berritze bakoitzaren ondoren. MRBS eskema-script estandarrak ez dira zutabe hauen jabe.
+Dokumentatu zutabe pertsonalizatu guztiak gunearen eragiketa-dokumentazioan, eta egiaztatu berriro MRBS bertsio-berritze bakoitzaren ondoren. MRBSren eskema-script estandarrek ez dituzte zutabe horiek kudeatzen.
 
 ## Egiaztapen-zerrenda
 

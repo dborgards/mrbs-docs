@@ -1,18 +1,18 @@
 # Maiz egiten diren galderak
 
-Ohiko galdera honek MRBS laguntza-arazo irekietatik datozen galderak laburtzen ditu. Erantzunak MRBS 1.12.2-rekin egiaztatu dira; konponbide zahar bat ez da sartzen ale batean behin agertu zelako soilik.
+Orri honek MRBSren laguntza-eskaera ireki eta itxietan errepikatzen diren galderak biltzen ditu. Erantzunak MRBS 1.12.2 bertsioarekin egiaztatu dira; irtenbide zahar bat ez da sartzen eskaera batean noizbait agertu zelako soilik.
 
 ## FAQ hau nola hautatu den
 
-Berrikuspenean, gutxienez etiketa hauetako bat duten gaiak bildu ziren: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, eta `custom view help`.
+Berrikuspenean, gutxienez etiketa hauetako bat duten eskaerak aztertu ziren: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` eta `custom view help`.
 
-2026ko uztailaren 26an, `support request` etiketak bakarrik 3.076 ale zituen: 1.590 irekita eta 1.486 itxita. Asko inportatutako kasu historikoak, pertsonalizazio puntualak, eginbideen eskaerak edo erantzun baieztatu gabeko galderak dira. 1.12.2rako oraindik erabilgarria den erantzuna duten galdera errepikariak baino ez dira jasotzen jarraian. Arazoen estekek jatorria ematen dute, ez uneko konfigurazio-erreferentziaren ordezko.
+2026ko uztailaren 26an, `support request` etiketak bakarrik 3.076 eskaera zituen: 1.590 irekita eta 1.486 itxita. Horietako asko inportatutako kasu historikoak, pertsonalizazio puntualak, eginbide-eskaerak edo erantzun baieztaturik gabeko galderak dira. Jarraian, 1.12.2 bertsiorako oraindik erabilgarriak diren erantzunak dituzten galdera errepikariak baino ez dira jaso. Eskaeren estekek jatorria erakusten dute; ez dute egungo konfigurazio-erreferentzia ordezkatzen.
 
 ## Instalazioa eta diagnostikoa
 
 ### Zergatik ikusten dut orri zuri bat edo HTTP 500?
 
-Irakurri lehenik web-zerbitzaria eta PHP errore-erregistroak. Orri huts bat sintoma ikusgaia baino ez da; errore erabilgarria normalean erregistro batean dago. Ondoren egiaztatu:
+Irakurri lehenik web-zerbitzariaren eta PHPren errore-erregistroak. Orri hutsa sintoma ikusgaia baino ez da; errore erabilgarria erregistro batean egon ohi da. Ondoren, egiaztatu:
 
 1. onartzen den PHP bertsioa eta beharrezko luzapenak;
 2. `config.inc.php` `php -l config.inc.php`rekin;
@@ -20,7 +20,7 @@ Irakurri lehenik web-zerbitzaria eta PHP errore-erregistroak. Orri huts bat sint
 4. fitxategi-baimenak eta PHP konfigurazio aktiboa; eta
 5. huts egiten duen eskaera nahi den MRBS instalaziora iristen den.
 
-Ez gaitu PHP erroreen bistaratzea publikoa produkzio-sistema batean eta ez itsatsi kredentzialak arazo batean. Ikusi [Arazoak konpontzea](../operations/troubleshooting.md). [laguntza kasua #1007](https://github.com/meeting-room-booking-system/mrbs-code/issues/1007) jatorrizkoak ez zuen produktuaren konponketa zehatzik baieztatu, horregatik erantzun hau tokiko erregistroetako ebidentziarekin hasten da.
+Ez gaitu PHP erroreen bistaratze publikoa produkzio-sistema batean, eta ez itsatsi kredentzialik arazo-txosten batean. Ikusi [Arazoak konpontzea](../operations/troubleshooting.md). Jatorrizko [laguntza-eskaerak, #1007](https://github.com/meeting-room-booking-system/mrbs-code/issues/1007), ez zuen produktuaren konponketa zehatzik baieztatu; horregatik, erantzun hau tokiko erregistroetako ebidentziarekin hasten da.
 
 ### Zergatik huts egiten du datu-basearen saioak cPanel-en edo hosting partekatuan?
 
@@ -38,17 +38,17 @@ Ikusi [config.inc.php sakonean](../admin-guide/config-file.md) eta [Arazoak konp
 
 ### Nola eskatu dezaket erabiltzaileei saioa hastea egutegia ikusi aurretik?
 
-Multzoa:
+Ezarri:
 
 ```php
 $auth['deny_public_access'] = true;
 ```
 
-Probatu saioa amaitutako ikuspegia arakatzaile pribatuko leiho batean. Ezarpen honek egutegi publikoaren sarbidea blokeatzen du; ez du autentifikazio backend-a aukeratzen edo konfiguratzen. Ikusi [alea #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) eta [Erabiltzaileak eta baimenak](../admin-guide/users-and-permissions.md).
+Probatu saioa hasi gabeko ikuspegia arakatzailearen leiho pribatu batean. Ezarpen honek egutegi publikorako sarbidea blokeatzen du; ez du autentifikazio-metodoa aukeratzen edo konfiguratzen. Ikusi [eskaera #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) eta [Erabiltzaileak eta baimenak](../admin-guide/users-and-permissions.md).
 
 ### Zergatik dio MRBS PHP LDAP luzapena falta dela?
 
-Instalatu edo gaitu LDAP luzapena web zerbitzariak erabiltzen duen PHP exekuzio-denborarako, ondoren, berrabiarazi exekuzio-denbora hori. Komando-lerroak PHP eta web-zerbitzariak PHP fitxategi desberdinak karga ditzakete `php.ini`, beraz, egiaztatu web exekuzioa `php -m` bakarrik fidatu beharrean. Paketearen izen zehatza eta berrabiarazi komandoa sistema eragilearen eta PHP instalazioaren araberakoak dira.
+Instalatu edo gaitu LDAP luzapena web-zerbitzariak erabiltzen duen PHP prozesurako, eta berrabiarazi prozesu hori. Komando-lerroko PHPk eta web-zerbitzariaren PHPk `php.ini` fitxategi desberdinak karga ditzakete; beraz, egiaztatu web-prozesua, `php -m` komandoan bakarrik oinarritu beharrean. Paketearen izen zehatza eta berrabiarazteko komandoa sistema eragilearen eta PHP instalazioaren araberakoak dira.
 
 Ikusi [1022 alea](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) eta [LDAP autentifikazioa](../authentication/ldap.md).
 
@@ -60,13 +60,13 @@ Probatu bilaketa-identitatea azken erabiltzailearen loturatik bereizita eta ez a
 
 ### Nola muga daiteke LDAP sarbidea talde bati?
 
-Erabili `$ldap_filter` MRBS zein direktorio erabiltzaile atzi dezaketen erabakitzeko. Kidetza erabiltzaile-objektuan gordetzen den Active Directory diseinu baterako, iragazki batek `memberof` bat etor daiteke. Kidetza taldeko objektuetan gordetzen den OpenLDAP estiloko diseinu baterako, konfiguratu `$ldap_filter_base_dn`, `$ldap_filter_user_attr` eta `$ldap_filter` egokia.
+Erabili `$ldap_filter` direktorioko zein erabiltzailek atzi dezaketen MRBS zehazteko. Kidetza erabiltzaile-objektuan gordetzen duen Active Directory egitura batean, iragazkiak `memberof` atributuarekin bat egin dezake. Kidetza talde-objektuetan gordetzen duen OpenLDAP estiloko egitura batean, konfiguratu `$ldap_filter_base_dn`, `$ldap_filter_user_attr` eta `$ldap_filter` egokia.
 
 Erabili direktorioko DN eta atributuen izen zehatzak, probatu baimendutako eta baztertutako kontu bat eta berretsi habiatutako taldeek nola jokatzen duten. Sarbide-iragazki hauek `$ldap_admin_group_dn`-tik bereizten dira, MRBS administratzaileak identifikatzen dituena. Ikusi [2033 alea](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) eta [LDAP autentifikazioa](../authentication/ldap.md).
 
 ### LDAP saioa hasteko funtzionatzen du; zergatik ez da erabiltzailea MRBS administratzailea?
 
-`$ldap_admin_group_dn` ezartzen denean, MRBS talde hori erabiltzen du `$auth['admin']`-ren ordez. Berretsi:
+`$ldap_admin_group_dn` ezartzen denean, MRBSk talde hori erabiltzen du `$auth['admin']`-ren ordez. Berretsi:
 
 - talde osoa DN;
 - `$ldap_group_member_attrib` — `memberof` lehenespenez;
@@ -77,7 +77,7 @@ Gaitu aldi baterako LDAP diagnostikoak proba-ingurune babestu batean soilik eta 
 
 ### Zergatik huts egin dezake LDAP MRBS berritze baten ondoren, pasahitzak lotzeak funtzionatzen duen arren?
 
-Uneko MRBS baliteke erabiltzailearen DN-a eta bistaratzeko izena edo helbide elektronikoa bezalako atributuak bilatu behar izatea. Bilaketa anonimoa erabilgarri ez badago, konfiguratu:
+Baliteke egungo MRBSk erabiltzailearen DNa eta bistaratzeko izena edo helbide elektronikoa bezalako atributuak bilatu behar izatea. Bilaketa anonimoa erabilgarri ez badago, konfiguratu:
 
 ```php
 $ldap_dn_search_attrib = 'sAMAccountName'; // use the directory's real attribute
@@ -91,51 +91,51 @@ Eman bilaketa-identitateari behar dituen irakurtzeko baimenak soilik. Mantendu b
 
 Bai. LDAP ezarpen asko, `$ldap_host`, `$ldap_port`, `$ldap_base_dn` eta bilaketa-atributuak barne, array izan daitezke. Array-gai den LDAP parametro bat array bat bada, array-gai den parametro bakoitzak elementu kopuru bera izan behar du, bat direktorio bakoitzeko.
 
-Probatu saio-hasiera, atributuen bilaketa, sarbide-iragazkiak eta administratzaileen mapak direktorioa bakoitzarentzat. Ikusi [alea #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) eta LDAP atala `systemdefaults.inc.php`.
+Probatu saio-hasiera, atributuen bilaketa, sarbide-iragazkiak eta administratzaileen mapaketa direktorio bakoitzean. Ikusi [eskaera #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) eta `systemdefaults.inc.php` fitxategiko LDAP atala.
 
 ## Erreserbak, gelak eta baimenak
 
 ### Zergatik funtzionatzen du erreserba-eremu pertsonalizatuak erreserba baterako baina huts egiten du serie batean?
 
-Erreserba pertsonalizatutako zutabe bakoitzak `entry` eta `repeat` tauletan egon behar du izen, mota, luzera, baliogabetasun eta lehenetsi berdinarekin. Tratatu bi zutabeak eskema aldaketa bat bezala.
+Erreserben zutabe pertsonalizatu bakoitzak `entry` eta `repeat` tauletan egon behar du, izen, mota, luzera, NULL onargarritasun eta balio lehenetsi berberekin. Tratatu bi zutabeak eskema-aldaketa bakar gisa.
 
 Ikusi [alea #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) eta [Eremu pertsonalizatuak](../admin-guide/custom-fields.md).
 
 ### Gelaren edukierak parte-hartzaile gehiegi dituen erreserba egitea eragozten al du?
 
-Ez. Gelaren `capacity` balioa MRBS-k bistaratzen dituen gelako metadatuak dira; ez da automatikoki konparatzen erreserba baten parte-hartzaileen kopuruarekin. Gune batek arau hau bete behar badu, gehitu `entry` eta `repeat` parte-hartzaileen zenbaketa-eremu pertsonalizatu berdina, gero ezarri eta mantendu zerbitzariaren baliozkotzea. Bezeroaren aldetik baliozkotzea bakarrik ez da nahikoa.
+Ez. Gelaren `capacity` balioa MRBSk bistaratzen duen metadatu bat da; ez da automatikoki alderatzen erreserba baten parte-hartzaile kopuruarekin. Gune batek arau hori ezarri behar badu, gehitu parte-hartzaile kopururako eremu pertsonalizatu bera `entry` eta `repeat` tauletan, eta ezarri eta mantendu zerbitzariaren aldeko baliozkotzea. Bezeroaren aldeko baliozkotzea bakarrik ez da nahikoa.
 
-Izen-ematea gaituta badago, bere gertaeren gaitasunak kontrolatzen du ekitaldi horretarako erregistratzea; ez du automatikoki tamaina egokiko gela bat hautatzen. Ikusi [alea #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Eremuak eta gelak](../admin-guide/areas-and-rooms.md) eta [Eremu pertsonalizatuak](../admin-guide/custom-fields.md).
+Izen-ematea gaituta badago, ekitaldiaren edukierak ekitaldi horretako izen-emateak mugatzen ditu; ez du automatikoki tamaina egokiko gela hautatzen. Ikusi [eskaera #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Eremuak eta gelak](../admin-guide/areas-and-rooms.md) eta [Eremu pertsonalizatuak](../admin-guide/custom-fields.md).
 
 ### Erabili al ditzake eremu batek 30 minutuko tarteak goizean eta 15 minutuko tarteak geroago?
 
-Ez eremuaren konfigurazio estandarraren bidez. Eremu batek denbora bakarreko bereizmena du. Erabili behar den bereizmen txikiena egun osorako, edo sortu eremu bereiziak baliabideak eta funtzionamendu ereduak ahalbidetzen duenean. Denboraren araberako ebazpenak kodea pertsonalizatzea eskatzen du.
+Ez, ez behintzat eremuaren konfigurazio estandarraren bidez. Eremu batek denbora-bereizmen bakarra du. Erabili behar den tarterik txikiena egun osorako, edo sortu eremu bereiziak baliabideek eta funtzionamendu-ereduak horretarako aukera ematen dutenean. Egunean zehar aldatzen den bereizmenak kodea pertsonalizatzea eskatzen du.
 
 Ikusi [alea #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
 ### Zergatik ezin du erreserba-sortzaile batek Editatu edo Ezabatu ikusi?
 
-Egiaztatu lehendik dagoen eremuko erreserba-politika **Logelak** bidez. Aurretik/etorkizuneko edizio mugek eta iraganeko erreserben arauek ekintza horiek ezaba ditzakete sortzailearengandik ere. Baieztatu saioa hasitako identitatea, jabetza, administratzailearen egoera eta elementua agerraldi bat edo serie bat den ere.
+Egiaztatu lehendik dagoen eremuaren erreserba-politika **Gelak** atalean. Erreserbak aldez aurretik edo etorkizunean egiteko mugek eta iraganeko erreserbak editatzeko arauek ekintza horiek sortzaileari ere ezkuta diezazkiokete. Egiaztatu, halaber, saioa hasitako erabiltzailearen identitatea, erreserbaren jabetza, administratzaile-egoera eta elementua agerraldi bakarra edo seriea den.
 
 `areadefaults.inc.php` aldatzeak ez du lehendik dagoen eremurik eguneratzen. Ikusi [alea #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) eta [Erreserba politikak](../admin-guide/booking-policies.md).
 
 ### Gela anitzeko erreserba batean hautatutako gelak betirako lotuta al daude?
 
-MRBS zenbakiak erreserba-sarrera bereiziak sortzen ditu. Geroago bat editatzen edo ezabatzen bada, besteak ez dira estekatutako talde iraunkorrak. Ez kopiatu hautatutako gela guztien zerrenda deskribapen guztietan, guneak sortu, editatu eta ezabatzeko eragiketetan zerrenda hori mantentzen ez badu behintzat.
+MRBSk erreserba-sarrera bereiziak sortzen ditu. Geroago horietako bat editatu edo ezabatzen bada, gainerakoak ez dira iraunkorki lotutako talde bat. Ez kopiatu hautatutako gela guztien zerrenda deskribapen bakoitzean, guneak zerrenda hori sortzeko, editatzeko eta ezabatzeko eragiketa guztietan mantentzen ez badu behintzat.
 
 Ikusi [alea #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
 
-### Sarbide-maila gehiago gehi ditzaket edo pertsonalizatutako rol bati soilik eman al diezaiokete sarbidea berri emateko?
+### Sarbide-maila gehiago gehi ditzaket edo rol pertsonalizatu bati txostenetarako sarbidea soilik eman?
 
-MRBS estandarrak 0, 1 eta 2 sarbide-mailak erabiltzen ditu. Zenbakizko rol gehigarriek eta orrialdeko baimen espezifikoek tokiko baimena pertsonalizatzea, probak eta berrikustea behar dute bertsio berritu ondoren. Arazo zahar bateko adabakia ez da konfigurazio aukera onartzen.
+MRBS estandarrak 0, 1 eta 2 sarbide-mailak erabiltzen ditu. Zenbakizko rol gehigarriek eta orrialde jakinetarako baimenek tokiko baimen-sistema pertsonalizatzea, probatzea eta bertsio-berritze bakoitzaren ondoren berrikustea eskatzen dute. Eskaera zahar bateko adabakia ez da onartutako konfigurazio-aukera bat.
 
-Hobetu eremu/gela-ordezkaritza estandarra eta baimen-zerrenda estuekin txosten publikoak, non eskakizuna betetzen duten. Ikusi [alea #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) eta [Erabiltzaileak eta baimenak](../admin-guide/users-and-permissions.md).
+Lehenetsi eremu edo gelen administrazio-eskuordetze estandarra eta baimen-zerrenda zorrotzak dituzten txosten publikoak, aukera horiek beharra betetzen dutenean. Ikusi [eskaera #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) eta [Erabiltzaileak eta baimenak](../admin-guide/users-and-permissions.md).
 
 ## Posta elektronikoa, hizkuntza eta ordua
 
 ### Zergatik ematen du mezu elektronikoen arazketa "Hartzailerik ez"?
 
-Gaitu nahi den hartzaile rol bat gutxienez:
+Gaitu aurreikusitako hartzaile-roletako bat gutxienez:
 
 ```php
 $mail_settings['admin_on_bookings'] = true;
@@ -144,7 +144,7 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Lehen aukerarako, ezarri `$mail_settings['recipients']`. Arloko eta geletako administratzaileentzat, mantendu haien helbide elektronikoak MRBS helbidean. LDAP erabiltzaileek mezu elektronikoaren atributu irakurgarria eta zuzen mapatua behar dute erreserbatzaileari jakinarazpena egiten zaionean. Ondoren, probatu sortu, editatu eta ezabatu gertaerak bereizita.
+Lehen aukerarako, ezarri `$mail_settings['recipients']`. Eremu- eta gela-administratzaileentzat, mantendu haien helbide elektronikoak MRBSn. Erreserbaren sortzaileari jakinarazteko, LDAP erabiltzaileek helbide elektronikoaren atributu irakurgarri eta zuzen mapatua behar dute. Ondoren, probatu bereizita sortzeko, editatzeko eta ezabatzeko gertaerak.
 
 Ikusi [alea #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) eta [Posta elektroniko bidezko jakinarazpenak](../admin-guide/email.md).
 
@@ -158,9 +158,9 @@ Utzi `$override_locale` hutsik MRBS hautaketa automatikoa erabiltzeko. Ikusi [al
 
 Egiaztatu, ordenan:
 
-1. gela eta eremuaren ordu-zona;
+1. gelaren eta eremuaren ordu-zonak;
 2. `$timezone` globala;
-3. PHP-ren ordu-eremua eta ordu-eremua-datuen paketea;
+3. PHPren ordu-zona eta ordu-zonen datu-paketea;
 4. kaltetutako dataren udako trantsizioa; eta
 5. gordetako denbora-zigilua edo soilik bere bistaratzea oker dagoen.
 
@@ -168,7 +168,7 @@ Erabili IANA ordu-zona, esate baterako, `Europe/Berlin`, ez UTC desplazamendu fi
 
 ### Nola pertsonalizatu edo itzultzen ditut Laguntza orria eta interfazearen testua?
 
-Aplikazio barruko Laguntza orria `web/site_faq/`-tik kargatzen da. Adibidez, gaztelaniak `site_faq_es.html` erabiltzen du; ezarri `$faqfilelang = 'es'` hizkuntza esplizituki hautatu behar denean. Gorde itzulitako fitxategi osoa onartzen den hizkuntza bakoitzeko.
+Aplikazio barruko Laguntza-orria `web/site_faq/` direktoriotik kargatzen da. Adibidez, gaztelaniazko bertsioak `site_faq_es.html` erabiltzen du; ezarri `$faqfilelang = 'es'` hizkuntza esplizituki hautatu behar denean. Mantendu itzulitako fitxategi oso bat onartutako hizkuntza bakoitzeko.
 
 Interfazearen aldaketa laburrak egiteko, erabili `$vocab_override[LANG][TOKEN]` `config.inc.php`-n `web/lang/lang.*` editatu beharrean. Datu-base pertsonalizatuen eremuek `entry.catering` bezalako tokenak erabiltzen dituzte.
 
@@ -188,7 +188,7 @@ $report_open_areas = [1];
 $report_open_rooms = [];
 ```
 
-Erabili asmaezina den giltza, eremu/gela-zerrenda estu bat, HTTPS eta babestutako programatzaile bat. Probatu irteera zehatza saioa amaituta duzun bitartean. Txostenaren URLa kredentzial bat da eta erregistroetan edo historian isur daiteke.
+Erabili asmatzen zaila den gako bat, eremu eta gelen baimen-zerrenda zorrotza, HTTPS eta babestutako lan-programatzaile bat. Probatu irteera zehatza saioa hasi gabe. Txostenaren URLak kredentzial baten balioa du, eta erregistroen edo historiaren bidez isur daiteke.
 
 Ikusi [alea #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) eta [Bilaketa eta txostenak](../user-guide/search-and-reports.md).
 
@@ -196,15 +196,15 @@ Ikusi [alea #3742](https://github.com/meeting-room-booking-system/mrbs-code/issu
 
 Ez, ez haien erreserbak eta ezarpenak bereizi behar badira. Gune bakoitzak bere MRBS taulak behar ditu, datu-base bereizi batean edo datu-base partekatu batean `$db_tbl_prefix` bakarrarekin. Kodea parteka daiteke, baina taula multzoak ez dira gainjarri behar.
 
-Sortu gune guztietako taulak MRBS eskema scriptekin eta aplikatu bere aurrizkia koherentziaz. Ikusi [alea #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) eta [Multigune](../operations/multisite.md).
+Sortu gune bakoitzeko taulak MRBSren eskema-scriptekin, eta aplikatu gunearen aurrizkia modu koherentean. Ikusi [eskaera #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) eta [Multigune](../operations/multisite.md).
 
 ### Eskatutako ikuspegi edo gai bakoitza konfigurazioaren bidez eskuragarri al dago?
 
 Ez. Egutegi-diseinu jakin batean gela-testu gehigarria txertatzea, bestela independenteak diren erreserbak lotzea, sarbide-mailak gehitzea edo gaiaren arkitektura ordezkatzea, adibidez, kode aldaketak eska ditzakete. Laguntza-arazo baten adabaki bat aplikatu aurretik:
 
 - egiaztatu 1.12.2-k ezarpen edo luzapen punturik baduen;
-- mantendu aldaketa sortutako eta saltzaileen fitxategietatik kanpo;
+- mantendu aldaketa sortutako fitxategietatik eta kanpoko mendekotasunen fitxategietatik kanpo;
 - gehitu probak sortzeko, editatzeko, ezabatzeko, pribatutasunerako eta baimenetarako; eta
-- grabatu pertsonalizazioa hurrengo bertsio berritzeko.
+- dokumentatu pertsonalizazioa hurrengo bertsio-berritzerako.
 
 Adibideak [Ikuspegi pertsonalizatua #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223) eta [#22 gaiaren eskaera](https://github.com/meeting-room-booking-system/mrbs-code/issues/22) dira.

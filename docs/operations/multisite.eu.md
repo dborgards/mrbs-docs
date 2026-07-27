@@ -1,6 +1,6 @@
 # Multigune
 
-Gune anitzeko moduak MRBS kode instalazio batek logikoki bereizitako hainbat gune hornitzeko aukera ematen du.
+Gune anitzeko moduak MRBS kodearen instalazio bakar batekin logikoki bereizitako hainbat gune zerbitzatzea ahalbidetzen du.
 
 ```php
 $multisite = true;
@@ -32,7 +32,7 @@ Gunearen konfigurazioak gaia, autentifikazioa, posta eta bestelako ezarpenak gai
 
 !!! warning
 
-    Multisite aplikazio-kode partekatua da, ez maizterraren isolamendu sendoa. Konfigurazio-erroreak edo aplikazioaren ahultasun batek gune bati baino gehiagori eragin diezaioke. Erabili inplementazio bereiziak isolamendu sendoagoa behar den lekuetan.
+    Gune anitzeko moduak aplikazio-kodea partekatzen du; ez du bezeroen arteko isolamendu sendorik eskaintzen. Konfigurazio-errore batek edo aplikazioaren ahultasun batek gune bati baino gehiagori eragin diezaioke. Erabili instalazio bereiziak isolamendu sendoagoa behar denean.
 
 ## Kontsiderazio operatiboak
 
@@ -41,6 +41,6 @@ Gunearen konfigurazioak gaia, autentifikazioa, posta eta bestelako ezarpenak gai
 - Probatu autentifikazioa gune bakoitzeko bereizita.
 - Ziurtatu sortutako estekek gunearen hautaketa mantentzen dutela.
 - Egiaztatu kiosko modua eta txosten publikoak gune bakoitzean.
-- Dokumentu-taulen aurrizkiak ustekabeko guneen arteko mantentze-lanak saihesteko.
+- Dokumentatu taulen aurrizkiak, nahi gabe beste gune batean mantentze-lanak ez egiteko.
 
-WordPress gune anitzeko autentifikazioa ez da onartzen MRBS 1.12.2 integrazioak.
+MRBS 1.12.2 bertsioaren WordPress integrazioak ez du gune anitzeko autentifikazioa onartzen.

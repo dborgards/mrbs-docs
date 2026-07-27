@@ -1,6 +1,6 @@
 # Erreserba errepikatuak
 
-Erreserba errepikakorrek serie bat sortzen dute erreserba-inprimaki batetik. Asteko talde-bileretarako, hileroko berrikuspenetarako, irakaskuntza-aldietarako eta ohiko beste ekitaldi batzuetarako erabilgarriak dira.
+Erreserba errepikariek serie bat sortzen dute erreserba-inprimaki bakar batetik. Asteko talde-bileretarako, hileroko berrikuspenetarako, irakaskuntza-aldietarako eta ohiko beste ekitaldi batzuetarako erabilgarriak dira.
 
 ## Sortu serie bat
 
@@ -14,12 +14,12 @@ Errepikapena erabilgarri dagoenean:
 
 Eskainitako eredu zehatzak konfiguratutako egutegi moduaren araberakoak dira.
 
-## Hileko postuak
+## Hileko posizioak
 
-MRBS zenbakidun astegun bat eta hilabeteko azken asteguna bereizten ditu.
+MRBSk zenbakidun astegun bat eta hileko azken asteguna bereizten ditu.
 
-- **Bosgarren astelehena** agerraldia sortzen du bost asteleheneko hilabeteetan soilik.
-- **Azken astelehena** laugarren astelehena erabiltzen du hilabete batek lau baino ez dituenean.
+- **Bosgarren astelehenak** agerraldi bat sortzen du bost astelehen dituzten hilabeteetan soilik.
+- **Azken astelehenak** laugarren astelehena erabiltzen du hilabeteak lau baino ez dituenean.
 
 Bereizketa bera aplikatzen da hilabete amaieratik atzerako zenbatzean.
 
@@ -27,16 +27,16 @@ Bereizketa bera aplikatzen da hilabete amaieratik atzerako zenbatzean.
 
 Sortutako agerraldi bakoitza egiaztatzen da. Serie batek huts egin dezake:
 
-- data bat edo gehiago lehendik dagoen erreserba batekin gatazkan;
-- agerraldi batek eremu politika bat urratzen du;
+- data bat edo gehiago lehendik dagoen erreserba batekin gatazkan daudelako;
+- agerraldi batek eremuaren politika urratzen duelako;
 - serieak konfiguratutako gehienezko sarrera-kopurua gainditzen du; edo
 - eskatutako amaiera-data baimendutako erreserba-leihotik kanpo dago.
 
-MRBS 1.12.2-k gehienez sortutako 366 sarrera ditu lehenetsiak. Administratzaileek `$max_rep_entrys` alda dezakete, baina muga praktiko bat mantendu behar dute ustekabeko serie handiak saihesteko.
+MRBS 1.12.2 bertsioak, lehenespenez, gehienez 366 sarrera sortzea onartzen du. Administratzaileek `$max_rep_entrys` alda dezakete, baina muga praktiko bat mantendu behar dute ustekabeko serie handiak saihesteko.
 
 ## Aldatu edo ezabatu serie bat
 
-Erreserba errepikatu bat editatzen edo ezabatzean, MRBS agerraldi bakarra eta seriea bereizten ditu.
+Erreserba errepikari bat editatzean edo ezabatzean, MRBSk agerraldi bakarra eta serie osoa bereizten ditu.
 
 Erabili agerraldi bakarreko aldaketa salbuespen baterako, esate baterako, lekuz aldatutako bilera batean. Aldatu seriea ordutegia bera aldatu denean.
 

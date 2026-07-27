@@ -1,6 +1,6 @@
 # `config.inc.php` sakonean
 
-`web/config.inc.php` instalazioaren jabetzako konfigurazio fitxategia da MRBS. Gunearen portaera zehatza dauka eta normalean sekretuak ditu. Tratatu ekoizpen-konfigurazio gisa, ez aplikazioaren iturburu-fitxategi gisa.
+`web/config.inc.php` MRBS instalazioaren konfigurazio-fitxategia da. Gunearen portaera berezia zehazten du, eta normalean datu sentikorrak ditu. Tratatu produkzioko konfigurazio gisa, ez aplikazioaren iturburu-fitxategi gisa.
 
 ## Sortu fitxategia
 
@@ -23,7 +23,7 @@ Partekatutako bootstrap-ak ordena honetan kargatzen du konfigurazioa:
 4. `site_config.inc`
 5. barne balioztatzea eta bateragarritasuna kudeatzea
 
-Geroagoko zereginek aurrekoak gainidazten dituzte. Horregatik, `config.inc.php` labur batek aplikazioaren lehenetsiak ordezkatu ditzake bertsio-fitxategiak aldatu gabe.
+Geroago egindako esleipenek aurrekoak gainidazten dituzte. Horregatik, `config.inc.php` labur batek aplikazioaren balio lehenetsiak ordezka ditzake bertsioaren fitxategiak aldatu gabe.
 
 ```mermaid
 flowchart LR
@@ -121,7 +121,7 @@ Konexio iraunkorrak desgaituta daude lehenespenez. Gaitu itzazu benetako behar b
 
 ## URL eta alderantzizko proxy ezarpenak
 
-MRBS normalean bere URLa eskaeratik ateratzen du. Alderantzizko proxy, bide-aurrizki edo ezohiko ostalari birtualaren konfigurazio batek hori fidagarria ez bihurtzen duenean, kopiatu dagokion URL ezarpenak `systemdefaults.inc.php`-tik eta ezarri oinarri publiko esplizitua.
+MRBSk normalean eskaeratik ondorioztatzen du bere URLa. Alderantzizko proxy batek, bide-aurrizki batek edo ezohiko ostalari birtualaren konfigurazio batek informazio hori fidagaitz bihurtzen duenean, kopiatu dagozkion URL ezarpenak `systemdefaults.inc.php` fitxategitik eta ezarri oinarri publiko esplizitua.
 
 Kanpoko URLak erabiltzaileek ikusitako eskema eta ostalaria erabili behar ditu. Konfiguratu proxy eskema fidagarriak eta ostalariaren informazioa pasatzeko eta fidagarriak ez diren ostalariaren goiburuak baztertzeko.
 
@@ -136,7 +136,7 @@ URLaren portaera aldatu ondoren, probatu:
 
 ## Autentifikazioa eta saioak
 
-Autentifikazioak identitatea egiaztatzen du; saio-metodoak lortu eta mantentzen du.
+Autentifikazio-metodoak identitatea egiaztatzen du; saio-metodoak, berriz, identitatea lortu eta mantentzen du.
 
 ```php
 $auth["type"] = "db";
@@ -154,7 +154,7 @@ Ez kopiatu adibideko erabiltzaileak edo pasahitzak ekoizpenera. Maparen administ
 
 ## Sarbide kontrola
 
-`$auth` azpian dagoen ezarpenek ikusgarritasun publikoa eta erreserba-portaera pribilegiatuak kontrolatzen dituzte:
+`$auth` ataleko ezarpenek ikusgarritasun publikoa eta erreserba-pribilegioak kontrolatzen dituzte:
 
 ```php
 $auth['deny_public_access'] = true;
@@ -182,7 +182,7 @@ Data eta orduaren formatua lokalak aintzat hartzen ditu. Kopiatu dagokion `$date
 
 Erreserba-arau asko eremu batekoak dira eta datu-basean kudeatzen dira. Ezarpen globalek eremuen mugak ezar ditzakete edo gaitasunak mugatu.
 
-Mantendu gidalerroen gainidatziak argi eta garbi etiketatutako atal batean eta dokumentatu negozioaren arrazoia:
+Mantendu politika-gainidazketak argi etiketatutako atal batean, eta dokumentatu haien negozio-arrazoia:
 
 ```php
 // Facilities policy: every user may hold at most 20 future bookings.
@@ -194,7 +194,7 @@ Probatu erreserba errepikakorrak, egun anitzekoak eta administratzaileak politik
 
 ## Posta elektronikoa
 
-Aukeratu backend bat eta konfiguratu igorlea, hartzaileak, gertaerak eta garraioa:
+Aukeratu bidalketa-metodoa, eta konfiguratu igorlea, hartzaileak, gertaerak eta garraioa:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -247,7 +247,7 @@ $is_private_field['entry.refreshments'] = true;
 
 Datu-basearen aldaketak egin behar dira lehenik. `entry` zutabe pertsonalizatu batek zutabe berdina behar du `repeat`. Ikus [Eremu pertsonalizatuak](custom-fields.md) onartzen diren motak, eskema adibideak, baliozkotzea, pribatutasuna, eremu-ordena eta probak ikusteko.
 
-## Sartu beste fitxategi bateko sekretuak
+## Kargatu datu sentikorrak beste fitxategi batetik
 
 `config.inc.php` beste fitxategi bat sar dezake, baina bideak erabatekoa izan behar du:
 
@@ -255,7 +255,7 @@ Datu-basearen aldaketak egin behar dira lehenik. `entry` zutabe pertsonalizatu b
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Sartutako fitxategiak espero diren balioak soilik itzuli edo esleitu beharko lituzke eta PHP exekuzio-denborak irakur daiteke. Mantendu web errotik kanpo.
+Sartutako fitxategiak espero diren balioak baino ez ditu itzuli edo esleitu behar, eta PHP prozesuak irakurtzeko modukoa izan behar du. Mantendu web-erroaren kanpoan.
 
 Inguruneko aldagaiak esplizituki irakur daitezke:
 
@@ -263,7 +263,7 @@ Inguruneko aldagaiak esplizituki irakur daitezke:
 $db_password = getenv('MRBS_DB_PASSWORD');
 ```
 
-Balioetsi behar den balio bat existitzen dela sekretu huts bat isilean onartu beharrean.
+Egiaztatu beharrezko balioa badagoela, datu sentikor huts bat isilean onartu beharrean.
 
 ## Multigune
 
@@ -292,7 +292,7 @@ MRBS berritze bakoitzeko:
 
 1. Egin konfigurazio aktiboaren babeskopia.
 2. Hasi bertsio berriaren `config.inc.php-sample`.
-3. Konparatu baliogabetze zaharrak lehenetsi berriekin.
+3. Konparatu gainidazketa zaharrak balio lehenetsi berriekin.
 4. Nahitako ezarpenak soilik transferitu.
 5. Kendu bateragarritasun-egiaztapenek jakinarazitako aldagai zaharkituak.
 6. Exekutatu sintaxiaren baliozkotzea eta proba funtzionalak.

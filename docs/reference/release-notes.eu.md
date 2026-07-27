@@ -4,22 +4,22 @@ MRBS 1.12.2 2026ko maiatzaren 26an kaleratu zen. Eskuliburu hau bertsio horretar
 
 ## Segurtasuna
 
-Oharra barne hartzen du:
+Bertsioak honako hauek ditu:
 
 - birbideratze irekien prebentzioa;
 - hainbat bidetan irekitako balizko birbideratzeen konponketak;
-- kiosko moduan irekitako birbideratze konponketa, CVE-2026-46688 gisa jarraituta; eta
-- Inportazioarekin erlazionatutako zerbitzariaren aldeko eskaera faltsutzearen konponketa, CVE-2026-46382 gisa jarraituta.
+- kiosko moduko birbideratze ireki baten konponketa, CVE-2026-46688 identifikatzailearekin; eta
+- inportazioarekin lotutako zerbitzariaren aldeko eskaera-faltsutzearen konponketa, CVE-2026-46382 identifikatzailearekin.
 
 ## Bateragarritasuna eta mantentze-lanak
 
 Aldaketa nabarmenak hauek dira:
 
 - PHP 8.5 bateragarritasun konponketak;
-- falta diren PDO gidarien detekzioa hobetu;
+- falta diren PDO kontrolatzaileen detekzio hobetua;
 - `intl` eta `mbstring` luzapenetarako gomendioak;
 - PHPMailer eguneraketak;
-- tokiko eta hizkuntza-kudeaketa hobekuntzak; eta
+- tokaleen eta hizkuntzen kudeaketako hobekuntzak; eta
 - ordu-eremuaren URL-datu eguneratuak.
 
 ## Hobekuntza funtzionalak
@@ -27,9 +27,9 @@ Aldaketa nabarmenak hauek dira:
 Argitalpenak gehitzen edo hobetzen du:
 
 - iCalendar osagaiak;
-- Eremu pertsonalizatuak inportatu eta esportatu;
+- eremu pertsonalizatuen inportazioa eta esportazioa;
 - sarrera berriko eremu pertsonalizatuetarako balio lehenetsiak;
-- Erabiltzaileak maiuskulak eta minuskulak bereizten ez dituena;
+- maiuskulak eta minuskulak bereizten ez dituen erabiltzaile-ordenazioa;
 - administratzaileentzako erreserba-politika kudeatzea; eta
 - kioskoaren portaera gune anitzeko instalazioetan.
 

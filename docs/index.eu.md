@@ -4,9 +4,9 @@ hide:
   - toc
 ---
 
-# Bilera aretoak, paperezko arrastorik gabe
+# Bilera-gelen erreserbak, paperik gabe
 
-MRBS sarean oinarritutako doako aplikazioa da bilera-aretoak eta partekatutako beste baliabide batzuk erreserbatzeko. Eskuliburu honek **MRBS 1.12.2** hartzen du.
+MRBS web-aplikazio librea da, bilera-gelak eta partekatutako beste baliabide batzuk erreserbatzeko. Eskuliburu hau **MRBS 1.12.2** bertsioari dagokio.
 
 <div class="grid cards" markdown>
 
@@ -22,7 +22,7 @@ MRBS sarean oinarritutako doako aplikazioa da bilera-aretoak eta partekatutako b
 
     ---
 
-    Bilatu gela bat, sortu erreserbak eta kudeatu behin eta berriz bilerak.
+    Bilatu gela bat, sortu erreserbak eta kudeatu bilera errepikariak.
 
     [:octicons-arrow-right-24: Erabiltzailearen gida](user-guide/calendar.md)
 
@@ -30,7 +30,7 @@ MRBS sarean oinarritutako doako aplikazioa da bilera-aretoak eta partekatutako b
 
     ---
 
-    Konfiguratu eremuak, gelak, erabiltzaileak, autentifikazioa, posta elektronikoa eta erreserba politika.
+    Konfiguratu eremuak, gelak, erabiltzaileak, autentifikazioa, posta elektronikoa eta erreserba-politikak.
 
     [:octicons-arrow-right-24: Administratzailearen gida](admin-guide/areas-and-rooms.md)
 
@@ -38,7 +38,7 @@ MRBS sarean oinarritutako doako aplikazioa da bilera-aretoak eta partekatutako b
 
     ---
 
-    Bertsioak planifikatu, inplementazioa ziurtatu, arazoak konpondu eta datu-basea mantendu.
+    Planifikatu bertsio-berritzeak, babestu instalazioa, konpondu arazoak eta mantendu datu-basea.
 
     [:octicons-arrow-right-24: Eragiketen gida](operations/security.md)
 
@@ -52,27 +52,27 @@ MRBS sarean oinarritutako doako aplikazioa da bilera-aretoak eta partekatutako b
     2. Jarraitu [instalazio gida](getting-started/installation.md).
     3. Osatu [lehen konfigurazioa](getting-started/first-setup.md).
 
-=== "Dagoeneko instalazioa"
+=== "Lehendik dagoen instalazioa"
 
     1. Irakurri [bertsio berritzeko gida](operations/upgrading.md).
     2. Egin datu-basearen eta konfigurazioaren babeskopiak.
     3. Berrikusi [1.12.2 bertsioaren oharrak](reference/release-notes.md).
 
-=== "Zerbait konfiguratu behar da"
+=== "Konfigurazio-zeregin bat"
 
-    Hasi [konfigurazioaren ikuspegi orokorra](admin-guide/configuration.md), gero erabili [konfigurazio erreferentzia](reference/configuration.md) dagokion ezarpena aurkitzeko.
+    Hasi [konfigurazioaren ikuspegi orokorretik](admin-guide/configuration.md), eta erabili [konfigurazio-erreferentzia](reference/configuration.md) dagokion ezarpena aurkitzeko.
 
-!!! info "Oharrari dagokion dokumentazioa"
+!!! info "Bertsioari dagokion dokumentazioa"
 
     Eskuliburu honek MRBS 1.12.2 deskribatzen du. Garapen adarrean edo bertsio zaharretan ezarpenak eta portaera desberdinak izan daitezke.
 
-## MRBS-k eskaintzen duena
+## MRBSk eskaintzen duena
 
 - Egun, aste, hilabete eta urteko egutegi-ikuspegiak
 - Erreserba errepikakorrak malguak
 - Gatazken prebentzioa eta erreserba-politika konfiguragarriak
 - MySQL eta PostgreSQL laguntza
-- Hainbat autentifikazio backend eta sarbide maila
+- Hainbat autentifikazio-metodo eta sarbide-maila
 - Posta elektroniko bidezko jakinarazpenak, txostenak eta egutegia esportatzea
 - Hainbat hizkuntza eta eremu bakoitzeko konfigurazioa
 

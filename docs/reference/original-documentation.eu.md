@@ -5,9 +5,9 @@ Eskuliburu honek MRBS 1.12.2-rekin bidalitako dokumentazioa berrantolatzen du. J
 | Fitxategia | Edukia |
 | --- | --- |
 | `README` | Proiektuaren ikuspegi orokorra eta oinarrizko baldintzak |
-| `INSTALL` | Instalazioa, konfigurazioa, eremu pertsonalizatuak, hizkuntza, epeak eta gune anitzeko |
+| `INSTALL` | Instalazioa, konfigurazioa, eremu pertsonalizatuak, hizkuntza, aldiak eta gune anitzeko modua |
 | `UPGRADE` | Berritze-argibide historikoak |
-| `AUTHENTICATION` | Autentifikazio-kontzeptuak eta backend-eko ezarpen espezifikoak |
+| `AUTHENTICATION` | Autentifikazio-kontzeptuak eta metodo bakoitzaren ezarpenak |
 | `LANGUAGE` | Itzulpen-fitxategien mantentzea |
 | `NEWS` | Argitalpen historia osoa |
 | `README.sqlapi` | Datu-basearen abstrakzioaren informazioa |
@@ -17,6 +17,6 @@ Eskuliburu honek MRBS 1.12.2-rekin bidalitako dokumentazioa berrantolatzen du. J
 
 Arakatu [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.12.2) bertsioaren iturburu-fitxategi zehatzak.
 
-## Egiaren iturria
+## Erreferentzia autoritatiboa
 
 Eskuliburu hau eta 1.12.2 kodea ados ez daudenean, bertsioarekin batera bidalitako kodeak eta iruzkinek benetako portaera definitzen dute. Mesedez, jakinarazi dokumentazioaren desadostasuna, biak lerrokatu ahal izateko.

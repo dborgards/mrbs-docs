@@ -1,10 +1,10 @@
 # Testua eta itzulpenak
 
-MRBS aplikazioen hiztegia, guneko berariazko hitzak, Laguntza-orriak eta MkDocs eskuliburu hau bereizten ditu. Aukeratu geruza zuzena, bertsio berritzeak kudeatu ahal izateko.
+MRBSk aplikazioaren hiztegia, gunearen formulazio bereziak, Laguntza-orriak eta MkDocs eskuliburu hau bereizten ditu. Aukeratu geruza egokia, bertsio-berritzeak kudeagarriak izan daitezen.
 
 | Zeregin | Kokapen zuzena |
 | --- | --- |
-| Aldatu izena instalazio baterako etiketa bati | `$vocab_override` `config.inc.php` |
+| Aldatu etiketa baten izena instalazio batean | `$vocab_override` `config.inc.php` fitxategian |
 | Gehitu edo hobetu MRBS UI hizkuntza bat | `web/lang/lang.<language>` |
 | Itzuli edo pertsonalizatu aplikazioko Laguntza orria | `web/site_faq/site_faq_<language>.html` |
 | Itzuli eskuliburu hau | `docs/` azpian hizkuntza-atzizkia duen fitxategi bat |
@@ -36,7 +36,7 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 Eremu pertsonalizatuko tokenak [Eremu pertsonalizatuak](custom-fields.md) atalean deskribatzen dira. Erreserba motako deskribapenek `type.X` erabiltzen dute, non `X` konfiguratutako motaren kodea den.
 
-Gainbadatzeek eguneratze batetik irauten dute, gunearen konfigurazioan bizi direlako. Berriro egiaztatu haien esanahia kaleratze batek jatorrizko tokena edo bere testuingurua aldatzen badu.
+Gainidazketak mantendu egiten dira bertsio-berritzean, gunearen konfigurazioan baitaude. Egiaztatu berriro haien esanahia bertsio batek jatorrizko tokena edo testuingurua aldatzen badu.
 
 ## Gorde ordezkapen-markak
 
@@ -46,7 +46,7 @@ Era berean, gorde nahita HTML zatiak, puntuazio-semantika eta inguruko espazioak
 
 ## Hautatu exekuzio-denborako hizkuntza
 
-Lehenespenez, MRBS hizkuntza bat aukeratzen du arakatzailetik:
+Lehenespenez, MRBSk arakatzailearen ezarpenen arabera aukeratzen du hizkuntza:
 
 ```php
 $disable_automatic_language_changing = false;
@@ -70,7 +70,7 @@ $cli_language = 'de';
 
 ## Gehitu edo mantendu aplikazioaren hizkuntza
 
-Ingelesezko fitxategia erreferentzia eta ordezkoa da. Detektatutako tokena `xx` duen hizkuntza bat sortzeko:
+Ingelesezko fitxategia erreferentzia eta ordezko hizkuntza da. Identifikatzailea `xx` duen hizkuntza bat sortzeko:
 
 ```console
 cp web/lang/lang.en web/lang/lang.xx
@@ -89,19 +89,19 @@ Orduan:
 php -l web/lang/lang.xx
 ```
 
-MRBS lehenik ingelesezko erreferentzia eta gero hautatutako hizkuntza kargatzen du; beraz, falta diren tokenak ingelesera itzultzen dira.
+MRBSk lehenik ingelesezko erreferentzia eta gero hautatutako hizkuntza kargatzen ditu; beraz, falta diren tokenen ordez ingelesezko testua agertzen da.
 
 ### Egiaztatu osotasuna
 
-`checklang.php` hizkuntza-fitxategiak `lang.en`rekin alderatzen ditu. Garapen-instantzia baterako, jarri edo gorde MRBS web direktorioan eta ireki:
+`checklang.php` tresnak hizkuntza-fitxategiak `lang.en` fitxategiarekin alderatzen ditu. Garapen-instalazio batean, jarri edo mantendu MRBSren web-direktorioan eta ireki:
 
 ```text
 https://example.invalid/mrbs/checklang.php?lang[]=xx
 ```
 
-Hizkuntza aukeraketarik gabe instalatutako hizkuntza fitxategi guztiak eskaintzen ditu. Aukerako eguneratze funtzioak fitxategiak idazten ditu eta, beraz, idazteko sarbidea behar du; saihestu ekoizpenean eta berrikuspenean sortutako aldaketak. Mugatu edo kendu garapen-erabilgarritasun hau inplementazio publiko batetik egiaztapena amaitzen denean.
+Hizkuntzarik hautatzen ez bada, instalatutako hizkuntza-fitxategi guztiak eskaintzen ditu. Aukerako eguneratze-funtzioak fitxategiak aldatzen ditu eta, beraz, idazteko baimena behar du; ez erabili produkzioan, eta berrikusi sortutako aldaketak. Egiaztapena amaitzean, mugatu tresna horretarako sarbidea edo kendu instalazio publikotik.
 
-Sintaxiaren egiaztapenak eta `checklang.php` arazo desberdinak harrapatzen ditu: biak erabili.
+Sintaxi-egiaztapenak eta `checklang.php` tresnak arazo desberdinak hautematen dituzte; erabili biak.
 
 ## Itzuli aplikazioko Laguntza orria
 
@@ -124,7 +124,7 @@ $faqfilelang = 'de';
 
 ## Itzuli eskuliburu hau
 
-Dokumentazio webguneak atzizki fitxategiak erabiltzen ditu:
+Dokumentazio-webguneak hizkuntza-atzizkia duten fitxategiak erabiltzen ditu:
 
 ```text
 docs/admin-guide/custom-fields.md
@@ -152,7 +152,7 @@ Ingelesa dokumentazioaren ordezkoa da. Fitxategi hauek ez diote eragiten MRBS ap
 - Nabigazioa, inprimakiak, akatsak, onespenak eta administrazio-orriak behar bezala errendatzen dira.
 - `%s`, `%d` eta posizio-markak balio egokiak jasotzen dituzte.
 - Datek, orduek, astegunek eta ordu-eremuek aurreikusitako lokalizazioa erabiltzen dute.
-- Posta elektronikoaren gaiak eta organoak, txostenak, esportazioak eta komando-lerroko lanek aurreikusitako hizkuntza erabiltzen dute.
+- Posta elektronikoaren gai-lerroek eta gorputzek, txostenek, esportazioek eta komando-lerroko lanek aurreikusitako hizkuntza erabiltzen dute.
 - Eremu pertsonalizatuak, erreserba motak, leku-markak eta baliozkotze-mezuak itzultzen dira.
 - Laguntza-orriak espero den `site_faq` fitxategia erabiltzen du.
 - Erregistroek ez dute hizkuntza-arazketa iraunkorrik edo inprimaki-balio sentikorrik.

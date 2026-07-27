@@ -1,6 +1,6 @@
 # Arazoak konpontzea
 
-Hasi sintomatik, gero egiaztatu dagokion geruza kredentzialak erakutsi gabe.
+Hasi sintomatik, eta egiaztatu dagokion geruza kredentzialak agerian utzi gabe.
 
 ## Orri hutsik edo zerbitzariaren errorea
 
@@ -19,7 +19,7 @@ Hasi sintomatik, gero egiaztatu dagokion geruza kredentzialak erakutsi gabe.
 
 Egiaztatu `$dbsys`, ostalaria, ataka, datu-basearen izena, erabiltzaile-izena, pasahitza eta taula-aurrizkia. Egiaztatu bat datorren PDO kontrolatzailea instalatuta dagoela eta probatu sare edo socket sarbidea aplikazioaren ostalaritik.
 
-Ez itsatsi produkzio-kredentzialak arazo batean.
+Ez itsatsi produkzioko kredentzialik arazo-txosten batean.
 
 ## Saio-hasieran huts egin du
 
@@ -29,17 +29,17 @@ Zehaztu hutsegitea saioaren kudeaketan edo kredentzialak egiaztatzean dagoen. On
 - identitate-hornitzailearen erabilgarritasuna eta TLS;
 - erabiltzaileen iragazkiak, rolak, taldeak edo atributuak;
 - desgaitutako edo iraungitako kontuak; eta
-- PHP backend-ak behar dituen luzapenak.
+- hautatutako metodoak behar dituen PHP luzapenak.
 
 Mantendu beste berreskuratze-prozedura bat administratzailea sartzeko.
 
-## Garaiak oker daude
+## Orduak oker daude
 
-Egiaztatu gelako ordu-zona, eremuaren ordu-eremua, `$timezone` globala, PHP ordu-eremua eta udako trantsizioa. Erabili gelen ordu-zona, ez zertan zerbitzaria edo administratzailea.
+Egiaztatu gelaren eta eremuaren ordu-zonak, `$timezone` ezarpen globala, PHPren ordu-zona eta udako ordutegiaren trantsizioak. Erabili gelaren tokiko ordu-zona, ez nahitaez zerbitzariarena edo administratzailearena.
 
 ## Posta elektronikoa ez da iristen
 
-Egiaztatu gaituta dagoen gertaera eta hartzailearen rola, gero egiaztatu igorlearen helbidea, backend-a, SMTP garraioa, autentifikazioa, TLS eta posta-zerbitzariaren erregistroak. Probatu sortu, aldatu eta ezabatu bereizita.
+Egiaztatu dagokion gertaera gaituta dagoela eta hartzaileak rol egokia duela. Ondoren, egiaztatu igorlearen helbidea, bidalketa-metodoa, SMTP garraioa, autentifikazioa, TLS eta posta-zerbitzariaren erregistroak. Probatu bereizita sortzea, aldatzea eta ezabatzea.
 
 ## Konfigurazio-aldaketak ez du eraginik
 
@@ -53,4 +53,4 @@ Arrazoi arruntak honako hauek dira:
 
 ## Diagnostiko erabilgarriak bildu
 
-Grabatu MRBS bertsioa, PHP bertsioa, datu-base mota, dagokion luzapen-zerrenda, errore zehatza, kaltetutako orria eta gutxieneko erreprodukzioa. Erredaktatu kredentzialak, saio-identifikatzaileak, helbide elektronikoak eta erreserba-datu pribatuak.
+Jaso MRBSren eta PHPren bertsioak, datu-base mota, dagozkion luzapenak, errore zehatza, kaltetutako orria eta arazoa errepikatzeko gutxieneko urratsak. Ezabatu edo ezkutatu kredentzialak, saio-identifikatzaileak, helbide elektronikoak eta erreserba-datu pribatuak.

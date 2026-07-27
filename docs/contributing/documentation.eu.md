@@ -1,6 +1,6 @@
 # Hobetu eskuliburu hau
 
-Eskuliburua Markdown gisa mantentzen da `docs/` direktorioan eta MkDocs-ekin eraikia.
+Eskuliburua Markdown formatuan mantentzen da `docs/` direktorioan, eta MkDocs-ekin sortzen da.
 
 ## Tokiko aurrebista
 
@@ -17,13 +17,13 @@ Ireki MkDocs-ek inprimatutako tokiko helbidea. Aurrebista berreraikitzen da itur
 
 ## Baliozkotu gunea
 
-Tira-eskaera bat ireki aurretik:
+Pull request bat ireki aurretik:
 
 ```console
 mkdocs build --strict
 ```
 
-Eraikuntza zorrotzak nabigazio-sarrerak falta direla, MkDocs-ek detektatu dituen esteka baliogabeak eta konfigurazio-abisuak ematen ditu.
+Eraikuntza zorrotzak falta diren nabigazio-sarreren, MkDocs-ek detektatutako esteka baliogabeen eta konfigurazio-abisuen berri ematen du.
 
 ## Idazteko printzipioak
 
@@ -36,7 +36,7 @@ Eraikuntza zorrotzak nabigazio-sarrerak falta direla, MkDocs-ek detektatu dituen
 
 ## Itzulpenak
 
-Ingelesa da erreferentziazko testua. Alemanezko, frantsesezko eta gaztelaniazko orrialdeek bide erlatibo bera erabiltzen dute tokiko atzizki batekin:
+Ingelesezko testua da erreferentzia. Itzulitako orriek bide erlatibo bera erabiltzen dute, hizkuntza-identifikatzailearen atzizkiarekin:
 
 ```text
 installation.md
@@ -45,7 +45,7 @@ installation.fr.md
 installation.es.md
 ```
 
-Itzulpen bat falta denean, gunea ingelesera itzultzen da. Itzulpen batek kodea gorde behar du, izenak, abisuak eta estekak ezarriz xede-hizkuntzan terminologia naturala erabiltzen duen bitartean.
+Itzulpen bat falta denean, guneak ingelesezko testua erakusten du. Itzulpenak kodea, ezarpen-izenak, abisuak eta estekak bere horretan mantendu behar ditu, xede-hizkuntzako terminologia natural eta finkatua erabiliz.
 
 ## Eremua
 

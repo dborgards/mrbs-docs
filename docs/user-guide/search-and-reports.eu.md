@@ -4,7 +4,7 @@ Bilaketak erabiltzaileei erreserbak aurkitzen laguntzen die. Txostenek data-tart
 
 ## Bilatu
 
-Erabili bilaketa erreserbaren izenburua, deskribapena, sortzailea edo indexatutako beste eremu baten zati bat ezagutzen duzunean. Emaitzak orrikatuta daude; orriaren tamaina lehenetsia `$search["count"]`-k kontrolatzen du.
+Erabili bilaketa erreserbaren izenburuaren edo deskribapenaren zati bat, sortzailearen izena edo indexatutako beste eremu baten balioa ezagutzen duzunean. Emaitzak orrialdeka banatzen dira; orrialde bakoitzeko emaitza-kopuru lehenetsia `$search["count"]`-k zehazten du.
 
 Eremu pribatuak eta erreserbaren xehetasunak sarbide-kontrolaren menpe geratzen dira.
 
@@ -19,18 +19,18 @@ Txostenak honela iragazi daitezke:
 - deskribapena edo beste erreserba eremuak; eta
 - datu-baseari gehitutako eremu pertsonalizatuak.
 
-Txostenaren epea lehenetsia 60 egunekoa da MRBS 1.12.2.
+MRBS 1.12.2 bertsioan, txostenaren aldi lehenetsia 60 egunekoa da.
 
 ## Esportatu
 
 Txostenaren eta instalazioaren konfigurazioaren arabera, emaitzak CSV, kalkulu-orri edo onartzen diren beste formatu batzuetan deskarga daitezke.
 
-Egutegiko sarrerak iCalendar datu gisa ere esporta daitezke. Hau egutegiko bezeroekin eta beste programazio sistema batzuekin trukatzeko pentsatuta dago.
+Egutegiko sarrerak iCalendar datu gisa ere esporta daitezke. Formatu hori egutegi-aplikazioekin eta beste antolaketa-sistema batzuekin datuak trukatzeko da.
 
 ## Txosten publikoak
 
-Administratzaileek hautatutako txostenak autentifikazio arruntik gabe erakus ditzakete txostenen gakoak eta baimen-zerrendak erabiliz. Hau lehenespenez desgaituta dago.
+Administratzaileek hautatutako txostenak ohiko autentifikaziorik gabe argitara ditzakete, txosten-gakoak eta baimen-zerrendak erabiliz. Aukera hori lehenespenez desgaituta dago.
 
 !!! warning
 
-    Txosten publikoaren sarbideak erreserbaren informazioa ager dezake. Mugatu baimendutako eremuak eta gelak, erabili asmaezinak diren gakoak eta egiaztatu emaitza saioa amaituta duzun bitartean esteka argitaratu aurretik.
+    Txosten publiko baterako sarbideak erreserben informazioa agerian utz dezake. Mugatu baimendutako eremuak eta gelak, erabili asmatzen zailak diren gakoak eta, esteka argitaratu aurretik, egiaztatu emaitza saioa hasi gabe.

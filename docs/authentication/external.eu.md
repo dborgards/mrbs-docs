@@ -1,6 +1,6 @@
 # Kanpoko identitate-hornitzaileak
 
-MRBS 1.12.2 lehendik dauden hainbat identitate sistemarekin integra daiteke. Hobetu zure erakundeak dagoeneko erabiltzen duen eta onartzen duen metodoa.
+MRBS 1.12.2 lehendik dauden hainbat identitate-sistemarekin integra daiteke. Lehenetsi zure erakundeak dagoeneko erabiltzen eta onartzen duen metodoa.
 
 ## CAS
 
@@ -27,21 +27,21 @@ $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
 ```
 
-Mapeatu identitate aldaezina eta bakarra MRBS erabiltzaile-izenarekin. Probatu atributuaren falta eta aldaketak, baita bide arrakastatsua ere.
+Mapatu identifikatzaile aldaezin eta bakar bat MRBS erabiltzaile-izenarekin. Probatu atributua falta denean eta aldatzen denean zer gertatzen den, bai eta bide arrakastatsua ere.
 
 ## WordPress eta Joomla
 
-Metodo hauek inguruko CMSa kargatzen dute eta bere kontuak eta rolak berrerabiltzen dituzte. Konfiguratu instalazio bide erlatiboa eta espresuki mapatu erabiltzaile eta administratzaile rolak.
+Metodo hauek inguruko CMSa kargatzen dute eta haren kontuak eta rolak berrerabiltzen dituzte. Konfiguratu instalazioaren bide erlatiboa eta mapatu esplizituki erabiltzaile- eta administratzaile-rolak.
 
-CMSaren eguneratzeak integrazioaren portaeran eragina izan dezake. Probatu MRBS saioa hasi CMS eguneratze bakoitzaren ondoren.
+CMSaren eguneratzeak integrazioaren portaeran eragina izan dezake. Probatu MRBSko saio-hasiera CMSa eguneratzen duzun bakoitzean.
 
 ## Wix
 
-Wix integrazioak guneko API gako bat eta bereizgarri edo profilaren informazioa erabiltzen ditu. Mantendu API kredentzialak biltegitik kanpo eta erabili erabilgarri dauden baimenik estuenak.
+Wix integrazioak guneko API gako bat eta token- edo profil-informazioa erabiltzen du. Mantendu API kredentzialak biltegitik kanpo eta erabili erabilgarri dauden baimenik murriztaileenak.
 
 ## Kanpoko datu-basea
 
-`db_ext` erabiltzaileak beste SQL datu-base batetik irakurtzen ditu. Konfiguratu irakurtzeko soilik dedikatu datu-baseko kontu bat ahal den neurrian eta hautatu pasahitz formatu egokia.
+`db_ext` metodoak erabiltzaileak beste SQL datu-base batetik irakurtzen ditu. Ahal den neurrian, konfiguratu irakurtzeko soilik den datu-baseko kontu esklusibo bat, eta hautatu pasahitz-formatu egokia.
 
 ## Kanpoko programa
 
@@ -49,9 +49,9 @@ Wix integrazioak guneko API gako bat eta bereizgarri edo profilaren informazioa 
 
 ## Indartze-zerrenda
 
-- Egiaztatu identitate-hornitzailea TLS.
-- Maparen administratzaileak esplizituki.
-- Proba amaitzea eta saioaren iraungitzea.
-- Proba desgaitu eta kendutako erabiltzaileak.
+- Egiaztatu identitate-hornitzailearen TLS konexioa.
+- Mapatu administratzaileak esplizituki.
+- Probatu saioa amaitzea eta saioaren iraungitzea.
+- Probatu desgaitutako eta ezabatutako erabiltzaileak.
 - Definitu portaera hornitzailearen geldialdi garaian.
 - Mantendu berreskuratze-prozedura bat konfigurazio-akatsetarako.

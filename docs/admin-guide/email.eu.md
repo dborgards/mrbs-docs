@@ -1,10 +1,10 @@
 # Posta elektroniko bidezko jakinarazpenak
 
-MRBS administratzaileei, gelako kontaktuei, erreserba-sortzaileei eta beste hartzaileei jakinarazi diezaieke erreserbak aldatzen direnean.
+MRBSk administratzaileei, geletako kontaktuei, erreserben sortzaileei eta beste hartzaile batzuei jakinaraz diezaieke erreserbak aldatzen direnean.
 
-## Aukeratu backend bat
+## Aukeratu bidalketa-metodoa
 
-MRBS 1.12.2 PHP posta, Sendmail, qmail eta SMTP backend-ak onartzen ditu. SMTP izan ohi da diagnostikatzeko eta ziurtatzeko aukerarik errazena.
+MRBS 1.12.2 bertsioak PHP mail, Sendmail, qmail eta SMTP bidalketa-metodoak onartzen ditu. SMTP izan ohi da diagnostikatzeko eta babesteko aukerarik errazena.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -33,7 +33,7 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Erreserba berrietarako, aldatutako eta ezabatutako erreserbarako mezuak modu independentean gai ditzakezu.
+Erreserba berriei, aldatuei eta ezabatuei buruzko mezuak bereizita gaitu ditzakezu.
 
 ## Mezuaren edukia
 
@@ -43,11 +43,11 @@ Mezuek honako hauek izan ditzakete:
 - HTML formatua; eta
 - iCalendar eranskin bat.
 
-Kontuan hartu pribatutasuna xehetasun guztiak sartu aurretik. Posta elektronikoak aplikazioaren sarbide-kontrolaren muga uzten du.
+Kontuan hartu pribatutasuna xehetasun guztiak sartu aurretik. Posta elektronikoa aplikazioaren sarbide-kontrolaren mugatik kanpo irteten da.
 
 ## Garraioaren segurtasuna
 
-Mantendu parekoen eta ostalari-izenen egiaztapena gaituta SMTP TLS:
+Mantendu parekoaren eta ostalari-izenaren egiaztapena gaituta SMTP TLS erabiltzean:
 
 ```php
 $smtp_settings['ssl_verify_peer'] = true;
@@ -63,7 +63,7 @@ Sortu, aldatu eta ezabatu proba-erreserba bat. Egiaztatu:
 
 - igorle eta erantzuteko helbideak;
 - aurreikusitako To eta Cc hartzaileak;
-- area eta gela administratzaileen entrega;
+- eremu- eta gela-administratzaileei bidaltzea;
 - HTML eta testu arrunten errendatzea;
 - iCalendar eranskinaren portaera; eta
 - posta-zerbitzariak mezu bat iristen ez denean erregistratzen du.

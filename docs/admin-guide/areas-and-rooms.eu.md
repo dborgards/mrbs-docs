@@ -1,6 +1,6 @@
-# Baliabide motak eta baliabideak
+# Eremuak eta gelak
 
-Eremuak eta gelak MRBS instalazio baten muina dira.
+Eremuak eta gelak MRBSren instalazioaren muina dira.
 
 ## Planifikatu hierarkia
 
@@ -9,20 +9,20 @@ Erabili programazioaren portaera partekatzen duten baliabideetarako eremu bat. E
 - eraikin edo campus bat;
 - ordu-eremu bat;
 - bere administratzaileak dituen sail bat;
-- egutegia edo denbora ebazpena; edo
+- egutegi edo denbora-bereizmen jakin bat; edo
 - erreserba eta pribatutasun politika komun bat.
 
 Erabili gelak jendeak erreserbatzen dituen baliabide indibidualetarako.
 
-## Baliabide motaren ezarpenak
+## Eremuaren ezarpenak
 
-Arloko administrazioak kontrolatzen ditu ezarpenak, hala nola:
+Eremuaren administrazioan ezarpen hauek kontrolatzen dira, besteak beste:
 
 - ordu-eremua;
 - denboran edo aldian oinarritutako programazioa;
 - ireki eta ixteko orduak;
 - denbora-tarteen bereizmena eta iraupen lehenetsia;
-- aldez aurretik erreserba eta baliogabetzeko leihoak;
+- erreserbatzeko eta bertan behera uzteko gutxieneko eta gehieneko aurrerapena;
 - erreserbaren gehienezko iraupena eta erabilera mugak;
 - pribatutasuna;
 - onespena, abisuak eta berrespena;
@@ -35,7 +35,7 @@ Lehendik dagoen eremu baterako gordetako ezarpenak datu-basean gordetzen dira.
 
     `areadefaults.inc.php` **berri** eremuetarako lehenetsiak hornitzen ditu. Aldatzeak ez ditu lehendik dauden eremuak eguneratzen. Editatu lehendik dauden eremuak **Gelak** bidez.
 
-## Baliabidearen ezarpenak
+## Gelaren ezarpenak
 
 Eman gela bakoitzari izen berezi eta ezagugarri bat. Deskribapenek edukiera, ekipamendua, irisgarritasuna edo kokapenaren argibideak izan ditzakete.
 
@@ -47,8 +47,8 @@ Aldi-moduak erloju-orduak izendun zirrikituekin ordezkatzen ditu, hala nola, ika
 
 Zuzeneko ordutegian egindako aldaketek lehendik dauden erreserbak bistaratzeko moduan eragin dezakete. Planifikatu eta probatu aldiko aldaketa esanguratsuak ekoizpenean aplikatu aurretik.
 
-## Baliabidearen eremu pertsonalizatuak
+## Gelen eremu pertsonalizatuak
 
-MRBS datu-baseko zutabe gehigarriak bistaratu ditzake geletan. Eremu pertsonalizatuek eskema-aldaketa eta konfigurazioa eskatzen dute etiketen edo hautapen-aukeretarako.
+MRBSk datu-baseko zutabe gehigarriak bistaratu ditzake geletan. Eremu pertsonalizatuek eskema-aldaketa eta konfigurazioa behar dituzte etiketetarako edo hautapen-aukeretarako.
 
-Egin datu-basearen babeskopia lehenik eta jarraitu `INSTALL` jatorrizko dokumentuko eremu pertsonalizatuen arauak MRBS 1.12.2.
+Egin datu-basearen babeskopia lehenik, eta jarraitu MRBS 1.12.2 bertsioaren jatorrizko `INSTALL` dokumentuko eremu pertsonalizatuen arauei.

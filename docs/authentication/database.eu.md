@@ -1,6 +1,6 @@
 # Datu-basearen autentifikazioa
 
-`db` metodo lehenetsiak erabiltzaileak, pasahitzen hashak, profil-eremuak eta sarbide-mailak gordetzen ditu MRBS datu-basean.
+`db` metodo lehenetsiak erabiltzaileak, pasahitzen hashak, profil-eremuak eta sarbide-mailak gordetzen ditu MRBSren datu-basean.
 
 ```php
 $auth["type"] = "db";
@@ -9,7 +9,7 @@ $auth["session"] = "php";
 
 ## Hasierako administratzailea
 
-Instalazio huts batean, MRBS lehen administratzailearen kontua eskatzen du. Ondoren, administratzaileek erabiltzaileak kudeatzen dituzte web interfazearen bidez.
+Instalazio huts batean, MRBSk lehen administratzailearen kontua eskatzen du. Ondoren, administratzaileek erabiltzaileak web-interfazearen bidez kudeatzen dituzte.
 
 ## Erabiltzaileen administrazioa
 
@@ -17,7 +17,7 @@ Datu-basearen autentifikazioak onartzen du:
 
 - erabiltzaileak sortzea eta ezabatzea;
 - administratzaileen sarbide-mailak;
-- pasahitz aldaketak eta berrezarri;
+- pasahitzak aldatzea eta berrezartzea;
 - profileko eremuak, hala nola bistaratzeko izena eta posta elektronikoa; eta
 - hautatutako eremuak erabiltzaileen aldaketetatik babestea.
 
@@ -43,13 +43,13 @@ Probatu berrezartze-fluxu osoa kontua berreskuratzeko fidatu aurretik.
 
 ## Erabiltzailea ezabatzea
 
-MRBS erreserbak aipatzen dituen erabiltzaileak ezabatzea eragotzi dezake:
+MRBSk erreserbetan aipatzen diren erabiltzaileak ezabatzea eragotz dezake:
 
 ```php
 $auth['db']['prevent_deletion_of_users_in_bookings'] = true;
 ```
 
-Honek atribuzioa eta txostenaren osotasuna gorde dezake. Erabaki zure atxikipen- eta pribatutasun-politika kontuaren erregistroa gordetzearen edo datu pertsonalak kentzearen alde egiten duen.
+Horrek egiletza eta txostenen osotasuna gorde ditzake. Zehaztu atxikipen- eta pribatutasun-politikak kontuaren erregistroa gordetzea edo datu pertsonalak kentzea eskatzen duen.
 
 ## Orientazio operatiboa
 

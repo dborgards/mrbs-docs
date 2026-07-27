@@ -1,20 +1,20 @@
 # Segurtasuna
 
-Segurtasuna web zerbitzariaren, PHP, datu-basearen, MRBS konfigurazioaren eta hautatutako identitate-hornitzailearen araberakoa da.
+Segurtasuna web-zerbitzariaren, PHPren, datu-basearen, MRBS konfigurazioaren eta hautatutako identitate-hornitzailearen araberakoa da.
 
 ## Mantendu softwarea eguneratuta
 
-MRBS 1.12.2-k segurtasun-konponketak ditu, irekitako birbideratzeen eta zerbitzariaren aldeko eskaera faltsutzearen aurkako babesak barne. Monitoreatu geroagoko bertsioak eta segurtasun-aholkuak 1.12.2 betirako une gisa tratatu beharrean.
+MRBS 1.12.2 bertsioak segurtasun-konponketak ditu, birbideratze irekien eta zerbitzariaren aldeko eskaera-faltsutzearen aurkako babesak barne. Jarraitu bertsio berriei eta segurtasun-oharrei; ez hartu 1.12.2 betiko bertsio eguneratutzat.
 
 Mantendu PHP, datu-basea, web zerbitzaria eta sistema eragilea onartzen diren saltzaileen bizi-zikloetan.
 
 ## Babestu konfigurazioa eta garraioa
 
-- Hornitu MRBS HTTPS baino gehiago.
+- Eskaini MRBS HTTPS bidez.
 - Mugatu sarbidea `config.inc.php`.
 - Mantendu datu-basea, SMTP, LDAP eta API kredentzialak iturburu-kontroletik kanpo.
-- Egiaztatu TLS parekoak eta ostalari-izenak.
-- Biratu kredentzialak ustezko esposizioaren ondoren.
+- Egiaztatu TLS ziurtagiriak eta ostalari-izenak.
+- Aldatu kredentzialak agerian geratu direla susmatzen baduzu.
 
 ## Datu-basearen pribilegioak
 
@@ -37,7 +37,7 @@ Erabili `$auth['deny_public_access']` sarbide guztiek saio bat behar dutenean.
 
 ## Instalazio fitxategiak
 
-Ez erakutsi probako utilitateak, SQL scriptak, babeskopiak, erregistroak edo konfigurazio kopiak web zerbitzariaren bidez. `testdata.php` bezalako fitxategiak probak egiteko dira eta ezin dira publikoki eskura egon.
+Ez argitaratu probako utilitateak, SQL scriptak, babeskopiak, erregistroak edo konfigurazio-kopiak web-zerbitzariaren bidez. `testdata.php` bezalako fitxategiak probetarako dira, eta ez dira publikoki eskuragarri egon behar.
 
 ## Erregistratzea
 
@@ -55,6 +55,6 @@ Berrikusi aldizka:
 - eremuko eta gelako administratzaileen kontaktuak;
 - txosten publikoaren gakoak;
 - identitate-hornitzaileen sekretuak;
-- babeskopia zaharberritzea;
-- mendekotasun eta kaleratze eguneraketak; eta
+- babeskopiak leheneratzeko gaitasuna;
+- mendekotasunen eta bertsioen eguneratzeak; eta
 - web eta aplikazioen erregistroak ustekabeko sarbidea izateko.

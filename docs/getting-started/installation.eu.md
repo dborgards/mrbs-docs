@@ -13,11 +13,11 @@ tar -xzf mrbs-1.12.2.tar.gz
 cp -R mrbs-1.12.2/web /var/www/mrbs
 ```
 
-Konfiguratu web zerbitzaria `/var/www/mrbs` aplikazioaren dokumentuaren erroa izan dadin edo bide dedikatu gisa agertu dadin.
+Konfiguratu web-zerbitzaria `/var/www/mrbs` aplikazioaren dokumentu-erroa izan dadin edo bide esklusibo batean argitara dezan.
 
 !!! warning "Argitaratu aplikazioen direktorioa bakarrik"
 
-    Oharra `web/` kanpoko datu-baseko script-ak eta proiektu-fitxategiak ditu. Ez dira publikoki irisgarriak izan behar.
+    Banaketak datu-baseko scriptak eta proiektu-fitxategiak ditu `web/` direktoriotik kanpo. Fitxategi horiek ez dira publikoki eskuragarri egon behar.
 
 ## 2. Sortu datu-basea
 
@@ -39,13 +39,13 @@ Konfiguratu web zerbitzaria `/var/www/mrbs` aplikazioaren dokumentuaren erroa iz
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Berrikusi `grant.pg.sql` exekuzio-denborako datu-basearen kontuak baimen esplizituak behar baditu.
+    Berrikusi `grant.pg.sql`, exekuzioan erabiltzen den datu-baseko kontuak baimen esplizituak behar baditu.
 
 Eskema-scriptek `mrbs_` taula-aurrizkia erabiltzen dute. `$db_tbl_prefix` aldatzen baduzu, aplikatu aurrizki bera eskemari koherentziaz.
 
 ## 3. Sortu konfigurazioa
 
-Kopiatu lagin fitxategia:
+Kopiatu adibide-fitxategia:
 
 ```console
 cd /var/www/mrbs
@@ -71,7 +71,7 @@ PostgreSQLrako, erabili:
 $dbsys = "pgsql";
 ```
 
-Mantendu `config.inc.php` web-zerbitzariko kontuek eta administratzaile fidagarriek soilik irakur dezaketen kredentzialak dituelako.
+`config.inc.php` fitxategiak kredentzialak dituenez, ziurtatu web-zerbitzariaren kontuak eta administratzaile fidagarriek soilik irakur dezaketela.
 
 ## 4. Ireki MRBS
 
@@ -81,11 +81,11 @@ Bisitatu konfiguratutako URLa, adibidez:
 https://rooms.example.org/
 ```
 
-`db` autentifikazio-metodo lehenetsiarekin, MRBS lehen administratzailea sortzeko eskatzen dizu. Jarraitu [Lehenengo konfigurazioa](first-setup.md)-rekin.
+`db` autentifikazio-metodo lehenetsiarekin, MRBSk lehen administratzailea sortzeko eskatuko dizu. Jarraitu [Hasierako konfigurazioarekin](first-setup.md).
 
 ## Konfigurazioaren jabetza
 
-Ez editatu `systemdefaults.inc.php` edo `areadefaults.inc.php`. Kopiatu gainidatzi behar dituzun ezarpenak soilik `config.inc.php` atalean.
+Ez editatu `systemdefaults.inc.php` edo `areadefaults.inc.php`. Kopiatu gainidatzi behar dituzun ezarpenak bakarrik `config.inc.php` fitxategira.
 
 Bereizketa honek garrantzi handia du bertsio berritzeko garaian:
 

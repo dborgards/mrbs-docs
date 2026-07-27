@@ -2,7 +2,7 @@
 
 ## Sortu erreserba
 
-Hautatu erabilgarri dagoen ordu bat eguneko edo asteko ikuspegian. Arrastatu aukeraketa gaituta dagoenean ere arrastatu dezakezu gelaxka-sorta batetik bestera.
+Hautatu erabilgarri dagoen ordu-tarte bat eguneko edo asteko ikuspegian. Arrastatze bidezko hautapena gaituta badago, gelaxka-tarte baten gainean ere arrasta dezakezu.
 
 Bete erreserba formularioa:
 
@@ -13,17 +13,17 @@ Bete erreserba formularioa:
 - deskribapena eta edozein eremu pertsonalizatu; eta
 - pribatutasun, berrespen edo erregistro aukerak gaituta daudenean.
 
-Gorde erreserba. MRBS eskaera lehendik dauden erreserben eta eremuko erreserba-politikaren arabera egiaztatzen du datu-basean idatzi aurretik.
+Gorde erreserba. MRBSk eskaera lehendik dauden erreserben eta eremuaren erreserba-politikaren arabera egiaztatzen du datu-basean idatzi aurretik.
 
 !!! tip
 
-    Hainbat erabiltzaile saiatzen badira gela eta ordu bera erreserbatzen, gordetako lehen erreserba baliozkoak irabaziko du. Geroago eskaera gatazkatsuak baztertzen dira.
+    Hainbat erabiltzaile gela bera ordu berean erreserbatzen saiatzen badira, lehenik gordetzen den baliozko erreserbak izango du lehentasuna. Ondorengo eskaera gatazkatsuak baztertu egingo dira.
 
 ## Editatu erreserba bat
 
-Ireki erreserba eta aukeratu editatu ekintza. Erabiltzaile arrunt batek, oro har, bere erreserbak edita ditzake; administratzaileek beste erabiltzaileen erreserbak kudeatu ditzakete, gunearen politikak mugatzen ez baditu.
+Ireki erreserba eta hautatu editatzeko ekintza. Erabiltzaile arrunt batek, oro har, bere erreserbak edita ditzake; administratzaileek beste erabiltzaileen erreserbak kudea ditzakete, gunearen politikak hori mugatzen ez badu.
 
-Gela, data edo iraupena aldatzeak MRBS gatazkak eta politika berriro egiaztatzea eragiten du.
+Gela, data edo iraupena aldatzean, MRBSk gatazkak eta politika berriro egiaztatzen ditu.
 
 ## Ezabatu erreserba bat
 
@@ -33,11 +33,11 @@ Ireki erreserba eta aukeratu ezabatu. Normalean izan behar duzu:
 - eremu edo gelaren erreserba-administratzailea; edo
 - sistema-administratzaile bat.
 
-Erreserba errepikakorra ezabatzeak agerraldi bat eta serie osoa aukeratzea eskain dezake. Berrikusi baieztapena arretaz.
+Erreserba errepikakor bat ezabatzean, agerraldi bakarra edo serie osoa ezabatzeko aukera ager daiteke. Berrikusi berrespena arretaz.
 
 ## Erreserba pribatuak
 
-Erreserba pribatuak gaituta daudenean, xehetasunak ezkutatu ahal izango zaizkie sortzailea ez administratzailea ez diren erabiltzaileei. Egutegiak oraindik denbora beteta dagoela erakutsi dezake.
+Erreserba pribatuak gaituta daudenean, xehetasunak ezkuta dakizkieke sortzailea edo administratzailea ez diren erabiltzaileei. Egutegiak, hala ere, ordu-tartea beteta dagoela erakuts dezake.
 
 Pribatutasun-portaera eremu bakoitzean konfiguratzen da eta derrigorrezkoa, aukerakoa edo gainidatzia izan daiteke erabiltzaile jakinentzat.
 
@@ -49,4 +49,4 @@ Berrespena aparteko eginbide bat da. Konfigurazioaren arabera, erabiltzaileei er
 
 ## Izen ematea
 
-Izen-ematea gaituta dagoenean, erreserba batek parte-hartzaileak onartu ditzake konfiguratutako mugara arte eta aukerako erregistro-leiho batean. Erreserba-sortzaileak eta administratzaileek kontrolatzen dute erregistroak ikusgai dauden ala ez eta nork erregistra ditzakeen beste erabiltzaile batzuk.
+Izen-ematea gaituta dagoenean, erreserba batek parte-hartzaileak onar ditzake ezarritako mugara arte eta aukerako izen-emate epe baten barruan. Erreserbaren sortzaileak eta administratzaileek zehazten dute izen-emateak ikusgai dauden eta nork eman dezakeen izena beste erabiltzaile batzuen izenean.

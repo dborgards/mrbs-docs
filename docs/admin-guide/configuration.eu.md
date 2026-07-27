@@ -1,6 +1,6 @@
 # Konfigurazioa
 
-MRBS aplikazioaren lehenetsiak kargatzen ditu, eta gero instalazioaren berariazko gainidatziak aplikatzen ditu.
+MRBSk aplikazioaren balio lehenetsiak kargatzen ditu, eta, ondoren, instalazioaren ezarpen bereziekin gainidazten ditu.
 
 ## Konfigurazio fitxategiak
 
@@ -11,7 +11,7 @@ MRBS aplikazioaren lehenetsiak kargatzen ditu, eta gero instalazioaren berariazk
 | `systemdefaults.inc.php` | Dokumentatutako aplikazio lehenetsiak | Ez |
 | `areadefaults.inc.php` | Sortu berri diren eremuetarako lehenetsiak | Ez |
 
-Ezarpen bat aldatzeko, kopiatu dagokion esleipena fitxategi lehenetsi batetik `config.inc.php` sartu, eta aldatu kopiatutako balioa.
+Ezarpen bat aldatzeko, kopiatu dagokion esleipena fitxategi lehenetsitik `config.inc.php` fitxategira, eta aldatu kopiatutako balioa.
 
 ```php
 // Copied from systemdefaults.inc.php and overridden for this site.
@@ -20,7 +20,7 @@ $default_view = "week";
 
 !!! danger "Ez erakutsi konfigurazioa"
 
-    `config.inc.php` datu-basea eta baliteke posta edo identitate hornitzailearen kredentzialak ditu. Mugatu fitxategien sarbidea eta inoiz ez egin produkzio-konfiguraziorik.
+    `config.inc.php` fitxategiak datu-basearen kredentzialak eta, agian, posta- edo identitate-hornitzailearenak ditu. Mugatu fitxategirako sarbidea, eta ez erantsi inoiz produkzioko konfigurazioa bertsio-kontrolera.
 
 ## Gutxieneko konfigurazioa
 
@@ -43,9 +43,9 @@ Sistemaren lehenetsiak orokorrean aplikatzen dira gainidazten ez badira. Eremu l
 
 Dauden eremuetarako, erabili administrazio interfazea. Hau nahasmen-iturri ohikoa da: eremu lehenetsi bat aldatzeak ez ditu lehendik dauden datu-baseko erregistroak berridazten.
 
-## Antolatu tokiko gainditzeak
+## Antolatu tokiko gainidazketak
 
-Mantendu erlazionatutako baliogabetzeak elkarrekin:
+Mantendu erlazionatutako gainidazketak elkarrekin:
 
 ```php
 /******************

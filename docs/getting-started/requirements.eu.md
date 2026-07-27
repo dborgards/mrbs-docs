@@ -1,6 +1,6 @@
 # Baldintzak
 
-MRBS 1.12.2 PHP aplikazio bat da MySQL, MariaDB edo PostgreSQL-ek babestutakoa. Prestatu aplikazioen zerbitzaria eta datu-basea fitxategiak instalatu aurretik.
+MRBS 1.12.2 PHP aplikazio bat da, MySQL, MariaDB edo PostgreSQL datu-basea erabiltzen duena. Prestatu aplikazio-zerbitzaria eta datu-basea fitxategiak instalatu aurretik.
 
 ## Onartutako plataforma
 
@@ -24,15 +24,15 @@ Instalatu erabili nahi duzun datu-basearen luzapena, behean eskatutako eta gomen
 
 | Luzapena | Egoera | Helburua |
 | --- | --- | --- |
-| `iconv` | Beharrezkoa | Pertsonaien multzoen bihurketa eta nazioartekotzea |
+| `iconv` | Beharrezkoa | Karaktere-multzoen bihurketa eta nazioartekotzea |
 | `pdo_mysql` | Beharrezkoa da MySQL/MariaDB | Datu-basearen konexioa |
 | `pdo_pgsql` | Beharrezkoa PostgreSQL | Datu-basearen konexioa |
-| `intl` | Gomendagarria | Tokian tokiko formatua eta bilketa |
+| `intl` | Gomendagarria | Tokaleen araberako formatua eta ordenazioa |
 | `mbstring` | Gomendagarria | Byte anitzeko kateen kudeaketa |
 
-Beste funtzio batzuek luzapen gehigarriak eska ditzakete. LDAP autentifikazio-beharrak `ldap`; IMAP autentifikazioak `imap` behar du; eta integrazio batzuek beren eskakizunak dituzte.
+Beste funtzio batzuek luzapen gehigarriak behar ditzakete. LDAP autentifikazioak `ldap` behar du; IMAP autentifikazioak, berriz, `imap`; eta integrazio batzuek beren eskakizunak dituzte.
 
-Egiaztatu komando-lerro aktiboa PHP instalazioa honekin:
+Egiaztatu komando-lerroan aktibo dagoen PHP instalazioa:
 
 ```console
 php --version
@@ -43,11 +43,11 @@ Web zerbitzariak PHP instalazio desberdin bat erabil dezake. Konfiguratu ondoren
 
 ## Datu-baserako sarbidea
 
-Sortu:
+Sortu honako hauek:
 
-- datu-base huts bat MRBS;
-- MRBS datu-baseko kontu bat exekuzioan erabil daiteke; eta
-- instalatzeko eta eguneratzeko eskema aldatzeko eskubideekin kredentzialak.
+- MRBSrako datu-base huts bat;
+- MRBSk exekuzioan erabiliko duen datu-baseko kontu bat; eta
+- instalazioan eta bertsio-berritzean eskema aldatzeko baimena duten kredentzialak.
 
 Berritze-kontua pribilegio baxuagoko exekuzio-denbora-kontutik bereiz daiteke. Egin beti datu-basearen babeskopiak bertsio berritu aurretik.
 
@@ -58,7 +58,7 @@ Jakin beharko zenuke:
 - erreserbatzen ari diren gelen ordu-zona;
 - MySQL/MariaDB edo PostgreSQL erabiliko duzun;
 - datu-basearen ostalaria, izena, erabiltzaile-izena eta pasahitza;
-- MRBS hornituko den URL publikoa; eta
+- MRBS zer URL publikotan egongo den erabilgarri; eta
 - zein [autentifikazio metodoa](../authentication/index.md) erabili nahi duzun.
 
 Jarraitu [Instalazioa](installation.md)-rekin.
