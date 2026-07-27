@@ -46,5 +46,5 @@ Dla każdej ważnej reguły przetestuj:
 - powtarzająca się seria;
 - rezerwacja wielodniowa;
 - zwykły użytkownik;
-- administrator; I
+- administrator; i
 - rezerwacja przeniesiona pomiędzy obszarami.

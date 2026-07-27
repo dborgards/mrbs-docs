@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Wartości powierzchni już zapisane w bazie danych są edytowane w **Rooms**. Zmiana `areadefaults.inc.php` lub zastąpienie w `config.inc.php` nie powoduje przepisania istniejących obszarów.
+    Wartości powierzchni już zapisane w bazie danych są edytowane w **Pokoje**. Zmiana `areadefaults.inc.php` lub zastąpienie w `config.inc.php` nie powoduje przepisania istniejących obszarów.
 
 ## Składnia PHP
 
@@ -131,7 +131,7 @@ Po zmianie zachowania adresu URL przetestuj:
 - linki w e-mailu;
 - adresy URL iCalendar;
 - linki wyjściowe z kiosku;
-- linki do wielu witryn; I
+- linki do wielu witryn; i
 - Przekierowania HTTP-do-HTTPS.
 
 ## Uwierzytelnianie i sesje
@@ -314,7 +314,7 @@ Następnie sprawdź:
 - poglądy publiczne i prywatne;
 - tworzyć, edytować, usuwać, powtarzać się i granice zasad;
 - nadawca wiadomości e-mail, odbiorcy i TLS;
-- raporty, eksporty, kioski i wiele lokalizacji, jeśli są używane; I
+- raporty, eksporty, kioski i wiele lokalizacji, jeśli są używane; i
 - logi bez haseł i prywatnych danych.
 
 ## Zalecany układ pliku

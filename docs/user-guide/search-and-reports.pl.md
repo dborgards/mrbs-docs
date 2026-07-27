@@ -16,7 +16,7 @@ Raporty można filtrować według:
 - obszar lub pokój;
 - rodzaj rezerwacji;
 - twórca;
-- opis lub inne pola rezerwacji; I
+- opis lub inne pola rezerwacji; i
 - niestandardowe pola dodane do bazy danych.
 
 Domyślny okres raportowania wynosi 60 dni w MRBS 1.12.2.

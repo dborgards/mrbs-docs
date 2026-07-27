@@ -1,4 +1,4 @@
-# Powierzchnie i pomieszczenia
+# Strefy i pokoje
 
 Obszary i pomieszczenia stanowią rdzeń instalacji MRBS.
 
@@ -14,7 +14,7 @@ Użyj obszaru dla zasobów, które mają wspólne zachowanie związane z planowa
 
 Wykorzystuj pokoje do indywidualnych zasobów rezerwowanych przez ludzi.
 
-## Ustawienia obszaru
+## Ustawienia strefy
 
 Administracja obszaru kontroluje ustawienia takie jak:
 
@@ -33,7 +33,7 @@ Ustawienia zapisane dla istniejącego obszaru są przechowywane w bazie danych.
 
 !!! important
 
-    `areadefaults.inc.php` dostarcza wartości domyślne dla **new** obszarów. Zmiana tego nie powoduje aktualizacji istniejących obszarów. Edytuj istniejące obszary poprzez **Rooms**.
+    `areadefaults.inc.php` dostarcza wartości domyślne dla **nowych** obszarów. Zmiana tego nie powoduje aktualizacji istniejących obszarów. Edytuj istniejące obszary poprzez **Pokoje**.
 
 ## Ustawienia pokoju
 

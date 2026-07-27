@@ -46,7 +46,7 @@ Serwer WWW może używać innej instalacji PHP. Po konfiguracji administrator mo
 Tworzyć:
 
 - pusta baza danych dla MRBS;
-- konto bazy danych MRBS, z którego można korzystać w czasie wykonywania; I
+- konto bazy danych MRBS, z którego można korzystać w czasie wykonywania; i
 - poświadczenia z uprawnieniami do zmiany schematu na potrzeby instalacji i aktualizacji.
 
 Konto uaktualnienia może być oddzielone od konta środowiska wykonawczego o niższych uprawnieniach. Zawsze twórz kopię zapasową bazy danych przed aktualizacją.
@@ -58,7 +58,7 @@ Powinieneś wiedzieć:
 - strefę czasową rezerwowanych pokoi;
 - czy użyjesz MySQL/MariaDB czy PostgreSQL;
 - host bazy danych, nazwa, nazwa użytkownika i hasło;
-- publiczny adres URL, pod którym będzie wyświetlany MRBS; I
+- publiczny adres URL, pod którym będzie wyświetlany MRBS; i
 - którego [metoda uwierzytelniania](../authentication/index.md) zamierzasz używać.
 
 Kontynuuj za pomocą [Instalacja](installation.md).

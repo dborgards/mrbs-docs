@@ -22,7 +22,7 @@ Zwłaszcza:
 
 - zacznij od nowego `config.inc.php-sample`;
 - przenieś wymagane wartości ze starego `config.inc.php`;
-- celowo ponownie zastosuj niestandardowe motywy i treść FAQ; I
+- celowo ponownie zastosuj niestandardowe motywy i treść FAQ; i
 - nie zastępuj nowych plików domyślnych starymi kopiami.
 
 ## Aktualizacja bazy danych

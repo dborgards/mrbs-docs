@@ -15,7 +15,7 @@ Jeśli wybrałeś inny moduł uwierzytelniania, przed kontynuowaniem zdefiniuj j
 **obszar** grupuje pokoje, które mają wspólną lokalizację, rozkład jazdy lub zasady rezerwacji. Przykładami mogą być budynek, biuro, kampus lub zbiór sprzętu.
 
 1. Zaloguj się jako administrator.
-2. Otwórz **Rooms**.
+2. Otwórz **Pokoje**.
 3. Dodaj obszar.
 4. Ustaw strefę czasową, godziny otwarcia, rozdzielczość czasową i zasady rezerwacji.
 5. Zapisz obszar.
@@ -26,7 +26,7 @@ Ustawienia obszaru zapisane w bazie danych dotyczą tego obszaru. Zmiany w `area
 
 Każdy zasób, który można zarezerwować, jest reprezentowany jako pokój.
 
-1. Otwórz obszar z **Rooms**.
+1. Otwórz obszar z **Pokoje**.
 2. Dodaj pokój.
 3. Nadaj mu jasną nazwę i opis.
 4. W razie potrzeby dodaj dane kontaktowe lub adres administratora.
@@ -41,7 +41,7 @@ Otwórz widok kalendarza, wybierz dostępny przedział czasowy i utwórz krótk�
 - rezerwacja pojawia się w oczekiwanym pokoju i strefie czasowej;
 - kolejna nakładająca się rezerwacja zostaje odrzucona;
 - twórca może edytować lub usunąć rezerwację;
-- administrator może nim zarządzać; I
+- administrator może nim zarządzać; i
 - skonfigurowani odbiorcy e-maili otrzymają wiadomość.
 
 Usuń rezerwację testową po zakończeniu weryfikacji.
@@ -53,7 +53,7 @@ Jako administrator otwórz **Help** i potwierdź:
 - MRBS raportuje wersję 1.12.2;
 - oczekiwany system baz danych jest podłączony;
 - zamierzone metody uwierzytelniania i sesji są aktywne;
-- czas serwera i strefa czasowa pokoju są prawidłowe; I
+- czas serwera i strefa czasowa pokoju są prawidłowe; i
 - załadowane są wymagane rozszerzenia PHP.
 
 Następnie przejrzyj:

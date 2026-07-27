@@ -783,7 +783,7 @@ plugins:
             "Recurring bookings": "Rezerwacje powtarzające się"
             "Search and reports": "Wyszukiwanie i raporty"
             "Administrator guide": "Przewodnik administratora"
-            "Areas and rooms": "Powierzchnie i pomieszczenia"
+            "Areas and rooms": "Strefy i pokoje"
             "Users and permissions": "Użytkownicy i uprawnienia"
             "Configuration": "Konfiguracja"
             "config.inc.php in depth": "config.inc.php szczegółowo"

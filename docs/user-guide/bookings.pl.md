@@ -10,7 +10,7 @@ Wypełnij formularz rezerwacji:
 - data i godzina rozpoczęcia i zakończenia;
 - pokój;
 - rodzaj rezerwacji;
-- opis i ewentualne pola niestandardowe; I
+- opis i ewentualne pola niestandardowe; i
 - opcje prywatności, potwierdzenia lub rejestracji, jeśli są włączone.
 
 Zapisz rezerwację. MRBS sprawdza wniosek pod kątem istniejących rezerwacji i zasad rezerwacji obszaru przed zapisaniem go w bazie danych.

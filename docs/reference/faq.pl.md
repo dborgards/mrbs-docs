@@ -17,7 +17,7 @@ Najpierw przeczytaj dzienniki błędów serwera WWW i PHP. Pusta strona jest jed
 1. obsługiwana wersja PHP i wymagane rozszerzenia;
 2. `config.inc.php` z `php -l config.inc.php`;
 3. łączność z bazą danych i pasujący sterownik PDO;
-4. uprawnienia do plików i aktywna konfiguracja PHP; I
+4. uprawnienia do plików i aktywna konfiguracja PHP; i
 5. czy nieudane żądanie dotrze do zamierzonej instalacji MRBS.
 
 Nie włączaj publicznego wyświetlania błędów PHP w systemie produkcyjnym i nie wklejaj poświadczeń w zgłoszeniu. Zobacz [Rozwiązywanie problemów](../operations/troubleshooting.md). Oryginalny [sprawa wsparcia nr 1007](https://github.com/meeting-room-booking-system/mrbs-code/issues/1007) nie zawierał potwierdzonej poprawki specyficznej dla produktu, dlatego ta odpowiedź zaczyna się od dowodów z lokalnych dzienników.
@@ -70,7 +70,7 @@ Gdy ustawiono `$ldap_admin_group_dn`, MRBS używa tej grupy zamiast `$auth['admi
 
 - pełna nazwa DN grupy;
 - `$ldap_group_member_attrib` — `memberof` domyślnie;
-- że tożsamość wyszukiwania LDAP może odczytać atrybuty członkostwa użytkownika; I
+- że tożsamość wyszukiwania LDAP może odczytać atrybuty członkostwa użytkownika; i
 - czy katalog zwraca członkostwo bezpośrednie czy zagnieżdżone.
 
 Tymczasowo włącz diagnostykę LDAP tylko w chronionym środowisku testowym, a następnie usuń ją. W [numer 3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943) tożsamość wyszukiwania nie mogła początkowo odczytać wymaganych informacji o grupie.
@@ -115,7 +115,7 @@ Zobacz [numer 4011](https://github.com/meeting-room-booking-system/mrbs-code/iss
 
 ### Dlaczego twórca rezerwacji nie widzi opcji Edytuj ani Usuń?
 
-Sprawdź politykę rezerwacji istniejącego obszaru pod adresem **Rooms**. Wcześniejsze/przyszłe limity edycji i zasady dotyczące wcześniejszych rezerwacji mogą uniemożliwić te działania nawet twórcy. Potwierdź także tożsamość zalogowanego użytkownika, własność, status administratora oraz to, czy element jest pojedynczym wystąpieniem czy serią.
+Sprawdź politykę rezerwacji istniejącego obszaru pod adresem **Pokoje**. Wcześniejsze/przyszłe limity edycji i zasady dotyczące wcześniejszych rezerwacji mogą uniemożliwić te działania nawet twórcy. Potwierdź także tożsamość zalogowanego użytkownika, własność, status administratora oraz to, czy element jest pojedynczym wystąpieniem czy serią.
 
 Zmiana `areadefaults.inc.php` nie powoduje aktualizacji istniejącego obszaru. Zobacz [numer 3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) i [Zasady rezerwacji](../admin-guide/booking-policies.md).
 

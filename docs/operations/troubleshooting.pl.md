@@ -48,7 +48,7 @@ Typowe przyczyny obejmują:
 - edytowanie pliku ustawień domyślnych zamiast `config.inc.php`;
 - zmiana domyślnych ustawień obszaru, gdy istniejący obszar ma ustawienia bazy danych;
 - edytowanie innego wdrożenia lub witryny w trybie wielu lokalizacji;
-- PHP buforowanie kodu operacji; I
+- PHP buforowanie kodu operacji; i
 - późniejsze przypisanie konfiguracji zastępuje wcześniejsze.
 
 ## Zbierz użyteczną diagnostykę
