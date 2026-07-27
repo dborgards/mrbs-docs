@@ -39,7 +39,7 @@ Configureer de webserver zo dat `/var/www/mrbs` de hoofdmap van het toepassingsd
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Controleer `grant.pg.sql` of het runtime-databaseaccount expliciete machtigingen nodig heeft.
+    Controleer `grant.pg.sql` als het databaseaccount van de toepassing expliciete machtigingen nodig heeft.
 
 De schemascripts gebruiken het tabelvoorvoegsel `mrbs_`. Als u `$db_tbl_prefix` wijzigt, moet u hetzelfde voorvoegsel consequent op het schema toepassen.
 

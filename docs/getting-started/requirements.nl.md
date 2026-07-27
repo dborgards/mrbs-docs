@@ -46,10 +46,10 @@ De webserver gebruikt mogelijk een andere PHP installatie. Na de installatie kan
 Creëer:
 
 - een lege database voor MRBS;
-- een databaseaccount MRBS die tijdens runtime kan worden gebruikt; en
+- een databaseaccount dat de MRBS-toepassing kan gebruiken; en
 - inloggegevens met rechten voor het wijzigen van het schema voor installatie en upgrades.
 
-Het upgradeaccount kan gescheiden zijn van het runtime-account met lagere bevoegdheden. Maak altijd een back-up van de database voordat u een upgrade uitvoert.
+Het upgradeaccount kan gescheiden zijn van het toepassingsaccount met lagere bevoegdheden. Maak altijd een back-up van de database voordat u een upgrade uitvoert.
 
 ## Voordat u verdergaat
 

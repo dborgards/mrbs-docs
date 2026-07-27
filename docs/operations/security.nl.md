@@ -18,7 +18,7 @@ Houd PHP, de database, de webserver en het besturingssysteem binnen de ondersteu
 
 ## Databaserechten
 
-Gebruik een speciaal runtime-databaseaccount. Verleen alleen de rechten die de toepassing vereist. Gebruik een afzonderlijk schemawijzigingsaccount voor upgrades waar dit operationeel praktisch haalbaar is.
+Gebruik een speciaal databaseaccount voor de toepassing en verleen alleen de vereiste rechten. Gebruik waar dit operationeel haalbaar is een afzonderlijk account voor schemawijzigingen tijdens upgrades.
 
 Back-ups bevatten boekings- en gebruikersgegevens en vereisen dezelfde bescherming als de productiedatabase.
 

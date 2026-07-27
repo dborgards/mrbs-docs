@@ -29,7 +29,7 @@ In het bijzonder:
 
 MRBS upgradet ondersteunde historische schema's automatisch wanneer de applicatie voor het eerst wordt uitgevoerd. Het kan databasereferenties opvragen met rechten om tabellen te wijzigen.
 
-Gebruik een speciaal upgradeaccount als het normale runtime-account het schema niet kan wijzigen.
+Gebruik een speciaal upgradeaccount als het normale databaseaccount van de toepassing het schema niet kan wijzigen.
 
 ## Verificatie
 
