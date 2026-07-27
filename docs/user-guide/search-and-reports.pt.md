@@ -1,12 +1,12 @@
 # Pesquisa e relatórios
 
-A pesquisa ajuda os usuários a encontrar reservas. Os relatórios fornecem resultados estruturados para um intervalo de datas e podem ser exportados.
+A pesquisa ajuda os utilizadores a encontrar reservas. Os relatórios fornecem resultados estruturados para um intervalo de datas e podem ser exportados.
 
 ## Pesquisar
 
-Use a pesquisa quando souber parte do título, descrição, criador ou outro campo indexado de uma reserva. Os resultados são paginados; o tamanho de página padrão é controlado por `$search["count"]`.
+Utilize a pesquisa quando souber parte do título, descrição, criador ou outro campo indexado de uma reserva. Os resultados são paginados; o tamanho de página predefinido é controlado por `$search["count"]`.
 
-Os campos privados e os dados da reserva permanecem sujeitos a controlo de acesso.
+Os campos privados e os dados da reserva continuam sujeitos a controlo de acesso.
 
 ## Relatórios
 
@@ -17,20 +17,20 @@ Os relatórios podem ser filtrados por:
 - tipo de reserva;
 - criador;
 - descrição ou outros campos de reserva; e
-- campos personalizados adicionados ao banco de dados.
+- campos personalizados adicionados à base de dados.
 
-O período de relatório padrão é de 60 dias em MRBS 1.12.2.
+O período de reporte padrão é de 60 dias em MRBS 1.12.2.
 
 ## Exportar
 
-Dependendo do relatório e da configuração da instalação, os resultados podem ser baixados como CSV, planilha ou outros formatos suportados.
+Dependendo do relatório e da configuração da instalação, os resultados podem ser descarregados como CSV, folha de cálculo ou outros formatos suportados.
 
 As entradas do calendário também podem ser exportadas como dados do iCalendar. Destina-se à troca com clientes de calendário e outros sistemas de agendamento.
 
 ## Relatórios públicos
 
-Os administradores podem expor relatórios selecionados sem autenticação normal usando chaves de relatório e listas de permissões. Isso está desabilitado por padrão.
+Os administradores podem expor relatórios selecionados sem autenticação normal utilizando chaves de relatório e listas de permissões. Isto está desativado por padrão.
 
 !!! warning
 
-    O acesso ao relatório público pode revelar informações de reserva. Restrinja áreas e salas permitidas, use chaves indecifráveis ​​e verifique o resultado enquanto estiver desconectado antes de publicar um link.
+    O acesso ao relatório público pode revelar informações de reserva. Restrinja as áreas e salas permitidas, utilize chaves indecifráveis ​​e verifique o resultado enquanto estiver desligado antes de publicar um link.

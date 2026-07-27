@@ -1,6 +1,6 @@
 # LDAP autenticação
 
-A autenticação LDAP verifica os usuários MRBS em um diretório LDAP, como OpenLDAP ou Microsoft Active Directory.
+A autenticação LDAP verifica os utilizadores MRBS num diretório LDAP, como o OpenLDAP ou o Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";
@@ -9,34 +9,34 @@ $auth["session"] = "php";
 
 A extensão PHP LDAP deve ser instalada.
 
-## Configurações de conexão
+## Configurações de ligação
 
-Configure os servidores de diretório, versão do protocolo, segurança de transporte, nome distinto base e filtros de pesquisa em `config.inc.php`. Copie as configurações LDAP relevantes de `systemdefaults.inc.php` antes de alterá-las.
+Configure os servidores de diretório, a versão do protocolo, a segurança de transporte, o nome distinto base e os filtros de pesquisa em `config.inc.php`. Copie as definições LDAP relevantes de `systemdefaults.inc.php` antes de as alterar.
 
-Prefira transporte criptografado:
+Prefira o transporte encriptado:
 
 - LDAPS quando suportado; ou
 - LDAP com StartTLS.
 
 Instale e verifique a cadeia de certificados do servidor de diretório. Não desative a verificação para solucionar um problema de certificado.
 
-## Pesquisa de usuário
+## Pesquisa de utilizador
 
-O nome de login é localizado usando o atributo e o filtro do usuário configurados. Os layouts de diretório são diferentes, então teste com:
+O nome de início de sessão é localizado utilizando o atributo e o filtro do utilizador configurados. Os layouts dos diretórios são diferentes, por isso teste com:
 
-- um usuário normal;
+- um utilizador normal;
 - um administrador;
-- um usuário fora da unidade organizacional permitida;
+- um utilizador fora da unidade organizacional permitida;
 - uma conta desativada; e
-- um nome de usuário contendo caracteres não ASCII válidos, se aplicável.
+- um nome de utilizador contendo caracteres não ASCII válidos, se aplicável.
 
 ## Grupos e administradores
 
-MRBS pode usar atributos de diretório e associação de grupo para identificar ou descrever usuários. Certifique-se de que o comportamento do grupo aninhado corresponda ao seu diretório e documente quais grupos concedem administração MRBS.
+MRBS pode utilizar atributos de diretório e associação de grupo para identificar ou descrever utilizadores. Certifique-se de que o comportamento do grupo aninhado corresponde ao seu diretório e documente quais os grupos que concedem administração MRBS.
 
 ## Mapeamento de atributos
 
-Os mapeamentos opcionais podem recuperar endereços de e-mail e nomes de exibição:
+Os mapeamentos opcionais podem recuperar endereços de e-mail e nomes de apresentação:
 
 ```php
 $ldap_get_user_email = true;
@@ -44,10 +44,10 @@ $ldap_email_attrib = 'mail';
 $ldap_name_attrib = 'cn';
 ```
 
-Os nomes dos atributos e os formatos retornados variam entre as implementações LDAP.
+Os nomes dos atributos e os formatos devolvidos variam entre as implementações LDAP.
 
 ## Solução de problemas com segurança
 
-LDAP opções de depuração podem expor detalhes do diretório. Habilite-os apenas para um teste limitado, restrinja o acesso à saída e desabilite-os imediatamente depois.
+LDAP as opções de depuração podem expor os detalhes do diretório. Ative-os apenas para um teste limitado, restrinja o acesso à saída e desative-os imediatamente a seguir.
 
-Quando o login falhar, verifique o transporte e os certificados antes de alterar os filtros ou credenciais de pesquisa.
+Quando o login falhar, verifique o transporte e os certificados antes de alterar os filtros ou as credenciais de pesquisa.

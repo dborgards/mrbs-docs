@@ -1,10 +1,10 @@
 # Notificações por e-mail
 
-MRBS pode notificar administradores, contatos de sala, criadores de reservas e outros destinatários quando as reservas mudam.
+MRBS pode notificar administradores, contactos de sala, criadores de reservas e outros destinatários quando as reservas mudam.
 
 ## Escolha um back-end
 
-MRBS 1.12.2 suporta backends PHP mail, Sendmail, qmail e SMTP. SMTP geralmente é a opção mais fácil de diagnosticar e proteger.
+MRBS 1.12.2 suporta backends PHP mail, Sendmail, qmail e SMTP. SMTP é, geralmente, a opção mais fácil de diagnosticar e proteger.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -21,7 +21,7 @@ Não publique credenciais de email.
 
 ## Configurar remetente e destinatários
 
-Defina um endereço de remetente válido e decida quais funções receberão mensagens:
+Defina um endereço de remetente válido e decida quais as funções que receberão mensagens:
 
 ```php
 $mail_settings['from'] = 'mrbs@example.org';
@@ -33,7 +33,7 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Você pode ativar mensagens de forma independente para reservas novas, alteradas e excluídas.
+Pode ativar mensagens de forma independente para reservas novas, alteradas e eliminadas.
 
 ## Conteúdo da mensagem
 
@@ -43,7 +43,7 @@ As mensagens podem incluir:
 - Formatação HTML; e
 - um anexo do iCalendar.
 
-Considere a privacidade antes de incluir detalhes completos. O e-mail sai do limite de controle de acesso do aplicativo.
+Considere a privacidade antes de incluir os detalhes completos. O e-mail sai do limite de controlo de acesso da aplicação.
 
 ## Segurança de transporte
 
@@ -55,17 +55,17 @@ $smtp_settings['ssl_verify_peer_name'] = true;
 $smtp_settings['ssl_allow_self_signed'] = false;
 ```
 
-Instale a autoridade de certificação correta em vez de desabilitar a verificação.
+Instale a autoridade de certificação correta em vez de desativar a verificação.
 
 ## Notificações de teste
 
-Crie, altere e exclua uma reserva de teste. Verificar:
+Crie, altere e apague uma reserva de teste. Verificar:
 
 - endereços do remetente e de resposta;
 - destinatários pretendidos para e Cc;
 - entrega de administrador de área e sala;
 - Renderização de HTML e texto simples;
 - Comportamento de anexo do iCalendar; e
-- logs do servidor de correio quando uma mensagem não chega.
+- registos do servidor de correio quando uma mensagem não chega.
 
-Habilite `$mail_settings['debug']` apenas temporariamente e garanta que a saída de depuração não possa expor credenciais aos usuários.
+Ative `$mail_settings['debug']` apenas temporariamente e garanta que a saída de depuração não pode expor as credenciais aos utilizadores.

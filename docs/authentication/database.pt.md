@@ -1,6 +1,6 @@
-# Autenticação de banco de dados
+# Autenticação de base de dados
 
-O método padrão `db` armazena usuários, hashes de senha, campos de perfil e níveis de acesso no banco de dados MRBS.
+O método padrão `db` armazena utilizadores, hashes de palavras-passe, campos de perfil e níveis de acesso na base de dados MRBS.
 
 ```php
 $auth["type"] = "db";
@@ -9,17 +9,17 @@ $auth["session"] = "php";
 
 ## Administrador inicial
 
-Em uma instalação vazia, MRBS solicita a primeira conta de administrador. Posteriormente, os administradores gerenciam os usuários por meio da interface web.
+Numa instalação vazia, MRBS solicita a primeira conta de administrador. Posteriormente, os administradores gerem os utilizadores através da interface web.
 
-## Administração de usuários
+## Administração de utilizadores
 
-A autenticação de banco de dados suporta:
+A autenticação de base de dados suporta:
 
-- criação e exclusão de usuários;
+- criação e eliminação de utilizadores;
 - níveis de acesso de administrador;
-- alterações e redefinições de senha;
-- campos de perfil, como nome de exibição e e-mail; e
-- proteção de campos selecionados contra edições do usuário.
+- alterações e redefinições de palavra-passe;
+- campos de perfil, como o nome de utilizador e o e-mail; e
+- proteção dos campos selecionados contra edições do utilizador.
 
 Os campos protegidos padrão são:
 
@@ -31,30 +31,30 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
-## Redefinição de senha
+## Redefinição de palavra-passe
 
-A redefinição de senha depende de um endereço de e-mail de usuário válido e de e-mail de saída configurado corretamente. A chave de redefinição tem vida útil limitada:
+A redefinição da palavra-passe depende de um endereço de e-mail de utilizador válido e de e-mail de saída configurado corretamente. A chave de reposição tem uma vida útil limitada:
 
 ```php
 $auth['db']['reset_key_expiry'] = 60 * 60 * 24;
 ```
 
-Teste todo o fluxo de redefinição antes de confiar nele para recuperação de conta.
+Teste todo o fluxo de reposição antes de confiar nele para a recuperação da conta.
 
-## Exclusão de usuário
+## Exclusão de utilizador
 
-MRBS pode impedir a exclusão de usuários referenciados pelas reservas:
+MRBS pode impedir a eliminação dos utilizadores referenciados pelas reservas:
 
 ```php
 $auth['db']['prevent_deletion_of_users_in_bookings'] = true;
 ```
 
-Isso pode preservar a integridade da atribuição e do relatório. Decida se a sua política de retenção e privacidade favorece a preservação do registro da conta ou a remoção de dados pessoais.
+Isto pode preservar a integridade da atribuição e do relatório. Decida se a sua política de retenção e privacidade favorece a preservação do registo da conta ou a remoção de dados pessoais.
 
 ## Orientação operacional
 
 - Dê a cada pessoa uma conta individual.
-- Não compartilhe credenciais de administrador.
-- Proteja a entrega de e-mail usada para redefinição de senha.
-- Revise as contas de administrador regularmente.
-- Faça backup do banco de dados porque ele contém o armazenamento de identidades completo.
+- Não partilhe credenciais de administrador.
+- Proteja a entrega de e-mail utilizada para a redefinição de palavras-passe.
+- Reveja as contas de administrador regularmente.
+- Faça cópias de segurança da base de dados porque contém o armazenamento de identidades completo.

@@ -1,6 +1,6 @@
 # Multisite
 
-O modo multisite permite que uma instalação de código MRBS atenda a vários sites logicamente separados.
+O modo multisite permite que uma instalação de código MRBS sirva vários sites logicamente separados.
 
 ```php
 $multisite = true;
@@ -14,7 +14,7 @@ sites/
     └── config.inc.php
 ```
 
-Os sites são selecionados usando a string de consulta:
+Os sites são selecionados utilizando a string de consulta:
 
 ```text
 https://rooms.example.org/?site=example
@@ -22,25 +22,25 @@ https://rooms.example.org/?site=example
 
 ## Modelo de isolamento
 
-Cada site deve usar no mínimo seu próprio prefixo de tabela:
+Cada site deve utilizar no mínimo o seu próprio prefixo de tabela:
 
 ```php
 $db_tbl_prefix = 'example_';
 ```
 
-A configuração do site também pode substituir o tema, a autenticação, o email e outras configurações.
+A configuração do site pode também substituir o tema, a autenticação, o email e outras definições.
 
 !!! warning
 
-    Multisite é um código de aplicativo compartilhado, não um forte isolamento de locatário. Um erro de configuração ou vulnerabilidade de aplicativo pode afetar mais de um site. Use implantações separadas onde for necessário um isolamento mais forte.
+    O multisite é um código de aplicação partilhado, não um forte isolamento do locatário. Um erro de configuração ou vulnerabilidade de aplicação pode afetar mais do que um website. Utilize implementações separadas onde for necessário um isolamento mais forte.
 
 ## Considerações operacionais
 
-- Faça backup das tabelas e configurações de cada site.
-- Aplique atualizações a todos os sites juntos porque eles compartilham código.
+- Faça cópias de segurança das tabelas e configurações de cada site.
+- Aplique atualizações a todos os sites em conjunto porque partilham código.
 - Teste a autenticação separadamente para cada site.
-- Certifique-se de que os links gerados mantenham a seleção do site.
+- Certifique-se de que os links gerados mantêm a seleção do site.
 - Verifique o modo quiosque e os relatórios públicos em cada contexto do site.
-- Documente os prefixos da tabela para evitar manutenção acidental entre sites.
+- Documente os prefixos da tabela para evitar a manutenção acidental entre sites.
 
 A autenticação multisite do WordPress não é suportada pela integração MRBS 1.12.2.

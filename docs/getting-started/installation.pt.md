@@ -1,10 +1,10 @@
 # Instalação
 
-Uma instalação MRBS possui três partes: arquivos de aplicativo, tabelas de banco de dados e configuração do site.
+Uma instalação MRBS tem três partes: ficheiros de aplicação, tabelas de base de dados e configuração do site.
 
-## 1. Instale os arquivos do aplicativo
+## 1. Instale os ficheiros da aplicação
 
-Baixe a versão MRBS 1.12.2 e descompacte-a fora da raiz da web. Publique o conteúdo de seu diretório `web/` na URL onde MRBS deve estar disponível.
+Descarregue a versão MRBS 1.12.2 e descomprima-a fora da raiz da web. Publique o conteúdo do seu diretório `web/` no URL onde MRBS deve estar disponível.
 
 Por exemplo:
 
@@ -13,17 +13,17 @@ tar -xzf mrbs-1.12.2.tar.gz
 cp -R mrbs-1.12.2/web /var/www/mrbs
 ```
 
-Configure o servidor web para que `/var/www/mrbs` seja a raiz do documento do aplicativo ou seja exposto como um caminho dedicado.
+Configure o servidor web de modo a que `/var/www/mrbs` seja a raiz do documento da aplicação ou seja exposto como um caminho dedicado.
 
-!!! warning "Publicar apenas o diretório do aplicativo"
+!!! warning "Publicar apenas o diretório da aplicação"
 
-    A versão contém scripts de banco de dados e arquivos de projeto fora de `web/`. Eles não precisam ser acessíveis ao público.
+    A versão contém scripts de base de dados e ficheiros de projeto fora de `web/`. Não precisam de ser acessíveis ao público.
 
-## 2. Crie o banco de dados
+## 2.º Crie o banco de dados
 
 === "MySQL ou MariaDB"
 
-    Crie o banco de dados e carregue o esquema fornecido com a versão:
+    Crie a base de dados e carregue o esquema fornecido com a versão:
 
     ```console
     mysqladmin create mrbs
@@ -32,27 +32,27 @@ Configure o servidor web para que `/var/www/mrbs` seja a raiz do documento do ap
 
 === "PostgreSQL"
 
-    Crie um banco de dados UTF-8 e carregue o esquema PostgreSQL:
+    Crie uma base de dados UTF-8 e carregue o esquema PostgreSQL:
 
     ```console
     createdb -E UTF8 -T template0 mrbs
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Revise `grant.pg.sql` se a conta do banco de dados de tempo de execução precisar de permissões explícitas.
+    Reveja `grant.pg.sql` se a conta da base de dados de tempo de execução necessitar de permissões explícitas.
 
-Os scripts de esquema usam o prefixo de tabela `mrbs_`. Se você alterar `$db_tbl_prefix`, aplique o mesmo prefixo consistentemente ao esquema.
+Os scripts de esquema utilizam o prefixo de tabela `mrbs_`. Se alterar `$db_tbl_prefix`, aplique o mesmo prefixo de forma consistente ao esquema.
 
-## 3. Crie a configuração
+## 3.º Crie a configuração
 
-Copie o arquivo de amostra:
+Copie o ficheiro de exemplo:
 
 ```console
 cd /var/www/mrbs
 cp config.inc.php-sample config.inc.php
 ```
 
-Edite `config.inc.php` e defina pelo menos o fuso horário e a conexão com o banco de dados:
+Edite `config.inc.php` e defina, pelo menos, o fuso horário e a ligação à base de dados:
 
 ```php
 $timezone = "Europe/Berlin";
@@ -65,15 +65,15 @@ $db_password = "replace-this-password";
 $db_tbl_prefix = "mrbs_";
 ```
 
-Para PostgreSQL, use:
+Para PostgreSQL, utilize:
 
 ```php
 $dbsys = "pgsql";
 ```
 
-Mantenha `config.inc.php` legível apenas pela conta do servidor web e administradores confiáveis porque contém credenciais.
+Mantenha `config.inc.php` legível apenas pela conta do servidor web e administradores fidedignos porque contém credenciais.
 
-## 4. Abra MRBS
+## 4.º Abra MRBS
 
 Visite o URL configurado, por exemplo:
 
@@ -81,14 +81,14 @@ Visite o URL configurado, por exemplo:
 https://rooms.example.org/
 ```
 
-Com o método de autenticação padrão `db`, MRBS solicita que você crie o primeiro administrador. Continue com [Primeira configuração](first-setup.md).
+Com o método de autenticação padrão `db`, o MRBS solicita que crie o primeiro administrador. Continue com [Primeira configuração](first-setup.md).
 
 ## Propriedade de configuração
 
-Não edite `systemdefaults.inc.php` ou `areadefaults.inc.php`. Copie apenas as configurações que você precisa substituir em `config.inc.php`.
+Não edite `systemdefaults.inc.php` ou `areadefaults.inc.php`. Copie apenas as definições que precisa de substituir em `config.inc.php`.
 
 Esta separação é importante durante as atualizações:
 
-- `systemdefaults.inc.php` contém padrões do aplicativo;
-- `areadefaults.inc.php` contém padrões para áreas recém-criadas;
-- `config.inc.php` contém suas substituições específicas da instalação.
+- `systemdefaults.inc.php` contém os padrões da aplicação;
+- `areadefaults.inc.php` contém normas para áreas recém-criadas;
+- `config.inc.php` contém as suas substituições específicas da instalação.

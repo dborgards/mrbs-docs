@@ -1,10 +1,10 @@
-# Provedores de identidade externos
+# Fornecedores de identidade externos
 
-MRBS 1.12.2 pode ser integrado a vários sistemas de identidade existentes. Prefira o método já operado e apoiado pela sua organização.
+MRBS 1.12.2 pode ser integrado em vários sistemas de identidade existentes. Prefira o método já operado e apoiado pela sua organização.
 
 ## CAS
 
-Configure o host, a porta e o contexto do CAS e forneça um caminho de certificado de CA confiável.
+Configure o host, a porta e o contexto CAS e forneça um caminho de certificado CA fidedigno.
 
 ```php
 $auth["type"] = "cas";
@@ -14,11 +14,11 @@ $auth['cas']['context'] = '/cas';
 $auth['cas']['ca_cert_path'] = '/path/to/ca-chain.pem';
 ```
 
-Mantenha a validação do servidor habilitada na produção.
+Mantenha a validação do servidor ativada na produção.
 
 ## SAML
 
-O suporte SAML usa uma instalação existente do SimpleSAMLphp. Configure seu caminho absoluto, fonte de autenticação e mapeamento de atributos:
+O suporte SAML utiliza uma instalação existente do SimpleSAMLphp. Configure o seu caminho absoluto, a fonte de autenticação e o mapeamento de atributos:
 
 ```php
 $auth["type"] = "saml";
@@ -27,31 +27,31 @@ $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
 ```
 
-Mapeie uma identidade única e imutável para o nome de usuário MRBS. Teste a ausência e alterações de atributos, bem como o caminho de sucesso.
+Mapear uma identidade única e imutável para o nome de utilizador MRBS. Teste a ausência e alterações de atributos, bem como o percurso de sucesso.
 
 ## WordPress e Joomla
 
-Esses métodos carregam o CMS circundante e reutilizam suas contas e funções. Configure o caminho de instalação relativo e mapeie explicitamente as funções de usuário e administrador.
+Estes métodos carregam o CMS circundante e reutilizam as suas contas e funções. Configure o caminho de instalação relativo e mapeie explicitamente as funções de utilizador e administrador.
 
 As atualizações do CMS podem afetar o comportamento de integração. Teste o login MRBS após cada atualização do CMS.
 
 ## Wix
 
-A integração Wix usa uma chave de API do site e um selo ou informações de perfil. Mantenha as credenciais da API fora do repositório e use as permissões mais restritas disponíveis.
+A integração Wix utiliza uma chave API do site e um selo ou informações de perfil. Mantenha as credenciais da API fora do repositório e utilize as permissões mais restritas disponíveis.
 
 ## Banco de dados externo
 
-`db_ext` lê usuários de um banco de dados SQL separado. Configure uma conta de banco de dados dedicada somente leitura sempre que possível e selecione o formato de senha correto.
+`db_ext` lê os utilizadores de uma base de dados SQL separada. Configure uma conta de base de dados dedicada de leitura apenas sempre que possível e selecione o formato de palavra-passe correto.
 
 ## Programa externo
 
-O método `ext` passa o trabalho de autenticação para um executável configurado. Trate o programa e cada argumento como sensíveis à segurança. Evite interpolação de shell, restrinja permissões do sistema de arquivos e nunca registre senhas.
+O método `ext` passa o trabalho de autenticação para um executável configurado. Trate o programa e cada argumento como sensíveis à segurança. Evite a interpolação de shell, restrinja as permissões do sistema de ficheiros e nunca registe palavras-passe.
 
 ## Lista de verificação de implementação
 
-- Verifique o provedor de identidade TLS.
-- Mapeie administradores explicitamente.
+- Verifique o fornecedor de identidade TLS.
+- Mapeie os administradores explicitamente.
 - Teste o logout e a expiração da sessão.
-- Teste usuários desabilitados e removidos.
-- Defina o comportamento durante o tempo de inatividade do provedor.
+- Teste os utilizadores desativados e removidos.
+- Defina o comportamento durante o tempo de inatividade do fornecedor.
 - Mantenha um procedimento de recuperação para erros de configuração.

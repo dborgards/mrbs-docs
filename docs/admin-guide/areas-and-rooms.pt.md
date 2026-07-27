@@ -1,54 +1,54 @@
 # Áreas e quartos
 
-Áreas e salas são o núcleo de uma instalação MRBS.
+As áreas e as salas são o núcleo de uma instalação MRBS.
 
-## Planeje a hierarquia
+## Planeie a hierarquia
 
-Use uma área para recursos que compartilham comportamento de agendamento. Bons limites de área incluem:
+Utilize uma área para recursos que partilhem o comportamento de agendamento. Bons limites de área incluem:
 
-- um prédio ou campus;
+- um edifício ou campus;
 - um fuso horário;
 - um departamento com administradores próprios;
 - um cronograma ou resolução de tempo; ou
 - uma política comum de reserva e privacidade.
 
-Use salas para os recursos individuais que as pessoas reservam.
+Utilize salas para os recursos individuais que as pessoas reservam.
 
 ## Configurações de área
 
 A administração da área controla configurações como:
 
 - fuso horário;
-- agendamento baseado em tempo ou período;
-- horários de abertura e fechamento;
-- resolução de intervalo de tempo e duração padrão;
+- agendamento baseado no tempo ou no período;
+- horários de abertura e fecho;
+- resolução padrão do intervalo de tempo e duração;
 - janelas de reserva antecipada e cancelamento;
 - duração máxima da reserva e limites de utilização;
 - privacidade;
 - aprovação, lembretes e confirmação;
-- registro; e
+- registo; e
 - tipo de reserva padrão.
 
-As configurações salvas para uma área existente são armazenadas no banco de dados.
+As definições guardadas para uma área existente são armazenadas na base de dados.
 
 !!! important
 
-    `areadefaults.inc.php` fornece padrões para áreas **new**. Alterá-lo não atualiza as áreas existentes. Edite áreas existentes através de **Rooms**.
+    `areadefaults.inc.php` fornece normas para as áreas **new**. Alterá-lo não atualiza as áreas existentes. Edite as áreas existentes através de **Rooms**.
 
 ## Configurações da sala
 
-Dê a cada cômodo um nome único e reconhecível. As descrições podem incluir capacidade, equipamento, acessibilidade ou instruções de localização.
+Dê a cada divisão um nome único e reconhecível. As descrições podem incluir a capacidade, o equipamento, a acessibilidade ou as instruções de localização.
 
-Os campos de contato do administrador podem ser usados para notificação e gerenciamento delegado. Mantenha os endereços atualizados, especialmente quando os administradores de área ou sala recebem mensagens de reserva.
+Os campos de contacto do administrador podem ser utilizados para notificação e gestão delegada. Mantenha os endereços atualizados, especialmente quando os administradores de área ou de sala recebem mensagens de reserva.
 
 ## Modo período
 
 O modo período substitui os horários do relógio por intervalos nomeados, como aulas ou turnos. Defina os períodos na configuração antes de criar ou alterar uma área que os utilize.
 
-Alterações em um horário em tempo real podem afetar a forma como as reservas existentes são exibidas. Planeje e teste mudanças significativas no período antes de aplicá-las na produção.
+As alterações num horário em tempo real podem afetar a forma como as reservas existentes são apresentadas. Planeie e teste alterações significativas no período antes de as aplicar na produção.
 
 ## Campos de sala personalizados
 
-MRBS pode exibir colunas adicionais do banco de dados nas salas. Os campos personalizados exigem uma alteração de esquema e configuração de rótulos ou opções de seleção.
+MRBS pode apresentar colunas adicionais da base de dados nas salas. Os campos personalizados requerem uma alteração de esquema e a configuração de etiquetas ou opções de seleção.
 
-Faça backup do banco de dados primeiro e siga as regras de campo personalizado no documento `INSTALL` original para MRBS 1.12.2.
+Faça primeiro o backup da base de dados e siga as regras de campo personalizado no documento `INSTALL` original para MRBS 1.12.2.

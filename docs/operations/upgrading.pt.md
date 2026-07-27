@@ -1,35 +1,35 @@
 # Atualizando
 
-Planeje uma atualização MRBS como uma alteração no aplicativo e no banco de dados.
+Planeie uma atualização MRBS como uma alteração na aplicação e na base de dados.
 
 ## Antes da atualização
 
-1. Leia as notas de lançamento de cada versão que está sendo cruzada.
-2. Faça backup do banco de dados e verifique se ele pode ser restaurado.
-3. Faça backup de `config.inc.php`, temas personalizados, arquivos de perguntas frequentes do site e outras alterações locais.
-4. Registre o PHP atual, banco de dados, autenticação e configuração de correio.
-5. Agende uma janela de manutenção para sistemas de produção.
+1. Leia as notas de lançamento de cada versão que está a ser cruzada.
+2. Faça uma cópia de segurança da base de dados e verifique se pode ser restaurada.
+3. Faça cópias de segurança de `config.inc.php`, temas personalizados, ficheiros de perguntas frequentes do site e outras alterações locais.
+4. Registe o PHP atual, a base de dados, a autenticação e a configuração de correio.
+5. Agende uma janela de manutenção para os sistemas de produção.
 
 !!! warning
 
-    Não substitua a instalação e presuma que as alterações locais sobreviverão. Compare sua configuração com a nova amostra e reaplique substituições intencionais.
+    Não substitua a instalação e presuma que as alterações locais sobreviverão. Compare a sua configuração com a nova amostra e volte a aplicar substituições intencionais.
 
-## Substitua os arquivos do aplicativo
+## Substitua os ficheiros da aplicação
 
-Instale uma cópia limpa da nova versão. Transporte arquivos específicos do site, não arquivos de aplicativos antigos.
+Instale uma cópia limpa da nova versão. Transporte ficheiros específicos do site, não ficheiros de aplicações antigas.
 
 Em particular:
 
-- comece com o novo `config.inc.php-sample`;
-- transferir os valores necessários do antigo `config.inc.php`;
+- comece pelo novo `config.inc.php-sample`;
+- transferir os montantes necessários do antigo `config.inc.php`;
 - reaplicar temas personalizados e conteúdo de perguntas frequentes deliberadamente; e
-- não substitua novos arquivos padrão por cópias antigas.
+- não substitua os novos ficheiros padrão por cópias antigas.
 
-## Atualização de banco de dados
+## Atualização de base de dados
 
-MRBS atualiza esquemas históricos suportados automaticamente quando o aplicativo é executado pela primeira vez. Pode solicitar credenciais de banco de dados com direitos para alterar tabelas.
+MRBS atualiza os esquemas históricos suportados automaticamente quando a aplicação é executada pela primeira vez. Pode solicitar credenciais de base de dados com direitos para alterar tabelas.
 
-Use uma conta de atualização dedicada se a conta de tempo de execução normal não puder alterar o esquema.
+Utilize uma conta de atualização dedicada se a conta de tempo de execução normal não puder alterar o esquema.
 
 ## Verificação
 
@@ -38,15 +38,15 @@ Após a atualização, teste:
 - login e logout;
 - acesso de administrador;
 - visualizações de dia, semana e mês;
-- criar, editar e excluir;
+- criar, editar e eliminar;
 - reservas recorrentes;
-- aprovação e registro quando habilitado;
-- pesquisa, relatórios e exportação;
+- aprovação e registo quando habilitado;
+- investigação, relatórios e exportação;
 - entrega de e-mail; e
-- caminhos de plano de fundo ou de integração, como LDAP, SAML ou login CMS.
+- caminhos de fundo ou de integração, como LDAP, SAML ou login CMS.
 
 Verifique a página do administrador **Help** para obter o MRBS esperado e as versões do esquema.
 
 ## Reverter
 
-Uma reversão requer os arquivos anteriores do aplicativo e um backup de banco de dados compatível. Restaurar apenas os arquivos pode deixar o aplicativo antigo conectado a um esquema mais recente.
+Uma reversão requer os ficheiros anteriores da aplicação e um backup de base de dados compatível. Restaurar apenas os ficheiros pode deixar a aplicação antiga ligada a um esquema mais recente.

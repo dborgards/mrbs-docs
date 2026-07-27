@@ -1,47 +1,47 @@
 # Segurança
 
-A segurança depende do servidor web, PHP, banco de dados, configuração MRBS e do provedor de identidade selecionado.
+A segurança depende do servidor web, PHP, base de dados, configuração MRBS e do fornecedor de identidade selecionado.
 
 ## Mantenha o software atualizado
 
-MRBS 1.12.2 contém correções de segurança, incluindo proteções contra redirecionamentos abertos e falsificação de solicitações do lado do servidor. Monitore versões posteriores e avisos de segurança em vez de tratar o 1.12.2 como permanentemente atual.
+MRBS 1.12.2 contém correções de segurança, incluindo proteções contra redireccionamentos abertos e falsificação de pedidos do lado do servidor. Monitorize versões posteriores e avisos de segurança em vez de tratar o 1.12.2 como permanentemente atual.
 
-Mantenha PHP, o banco de dados, o servidor web e o sistema operacional dentro dos ciclos de vida do fornecedor suportado.
+Mantenha PHP, a base de dados, o servidor web e o sistema operativo dentro dos ciclos de vida do fornecedor suportado.
 
 ## Proteja a configuração e o transporte
 
 - Sirva MRBS em vez de HTTPS.
 - Restrinja o acesso a `config.inc.php`.
-- Mantenha o banco de dados, SMTP, LDAP e credenciais de API fora do controle de origem.
-- Verifique pares e nomes de host TLS.
+- Mantenha a base de dados, SMTP, LDAP e as credenciais da API fora do controlo de origem.
+- Verifique os pares e os nomes de host TLS.
 - Alterne as credenciais após suspeita de exposição.
 
-## Privilégios de banco de dados
+## Privilégios de base de dados
 
-Use uma conta de banco de dados de tempo de execução dedicada. Conceda apenas os privilégios exigidos pelo aplicativo. Use uma conta separada de alteração de esquema para atualizações quando for operacionalmente viável.
+Utilize uma conta de base de dados de tempo de execução dedicada. Conceda apenas os privilégios exigidos pela aplicação. Utilize uma conta separada de alteração de esquema para atualizações quando for operacionalmente viável.
 
-Os backups contêm dados de reservas e de usuários e exigem a mesma proteção que o banco de dados de produção.
+Os backups contêm dados de reservas e de utilizadores e requerem a mesma proteção que a base de dados de produção.
 
 ## Acesso público
 
-Revise explicitamente o comportamento de desconectado:
+Reveja explicitamente o comportamento de desligado:
 
 - visibilidade dos detalhes da reserva;
 - reservas privadas;
 - pesquisas e relatórios públicos;
 - modo quiosque;
 - exportações de calendário; e
-- nomes de registro.
+- nomes de registo.
 
-Use `$auth['deny_public_access']` quando todo acesso exigir uma sessão.
+Utilize `$auth['deny_public_access']` quando todo o acesso exigir uma sessão.
 
-## Arquivos de instalação
+## Ficheiros de instalação
 
-Não exponha utilitários de teste, scripts SQL, backups, logs ou cópias de configuração por meio do servidor web. Arquivos como `testdata.php` são para teste e não devem permanecer acessíveis ao público.
+Não exponha utilitários de teste, scripts SQL, cópias de segurança, registos ou cópias de configuração através do servidor web. Ficheiros como `testdata.php` são para teste e não devem permanecer acessíveis ao público.
 
-## Registro
+## Registo
 
-Registre erros operacionais sem credenciais ou conteúdo de reserva privada. O registro de credenciais está desabilitado por padrão e deve permanecer desabilitado:
+Registe erros operacionais sem credenciais ou conteúdo de reserva privada. O registo de credenciais está desativado por defeito e deve permanecer desativado:
 
 ```php
 $auth['log_credentials'] = false;
@@ -49,12 +49,12 @@ $auth['log_credentials'] = false;
 
 ## Revisão de rotina
 
-Revise regularmente:
+Reveja regularmente:
 
 - contas de administrador;
-- contatos de administradores de área e sala;
+- contactos de administradores de área e de sala;
 - chaves de relatórios públicos;
-- segredos do provedor de identidade;
-- restauração de backup;
+- segredos do fornecedor de identidade;
+- restauro de backup;
 - atualizações de dependências e lançamentos; e
-- logs da web e de aplicativos para acesso inesperado.
+- registos da web e de aplicações para acesso inesperado.

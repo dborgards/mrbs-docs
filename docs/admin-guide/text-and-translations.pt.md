@@ -1,17 +1,17 @@
 # Texto e traduções
 
-MRBS separa o vocabulário do aplicativo, o texto específico do site, as páginas de Ajuda e este manual do MkDocs. Escolha a camada correta para que as atualizações permaneçam gerenciáveis.
+MRBS separa o vocabulário da aplicação, o texto específico do site, as páginas de Ajuda e este manual do MkDocs. Escolha a camada correta para que as atualizações permaneçam geríveis.
 
 | Tarefa | Localização correta |
 | --- | --- |
 | Renomear um rótulo para uma instalação | `$vocab_override` em `config.inc.php` |
-| Adicione ou melhore uma linguagem de UI MRBS | `web/lang/lang.<language>` |
-| Traduzir ou personalizar a página de ajuda do aplicativo | `web/site_faq/site_faq_<language>.html` |
-| Traduzir este manual | Um arquivo com sufixo de idioma abaixo `docs/` |
+| Adicionar ou melhorar uma linguagem de UI MRBS | `web/lang/lang.<language>` |
+| Traduzir ou personalizar a página de ajuda da aplicação | `web/site_faq/site_faq_<language>.html` |
+| Traduzir este manual | Um ficheiro com sufixo de idioma abaixo `docs/` |
 
 ## Substituir o texto de um site
 
-Não edite um arquivo de idioma enviado apenas para renomear “Room” ou alterar o título do site. Encontre o token em `web/lang/lang.en` e substitua-o:
+Não edite um ficheiro de idioma enviado apenas para renomear “Quarto” ou alterar o título do site. Encontre o token em `web/lang/lang.en` e substitua-o:
 
 ```php
 $vocab_override['en']['mrbs'] = 'Resource Booking';
@@ -22,7 +22,7 @@ $vocab_override['es']['mrbs'] = 'Reserva de recursos';
 
 A ordem do índice é sempre o idioma e depois o token: `$vocab_override[LANG][TOKEN]`.
 
-Tokens úteis definidos pelo site incluem:
+Os tokens úteis definidos pelo site incluem:
 
 ```php
 $vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
@@ -34,19 +34,19 @@ $vocab_override['en']['users.zip_code.oninvalid'] =
 $vocab_override['en']['type.C'] = 'Customer booking';
 ```
 
-Os tokens de campo personalizado são descritos em [Campos personalizados](custom-fields.md). As descrições do tipo de reserva usam `type.X`, onde `X` é o código do tipo configurado.
+Os tokens de campo personalizado estão descritos em [Campos personalizados](custom-fields.md). As descrições do tipo de reserva utilizam `type.X`, em que `X` é o código do tipo configurado.
 
-As substituições sobrevivem a uma atualização porque residem na configuração do site. Verifique novamente seu significado se um lançamento alterar o token original ou seu contexto.
+As substituições sobrevivem a uma atualização porque residem na configuração do site. Verifique novamente o seu significado se um lançamento alterar o token original ou o seu contexto.
 
 ## Preservar marcadores de substituição
 
-As strings de idioma podem conter marcadores `printf`, como `%s`, `%d`, ou formas posicionais, como `%1$d`. Preserve cada marcador e seu tipo. Uma tradução pode reordenar argumentos apenas com a forma posicional.
+As strings de idioma podem conter marcadores `printf`, como `%s`, `%d`, ou formas posicionais, como `%1$d`. Preserve cada marcador e o seu tipo. Uma tradução pode reordenar argumentos apenas com a forma posicional.
 
-Preserve também fragmentos HTML deliberados, semântica de pontuação e espaços circundantes. Teste strings com contagens de zero, um e muitos, quando aplicável.
+Preserve também os fragmentos HTML deliberados, a semântica de pontuação e os espaços circundantes. Teste strings com contagens de zero, um e muitos, quando aplicável.
 
 ## Selecione o idioma do tempo de execução
 
-Por padrão, MRBS escolhe um idioma no navegador:
+Por predefinição, MRBS escolhe um idioma no browser:
 
 ```php
 $disable_automatic_language_changing = false;
@@ -59,18 +59,18 @@ $disable_automatic_language_changing = true;
 $default_language_tokens = 'de';
 ```
 
-O token deve corresponder a um arquivo `web/lang/lang.*` disponível. A seleção de localidade para datas e horas pode ser substituída separadamente:
+O token deve corresponder a um ficheiro `web/lang/lang.*` disponível. A seleção da localidade para datas e horas pode ser substituída separadamente:
 
 ```php
 $override_locale = 'de-DE';
 $cli_language = 'de';
 ```
 
-`$override_locale` também deve ser compatível com o sistema operacional do servidor. `$cli_language` controla comandos executados fora do navegador. Para diagnóstico, `$language_debug = true` grava informações de idioma e localidade no log de erros; desative-o novamente após a solução de problemas.
+`$override_locale` também deve ser compatível com o sistema operativo do servidor. `$cli_language` controla os comandos executados fora do browser. Para diagnóstico, `$language_debug = true` grava informação de idioma e localidade no registo de erros; desative-o novamente após a resolução de problemas.
 
-## Adicionar ou manter um idioma de aplicativo
+## Adicionar ou manter um idioma de aplicação
 
-O arquivo em inglês é a referência e o substituto. Para criar um idioma cujo token detectado seja `xx`:
+O ficheiro em inglês é a referência e o substituto. Para criar um idioma cujo token detetado seja `xx`:
 
 ```console
 cp web/lang/lang.en web/lang/lang.xx
@@ -79,33 +79,33 @@ cp web/lang/lang.en web/lang/lang.xx
 Então:
 
 1. Mantenha a linha de abertura PHP e todas as chaves `$vocab`.
-2. Traduza valores de string, não nomes de token.
-3. Salve o arquivo como UTF-8.
-4. Não use entidades HTML, exceto `&nbsp;`; escreva caracteres UTF-8 diretamente.
-5. Preservar marcadores de substituição e marcação intencional.
+2. Traduza valores de string, e não nomes de token.
+3. Guarde o ficheiro como UTF-8.
+4. Não utilize entidades HTML, exceto `&nbsp;`; escrever caracteres UTF-8 diretamente.
+5. Preservar os marcadores de substituição e marcação intencional.
 6. Valide a sintaxe PHP.
 
 ```console
 php -l web/lang/lang.xx
 ```
 
-MRBS primeiro carrega a referência em inglês e depois o idioma selecionado, de modo que os tokens ausentes voltam para o inglês.
+MRBS primeiro carrega a referência em inglês e depois o idioma selecionado, de modo a que os tokens em falta voltem para o inglês.
 
 ### Verifique a integridade
 
-`checklang.php` compara arquivos de idioma com `lang.en`. Para uma instância de desenvolvimento, coloque-a ou mantenha-a no diretório web MRBS e abra:
+`checklang.php` compara ficheiros de idioma com `lang.en`. Para uma instância de desenvolvimento, coloque-a ou mantenha-a no diretório web MRBS e abra:
 
 ```text
 https://example.invalid/mrbs/checklang.php?lang[]=xx
 ```
 
-Sem seleção de idioma, ele oferece todos os arquivos de idiomas instalados. A função opcional de atualização grava arquivos e, portanto, requer acesso de gravação; evite isso na produção e revise as alterações geradas. Restrinja ou remova este utilitário de desenvolvimento de uma implantação pública quando a verificação for concluída.
+Sem seleção de idioma, oferece todos os ficheiros de idioma instalados. A função opcional de atualização grava ficheiros e, portanto, requer acesso de escrita; evite isso na produção e reveja as alterações geradas. Restrinja ou remova este utilitário de desenvolvimento de uma implementação pública quando a verificação estiver concluída.
 
-A verificação de sintaxe e `checklang.php` detectam problemas diferentes: use ambos.
+A verificação de sintaxe e `checklang.php` detetam problemas diferentes: utilize ambos.
 
-## Traduzir a página de ajuda do aplicativo
+## Traduzir a página de ajuda da aplicação
 
-O texto de ajuda não vem de `$vocab`. Ele é armazenado separadamente:
+O texto de ajuda não vem de `$vocab`. É armazenado separadamente:
 
 ```text
 web/site_faq/site_faq.html
@@ -120,11 +120,11 @@ Selecione o sufixo sem sublinhado:
 $faqfilelang = 'de';
 ```
 
-Valores mais antigos, como `'_de'`, são aceitos para compatibilidade, mas estão obsoletos. A configuração é independente do idioma do navegador, portanto teste se o FAQ selecionado corresponde ao público-alvo. As edições locais nos arquivos de perguntas frequentes enviados devem ser registradas e reaplicadas ou mescladas durante uma atualização.
+Valores mais antigos, como `'_de'`, são aceites para compatibilidade, mas estão obsoletos. A configuração é independente do idioma do browser, por isso teste se o FAQ selecionado corresponde ao público-alvo. As edições locais nos ficheiros de perguntas frequentes enviados devem ser registadas e reaplicadas ou fundidas durante uma atualização.
 
 ## Traduzir este manual
 
-O site de documentação usa arquivos de sufixo:
+O site de documentação utiliza ficheiros de sufixo:
 
 ```text
 docs/admin-guide/custom-fields.md
@@ -133,26 +133,26 @@ docs/admin-guide/custom-fields.fr.md
 docs/admin-guide/custom-fields.es.md
 ```
 
-Inglês é o substituto da documentação. Esses arquivos não afetam a interface do usuário do aplicativo MRBS ou sua página de Ajuda.
+O inglês é o substituto da documentação. Estes ficheiros não afetam a interface do utilizador da aplicação MRBS ou a sua página de Ajuda.
 
 ## Fluxo de trabalho seguro para atualização
 
 1. Coloque o texto exclusivo do site em `$vocab_override`.
-2. Mantenha uma lista de idiomas e arquivos de perguntas frequentes mantidos localmente.
+2. Mantenha uma lista de idiomas e ficheiros de perguntas frequentes mantidos localmente.
 3. Compare um novo `lang.en` com a versão anterior para tokens adicionados ou alterados.
-4. Execute `php -l` em cada arquivo de idioma alterado.
-5. Execute `checklang.php` em uma instância de desenvolvimento restrita.
-6. Revise as alterações do FAQ separadamente.
-7. Teste todos os idiomas ativos antes da implantação.
+4. Execute `php -l` em cada ficheiro de idioma alterado.
+5. Execute `checklang.php` numa instância de desenvolvimento restrita.
+6. Reveja as alterações do FAQ separadamente.
+7. Teste todos os idiomas ativos antes da implementação.
 
 ## Lista de verificação de verificação
 
-- A detecção do navegador e o padrão forçado selecionam o idioma esperado.
-- Os tokens ausentes voltam para um inglês compreensível.
-- Páginas de navegação, formulários, erros, aprovações e administração são renderizadas corretamente.
+- A deteção do navegador e o padrão forçado selecionam o idioma esperado.
+- Os tokens em falta voltam a um inglês compreensível.
+- As páginas de navegação, formulários, erros, aprovações e administração são renderizadas corretamente.
 - `%s`, `%d` e os marcadores posicionais recebem os valores corretos.
-- Datas, horários, dias da semana e fusos horários usam a localidade pretendida.
-- Assuntos e corpos de email, relatórios, exportações e trabalhos de linha de comando usam o idioma pretendido.
-- Campos personalizados, tipos de reserva, espaços reservados e mensagens de validação são traduzidos.
-- A página de Ajuda usa o arquivo `site_faq` esperado.
-- Os logs não contêm depuração de linguagem persistente ou valores de formulário confidenciais.
+- As datas, horas, dias da semana e fusos horários utilizam a localidade pretendida.
+- Os assuntos e corpos de correio eletrónico, relatórios, exportações e trabalhos de linha de comando utilizam o idioma pretendido.
+- Os campos personalizados, os tipos de reserva, os espaços reservados e as mensagens de validação são traduzidos.
+- A página de Ajuda utiliza o ficheiro `site_faq` esperado.
+- Os registos não contêm depuração de linguagem persistente ou valores de formulário confidenciais.

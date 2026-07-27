@@ -832,14 +832,14 @@ plugins:
             "Requirements": "Requisitos"
             "Installation": "Instalação"
             "First setup": "Primeira configuração"
-            "User guide": "Guia do usuário"
+            "User guide": "Guia do utilizador"
             "Calendar and navigation": "Calendário e navegação"
-            "Create and manage bookings": "Criar e gerenciar reservas"
+            "Create and manage bookings": "Criar e gerir reservas"
             "Recurring bookings": "Reservas recorrentes"
             "Search and reports": "Pesquisa e relatórios"
             "Administrator guide": "Guia do administrador"
             "Areas and rooms": "Áreas e quartos"
-            "Users and permissions": "Usuários e permissões"
+            "Users and permissions": "Utilizadores e permissões"
             "Configuration": "Configuração"
             "config.inc.php in depth": "config.inc.php em profundidade"
             "Custom fields": "Campos personalizados"
@@ -848,9 +848,9 @@ plugins:
             "Email notifications": "Notificações por e-mail"
             "Authentication": "Autenticação"
             "Choose a method": "Escolha um método"
-            "Database authentication": "Autenticação de banco de dados"
+            "Database authentication": "Autenticação de base de dados"
             "LDAP authentication": "LDAP autenticação"
-            "External identity providers": "Provedores de identidade externos"
+            "External identity providers": "Fornecedores de identidade externos"
             "Operations": "Operações"
             "Security": "Segurança"
             "Upgrading": "Atualizando"
@@ -865,7 +865,7 @@ plugins:
             "Overview": "Visão geral"
             "Introduction and goals": "Introdução e objetivos"
             "Architecture constraints": "Restrições de arquitetura"
-            "Context and scope": "Contexto e escopo"
+            "Context and scope": "Contexto e âmbito"
             "Solution strategy": "Estratégia de solução"
             "Building block view": "Visualização de bloco de construção"
             "Runtime view": "Visualização em tempo de execução"
@@ -877,7 +877,6 @@ plugins:
             "Glossary": "Glossário"
             "Contributing": "Contribuindo"
             "Improve this manual": "Melhore este manual"
-
         - locale: pt-BR
           name: Português do Brasil
           build: true
@@ -1764,6 +1763,7 @@ plugins:
             "Glossary": "詞彙表"
             "Contributing": "貢獻"
             "Improve this manual": "改進本手冊"
+
 
 
 markdown_extensions:

@@ -1,50 +1,50 @@
-# Usuários e permissões
+# Utilizadores e permissões
 
-MRBS usa três níveis de acesso:
+MRBS utiliza três níveis de acesso:
 
 | Nível | Significado | Capacidades típicas |
 | --- | --- | --- |
-| 0 | Usuário desconhecido | Ver informações permitidas ao público |
-| 1 | Usuário autenticado | Crie reservas e gerencie suas próprias reservas |
-| 2 | Administrador | Gerenciar salas, áreas, usuários e reservas de outros usuários |
+| 0 | Utilizador desconhecido | Ver informação permitida ao público |
+| 1 | Utilizador autenticado | Crie reservas e gerencie as suas próprias reservas |
+| 2 | Administrador | Gerir salas, áreas, utilizadores e reservas de outros utilizadores |
 
-As permissões exatas dependem das configurações de autenticação, sessão e política de reserva.
+As permissões exatas dependem das definições de autenticação, sessão e política de reserva.
 
-## Usuários do banco de dados
+## Utilizadores do banco de dados
 
-Com o método de autenticação padrão `db`, os usuários e níveis de acesso são armazenados no banco de dados MRBS e gerenciados através da interface de administração do usuário.
+Com o método de autenticação padrão `db`, os utilizadores e os níveis de acesso são armazenados na base de dados MRBS e geridos através da interface de administração do utilizador.
 
-Os administradores podem criar usuários, alterar níveis de acesso, redefinir senhas e gerenciar campos de perfil protegidos.
+Os administradores podem criar utilizadores, alterar níveis de acesso, repor palavras-passe e gerir campos de perfil protegidos.
 
-## Usuários externos
+## Utilizadores externos
 
-Com LDAP, SAML, WordPress, Joomla ou outro provedor externo, as credenciais são gerenciadas fora de MRBS. MRBS ainda precisa de uma forma de identificar administradores, geralmente por meio de configuração, grupos externos, funções ou atributos.
+Com LDAP, SAML, WordPress, Joomla ou outro fornecedor externo, as credenciais são geridas fora de MRBS. MRBS necessita ainda de uma forma de identificar administradores, geralmente através de configuração, grupos externos, funções ou atributos.
 
-Não crie credenciais locais duplicadas quando o provedor externo for a fonte da verdade.
+Não crie credenciais locais duplicadas quando o fornecedor externo é a fonte da verdade.
 
-## Administradores de área e sala
+## Administradores de área e de sala
 
-Os contatos de áreas e salas podem receber notificações e, dependendo da política, gerenciar reservas para seus recursos. Use essas funções para delegar o trabalho diário sem conceder administração de todo o sistema.
+Os contactos de áreas e salas podem receber notificações e, dependendo da política, gerir reservas para os seus recursos. Utilize estas funções para delegar o trabalho diário sem conceder a administração de todo o sistema.
 
 ## Restringir capacidades
 
-MRBS 1.12.2 inclui configurações para restringir:
+MRBS 1.12.2 inclui definições para restringir:
 
 - acesso público;
 - quem pode criar reservas;
 - reservas repetidas, de vários dias ou de várias salas;
-- copiar reservas de outros usuários;
-- visibilidade de outros usuários e registrantes;
-- registro em nome de outro usuário;
+- copiar reservas de outros utilizadores;
+- visibilidade de outros utilizadores e registantes;
+- registo em nome de outro utilizador;
 - isenções do administrador da política de reservas; e
-- tipos de reserva reservados para administradores.
+- tipos de reserva reservados aos administradores.
 
-Revise esses controles em conjunto, em vez de ativá-los isoladamente.
+Reveja estes controlos em conjunto, em vez de os ativar isoladamente.
 
 ## Princípio do menor privilégio
 
-- Mantenha o número de administradores de sistema pequeno.
-- Use contas de administrador e contas normais separadas quando for prático.
+- Mantenha o número de administradores de sistemas pequeno.
+- Utilize contas de administrador e contas normais separadas quando for prático.
 - Remova o acesso imediatamente quando as responsabilidades mudarem.
-- Proteja a redefinição de senha e as configurações de e-mail.
+- Proteja a redefinição de palavra-passe e as definições de e-mail.
 - Teste as visualizações públicas e autenticadas separadamente.

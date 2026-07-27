@@ -1,11 +1,11 @@
 # Escolha um método de autenticação
 
-A autenticação responde a duas perguntas distintas:
+A autenticação responde a duas questões distintas:
 
-1. **Método de sessão:** como MRBS obtém e lembra a identidade do usuário.
-2. **Método de autenticação:** como MRBS verifica credenciais.
+1. **Método de sessão:** como MRBS obtém e recorda a identidade do utilizador.
+2. **Método de autenticação:** como MRBS verifica as credenciais.
 
-Os padrões são sessões PHP e autenticação de banco de dados:
+Os padrões são sessões PHP e autenticação de base de dados:
 
 ```php
 $auth["session"] = "php";
@@ -14,37 +14,37 @@ $auth["type"] = "db";
 
 ## Níveis de acesso
 
-MRBS reconhece usuários desconhecidos, usuários autenticados e administradores. A autenticação estabelece identidade; a configuração ou o back-end selecionado determina o nível de acesso.
+MRBS reconhece utilizadores desconhecidos, utilizadores autenticados e administradores. A autenticação estabelece a identidade; a configuração ou o back-end selecionado determina o nível de acesso.
 
 ## Métodos disponíveis em 1.12.2
 
 | Método | Usar quando |
 | --- | --- |
-| `db` | MRBS deve gerenciar seus próprios usuários e senhas |
-| `db_ext` | Os usuários são armazenados em outro banco de dados SQL |
+| `db` | MRBS deve gerir os seus próprios utilizadores e palavras-passe |
+| `db_ext` | Os utilizadores são armazenados noutra base de dados SQL |
 | `ldap` | A organização possui LDAP ou Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Um servidor de e-mail verifica credenciais |
-| `cas` | A organização usa um serviço de logon único CAS |
-| `saml` | Um provedor de identidade SAML está disponível através do SimpleSAMLphp |
-| `joomla`, `wordpress`, `wix` | MRBS deve usar uma identidade de site existente |
-| `config` | Uma pequena lista de usuários configurada localmente é suficiente |
-| `ext` | Um programa externo confiável realiza verificação |
+| `imap`, `imap_php`, `pop3`, `smtp` | Um servidor de e-mail verifica as credenciais |
+| `cas` | A organização utiliza um serviço de logon único CAS |
+| `saml` | Um fornecedor de identidade SAML está disponível através do SimpleSAMLphp |
+| `joomla`, `wordpress`, `wix` | MRBS deve utilizar uma identidade de site existente |
+| `config` | Uma pequena lista de utilizadores configurada localmente é suficiente |
+| `ext` | Um programa externo fiável realiza a verificação |
 | `none` | Nenhuma verificação de credencial é necessária |
 
 !!! warning
 
-    Não selecione um método de autenticação apenas porque é fácil de ativar. Considere a propriedade da senha, o ciclo de vida da conta, a segurança do transporte, o mapeamento do administrador e os procedimentos de recuperação.
+    Não selecione um método de autenticação apenas porque é fácil de ativar. Considere a propriedade da palavra-passe, o ciclo de vida da conta, a segurança do transporte, o mapeamento do administrador e os procedimentos de recuperação.
 
 ## Guia de decisão
 
-- Para uma instalação independente, comece com [autenticação de banco de dados](database.md).
-- Para um diretório de organização gerenciado, use [LDAP](ldap.md).
-- Para login único estabelecido, consulte [provedores de identidade externos](external.md).
-- Evite `config` para instalações grandes ou voltadas para a Internet.
-- Use `none` somente quando as ações de reserva forem intencionalmente irrestritas e outros controles fornecerem um limite adequado.
+- Para uma instalação independente, comece por [autenticação de base de dados](database.md).
+- Para um diretório de organização gerido, utilize [LDAP](ldap.md).
+- Para um login único estabelecido, consulte [Fornecedores de identidade externos](external.md).
+- Evite `config` para instalações grandes ou viradas para a Internet.
+- Utilize `none` apenas quando as ações de reserva forem intencionalmente irrestritas e outros controlos fornecerem um limite adequado.
 
 ## Teste antes do lançamento
 
-Verifique login, logout, expiração de sessão, contas desabilitadas, mapeamento de administrador e comportamento bem-sucedidos e malsucedidos quando o provedor de identidade estiver indisponível.
+Verifique o login, logout, expiração de sessão, contas desativadas, mapeamento de administrador e comportamento bem-sucedidos e malsucedidos quando o fornecedor de identidade estiver indisponível.
 
-Mantenha um caminho de recuperação documentado para que um erro de configuração do provedor de identidade não bloqueie permanentemente todos os administradores.
+Mantenha um caminho de recuperação documentado para que um erro de configuração do fornecedor de identidade não bloqueie permanentemente todos os administradores.

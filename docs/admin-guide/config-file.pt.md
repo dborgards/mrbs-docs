@@ -1,8 +1,8 @@
 # `config.inc.php` em profundidade
 
-`web/config.inc.php` é o arquivo de configuração de propriedade da instalação para MRBS. Ele contém comportamento específico do site e geralmente contém segredos. Trate-o como uma configuração de produção, não como um arquivo de origem do aplicativo.
+`web/config.inc.php` é o ficheiro de configuração propriedade da instalação para MRBS. Contém comportamento específico do site e geralmente contém segredos. Trate-o como uma configuração de produção, não como um ficheiro de origem da aplicação.
 
-## Crie o arquivo
+## Crie o ficheiro
 
 MRBS envia `web/config.inc.php-sample`, mas deliberadamente não envia um `config.inc.php` ativo.
 
@@ -15,7 +15,7 @@ Comece com a amostra da mesma versão MRBS. Não carregue uma amostra antiga ina
 
 ## Como a configuração é carregada
 
-O bootstrap compartilhado carrega a configuração nesta ordem:
+O bootstrap partilhado carrega a configuração por esta ordem:
 
 1. `systemdefaults.inc.php`
 2. `areadefaults.inc.php`
@@ -23,7 +23,7 @@ O bootstrap compartilhado carrega a configuração nesta ordem:
 4. `site_config.inc`
 5. validação interna e tratamento de compatibilidade
 
-As atribuições posteriores substituem as anteriores. É por isso que um `config.inc.php` curto pode substituir os padrões do aplicativo sem modificar os arquivos de versão.
+As atribuições posteriores substituem as anteriores. É por isso que um `config.inc.php` curto pode substituir os padrões da aplicação sem modificar os ficheiros de versão.
 
 ```mermaid
 flowchart LR
@@ -35,11 +35,11 @@ flowchart LR
 
 !!! important
 
-    Os valores de área já armazenados no banco de dados são editados através de **Rooms**. Alterar `areadefaults.inc.php` ou substituir `config.inc.php` não reescreve as áreas existentes.
+    Os valores de área já armazenados na base de dados são editados através de **Rooms**. Alterar `areadefaults.inc.php` ou substituir `config.inc.php` não reescreve as áreas existentes.
 
 ## Sintaxe PHP
 
-A configuração é executável PHP. Toda instrução termina com ponto e vírgula. Strings podem usar aspas simples ou duplas:
+A configuração é executável PHP. Toda a instrução termina com um ponto e vírgula. As strings podem usar aspas simples ou duplas:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -55,18 +55,18 @@ $mail_settings['disabled'] = false;   // Correct
 $mail_settings['disabled'] = "false"; // Wrong: this is a non-empty string
 ```
 
-Matrizes podem usar a sintaxe PHP suportada:
+Os arrays podem usar a sintaxe PHP suportada:
 
 ```php
 $auth['admin'] = array('alice', 'bob');
 $report_open_areas = [1, 3];
 ```
 
-Não adicione uma tag de fechamento `?>`. Pode introduzir saída acidental e quebrar cabeçalhos ou cookies.
+Não adicione uma etiqueta de fecho `?>`. Pode introduzir saída acidental e quebrar cabeçalhos ou cookies.
 
 ## Configurações mínimas
 
-Um novo site normalmente precisa de um fuso horário da sala e de uma conexão com o banco de dados:
+Um novo site necessita normalmente de um fuso horário da sala e de uma ligação à base de dados:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -80,11 +80,11 @@ $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
 
-Use o fuso horário onde as salas estão localizadas. Pode ser diferente do fuso horário do servidor.
+Utilize o fuso horário onde as salas estão localizadas. Pode ser diferente do fuso horário do servidor.
 
-## Configuração do banco de dados
+## Configuração da base de dados
 
-### Selecione o banco de dados
+### Selecione a base de dados
 
 ```php
 $dbsys = 'mysql'; // MySQL or MariaDB
@@ -96,9 +96,9 @@ ou:
 $dbsys = 'pgsql'; // PostgreSQL
 ```
 
-### Comportamento de conexão
+### Comportamento de ligação
 
-`localhost` pode selecionar um soquete Unix dependendo do driver. Use `127.0.0.1` para forçar o TCP para MySQL. Uma porta não padrão pode ser especificada separadamente:
+`localhost` pode selecionar um socket Unix dependendo do controlador. Utilize `127.0.0.1` para forçar o TCP para MySQL. Uma porta não standard pode ser especificada separadamente:
 
 ```php
 $db_host = '127.0.0.1';
@@ -117,44 +117,44 @@ O prefixo da tabela deve corresponder ao esquema instalado:
 $db_tbl_prefix = 'mrbs_';
 ```
 
-As conexões persistentes estão desabilitadas por padrão. Habilite-os somente após mensurar uma necessidade real e entender sua interação com transações e bloqueios.
+As ligações persistentes estão desativadas por defeito. Ative-os apenas após medir uma necessidade real e compreender a sua interação com transações e bloqueios.
 
-## Configurações de URL e proxy reverso
+## Definições de URL e proxy reverso
 
-MRBS geralmente deriva seu URL da solicitação. Quando um proxy reverso, prefixo de caminho ou configuração incomum de host virtual tornar isso não confiável, copie as configurações de URL relevantes de `systemdefaults.inc.php` e defina uma base pública explícita.
+MRBS geralmente deriva o seu URL do pedido. Quando um proxy reverso, um prefixo de caminho ou uma configuração invulgar de host virtual tornar isto não fiável, copie as definições de URL relevantes de `systemdefaults.inc.php` e defina uma base pública explícita.
 
-A URL externa deve usar o esquema e o host vistos pelos usuários. Configure o proxy para passar informações de esquema e host confiáveis ​​e rejeitar cabeçalhos de host não confiáveis.
+O URL externo deve utilizar o esquema e o host vistos pelos utilizadores. Configure o proxy para passar informações de esquema e host fiáveis ​​e rejeitar cabeçalhos de host não fiáveis.
 
 Após alterar o comportamento do URL, teste:
 
 - redireciona após login;
 - links em e-mail;
 - URLs do iCalendar;
-- links de saída do quiosque;
-- links multisite; e
-- Redirecionamentos HTTP para HTTPS.
+- ligações de saída do quiosque;
+- ligações multisite; e
+- Reencaminhamentos HTTP para HTTPS.
 
 ## Autenticação e sessões
 
-A autenticação verifica a identidade; o método de sessão o obtém e retém.
+A autenticação verifica a identidade; o método de sessão obtém-no e retém-no.
 
 ```php
 $auth["type"] = "db";
 $auth["session"] = "php";
 ```
 
-Os sistemas externos adicionam suas próprias configurações, por exemplo:
+Os sistemas externos adicionam as suas próprias configurações, por exemplo:
 
 ```php
 $auth["type"] = "ldap";
 $auth["session"] = "php";
 ```
 
-Não copie usuários ou senhas de amostra na produção. Mapeie explicitamente o acesso do administrador e teste um usuário normal e também um administrador. Consulte [Autenticação](../authentication/index.md).
+Não copie utilizadores ou palavras-passe de amostras na produção. Mapeie explicitamente o acesso do administrador e teste um utilizador normal e também um administrador. Consulte [Autenticação](../authentication/index.md).
 
-## Controle de acesso
+## Controlo de acesso
 
-As configurações em `$auth` controlam a visibilidade pública e o comportamento de reserva privilegiada:
+As definições em `$auth` controlam a visibilidade pública e o comportamento de reserva privilegiada:
 
 ```php
 $auth['deny_public_access'] = true;
@@ -162,7 +162,7 @@ $auth['only_admin_can_book'] = false;
 $auth['admin_must_obey_policies'] = true;
 ```
 
-Revise as configurações relacionadas juntos. Um calendário público, um relatório público, um quiosque e uma reserva privada podem expor informações diferentes.
+Revejam as configurações relacionadas juntos. Um calendário público, um relatório público, um quiosque e uma reserva privada podem expor informações diferentes.
 
 ## Calendário e interface
 
@@ -176,13 +176,13 @@ $show_timeline = true;
 $kiosk_mode_enabled = false;
 ```
 
-A formatação de data e hora reconhece a localidade. Copie a entrada `$datetime_formats` relevante completa ao substituir um formato, em vez de reconstruí-lo parcialmente.
+A formatação da data e hora reconhece a localidade. Copie a entrada `$datetime_formats` relevante completa ao substituir um formato, em vez de o reconstruir parcialmente.
 
 ## Regras de reserva
 
-Muitas regras de reserva pertencem a uma área e são administradas no banco de dados. As configurações globais podem impor limites entre áreas ou restringir capacidades.
+Muitas regras de reserva pertencem a uma área e são geridas na base de dados. As configurações globais podem impor limites entre áreas ou restringir capacidades.
 
-Mantenha as substituições de política em uma seção claramente identificada e documente o motivo comercial:
+Mantenha as substituições de apólices numa secção claramente identificada e documente o motivo comercial:
 
 ```php
 // Facilities policy: every user may hold at most 20 future bookings.
@@ -190,11 +190,11 @@ $max_per_interval_global_enabled['future'] = true;
 $max_per_interval_global['future'] = 20;
 ```
 
-Teste reservas recorrentes, de vários dias e de administrador no limite da política.
+Teste as reservas recorrentes, de vários dias e de administrador no limite da política.
 
 ## E-mail
 
-Escolha um back-end e configure remetente, destinatários, eventos e transporte:
+Escolha um back-end e configure o remetente, os destinatários, os eventos e o transporte:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -209,17 +209,17 @@ $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
 
-Mantenha a verificação de certificado ativada. Consulte [Notificações por e-mail](email.md).
+Mantenha a verificação de certificados ativada. Consulte [Notificações por e-mail](email.md).
 
-## Idioma e redação local
+## Língua e redação local
 
-Defina um idioma padrão fixo somente quando a negociação do navegador for inadequada:
+Defina um idioma padrão fixo apenas quando a negociação do navegador for inadequada:
 
 ```php
 $default_language_tokens = 'de';
 ```
 
-Substitua rótulos individuais sem editar `web/lang/lang.*`:
+Substitua os rótulos individuais sem editar `web/lang/lang.*`:
 
 ```php
 $vocab_override['en']['mrbs'] = 'Resource Booking';
@@ -228,11 +228,11 @@ $vocab_override['fr']['mrbs'] = 'Réservation de ressources';
 $vocab_override['es']['mrbs'] = 'Reserva de recursos';
 ```
 
-O uso de `$vocab_override` preserva o texto local durante as atualizações. O fluxo de trabalho completo é abordado em [Texto e traduções](text-and-translations.md).
+A utilização de `$vocab_override` preserva o texto local durante as atualizações. O fluxo de trabalho completo é abordado em [Texto e traduções](text-and-translations.md).
 
 ## Campos personalizados
 
-Colunas personalizadas do banco de dados podem ser rotuladas e moldadas por meio da configuração:
+As colunas personalizadas da base de dados podem ser rotuladas e moldadas através da configuração:
 
 ```php
 $vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
@@ -245,19 +245,19 @@ $is_mandatory_field['entry.catering'] = true;
 $is_private_field['entry.refreshments'] = true;
 ```
 
-As alterações no banco de dados devem ser concluídas primeiro. Uma coluna personalizada `entry` requer uma coluna idêntica em `repeat`. Consulte [Campos personalizados](custom-fields.md) para tipos suportados, exemplos de esquema, validação, privacidade, ordem de campos e testes.
+As alterações na base de dados devem ser concluídas primeiro. Uma coluna personalizada `entry` requer uma coluna idêntica em `repeat`. Consulte [Campos personalizados](custom-fields.md) para obter os tipos suportados, exemplos de esquema, validação, privacidade, ordem dos campos e testes.
 
-## Incluir segredos de outro arquivo
+## Incluir segredos de outro ficheiro
 
-`config.inc.php` pode incluir outro arquivo, mas o caminho deve ser absoluto:
+`config.inc.php` pode incluir outro ficheiro, mas o caminho deve ser absoluto:
 
 ```php
 require '/etc/mrbs/database-secrets.php';
 ```
 
-O arquivo incluído deve retornar ou atribuir apenas os valores esperados e ser legível pelo tempo de execução PHP. Mantenha-o fora da raiz da web.
+O ficheiro incluído deve devolver ou atribuir apenas os valores esperados e ser legível pelo tempo de execução PHP. Mantenha-o fora da raiz da web.
 
-Variáveis de ambiente também podem ser lidas explicitamente:
+As variáveis de ambiente também podem ser lidas explicitamente:
 
 ```php
 $db_password = getenv('MRBS_DB_PASSWORD');
@@ -267,20 +267,20 @@ Valide se existe um valor obrigatório em vez de aceitar silenciosamente um segr
 
 ## Multisite
 
-Multisite usa configuração global mais uma configuração específica do site em `sites/<site>/`. No mínimo, todo site precisa de um prefixo de tabela isolado:
+O Multisite utiliza a configuração global mais uma configuração específica do site em `sites/<site>/`. No mínimo, todo o site precisa de um prefixo de tabela isolado:
 
 ```php
 $multisite = true;
 $db_tbl_prefix = 'berlin_';
 ```
 
-Autenticação, e-mail, tema e outras configurações podem variar de acordo com o site. Consulte [Multisite](../operations/multisite.md).
+A autenticação, o e-mail, o tema e outras definições podem variar de acordo com o site. Consulte [Multisite](../operations/multisite.md).
 
 ## Depuração
 
-Ative o comportamento de depuração apenas temporariamente e nunca o exponha a usuários não confiáveis. A saída de depuração específica da integração pode conter dados de diretório, cabeçalhos, detalhes do servidor de correio ou informações pessoais.
+Ative o comportamento de depuração apenas temporariamente e nunca o exponha a utilizadores não fidedignos. A saída de depuração específica da integração pode conter dados de diretório, cabeçalhos, detalhes do servidor de correio ou informações pessoais.
 
-Mantenha o registro de credenciais desativado:
+Mantenha o registo de credenciais desativado:
 
 ```php
 $auth['log_credentials'] = false;
@@ -290,14 +290,14 @@ $auth['log_credentials'] = false;
 
 Para cada atualização MRBS:
 
-1. Faça backup da configuração ativa.
-2. Comece com `config.inc.php-sample` da nova versão.
+1. Faça cópia de segurança da configuração ativa.
+2. Comece por `config.inc.php-sample` da nova versão.
 3. Compare substituições antigas com novos padrões.
-4. Transfira apenas configurações intencionais.
-5. Remova variáveis obsoletas relatadas por verificações de compatibilidade.
-6. Execute validação de sintaxe e testes funcionais.
+4. Transfira apenas definições intencionais.
+5. Remova as variáveis obsoletas reportadas por verificações de compatibilidade.
+6. Execute a validação de sintaxe e os testes funcionais.
 
-Evite copiar os padrões antigos completos para a nova configuração; isso oculta novos padrões e dificulta atualizações posteriores.
+Evite copiar os padrões antigos completos para a nova configuração; isto oculta novos padrões e dificulta atualizações posteriores.
 
 ## Lista de verificação de validação
 
@@ -307,19 +307,19 @@ php -l /var/www/mrbs/config.inc.php
 
 Então verifique:
 
-- versões de aplicativos e bancos de dados em **Help**;
-- conexão de banco de dados e prefixo de tabela;
+- versões de aplicações e bases de dados em **Help**;
+- ligação à base de dados e prefixo de tabela;
 - fuso horário da sala e comportamento de horário de verão;
-- login, logout, expiração e mapeamento de administrador;
+- login, logout, expiração e mapeamento de administradores;
 - opiniões públicas e privadas;
-- criar, editar, excluir, recorrência e limites de política;
+- criar, editar, eliminar, recorrência e limites de políticas;
 - remetente de e-mail, destinatários e TLS;
-- relatórios, exportações, quiosque e multisite quando usados; e
-- registros sem senhas ou dados privados.
+- relatórios, exportações, quiosque e multisite quando utilizados; e
+- registos sem palavras-passe ou dados privados.
 
-## Layout de arquivo recomendado
+## Layout de ficheiro recomendado
 
-Mantenha o arquivo curto e agrupado:
+Mantenha o ficheiro curto e agrupado:
 
 ```php
 <?php
@@ -341,4 +341,4 @@ $auth['session'] = 'php';
 // ...
 ```
 
-Cada substituição não óbvia deve explicar por que a instalação precisa dela.
+Cada substituição não óbvia deve explicar porque é que a instalação precisa dela.
