@@ -30,32 +30,32 @@ Instale a extensão do banco de dados que você pretende usar, juntamente com as
 | `intl` | Recomendado | Formatação e agrupamento com reconhecimento de localidade |
 | `mbstring` | Recomendado | Manipulação de string multibyte |
 
-Outros recursos podem exigir extensões adicionais. LDAP necessidades de autenticação `ldap`; Necessidades de autenticação IMAP `imap`; e algumas integrações têm seus próprios requisitos.
+Outros recursos podem exigir extensões adicionais. A autenticação LDAP exige `ldap`; a autenticação IMAP exige `imap`; e algumas integrações têm requisitos próprios.
 
-Verifique a instalação da linha de comando ativa PHP com:
+Verifique a instalação do PHP usada na linha de comando com:
 
 ```console
 php --version
 php --modules
 ```
 
-O servidor web pode usar uma instalação PHP diferente. Após a configuração, um administrador pode abrir **Help** em MRBS para ver a versão PHP e as extensões carregadas usadas pelo aplicativo da web.
+O servidor web pode usar outra instalação do PHP. Após a configuração, um administrador pode abrir **Ajuda** no MRBS para consultar a versão do PHP e as extensões carregadas pelo aplicativo web.
 
 ## Acesso ao banco de dados
 
 Criar:
 
 - um banco de dados vazio para MRBS;
-- uma conta de banco de dados MRBS pode ser usada em tempo de execução; e
+- uma conta de banco de dados que o aplicativo MRBS possa usar; e
 - credenciais com direitos de alteração de esquema para instalação e atualizações.
 
-A conta de atualização pode ser separada da conta de tempo de execução com privilégios mais baixos. Sempre faça backup do banco de dados antes de uma atualização.
+A conta de atualização pode ser separada da conta do aplicativo com privilégios mais baixos. Sempre faça backup do banco de dados antes de uma atualização.
 
 ## Antes de continuar
 
 Você deveria saber:
 
-- o fuso horário dos quartos reservados;
+- o fuso horário dos salas reservados;
 - se você usará MySQL/MariaDB ou PostgreSQL;
 - o host do banco de dados, nome, nome de usuário e senha;
 - a URL pública na qual MRBS será veiculado; e

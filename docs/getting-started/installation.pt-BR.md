@@ -1,10 +1,10 @@
 # Instalação
 
-Uma instalação MRBS possui três partes: arquivos de aplicativo, tabelas de banco de dados e configuração do site.
+Uma instalação do MRBS tem três partes: os arquivos do aplicativo, as tabelas do banco de dados e a configuração local.
 
 ## 1. Instale os arquivos do aplicativo
 
-Baixe a versão MRBS 1.12.2 e descompacte-a fora da raiz da web. Publique o conteúdo de seu diretório `web/` na URL onde MRBS deve estar disponível.
+Baixe o MRBS 1.12.2 e descompacte-o fora da raiz de documentos do servidor web. Publique o conteúdo do diretório `web/` no endereço em que o MRBS deverá ficar disponível.
 
 Por exemplo:
 
@@ -39,7 +39,7 @@ Configure o servidor web para que `/var/www/mrbs` seja a raiz do documento do ap
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Revise `grant.pg.sql` se a conta do banco de dados de tempo de execução precisar de permissões explícitas.
+    Revise `grant.pg.sql` se a conta de banco de dados usada pelo aplicativo precisar de permissões explícitas.
 
 Os scripts de esquema usam o prefixo de tabela `mrbs_`. Se você alterar `$db_tbl_prefix`, aplique o mesmo prefixo consistentemente ao esquema.
 

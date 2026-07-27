@@ -5,7 +5,7 @@ MRBS usa três níveis de acesso:
 | Nível | Significado | Capacidades típicas |
 | --- | --- | --- |
 | 0 | Usuário desconhecido | Ver informações permitidas ao público |
-| 1 | Usuário autenticado | Crie reservas e gerencie suas próprias reservas |
+| 1 | Usuário autenticado | Criar reservas e gerenciar as próprias reservas |
 | 2 | Administrador | Gerenciar salas, áreas, usuários e reservas de outros usuários |
 
 As permissões exatas dependem das configurações de autenticação, sessão e política de reserva.
@@ -20,7 +20,7 @@ Os administradores podem criar usuários, alterar níveis de acesso, redefinir s
 
 Com LDAP, SAML, WordPress, Joomla ou outro provedor externo, as credenciais são gerenciadas fora de MRBS. MRBS ainda precisa de uma forma de identificar administradores, geralmente por meio de configuração, grupos externos, funções ou atributos.
 
-Não crie credenciais locais duplicadas quando o provedor externo for a fonte da verdade.
+Não crie credenciais locais duplicadas quando o provedor externo for a fonte oficial.
 
 ## Administradores de área e sala
 

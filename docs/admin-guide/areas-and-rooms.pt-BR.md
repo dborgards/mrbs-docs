@@ -1,6 +1,6 @@
 # Áreas e salas
 
-Áreas e salas são o núcleo de uma instalação MRBS.
+Áreas e salas formam a estrutura básica de uma instalação do MRBS.
 
 ## Planeje a hierarquia
 

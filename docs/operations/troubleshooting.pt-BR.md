@@ -29,7 +29,7 @@ Determine se a falha está no tratamento da sessão ou na verificação de crede
 - disponibilidade do provedor de identidade e TLS;
 - filtros de usuário, funções, grupos ou atributos;
 - contas desativadas ou expiradas; e
-- PHP extensões exigidas pelo back-end.
+- extensões PHP exigidas pelo método de autenticação.
 
 Mantenha um procedimento de recuperação separado para acesso de administrador.
 
@@ -39,7 +39,7 @@ Verifique o fuso horário da sala, o fuso horário da área, o fuso horário glo
 
 ## E-mail não chega
 
-Verifique o evento habilitado e a função do destinatário e, em seguida, verifique o endereço do remetente, back-end, transporte SMTP, autenticação, TLS e logs do servidor de e-mail. Teste criar, alterar e excluir separadamente.
+Verifique o evento e o tipo de destinatário habilitados e, depois, o endereço do remetente, o método de envio, a conexão SMTP, a autenticação, o TLS e os logs do servidor de e-mail. Teste separadamente a criação, alteração e exclusão.
 
 ## Uma alteração na configuração não tem efeito
 
@@ -48,7 +48,7 @@ As causas comuns incluem:
 - editando um arquivo padrão em vez de `config.inc.php`;
 - alterar padrões de área quando a área existente possui configurações de banco de dados;
 - editar uma implantação ou site diferente no modo multisite;
-- PHP cache de código de operação; e
+- cache opcode do PHP; e
 - uma atribuição de configuração posterior substituindo a anterior.
 
 ## Colete diagnósticos úteis

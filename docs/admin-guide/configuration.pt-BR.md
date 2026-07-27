@@ -1,6 +1,6 @@
 # Configuração
 
-MRBS carrega padrões do aplicativo e aplica substituições específicas da instalação.
+O MRBS carrega os valores padrão do aplicativo e, em seguida, aplica as configurações específicas da instalação.
 
 ## Arquivos de configuração
 
@@ -8,7 +8,7 @@ MRBS carrega padrões do aplicativo e aplica substituições específicas da ins
 | --- | --- | --- |
 | `config.inc.php` | Configurações e segredos específicos do site | Sim |
 | `config.inc.php-sample` | Ponto de partida para uma nova configuração | Copie |
-| `systemdefaults.inc.php` | Padrões de aplicativos documentados | Não |
+| `systemdefaults.inc.php` | Valores padrão documentados do aplicativo | Não |
 | `areadefaults.inc.php` | Padrões para áreas recém-criadas | Não |
 
 Para alterar uma configuração, copie a atribuição relevante de um arquivo padrão para `config.inc.php` e altere o valor copiado.

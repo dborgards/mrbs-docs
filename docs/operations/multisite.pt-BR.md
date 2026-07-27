@@ -1,6 +1,6 @@
 # Multisite
 
-O modo multisite permite que uma instalação de código MRBS atenda a vários sites logicamente separados.
+O modo multisite permite que uma única instalação do código do MRBS atenda a vários sites separados logicamente.
 
 ```php
 $multisite = true;

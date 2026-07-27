@@ -2,9 +2,9 @@
 
 MRBS pode notificar administradores, contatos de sala, criadores de reservas e outros destinatários quando as reservas mudam.
 
-## Escolha um back-end
+## Escolha um método de envio
 
-MRBS 1.12.2 suporta backends PHP mail, Sendmail, qmail e SMTP. SMTP geralmente é a opção mais fácil de diagnosticar e proteger.
+O MRBS 1.12.2 oferece envio por PHP mail, Sendmail, qmail e SMTP. Em geral, SMTP é a opção mais fácil de diagnosticar e configurar com segurança.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

@@ -1,12 +1,12 @@
 # Perguntas frequentes
 
-Este FAQ condensa perguntas recorrentes de problemas de suporte abertos e fechados MRBS. As respostas foram verificadas em MRBS 1.12.2; uma solução alternativa antiga não é incluída apenas porque apareceu em um problema.
+Este FAQ resume perguntas recorrentes de issues de suporte do MRBS, abertos e encerrados. As respostas foram verificadas para o MRBS 1.12.2; uma solução antiga não é incluída apenas por ter aparecido uma vez em um issue.
 
 ## Como este FAQ foi selecionado
 
 A revisão cobriu questões com pelo menos um destes rótulos: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, e `custom view help`.
 
-Em 26 de julho de 2026, somente o selo `support request` continha 3.076 edições: 1.590 abertas e 1.486 fechadas. Muitos são casos históricos importados, customizações pontuais, solicitações de recursos ou dúvidas sem resposta confirmada. Apenas perguntas recorrentes com respostas que ainda são úteis para 1.12.2 estão incluídas abaixo. Os links de problemas fornecem a origem, não um substituto para a referência de configuração atual.
+Em 26 de julho de 2026, somente o rótulo `support request` abrangia 3.076 issues: 1.590 abertos e 1.486 encerrados. Muitos são casos históricos importados, personalizações pontuais, solicitações de recursos ou perguntas sem resposta confirmada. A lista abaixo inclui apenas perguntas recorrentes cujas respostas continuam úteis para a versão 1.12.2. Os links para os issues indicam a origem das informações, mas não substituem a referência da configuração atual.
 
 ## Instalação e diagnóstico
 
@@ -26,15 +26,15 @@ Não habilite a exibição pública de erros PHP em um sistema de produção e n
 
 Use o banco de dados e o nome de usuário exatos criados pelo painel de controle de hospedagem. O cPanel geralmente prefixa ambos com o nome da conta de hospedagem. Verifique também se o usuário tem privilégios nesse banco de dados. `SQLSTATE[28000]` ou “Acesso negado ao usuário” é um erro de autenticação ou concessão de banco de dados, não um erro de tabela MRBS.
 
-Mantenha `$db_database`, `$db_login` e `$db_password` consistentes com os valores do painel de controle. Crie o esquema somente depois que a conexão for bem-sucedida. Consulte [edição #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) e [Instalação](../getting-started/installation.md).
+Mantenha `$db_database`, `$db_login` e `$db_password` consistentes com os valores do painel de controle. Crie o esquema somente depois que a conexão for bem-sucedida. Consulte [issue #3801](https://github.com/meeting-room-booking-system/mrbs-code/issues/3801) e [Instalação](../getting-started/installation.md).
 
 ### Por que uma alteração na configuração não tem efeito?
 
-Verifique se você editou o `config.inc.php` carregado por esta implantação e site. Os valores atribuídos posteriormente substituem os anteriores. As configurações salvas para áreas existentes residem no banco de dados; alterar `areadefaults.inc.php` altera os padrões apenas para novas áreas. No modo multisite, confirme o site selecionado e sua configuração. Por fim, limpe ou reinicie o cache do opcode PHP quando aplicável.
+Verifique se você editou o `config.inc.php` carregado por esta implantação e site. Os valores atribuídos posteriormente substituem os anteriores. As configurações salvas para áreas existentes residem no banco de dados; alterar `areadefaults.inc.php` altera os padrões apenas para novas áreas. No modo multisite, confirme o site selecionado e sua configuração. Por fim, limpe ou reinicie o cache opcode do PHP quando aplicável.
 
 Consulte [config.inc.php em profundidade](../admin-guide/config-file.md) e [Solução de problemas](../operations/troubleshooting.md).
 
-## Faça login e LDAP
+## Login e LDAP
 
 ### Como posso exigir que os usuários façam login antes de verem o calendário?
 
@@ -44,27 +44,27 @@ Definir:
 $auth['deny_public_access'] = true;
 ```
 
-Teste a visualização desconectada em uma janela privada do navegador. Esta configuração bloqueia o acesso ao calendário público; ele não escolhe nem configura o back-end de autenticação. Consulte [edição #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) e [Usuários e permissões](../admin-guide/users-and-permissions.md).
+Teste a visualização desconectada em uma janela privada do navegador. Esta configuração bloqueia o acesso ao calendário público; ele não escolhe nem configura o método de autenticação. Consulte [issue #3979](https://github.com/meeting-room-booking-system/mrbs-code/issues/3979) e [Usuários e permissões](../admin-guide/users-and-permissions.md).
 
 ### Por que MRBS diz que a extensão PHP LDAP está faltando?
 
-Instale ou ative a extensão LDAP para o tempo de execução PHP usado pelo servidor web, em seguida, reinicie esse tempo de execução. A linha de comando PHP e o servidor web PHP podem carregar arquivos `php.ini` diferentes, portanto, verifique o tempo de execução da web em vez de confiar apenas em `php -m`. O nome exato do pacote e o comando de reinicialização dependem do sistema operacional e da instalação do PHP.
+Instale ou ative a extensão LDAP no ambiente PHP usado pelo servidor Web e reinicie o serviço correspondente. O PHP da linha de comando e o PHP do servidor Web podem carregar arquivos `php.ini` diferentes; portanto, verifique o ambiente Web em vez de confiar apenas em `php -m`. O nome do pacote e o comando de reinicialização dependem do sistema operacional e da forma como o PHP foi instalado.
 
-Consulte [edição #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) e [LDAP autenticação](../authentication/ldap.md).
+Consulte [issue #1022](https://github.com/meeting-room-booking-system/mrbs-code/issues/1022) e [Autenticação LDAP](../authentication/ldap.md).
 
 ### Como encontro o DN base LDAP correto e o DN do usuário?
 
 Não infira a árvore de diretórios a partir do nome de uma organização. Consulte-o com um cliente LDAP como `ldapsearch`, usando o mesmo servidor, modo TLS, DN base, identidade de pesquisa e atributo de nome de usuário que MRBS usará. O Active Directory normalmente usa `sAMAccountName`; O OpenLDAP normalmente usa `uid`, mas o esquema do diretório é oficial.
 
-Teste a identidade de pesquisa separadamente da ligação do usuário final e nunca publique senhas de ligação. Um DN errado foi a causa raiz em [edição #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
+Teste a identidade de pesquisa separadamente da ligação do usuário final e nunca publique senhas de ligação. Um DN errado foi a causa raiz em [issue #1083](https://github.com/meeting-room-booking-system/mrbs-code/issues/1083).
 
 ### Como o acesso LDAP pode ser limitado a um grupo?
 
 Use `$ldap_filter` para decidir qual diretório os usuários podem acessar MRBS. Para um layout do Active Directory em que a associação é armazenada no objeto de usuário, um filtro pode corresponder a `memberof`. Para um layout estilo OpenLDAP onde a associação é armazenada em objetos de grupo, configure `$ldap_filter_base_dn`, `$ldap_filter_user_attr` e um `$ldap_filter` apropriado.
 
-Use o DN exato e os nomes de atributos do diretório, teste uma conta permitida e uma rejeitada e confirme como os grupos aninhados se comportam. Esses filtros de acesso são separados de `$ldap_admin_group_dn`, que identifica administradores MRBS. Consulte [edição #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) e [LDAP autenticação](../authentication/ldap.md).
+Use o DN exato e os nomes de atributos do diretório, teste uma conta permitida e uma rejeitada e confirme como os grupos aninhados se comportam. Esses filtros de acesso são separados de `$ldap_admin_group_dn`, que identifica administradores MRBS. Consulte [issue #2033](https://github.com/meeting-room-booking-system/mrbs-code/issues/2033) e [Autenticação LDAP](../authentication/ldap.md).
 
-### LDAP login funciona; por que o usuário não é um administrador MRBS?
+### O login LDAP funciona; por que o usuário não é administrador do MRBS?
 
 Quando `$ldap_admin_group_dn` é definido, MRBS usa esse grupo em vez de `$auth['admin']`. Confirmar:
 
@@ -73,7 +73,7 @@ Quando `$ldap_admin_group_dn` é definido, MRBS usa esse grupo em vez de `$auth[
 - que a identidade de pesquisa LDAP possa ler os atributos de associação do usuário; e
 - se o diretório retorna associação direta ou aninhada.
 
-Habilite temporariamente os diagnósticos LDAP apenas em um ambiente de teste protegido e remova-os posteriormente. Em [edição #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943), a identidade de pesquisa não conseguiu ler inicialmente as informações de grupo necessárias.
+Habilite temporariamente os diagnósticos LDAP apenas em um ambiente de teste protegido e remova-os posteriormente. Em [issue #3943](https://github.com/meeting-room-booking-system/mrbs-code/issues/3943), a identidade de pesquisa não conseguiu ler inicialmente as informações de grupo necessárias.
 
 ### Por que LDAP pode falhar após uma atualização MRBS embora a ligação por senha funcione?
 
@@ -85,51 +85,51 @@ $ldap_dn_search_dn = 'search-account@example.org';
 $ldap_dn_search_password = 'read-from-a-protected-secret';
 ```
 
-Dê à identidade de pesquisa apenas as permissões de leitura necessárias. Mantenha sua senha fora da raiz do documento e inclua-a em um arquivo de configuração protegido. Consulte [edição #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
+Dê à identidade de pesquisa apenas as permissões de leitura necessárias. Mantenha sua senha fora da raiz do documento e inclua-a em um arquivo de configuração protegido. Consulte [issue #3895](https://github.com/meeting-room-booking-system/mrbs-code/issues/3895).
 
 ### MRBS pode pesquisar mais de um diretório LDAP?
 
 Sim. Muitas configurações de LDAP, incluindo `$ldap_host`, `$ldap_port`, `$ldap_base_dn` e atributos de pesquisa, podem ser matrizes. Se um parâmetro LDAP com capacidade de matriz for uma matriz, cada parâmetro com capacidade de matriz deverá ter o mesmo número de elementos, um por diretório.
 
-Teste o login, a pesquisa de atributos, os filtros de acesso e o mapeamento do administrador para cada diretório. Consulte [edição #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) e a seção LDAP em `systemdefaults.inc.php`.
+Teste o login, a pesquisa de atributos, os filtros de acesso e o mapeamento do administrador para cada diretório. Consulte [issue #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) e a seção LDAP em `systemdefaults.inc.php`.
 
-## Reservas, quartos e permissões
+## Reservas, salas e permissões
 
 ### Por que um campo de reserva personalizado funciona para uma reserva, mas falha para uma série?
 
 Cada coluna de reserva personalizada deve existir nas tabelas `entry` e `repeat` com o mesmo nome, tipo, comprimento, nulidade e padrão. Trate ambas as colunas como uma alteração de esquema.
 
-Consulte [edição #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) e [Campos personalizados](../admin-guide/custom-fields.md).
+Consulte [issue #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) e [Campos personalizados](../admin-guide/custom-fields.md).
 
 ### A capacidade da sala impede uma reserva com muitos participantes?
 
 O valor da sala `capacity` são metadados da sala exibidos por MRBS; não é comparado automaticamente com a contagem de participantes de uma reserva. Se um site precisar aplicar esta regra, adicione um campo personalizado de contagem de participantes idêntico a `entry` e `repeat` e, em seguida, implemente e mantenha a validação do lado do servidor. A validação do lado do cliente por si só é insuficiente.
 
-Se o registro estiver habilitado, sua capacidade de evento controlará o registro desse evento; ele não seleciona automaticamente uma sala de tamanho adequado. Consulte [edição #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Áreas e quartos](../admin-guide/areas-and-rooms.md) e [Campos personalizados](../admin-guide/custom-fields.md).
+Se o registro estiver habilitado, sua capacidade de evento controlará o registro desse evento; ele não seleciona automaticamente uma sala de tamanho adequado. Consulte [issue #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Áreas e salas](../admin-guide/areas-and-rooms.md) e [Campos personalizados](../admin-guide/custom-fields.md).
 
 ### Uma área pode usar slots de 30 minutos pela manhã e slots de 15 minutos depois?
 
-Não através da configuração de área padrão. Uma área tem resolução única. Use a menor resolução necessária para o dia inteiro ou crie áreas separadas quando os recursos e o modelo operacional permitirem. Uma resolução dependente do tempo requer uma personalização de código mantida.
+Não por meio da configuração padrão da área. Cada área tem uma única resolução de tempo. Use a menor resolução necessária durante todo o dia ou crie áreas separadas se os recursos e o modo de operação permitirem. Uma resolução variável conforme o horário exige uma personalização de código que deverá ser mantida.
 
-Consulte [edição #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
+Consulte [issue #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
 ### Por que um criador de reservas não consegue ver Editar ou Excluir?
 
 Consulte a política de reservas da área existente através do **Salas**. Limites e regras de edição antecipada/futura para reservas anteriores podem remover essas ações até mesmo do criador. Confirme também a identidade do login, a propriedade, o status do administrador e se o item é uma ocorrência ou uma série.
 
-Alterar `areadefaults.inc.php` não atualiza uma área existente. Consulte [edição #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) e [Políticas de reserva](../admin-guide/booking-policies.md).
+Alterar `areadefaults.inc.php` não atualiza uma área existente. Consulte [issue #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) e [Políticas de reserva](../admin-guide/booking-policies.md).
 
-### Os quartos selecionados em uma reserva multiroom estão permanentemente vinculados?
+### Os salas selecionados em uma reserva multiroom estão permanentemente vinculados?
 
-Nº MRBS cria entradas de reserva separadas. Se um deles for editado ou excluído posteriormente, os outros não serão um grupo vinculado durável. Não copie uma lista gerada de todas as salas selecionadas em cada descrição, a menos que o site também mantenha essa lista durante as operações de criação, edição e exclusão.
+Não. MRBS cria entradas de reserva separadas. Se um deles for editado ou excluído posteriormente, os outros não serão um grupo vinculado durável. Não copie uma lista gerada de todas as salas selecionadas em cada descrição, a menos que o site também mantenha essa lista durante as operações de criação, edição e exclusão.
 
-Consulte [edição #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
+Consulte [issue #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
 
 ### Posso adicionar mais níveis de acesso ou conceder acesso apenas ao relatório de uma função personalizada?
 
 O padrão MRBS usa níveis de acesso 0, 1 e 2. Funções numéricas adicionais e permissões específicas de página exigem personalização de autorização local, testes e revisão após cada atualização. Um patch de um problema antigo não é uma opção de configuração compatível.
 
-Prefira delegação de área/sala padrão e relatórios públicos com listas de permissões restritas onde atendam aos requisitos. Consulte [edição #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) e [Usuários e permissões](../admin-guide/users-and-permissions.md).
+Prefira delegação de área/sala padrão e relatórios públicos com listas de permissões restritas onde atendam aos requisitos. Consulte [issue #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) e [Usuários e permissões](../admin-guide/users-and-permissions.md).
 
 ## E-mail, idioma e horário
 
@@ -144,15 +144,15 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Para a primeira opção, defina `$mail_settings['recipients']`. Para administradores de área e sala, mantenha seus endereços de e-mail em MRBS. LDAP os usuários precisam de um atributo de e-mail legível e mapeado corretamente quando o reservador for notificado. Em seguida, teste a criação, edição e exclusão de eventos separadamente.
+Para a primeira opção, defina `$mail_settings['recipients']`. Mantenha atualizados no MRBS os endereços de e-mail dos administradores de área e sala. Quando o autor da reserva é notificado, os usuários LDAP precisam de um atributo de e-mail legível e corretamente mapeado. Depois, teste separadamente a criação, alteração e exclusão de reservas.
 
-Consulte [edição #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) e [Notificações por e-mail](../admin-guide/email.md).
+Consulte [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) e [Notificações por e-mail](../admin-guide/email.md).
 
 ### Qual valor devo usar para `$override_locale`?
 
 Use uma tag de idioma BCP 47, como `en`, `en-GB`, `de`, `fr` ou `es`, não uma string de localidade do sistema operacional. O servidor ainda deve ter dados de localidade adequados. Em sistemas do tipo Unix, `locale -a` mostra as localidades instaladas.
 
-Deixe `$override_locale` vazio para usar a seleção automática MRBS. Consulte [edição #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) e [Texto e traduções](../admin-guide/text-and-translations.md).
+Deixe `$override_locale` vazio para usar a seleção automática MRBS. Consulte [issue #3984](https://github.com/meeting-room-booking-system/mrbs-code/issues/3984) e [Texto e traduções](../admin-guide/text-and-translations.md).
 
 ### Por que os horários exibidos exatamente uma hora estão errados?
 
@@ -164,7 +164,7 @@ Verifique, em ordem:
 4. a transição para o horário de verão da data afetada; e
 5. se o carimbo de data/hora armazenado ou apenas sua exibição está errado.
 
-Use um fuso horário IANA como `Europe/Berlin`, não um deslocamento UTC fixo. Problemas antigos mencionam soluções alternativas de formatação específicas da versão; `$force_strftime` não é uma configuração em MRBS 1.12.2 e não deve ser copiado de [edição #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Consulte [Solução de problemas](../operations/troubleshooting.md).
+Use um fuso horário IANA como `Europe/Berlin`, não um deslocamento UTC fixo. Problemas antigos mencionam soluções alternativas de formatação específicas da versão; `$force_strftime` não é uma configuração em MRBS 1.12.2 e não deve ser copiado de [issue #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Consulte [Solução de problemas](../operations/troubleshooting.md).
 
 ### Como posso personalizar ou traduzir a página de Ajuda e o texto da interface?
 
@@ -172,7 +172,7 @@ A página de ajuda do aplicativo é carregada em `web/site_faq/`. Por exemplo, o
 
 Para alterações curtas na interface, use `$vocab_override[LANG][TOKEN]` em `config.inc.php` em vez de editar `web/lang/lang.*`. Os campos personalizados do banco de dados usam tokens como `entry.catering`.
 
-Consulte [edição #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) e [Texto e traduções](../admin-guide/text-and-translations.md).
+Consulte [issue #2432](https://github.com/meeting-room-booking-system/mrbs-code/issues/2432) e [Texto e traduções](../admin-guide/text-and-translations.md).
 
 ## Relatórios, multisite e personalização
 
@@ -188,15 +188,15 @@ $report_open_areas = [1];
 $report_open_rooms = [];
 ```
 
-Use uma chave indecifrável, uma lista de permissões de área/sala estreita, HTTPS, e um agendador protegido. Teste a saída exata enquanto estiver desconectado. Um URL de relatório é efetivamente uma credencial e pode vazar através de logs ou histórico.
+Use uma chave difícil de adivinhar, uma lista restrita de áreas e salas permitidas, HTTPS e um agendador protegido. Teste a saída real sem estar conectado. O URL de um relatório funciona, na prática, como uma credencial e pode aparecer em logs ou no histórico do navegador.
 
-Consulte [edição #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) e [Pesquisa e relatórios](../user-guide/search-and-reports.md).
+Consulte [issue #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) e [Pesquisa e relatórios](../user-guide/search-and-reports.md).
 
 ### Vários sites MRBS podem compartilhar um conjunto de tabelas?
 
 Não, não se suas reservas e configurações precisarem ser separadas. Cada site precisa de suas próprias tabelas MRBS, seja em um banco de dados separado ou com uma `$db_tbl_prefix` exclusiva em um banco de dados compartilhado. O código pode ser compartilhado, mas os conjuntos de tabelas não devem se sobrepor.
 
-Crie as tabelas de cada site com os scripts de esquema MRBS e aplique seu prefixo de forma consistente. Consulte [edição #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) e [Multisite](../operations/multisite.md).
+Crie as tabelas de cada site com os scripts de esquema MRBS e aplique seu prefixo de forma consistente. Consulte [issue #3917](https://github.com/meeting-room-booking-system/mrbs-code/issues/3917) e [Multisite](../operations/multisite.md).
 
 ### Todas as visualizações ou temas solicitados estão disponíveis por meio de configuração?
 

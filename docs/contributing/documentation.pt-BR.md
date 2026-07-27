@@ -1,6 +1,6 @@
 # Melhore este manual
 
-O manual é mantido como Markdown no diretório `docs/` e construído com MkDocs.
+O manual é escrito em Markdown no diretório `docs/` e gerado com o MkDocs.
 
 ## Visualização local
 
@@ -23,7 +23,7 @@ Antes de abrir uma solicitação pull:
 mkdocs build --strict
 ```
 
-A construção estrita relata entradas de navegação ausentes, links inválidos detectados por MkDocs e avisos de configuração.
+A compilação estrita informa entradas de navegação ausentes, links inválidos detectados pelo MkDocs e avisos de configuração.
 
 ## Princípios de escrita
 

@@ -72,7 +72,7 @@ MRBS é um aplicativo gratuito baseado na web para reserva de salas de reunião 
 - Reservas recorrentes flexíveis
 - Prevenção de conflitos e políticas de reserva configuráveis
 - Suporte MySQL e PostgreSQL
-- Vários back-ends de autenticação e níveis de acesso
+- Vários métodos de autenticação e níveis de acesso
 - Notificações por e-mail, relatórios e exportação de calendário
 - Vários idiomas e configuração por área
 

@@ -7,7 +7,7 @@ Este manual reorganiza a documentação enviada com MRBS 1.12.2. Os arquivos ori
 | `README` | Visão geral do projeto e requisitos básicos |
 | `INSTALL` | Instalação, configuração, campos personalizados, idioma, períodos e multisite |
 | `UPGRADE` | Instruções históricas de atualização |
-| `AUTHENTICATION` | Conceitos de autenticação e configurações específicas de back-end |
+| `AUTHENTICATION` | Conceitos de autenticação e configurações específicas do método |
 | `LANGUAGE` | Manutenção de arquivos de tradução |
 | `NEWS` | Histórico completo de lançamentos |
 | `README.sqlapi` | Informações de abstração de banco de dados |

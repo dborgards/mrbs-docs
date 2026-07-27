@@ -6,7 +6,7 @@ A pesquisa ajuda os usuários a encontrar reservas. Os relatórios fornecem resu
 
 Use a pesquisa quando souber parte do título, descrição, criador ou outro campo indexado de uma reserva. Os resultados são paginados; o tamanho de página padrão é controlado por `$search["count"]`.
 
-Os campos privados e os dados da reserva permanecem sujeitos a controlo de acesso.
+Os campos privados e os dados das reservas continuam sujeitos ao controle de acesso.
 
 ## Relatórios
 

@@ -8,17 +8,17 @@ MRBS 1.12.2 contém correções de segurança, incluindo proteções contra redi
 
 Mantenha PHP, o banco de dados, o servidor web e o sistema operacional dentro dos ciclos de vida do fornecedor suportado.
 
-## Proteja a configuração e o transporte
+## Proteja a configuração e as comunicações
 
-- Sirva MRBS em vez de HTTPS.
+- Disponibilize o MRBS somente por HTTPS.
 - Restrinja o acesso a `config.inc.php`.
 - Mantenha o banco de dados, SMTP, LDAP e credenciais de API fora do controle de origem.
-- Verifique pares e nomes de host TLS.
-- Alterne as credenciais após suspeita de exposição.
+- Verifique os certificados e nomes de host TLS.
+- Troque as credenciais após qualquer suspeita de exposição.
 
 ## Privilégios de banco de dados
 
-Use uma conta de banco de dados de tempo de execução dedicada. Conceda apenas os privilégios exigidos pelo aplicativo. Use uma conta separada de alteração de esquema para atualizações quando for operacionalmente viável.
+Use uma conta de banco de dados do aplicativo dedicada. Conceda apenas os privilégios exigidos pelo aplicativo. Use uma conta separada de alteração de esquema para atualizações quando for operacionalmente viável.
 
 Os backups contêm dados de reservas e de usuários e exigem a mesma proteção que o banco de dados de produção.
 

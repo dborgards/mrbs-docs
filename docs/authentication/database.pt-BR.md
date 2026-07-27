@@ -1,6 +1,6 @@
-# Autenticação de banco de dados
+# Autenticação pelo banco de dados
 
-O método padrão `db` armazena usuários, hashes de senha, campos de perfil e níveis de acesso no banco de dados MRBS.
+O método padrão `db` armazena usuários, hashes de senha, campos de perfil e níveis de acesso no banco de dados do MRBS.
 
 ```php
 $auth["type"] = "db";

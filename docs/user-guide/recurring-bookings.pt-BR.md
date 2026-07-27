@@ -1,6 +1,6 @@
 # Reservas recorrentes
 
-As reservas recorrentes criam uma série a partir de um formulário de reserva. Eles são úteis para reuniões semanais de equipe, revisões mensais, períodos de ensino e outros eventos regulares.
+Uma reserva recorrente cria uma série a partir de um único formulário. Esse recurso é útil para reuniões semanais de equipe, revisões mensais, aulas e outros eventos regulares.
 
 ## Crie uma série
 

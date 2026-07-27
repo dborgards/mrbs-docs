@@ -1,6 +1,6 @@
 # Provedores de identidade externos
 
-MRBS 1.12.2 pode ser integrado a vários sistemas de identidade existentes. Prefira o método já operado e apoiado pela sua organização.
+O MRBS 1.12.2 pode ser integrado a diversos sistemas de identidade existentes. Dê preferência ao método que sua organização já opera e mantém.
 
 ## CAS
 

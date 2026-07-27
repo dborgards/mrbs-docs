@@ -8,14 +8,14 @@ O método de autenticação padrão é `db`. Em uma nova instalação, MRBS soli
 
 Use uma conta exclusiva com uma senha forte. Crie contas separadas de não administrador para reservas normais, em vez de usar a conta de administrador para o trabalho diário.
 
-Se você selecionou outro back-end de autenticação, defina seu mapeamento de administrador antes de continuar. Consulte [Autenticação](../authentication/index.md).
+Se você selecionou outro método de autenticação, defina seu mapeamento de administrador antes de continuar. Consulte [Autenticação](../authentication/index.md).
 
 ## Crie uma área
 
-Uma **área** agrupa quartos que compartilham um local, horário ou política de reserva. Os exemplos incluem um edifício, escritório, campus ou conjunto de equipamentos.
+Uma **área** agrupa salas que compartilham um local, horário ou política de reserva. Os exemplos incluem um edifício, escritório, campus ou conjunto de equipamentos.
 
 1. Faça login como administrador.
-2. Abra **Quartos**.
+2. Abra **Salas**.
 3. Adicione uma área.
 4. Defina seu fuso horário, horário de funcionamento, resolução de horário e política de reserva.
 5. Salve a área.
@@ -26,9 +26,9 @@ As configurações de área armazenadas no banco de dados se aplicam a essa áre
 
 Cada recurso reservável é representado como uma sala.
 
-1. Abra a área de **Quartos**.
+1. Abra a área de **Salas**.
 2. Adicione uma sala.
-3. Dê a ele um nome e uma descrição claros.
+3. Dê a ela um nome e uma descrição claros.
 4. Adicione detalhes de contato ou um endereço de administrador, se necessário.
 5. Salve a sala.
 
@@ -38,7 +38,7 @@ As salas podem representar mais do que salas de reunião físicas – por exempl
 
 Abra uma visualização de calendário, escolha um horário disponível e crie uma breve reserva de teste. Verifique se:
 
-- a reserva aparece no quarto e fuso horário esperados;
+- a reserva aparece no sala e fuso horário esperados;
 - outra reserva sobreposta for rejeitada;
 - o criador pode editar ou excluir a reserva;
 - um administrador pode gerenciá-lo; e

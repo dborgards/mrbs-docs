@@ -1,4 +1,4 @@
-# Atualizando
+# Atualização
 
 Planeje uma atualização MRBS como uma alteração no aplicativo e no banco de dados.
 
@@ -29,7 +29,7 @@ Em particular:
 
 MRBS atualiza esquemas históricos suportados automaticamente quando o aplicativo é executado pela primeira vez. Pode solicitar credenciais de banco de dados com direitos para alterar tabelas.
 
-Use uma conta de atualização dedicada se a conta de tempo de execução normal não puder alterar o esquema.
+Use uma conta de atualização dedicada se a conta do aplicativo normal não puder alterar o esquema.
 
 ## Verificação
 
@@ -43,7 +43,7 @@ Após a atualização, teste:
 - aprovação e registro quando habilitado;
 - pesquisa, relatórios e exportação;
 - entrega de e-mail; e
-- caminhos de plano de fundo ou de integração, como LDAP, SAML ou login CMS.
+- fluxos de autenticação ou integração, como LDAP, SAML ou login por CMS.
 
 Verifique a página do administrador **Help** para obter o MRBS esperado e as versões do esquema.
 

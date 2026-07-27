@@ -5,7 +5,7 @@ MRBS separa o vocabulário do aplicativo, o texto específico do site, as págin
 | Tarefa | Localização correta |
 | --- | --- |
 | Renomear um rótulo para uma instalação | `$vocab_override` em `config.inc.php` |
-| Adicione ou melhore uma linguagem de UI MRBS | `web/lang/lang.<language>` |
+| Adicionar ou melhorar um idioma da interface do MRBS | `web/lang/lang.<language>` |
 | Traduzir ou personalizar a página de ajuda do aplicativo | `web/site_faq/site_faq_<language>.html` |
 | Traduzir este manual | Um arquivo com sufixo de idioma abaixo `docs/` |
 
@@ -44,7 +44,7 @@ As strings de idioma podem conter marcadores `printf`, como `%s`, `%d`, ou forma
 
 Preserve também fragmentos HTML deliberados, semântica de pontuação e espaços circundantes. Teste strings com contagens de zero, um e muitos, quando aplicável.
 
-## Selecione o idioma do tempo de execução
+## Selecione o idioma da interface
 
 Por padrão, MRBS escolhe um idioma no navegador:
 

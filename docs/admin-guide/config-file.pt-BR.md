@@ -194,7 +194,7 @@ Teste reservas recorrentes, de vários dias e de administrador no limite da pol�
 
 ## E-mail
 
-Escolha um back-end e configure remetente, destinatários, eventos e transporte:
+Escolha um método de envio e configure remetente, destinatários, eventos e conexão:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ As alterações no banco de dados devem ser concluídas primeiro. Uma coluna per
 require '/etc/mrbs/database-secrets.php';
 ```
 
-O arquivo incluído deve retornar ou atribuir apenas os valores esperados e ser legível pelo tempo de execução PHP. Mantenha-o fora da raiz da web.
+O arquivo incluído deve retornar ou atribuir apenas os valores esperados e ser legível pelo processo PHP. Mantenha-o fora do diretório público do servidor Web.
 
 Variáveis de ambiente também podem ser lidas explicitamente:
 

@@ -1,4 +1,4 @@
-# MRBS Notas de versão 1.12.2
+# Notas de versão do MRBS 1.12.2
 
 MRBS 1.12.2 foi lançado em 26 de maio de 2026. Este manual foi escrito para essa versão.
 
@@ -15,10 +15,10 @@ O lançamento inclui:
 
 Mudanças notáveis incluem:
 
-- PHP Correções de compatibilidade 8.5;
+- correções de compatibilidade com o PHP 8.5;
 - detecção aprimorada de drivers PDO ausentes;
 - recomendações para as extensões `intl` e `mbstring`;
-- Atualizações do PHPMailer;
+- atualizações do PHPMailer;
 - melhorias no manuseio de localidade e idioma; e
 - dados de URL de fuso horário atualizados.
 
@@ -26,15 +26,15 @@ Mudanças notáveis incluem:
 
 A versão adiciona ou melhora:
 
-- Componentes do iCalendar;
+- componentes do iCalendar;
 - importação e exportação de campos personalizados;
 - valores padrão para campos personalizados de novas entradas;
 - classificação de usuário sem distinção entre maiúsculas e minúsculas;
 - tratamento de políticas de reserva para administradores; e
-- Comportamento do quiosque em instalações multisite.
+- comportamento do modo quiosque em instalações multisite.
 
 Para obter o histórico de alterações completo, leia o arquivo `NEWS` enviado com MRBS 1.12.2.
 
 !!! note
 
-    As notas de versão resumem as alterações; eles não substituem o [procedimento de atualização](../operations/upgrading.md) ou uma revisão da configuração local.
+    As notas de versão resumem as alterações; elas não substituem o [procedimento de atualização](../operations/upgrading.md) nem uma revisão da configuração local.
