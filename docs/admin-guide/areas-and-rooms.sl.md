@@ -1,4 +1,4 @@
-# Območja in sobe
+# Področja in prostori
 
 Območja in sobe so jedro instalacije MRBS.
 
@@ -14,7 +14,7 @@ Uporabite območje za vire, ki imajo skupno vedenje razporejanja. Dobre meje obm
 
 Uporabite sobe za posamezne vire, ki jih ljudje rezervirajo.
 
-## Območne nastavitve
+## Nastavitve področja
 
 Območna administracija nadzoruje nastavitve, kot so:
 
@@ -35,7 +35,7 @@ Nastavitve, shranjene za obstoječe območje, so shranjene v bazi podatkov.
 
     `areadefaults.inc.php` zagotavlja privzete nastavitve za **novo** področja. Spreminjanje ne posodobi obstoječih območij. Uredite obstoječa območja prek **Sobe**.
 
-## Nastavitve sobe
+## Nastavitve prostora
 
 Vsakemu prostoru dajte edinstveno, prepoznavno ime. Opisi lahko vključujejo navodila za zmogljivost, opremo, dostopnost ali lokacijo.
 
@@ -47,7 +47,7 @@ Obdobni način zamenja uro z imenovanimi režami, kot so lekcije ali izmene. Dol
 
 Spremembe voznega reda v živo lahko vplivajo na prikaz obstoječih rezervacij. Načrtujte in preizkusite pomembne spremembe obdobja, preden jih uporabite v proizvodnji.
 
-## Polja sob po meri
+## Polja prostora po meri
 
 MRBS lahko prikaže dodatne stolpce baze podatkov v sobah. Polja po meri zahtevajo spremembo sheme in konfiguracijo za oznake ali izbirne možnosti.
 

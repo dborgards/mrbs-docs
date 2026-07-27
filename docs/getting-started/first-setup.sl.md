@@ -15,14 +15,14 @@ Uporabite edinstven račun z močnim geslom. Ustvarite ločene neskrbniške rač
 **območje** združuje sobe, ki imajo skupno lokacijo, urnik ali politiko rezervacij. Primeri vključujejo zgradbo, pisarno, kampus ali zbirko opreme.
 
 1. Prijavite se kot skrbnik.
-2. Odprite **Sobe**.
+2. Odprite **Prostori**.
 3. Dodajte območje.
 4. Nastavite njegov časovni pas, delovni čas, časovno ločljivost in politiko rezervacij.
 5. Shranite območje.
 
 Nastavitve območja, shranjene v bazi podatkov, veljajo za to območje. Spremembe `areadefaults.inc.php` ali enakovrednih preglasitev vplivajo samo na pozneje ustvarjena področja.
 
-## Ustvari sobo
+## Ustvarite prostor
 
 Vsak vir, ki ga je mogoče rezervirati, je predstavljen kot soba.
 
@@ -30,7 +30,7 @@ Vsak vir, ki ga je mogoče rezervirati, je predstavljen kot soba.
 2. Dodajte sobo.
 3. Dajte mu jasno ime in opis.
 4. Po potrebi dodajte kontaktne podatke ali naslov skrbnika.
-5. Reši sobo.
+5. Shranite prostor.
 
 Sobe lahko predstavljajo več kot fizične sejne sobe – na primer vozila, opremo, mize ali prostore za poučevanje.
 
