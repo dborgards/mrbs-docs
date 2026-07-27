@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Zaten veritabanında saklanan alan değerleri **Rooms** aracılığıyla düzenlenir. `areadefaults.inc.php`'yi değiştirmek veya `config.inc.php`'yi geçersiz kılmak, mevcut alanları yeniden yazmaz.
+    Zaten veritabanında saklanan alan değerleri **Salonlar** aracılığıyla düzenlenir. `areadefaults.inc.php`'yi değiştirmek veya `config.inc.php`'yi geçersiz kılmak, mevcut alanları yeniden yazmaz.
 
 ## PHP sözdizimi
 

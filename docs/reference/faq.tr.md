@@ -115,7 +115,7 @@ Bakınız [sayı #4011](https://github.com/meeting-room-booking-system/mrbs-code
 
 ### Rezervasyon yaratıcısı neden Düzenle veya Sil'i göremiyor?
 
-Mevcut bölgenin rezervasyon politikasını **Rooms** aracılığıyla kontrol edin. Geçmiş rezervasyonlara ilişkin ileri/gelecekteki düzenleme sınırları ve kuralları, bu eylemleri yaratıcının bile kaldırabilmesine neden olabilir. Ayrıca oturum açan kimliği, sahipliği, yönetici durumunu ve öğenin tek bir örnek mi yoksa bir seri mi olduğunu doğrulayın.
+Mevcut bölgenin rezervasyon politikasını **Salonlar** aracılığıyla kontrol edin. Geçmiş rezervasyonlara ilişkin ileri/gelecekteki düzenleme sınırları ve kuralları, bu eylemleri yaratıcının bile kaldırabilmesine neden olabilir. Ayrıca oturum açan kimliği, sahipliği, yönetici durumunu ve öğenin tek bir örnek mi yoksa bir seri mi olduğunu doğrulayın.
 
 `areadefaults.inc.php` öğesinin değiştirilmesi mevcut bir alanı güncellemez. Bkz. [sayı #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) ve [Rezervasyon politikaları](../admin-guide/booking-policies.md).
 

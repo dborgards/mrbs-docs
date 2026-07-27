@@ -1,4 +1,4 @@
-# Alanlar ve odalar
+# Alanlar ve salonlar
 
 Alanlar ve odalar bir MRBS kurulumun temelini oluşturur.
 
@@ -33,9 +33,9 @@ Mevcut bir alan için kaydedilen ayarlar veritabanında saklanır.
 
 !!! important
 
-    `areadefaults.inc.php`, **yeni** alanlar için varsayılanları sağlar. Bunu değiştirmek mevcut alanları güncellemez. Mevcut alanları **Rooms** aracılığıyla düzenleyin.
+    `areadefaults.inc.php`, **yeni** alanlar için varsayılanları sağlar. Bunu değiştirmek mevcut alanları güncellemez. Mevcut alanları **Salonlar** aracılığıyla düzenleyin.
 
-## Oda ayarları
+## Salon ayarları
 
 Her odaya benzersiz, tanınabilir bir ad verin. Açıklamalar kapasite, ekipman, erişilebilirlik veya konum talimatlarını içerebilir.
 
@@ -47,7 +47,7 @@ Dönem modu, saat zamanlarını dersler veya vardiyalar gibi adlandırılmış a
 
 Canlı bir zaman çizelgesinde yapılan değişiklikler mevcut rezervasyonların görüntülenme şeklini etkileyebilir. Önemli dönem değişikliklerini üretime uygulamadan önce planlayın ve test edin.
 
-## Özel oda alanları
+## Özel salon alanları
 
 MRBS odalara ilişkin ek veritabanı sütunlarını görüntüleyebilir. Özel alanlar, etiketler veya seçim seçenekleri için şema değişikliği ve yapılandırma gerektirir.
 
