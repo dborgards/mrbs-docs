@@ -4,7 +4,7 @@ O MRBS pode notificar administradores, responsáveis pelas salas, autores das re
 
 ## Escolha um método de envio
 
-MRBS 1.12.2 suporta backends PHP mail, Sendmail, qmail e SMTP. SMTP é, geralmente, a opção mais fácil de diagnosticar e proteger.
+O MRBS 1.12.2 pode enviar correio através de PHP mail, Sendmail, qmail ou SMTP. Em geral, o SMTP é a opção mais fácil de diagnosticar e configurar com segurança.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
