@@ -1235,7 +1235,7 @@ plugins:
             "Authentication": "Autentisering"
             "Choose a method": "Välj en metod"
             "Database authentication": "Databasautentisering"
-            "LDAP authentication": "LDAP autentisering"
+            "LDAP authentication": "LDAP-autentisering"
             "External identity providers": "Externa identitetsleverantörer"
             "Operations": "Verksamhet"
             "Security": "Säkerhet"

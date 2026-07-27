@@ -1,6 +1,6 @@
 # `config.inc.php` på djupet
 
-`web/config.inc.php` är den installationsägda konfigurationsfilen för MRBS. Den innehåller platsspecifikt beteende och innehåller vanligtvis hemligheter. Behandla det som produktionskonfiguration, inte som en programkällfil.
+`web/config.inc.php` är konfigurationsfilen för den lokala MRBS-installationen. Den styr platsspecifikt beteende och innehåller vanligtvis känsliga uppgifter. Behandla den som produktionskonfiguration, inte som en källkodsfil.
 
 ## Skapa filen
 
@@ -194,7 +194,7 @@ Testa återkommande bokningar, flerdagars- och administratörsbokningar vid poli
 
 ## E-post
 
-Välj en backend och konfigurera avsändare, mottagare, händelser och transport:
+Välj leveransmetod och konfigurera avsändare, mottagare, händelser och anslutning:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ Databasändringar måste slutföras först. En `entry` anpassad kolumn kräver e
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Den inkluderade filen bör endast returnera eller tilldela de förväntade värdena och vara läsbar av PHP körtiden. Håll det utanför webbroten.
+Den inkluderade filen ska bara returnera eller tilldela förväntade värden och vara läsbar för PHP-processen. Förvara den utanför webbserverns offentliga dokumentrot.
 
 Miljövariabler kan också läsas explicit:
 

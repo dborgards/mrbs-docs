@@ -1,6 +1,6 @@
 # Anpassade fält
 
-MRBS 1.12.2 kan upptäcka ytterligare databaskolumner och använda dem som fält för bokningar, rum och användare. Anpassade fält är därför schematillägg, inte inställningar som skapar kolumner automatiskt.
+MRBS 1.12.2 kan identifiera extra databaskolumner och använda dem som fält för bokningar, rum och användare. Anpassade fält är därför utökningar av databasschemat, inte inställningar som automatiskt skapar kolumner.
 
 !!! warning "Säkerhetskopiera först"
 

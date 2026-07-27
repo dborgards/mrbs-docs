@@ -1,6 +1,6 @@
-# LDAP autentisering
+# LDAP-autentisering
 
-LDAP autentisering verifierar MRBS användare mot en LDAP-katalog som OpenLDAP eller Microsoft Active Directory.
+LDAP-autentisering verifierar MRBS-användare mot en LDAP-katalog, till exempel OpenLDAP eller Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";

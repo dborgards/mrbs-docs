@@ -1,6 +1,6 @@
 # Första installationen
 
-Slutför dessa steg innan du öppnar MRBS för vanliga användare.
+Slutför följande steg innan du ger vanliga användare åtkomst till MRBS.
 
 ## Skapa den första administratören
 
@@ -8,7 +8,7 @@ Standardverifieringsmetoden är `db`. På en ny installation ber MRBS dig att sk
 
 Använd ett unikt konto med ett starkt lösenord. Skapa separata icke-administratörskonton för normala bokningar istället för att använda administratörskontot för det dagliga arbetet.
 
-Om du valde en annan autentiseringsbackend, definiera dess administratörsmappning innan du fortsätter. Se [Autentisering](../authentication/index.md).
+Om du valde en annan autentiseringsmetod ska du ange administratörsmappningen innan du fortsätter. Se [Autentisering](../authentication/index.md).
 
 ## Skapa ett område
 
@@ -54,7 +54,7 @@ Som administratör, öppna **Help** och bekräfta:
 - det förväntade databassystemet är anslutet;
 - de avsedda autentiserings- och sessionsmetoderna är aktiva;
 - servertiden och rummets tidszon är korrekta; och
-- krävs PHP tillägg laddas.
+- nödvändiga PHP-tillägg är inlästa.
 
 Granska sedan:
 

@@ -1,6 +1,6 @@
 # Uppgraderar
 
-Planera en MRBS-uppgradering som en applikations- och databasändring.
+Behandla en MRBS-uppgradering som en ändring av både programmet och databasen.
 
 ## Innan uppgraderingen
 
@@ -29,7 +29,7 @@ I synnerhet:
 
 MRBS uppgraderar historiska scheman som stöds automatiskt när programmet körs första gången. Det kan begära databasuppgifter med rättigheter att ändra tabeller.
 
-Använd ett dedikerat uppgraderingskonto om det vanliga runtime-kontot inte kan ändra schemat.
+Använd ett särskilt uppgraderingskonto om programmets vanliga databaskonto inte får ändra schemat.
 
 ## Verifiering
 

@@ -1,6 +1,6 @@
 # Felsökning
 
-Börja med symtomet och verifiera sedan det relevanta lagret utan att avslöja referenser.
+Utgå från det observerade symptomet och kontrollera sedan den berörda komponenten utan att röja inloggningsuppgifter.
 
 ## Tom sida eller serverfel
 
@@ -29,7 +29,7 @@ Bestäm om felet är i sessionshantering eller verifiering av autentiseringsuppg
 - identitetsleverantörens tillgänglighet och TLS;
 - användarfilter, roller, grupper eller attribut;
 - inaktiverade eller utgångna konton; och
-- PHP tillägg som krävs av backend.
+- PHP-tillägg som krävs av den valda autentiseringsmetoden.
 
 Behåll en separat återställningsprocedur för administratörsåtkomst.
 
@@ -39,7 +39,7 @@ Verifiera rummets tidszon, områdes tidszon, globala `$timezone`, PHP tidszon oc
 
 ## E-post kommer inte
 
-Verifiera den aktiverade händelse- och mottagarrollen, kontrollera sedan avsändarens adress, backend, SMTP transport, autentisering, TLS och e-postserverloggar. Testa skapa, ändra och ta bort separat.
+Kontrollera att händelsen är aktiverad och att mottagarrollen stämmer. Kontrollera sedan avsändaradressen, leveransmetoden, SMTP-anslutningen, autentiseringen, TLS och e-postserverns loggar. Testa skapande, ändring och borttagning separat.
 
 ## En konfigurationsändring har ingen effekt
 

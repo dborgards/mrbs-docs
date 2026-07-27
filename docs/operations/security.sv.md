@@ -1,6 +1,6 @@
 # Säkerhet
 
-Säkerheten beror på webbservern, PHP, databasen, MRBS-konfigurationen och den valda identitetsleverantören.
+Systemets säkerhet beror på webbservern, PHP, databasen, MRBS-konfigurationen och den valda identitetsleverantören.
 
 ## Håll programvaran aktuell
 
@@ -18,7 +18,7 @@ Håll PHP, databasen, webbservern och operativsystemet inom leverantörens livsc
 
 ## Databasrättigheter
 
-Använd ett dedikerat runtime-databaskonto. Ge endast de behörigheter som applikationen kräver. Använd ett separat konto för schemaändring för uppgraderingar där det är praktiskt praktiskt.
+Använd ett särskilt databaskonto för programmet och ge bara de behörigheter som behövs. Använd om möjligt ett separat konto för schemaändringar vid uppgraderingar.
 
 Säkerhetskopieringar innehåller boknings- och användardata och kräver samma skydd som produktionsdatabasen.
 

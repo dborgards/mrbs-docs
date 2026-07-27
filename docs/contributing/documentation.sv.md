@@ -1,6 +1,6 @@
 # Förbättra den här manualen
 
-Manualen underhålls som Markdown i katalogen `docs/` och byggd med MkDocs.
+Handbokens källtext lagras som Markdown i katalogen `docs/`, och webbplatsen byggs med MkDocs.
 
 ## Lokal förhandsvisning
 

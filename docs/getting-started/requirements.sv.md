@@ -1,6 +1,6 @@
 # Krav
 
-MRBS 1.12.2 är en PHP-applikation som backas upp av MySQL, MariaDB eller PostgreSQL. Förbered applikationsservern och databasen innan du installerar filerna.
+MRBS 1.12.2 är ett PHP-program som använder MySQL, MariaDB eller PostgreSQL. Förbered webbservern och databasen före installationen.
 
 ## Plattform som stöds
 
@@ -18,7 +18,7 @@ MRBS kan köras under vilken webbserver som helst som stöds av PHP. Apache, ngi
 
     Dessa är kraven publicerade med MRBS 1.12.2. Ditt operativsystem och databasleverantör kan införa nyare versioner som stöds.
 
-## PHP tillägg
+## PHP-tillägg
 
 Installera tillägget för databasen du tänker använda, tillsammans med de nödvändiga och rekommenderade tilläggen nedan.
 
@@ -30,7 +30,7 @@ Installera tillägget för databasen du tänker använda, tillsammans med de nö
 | `intl` | Rekommenderas | Platsmedveten formatering och sortering |
 | `mbstring` | Rekommenderas | Flerbyte stränghantering |
 
-Andra funktioner kan kräva ytterligare tillägg. LDAP autentiseringsbehov `ldap`; IMAP-autentisering behöver `imap`; och vissa integrationer har sina egna krav.
+Andra funktioner kan kräva ytterligare tillägg. LDAP-autentisering kräver `ldap`, IMAP-autentisering kräver `imap`, och vissa integrationer har egna krav.
 
 Kontrollera den aktiva kommandoraden PHP installationen med:
 
@@ -49,7 +49,7 @@ Skapa:
 - ett databaskonto MRBS kan användas vid körning; och
 - autentiseringsuppgifter med schemaändringsrättigheter för installation och uppgraderingar.
 
-Uppgraderingskontot kan vara separat från det lägre privilegierade runtime-kontot. Säkerhetskopiera alltid databasen innan en uppgradering.
+Uppgraderingskontot kan vara separat från programmets mindre privilegierade databaskonto. Säkerhetskopiera alltid databasen före en uppgradering.
 
 ## Innan du fortsätter
 

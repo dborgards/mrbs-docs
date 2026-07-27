@@ -1,6 +1,6 @@
 # Multisite
 
-Multisite-läge låter en MRBS-kodinstallation betjäna flera logiskt separata platser.
+Multisite-läget låter en enda MRBS-installation betjäna flera logiskt åtskilda webbplatser.
 
 ```php
 $multisite = true;

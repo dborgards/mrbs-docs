@@ -1,6 +1,6 @@
 # Välj en autentiseringsmetod
 
-Autentisering svarar på två separata frågor:
+Autentisering omfattar två separata frågor:
 
 1. **Sessionsmetod:** hur MRBS erhåller och kommer ihåg användaridentiteten.
 2. **Autentiseringsmetod:** hur MRBS verifierar autentiseringsuppgifter.
@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Åtkomstnivåer
 
-MRBS känner igen okända användare, autentiserade användare och administratörer. Autentisering etablerar identitet; konfiguration eller vald backend bestämmer åtkomstnivån.
+MRBS skiljer mellan okända användare, autentiserade användare och administratörer. Autentiseringen fastställer identiteten, medan konfigurationen och den valda metoden avgör åtkomstnivån.
 
 ## Tillgängliga metoder i 1.12.2
 

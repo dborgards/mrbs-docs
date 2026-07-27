@@ -1,10 +1,10 @@
 # E-postmeddelanden
 
-MRBS kan meddela administratörer, rumskontakter, bokningsskapare och andra mottagare när bokningar ändras.
+När en bokning ändras kan MRBS meddela administratörer, kontaktpersoner för rum, bokningens skapare och andra mottagare.
 
-## Välj en backend
+## Välj leveransmetod
 
-MRBS 1.12.2 stöder PHP mail, Sendmail, qmail och SMTP backends. SMTP är vanligtvis det enklaste alternativet att diagnostisera och säkra.
+MRBS 1.12.2 kan skicka e-post via PHP mail, Sendmail, qmail eller SMTP. SMTP är vanligtvis enklast att felsöka och konfigurera säkert.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

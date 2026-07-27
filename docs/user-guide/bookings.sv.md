@@ -2,7 +2,7 @@
 
 ## Skapa en bokning
 
-Välj en tillgänglig tid i dags- eller veckovyn. Du kan också dra över ett antal celler när dragval är aktiverat.
+Välj en ledig tid i dags- eller veckovyn. Om markering genom dragning är aktiverad kan du även markera ett sammanhängande cellintervall.
 
 Fyll i bokningsformuläret:
 

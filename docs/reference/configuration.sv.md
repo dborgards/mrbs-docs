@@ -1,6 +1,6 @@
 # Konfigurationsreferens
 
-Den här sidan mappar vanliga uppgifter till den relevanta inställningsgruppen i MRBS 1.12.2. De auktoritativa standardinställningarna och detaljerade kommentarerna finns kvar i `web/systemdefaults.inc.php` och `web/areadefaults.inc.php` från version 1.12.2.
+Den här sidan kopplar vanliga uppgifter till rätt grupper av inställningar i MRBS 1.12.2. Officiella standardvärden och utförliga kommentarer finns i `web/systemdefaults.inc.php` och `web/areadefaults.inc.php` från version 1.12.2.
 
 ## Kärninställningar
 
@@ -41,7 +41,7 @@ Den här sidan mappar vanliga uppgifter till den relevanta inställningsgruppen 
 
 | Uppgift | Miljö |
 | --- | --- |
-| Välj backend | `$mail_settings['admin_backend']` |
+| Välj leveransmetod | `$mail_settings['admin_backend']` |
 | Avsändare | `$mail_settings['from']` |
 | Standardmottagare | `$mail_settings['recipients']` |
 | Bokning av evenemang | `$mail_settings['on_new']`, `on_change`, `on_delete` |

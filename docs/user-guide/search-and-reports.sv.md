@@ -1,6 +1,6 @@
 # Sök och rapporter
 
-Sök hjälper användare att hitta bokningar. Rapporter ger strukturerade resultat för ett datumintervall och kan exporteras.
+Sökfunktionen hjälper användare att hitta bokningar. Rapporter ger strukturerade resultat för ett valt datumintervall och kan exporteras.
 
 ## Sök
 

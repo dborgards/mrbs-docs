@@ -1,10 +1,10 @@
 # Installation
 
-En MRBS-installation har tre delar: programfiler, databastabeller och platskonfiguration.
+En MRBS-installation består av tre delar: programfiler, databastabeller och lokal konfiguration.
 
 ## 1. Installera programfilerna
 
-Ladda ner versionen MRBS 1.12.2 och packa upp den utanför webbroten. Publicera innehållet i dess `web/`-katalog på webbadressen där MRBS ska vara tillgänglig.
+Ladda ner MRBS 1.12.2 och packa upp arkivet utanför webbserverns dokumentrot. Publicera innehållet i katalogen `web/` på den adress där MRBS ska vara tillgängligt.
 
 Till exempel:
 
@@ -39,7 +39,7 @@ Konfigurera webbservern så att `/var/www/mrbs` är applikationsdokumentets rot 
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Granska `grant.pg.sql` om runtime-databaskontot behöver explicita behörigheter.
+    Granska `grant.pg.sql` om programmets databaskonto behöver uttryckliga behörigheter.
 
 Schemaskripten använder tabellprefixet `mrbs_`. Om du ändrar `$db_tbl_prefix`, använd samma prefix konsekvent på schemat.
 

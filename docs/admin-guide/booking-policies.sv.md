@@ -1,6 +1,6 @@
 # Bokningspolicy
 
-Bokningspolicyn konfigureras i första hand per område. Använd den för att uttrycka operativa regler istället för att lita på att användarna kommer ihåg dem.
+Bokningsregler konfigureras främst per område. Använd dem för att ange verksamhetens regler i stället för att förlita dig på att användarna kommer ihåg dem.
 
 ## Tidsgränser
 

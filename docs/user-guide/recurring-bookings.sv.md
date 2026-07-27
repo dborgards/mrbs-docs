@@ -1,6 +1,6 @@
 # Återkommande bokningar
 
-Återkommande bokningar skapar en serie från ett bokningsformulär. De är användbara för veckovisa teammöten, månatliga recensioner, undervisningsperioder och andra regelbundna evenemang.
+En återkommande bokning skapar en serie från ett enda formulär. Funktionen passar för veckomöten, månadsmöten, undervisning och andra regelbundna aktiviteter.
 
 ## Skapa en serie
 

@@ -4,9 +4,9 @@ hide:
   - toc
 ---
 
-# Mötesrum, utan pappersspåret
+# Boka mötesrum utan papper
 
-MRBS är en gratis, webbaserad applikation för bokning av mötesrum och andra delade resurser. Denna handbok täcker **MRBS 1.12.2**.
+MRBS är ett kostnadsfritt webbprogram för bokning av mötesrum och andra gemensamma resurser. Den här handboken beskriver **MRBS 1.12.2**.
 
 <div class="grid cards" markdown>
 
@@ -72,7 +72,7 @@ MRBS är en gratis, webbaserad applikation för bokning av mötesrum och andra d
 - Flexibla återkommande bokningar
 - Konfliktförebyggande och konfigurerbara bokningspolicyer
 - MySQL och PostgreSQL stöd
-- Flera autentiseringsbackends och åtkomstnivåer
+- Flera autentiseringsmetoder och åtkomstnivåer
 - E-postmeddelanden, rapporter och kalenderexport
 - Flera språk och konfiguration per område
 

@@ -1,6 +1,6 @@
 # Områden och rum
 
-Ytor och rum är kärnan i en MRBS installation.
+Områden och rum utgör grunden i en MRBS-installation.
 
 ## Planera hierarkin
 

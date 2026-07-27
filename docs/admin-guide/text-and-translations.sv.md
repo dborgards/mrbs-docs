@@ -1,6 +1,6 @@
 # Text och översättningar
 
-MRBS separerar programvokabulär, platsspecifika formuleringar, hjälpsidor och denna MkDocs-manual. Välj rätt lager så att uppgraderingar förblir hanterbara.
+MRBS skiljer mellan programmets ordlista, platsspecifika texter, hjälpsidor och den här MkDocs-handboken. Välj rätt nivå för ändringen så att uppgraderingar förblir hanterbara.
 
 | Uppgift | Rätt plats |
 | --- | --- |

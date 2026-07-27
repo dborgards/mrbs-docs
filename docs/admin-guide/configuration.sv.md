@@ -1,6 +1,6 @@
 # Konfiguration
 
-MRBS laddar standardinställningar från applikationen och tillämpar sedan installationsspecifika åsidosättningar.
+MRBS läser först in programmets standardvärden och tillämpar därefter inställningarna för den lokala installationen.
 
 ## Konfigurationsfiler
 

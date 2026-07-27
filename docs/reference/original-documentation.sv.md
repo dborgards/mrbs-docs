@@ -1,13 +1,13 @@
 # Originaldokumentation
 
-Den här handboken omorganiserar dokumentationen som levereras med MRBS 1.12.2. Originalfilerna förblir värdefulla som detaljerade historiska och tekniska källor.
+Den här handboken ordnar om dokumentationen som följer med MRBS 1.12.2. Originalfilerna är fortfarande värdefulla källor till detaljerad teknisk och historisk information.
 
 | Arkiv | Innehåll |
 | --- | --- |
 | `README` | Projektöversikt och grundläggande krav |
 | `INSTALL` | Installation, konfiguration, anpassade fält, språk, perioder och multisite |
 | `UPGRADE` | Historiska uppgraderingsinstruktioner |
-| `AUTHENTICATION` | Autentiseringskoncept och backend-specifika inställningar |
+| `AUTHENTICATION` | Autentiseringsprinciper och inställningar för respektive metod |
 | `LANGUAGE` | Underhåll av översättningsfil |
 | `NEWS` | Komplett releasehistorik |
 | `README.sqlapi` | Databasabstraktionsinformation |

@@ -1,6 +1,6 @@
 # Kalender och navigering
 
-MRBS presenterar bokningar per område och rum. Använd kalendervyerna för att flytta mellan datum, jämföra tillgänglighet och öppna bokningsdetaljer.
+MRBS visar bokningar per område och rum. Med kalendervyerna kan du byta datum, jämföra tillgänglighet och öppna bokningsinformation.
 
 ## Välj ett område och rum
 

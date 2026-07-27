@@ -1,6 +1,6 @@
 # Användare och behörigheter
 
-MRBS använder tre åtkomstnivåer:
+MRBS skiljer mellan tre åtkomstnivåer:
 
 | Nivå | Mening | Typiska förmågor |
 | --- | --- | --- |
