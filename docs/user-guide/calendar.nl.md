@@ -1,6 +1,6 @@
 # Kalender en navigatie
 
-MRBS presenteert boekingen per gebied en kamer. Gebruik de kalenderweergaven om tussen datums te schakelen, beschikbaarheid te vergelijken en boekingsdetails te openen.
+MRBS toont boekingen per gebied en kamer. Gebruik de kalenderweergaven om naar een andere datum te gaan, beschikbaarheid te vergelijken en boekingsdetails te openen.
 
 ## Kies een gebied en kamer
 

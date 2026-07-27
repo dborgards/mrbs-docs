@@ -1,4 +1,4 @@
-# MRBS 1.12.2 releaseopmerkingen
+# Releaseopmerkingen voor MRBS 1.12.2
 
 MRBS 1.12.2 is uitgebracht op 26 mei 2026. Deze handleiding is voor die release geschreven.
 

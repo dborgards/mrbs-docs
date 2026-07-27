@@ -1,6 +1,6 @@
 # Installatie
 
-Een MRBS-installatie bestaat uit drie delen: toepassingsbestanden, databasetabellen en siteconfiguratie.
+Een MRBS-installatie bestaat uit drie onderdelen: applicatiebestanden, databasetabellen en de configuratie van de site.
 
 ## 1. Installeer de applicatiebestanden
 

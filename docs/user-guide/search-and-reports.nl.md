@@ -15,7 +15,7 @@ Rapporten kunnen worden gefilterd op:
 - datumbereik;
 - gebied of kamer;
 - boekingstype;
-- schepper;
+- maker;
 - beschrijving of andere boekingsvelden; en
 - aangepaste velden toegevoegd aan de database.
 
@@ -33,4 +33,4 @@ Beheerders kunnen geselecteerde rapporten zonder normale authenticatie openbaar 
 
 !!! warning
 
-    Toegang tot openbare rapporten kan boekingsinformatie onthullen. Beperk toegestane ruimtes en kamers, gebruik onraadbare sleutels en verifieer het resultaat terwijl u bent uitgelogd voordat u een link publiceert.
+    Toegang tot openbare rapporten kan boekingsinformatie onthullen. Beperk de toegestane gebieden en kamers, gebruik moeilijk te raden sleutels en controleer het resultaat terwijl u bent uitgelogd voordat u een link publiceert.

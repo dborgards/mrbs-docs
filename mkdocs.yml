@@ -662,7 +662,7 @@ plugins:
           name: Nederlands
           build: true
           nav_translations:
-            "Home": "Thuis"
+            "Home": "Startpagina"
             "Getting started": "Aan de slag"
             "Requirements": "Vereisten"
             "Installation": "Installatie"
@@ -673,7 +673,7 @@ plugins:
             "Recurring bookings": "Terugkerende boekingen"
             "Search and reports": "Zoeken en rapporteren"
             "Administrator guide": "Handleiding voor beheerders"
-            "Areas and rooms": "Gebouwen en ruimtes"
+            "Areas and rooms": "Gebieden en kamers"
             "Users and permissions": "Gebruikers en machtigingen"
             "Configuration": "Configuratie"
             "config.inc.php in depth": "config.inc.php diepgaand"
@@ -686,7 +686,7 @@ plugins:
             "Database authentication": "Database-authenticatie"
             "LDAP authentication": "LDAP authenticatie"
             "External identity providers": "Externe identiteitsproviders"
-            "Operations": "Operaties"
+            "Operations": "Beheer"
             "Security": "Beveiliging"
             "Upgrading": "Upgraden"
             "Multisite": "Meerdere locaties"
@@ -694,7 +694,7 @@ plugins:
             "Reference": "Referentie"
             "Configuration reference": "Configuratiereferentie"
             "Frequently asked questions": "Veelgestelde vragen"
-            "Release notes": "Release-opmerkingen"
+            "Release notes": "Releaseopmerkingen"
             "Original documentation": "Originele documentatie"
             "Architecture": "Architectuur"
             "Overview": "Overzicht"

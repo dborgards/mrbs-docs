@@ -1,6 +1,6 @@
 # Database-authenticatie
 
-De standaardmethode `db` slaat gebruikers, wachtwoord-hashes, profielvelden en toegangsniveaus op in de database MRBS.
+De standaardmethode `db` slaat gebruikers, wachtwoordhashes, profielvelden en toegangsniveaus op in de MRBS-database.
 
 ```php
 $auth["type"] = "db";

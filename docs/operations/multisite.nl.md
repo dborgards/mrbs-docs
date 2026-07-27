@@ -1,6 +1,6 @@
 # Meerdere locaties
 
-In de Multisite-modus kan één code-installatie MRBS meerdere logisch gescheiden sites bedienen.
+In multisite-modus kan één installatie van de MRBS-code meerdere logisch gescheiden sites bedienen.
 
 ```php
 $multisite = true;

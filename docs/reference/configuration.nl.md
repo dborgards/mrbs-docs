@@ -41,7 +41,7 @@ Deze pagina wijst algemene taken toe aan de relevante instellingengroep in MRBS 
 
 | Taak | Instelling |
 | --- | --- |
-| Selecteer backend | `$mail_settings['admin_backend']` |
+| Selecteer verzendmethode | `$mail_settings['admin_backend']` |
 | Afzender | `$mail_settings['from']` |
 | Standaardontvangers | `$mail_settings['recipients']` |
 | Evenementen boeken | `$mail_settings['on_new']`, `on_change`, `on_delete` |

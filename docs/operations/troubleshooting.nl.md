@@ -29,7 +29,7 @@ Bepaal of de fout te maken heeft met de sessieafhandeling of de verificatie van 
 - beschikbaarheid van identiteitsprovider en TLS;
 - gebruikersfilters, rollen, groepen of attributen;
 - uitgeschakelde of verlopen accounts; en
-- PHP extensies vereist door de backend.
+- PHP-extensies die de authenticatiemethode vereist.
 
 Houd een aparte herstelprocedure aan voor beheerderstoegang.
 
@@ -39,7 +39,7 @@ Controleer de tijdzone van de kamer, de tijdzone van het gebied, de globale tijd
 
 ## E-mail komt niet aan
 
-Controleer de ingeschakelde gebeurtenis- en ontvangerrol en controleer vervolgens het adres van de afzender, de backend, SMTP transport, authenticatie, TLS en de logbestanden van de mailserver. Test het maken, wijzigen en verwijderen afzonderlijk.
+Controleer de ingeschakelde gebeurtenis en het type ontvanger. Controleer daarna het afzenderadres, de verzendmethode, de SMTP-verbinding, authenticatie, TLS en de logboeken van de mailserver. Test maken, wijzigen en verwijderen afzonderlijk.
 
 ## Een configuratiewijziging heeft geen effect
 
@@ -48,7 +48,7 @@ Veel voorkomende oorzaken zijn:
 - een standaardbestand bewerken in plaats van `config.inc.php`;
 - het wijzigen van de standaardwaarden van gebieden wanneer het bestaande gebied database-instellingen heeft;
 - een andere implementatie of site bewerken in multisite-modus;
-- PHP opcode-caching; en
+- PHP-opcodecache; en
 - een latere configuratietoewijzing die de eerdere overschrijft.
 
 ## Verzamel nuttige diagnostiek

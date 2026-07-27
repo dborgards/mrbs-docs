@@ -1,6 +1,6 @@
 # Verbeter deze handleiding
 
-De handleiding wordt onderhouden als Markdown in de directory `docs/` en gebouwd met MkDocs.
+De handleiding staat als Markdown in de map `docs/` en wordt met MkDocs gebouwd.
 
 ## Lokaal voorbeeld
 

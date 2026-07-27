@@ -44,7 +44,7 @@ Taalreeksen kunnen `printf`-markeringen bevatten, zoals `%s`, `%d`, of positione
 
 Bewaar ook opzettelijke HTML-fragmenten, interpunctie-semantiek en omringende spaties. Test tekenreeksen met tellingen van nul, één en veel, waar van toepassing.
 
-## Selecteer de runtimetaal
+## Selecteer de taal van de gebruikersinterface
 
 Standaard kiest MRBS een taal uit de browser:
 

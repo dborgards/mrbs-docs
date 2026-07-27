@@ -1,6 +1,6 @@
 # Aangepaste velden
 
-MRBS 1.12.2 kan extra databasekolommen ontdekken en deze gebruiken als velden voor boekingen, kamers en gebruikers. Aangepaste velden zijn daarom schema-extensies en geen instellingen waarmee automatisch kolommen worden gemaakt.
+MRBS 1.12.2 herkent extra databasekolommen en gebruikt die als velden voor boekingen, kamers en gebruikers. Aangepaste velden zijn dus uitbreidingen van het schema; de configuratie maakt de kolommen niet automatisch aan.
 
 !!! warning "Eerst een back-up maken"
 

@@ -1,6 +1,6 @@
 # Upgraden
 
-Plan een MRBS upgrade als applicatie- en databasewijziging.
+Behandel een MRBS-upgrade als een geplande wijziging van zowel de applicatie als de database.
 
 ## Vóór de upgrade
 

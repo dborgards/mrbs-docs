@@ -2,7 +2,7 @@
 
 ## Maak een boeking
 
-Selecteer een beschikbare tijd in de dag- of weekweergave. U kunt ook over een celbereik slepen als selectie slepen is ingeschakeld.
+Selecteer een vrij tijdstip in de dag- of weekweergave. Als slepen is ingeschakeld, kunt u ook een reeks cellen selecteren.
 
 Vul het boekingsformulier in:
 

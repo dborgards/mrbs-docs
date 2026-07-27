@@ -7,7 +7,7 @@ Deze handleiding reorganiseert de documentatie die wordt meegeleverd met MRBS 1.
 | `README` | Projectoverzicht en basisvereisten |
 | `INSTALL` | Installatie, configuratie, aangepaste velden, taal, perioden en multisite |
 | `UPGRADE` | Historische upgrade-instructies |
-| `AUTHENTICATION` | Authenticatieconcepten en backend-specifieke instellingen |
+| `AUTHENTICATION` | Authenticatieconcepten en methodespecifieke instellingen |
 | `LANGUAGE` | Onderhoud van vertaalbestanden |
 | `NEWS` | Volledige releasegeschiedenis |
 | `README.sqlapi` | Database-abstractie-informatie |

@@ -1,6 +1,6 @@
 # Beveiliging
 
-De beveiliging is afhankelijk van de webserver, PHP, database, MRBS configuratie en de geselecteerde identiteitsprovider.
+De beveiliging hangt af van de webserver, PHP, de database, de MRBS-configuratie en de gekozen identiteitsprovider.
 
 ## Houd software actueel
 

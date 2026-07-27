@@ -2,7 +2,7 @@
 
 MRBS gebruikt drie toegangsniveaus:
 
-| Niveau | Betekenis | Typische capaciteiten |
+| Niveau | Betekenis | Gebruikelijke rechten |
 | --- | --- | --- |
 | 0 | Onbekende gebruiker | Bekijk informatie die voor het publiek is toegestaan |
 | 1 | Geauthenticeerde gebruiker | Boekingen maken en hun eigen boekingen beheren |

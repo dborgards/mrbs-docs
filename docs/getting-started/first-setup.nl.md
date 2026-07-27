@@ -8,7 +8,7 @@ De standaard authenticatiemethode is `db`. Bij een nieuwe installatie vraagt ​
 
 Gebruik een uniek account met een sterk wachtwoord. Maak aparte niet-beheerdersaccounts aan voor normale boekingen in plaats van het beheerdersaccount te gebruiken voor het dagelijkse werk.
 
-Als u een andere authenticatie-backend hebt geselecteerd, definieer dan de beheerderstoewijzing ervan voordat u doorgaat. Zie [Authenticatie](../authentication/index.md).
+Als u een andere authenticatiemethode hebt geselecteerd, definieer dan de beheerderstoewijzing ervan voordat u doorgaat. Zie [Authenticatie](../authentication/index.md).
 
 ## Creëer een gebied
 

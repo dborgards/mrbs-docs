@@ -1,6 +1,6 @@
-# Gebouwen en ruimtes
+# Gebieden en kamers
 
-Gebieden en kamers vormen de kern van een MRBS installatie.
+Gebieden en kamers vormen de kern van een MRBS-installatie.
 
 ## Plan de hiërarchie
 

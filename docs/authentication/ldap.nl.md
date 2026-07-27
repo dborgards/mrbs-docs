@@ -1,6 +1,6 @@
-# LDAP authenticatie
+# LDAP-authenticatie
 
-LDAP authenticatie verifieert MRBS gebruikers met een LDAP map zoals OpenLDAP of Microsoft Active Directory.
+LDAP-authenticatie verifieert MRBS gebruikers met een LDAP map zoals OpenLDAP of Microsoft Active Directory.
 
 ```php
 $auth["type"] = "ldap";

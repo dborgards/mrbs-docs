@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Toegangsniveaus
 
-MRBS herkent onbekende gebruikers, geverifieerde gebruikers en beheerders. Authenticatie stelt identiteit vast; configuratie of de geselecteerde backend bepaalt het toegangsniveau.
+MRBS herkent onbekende gebruikers, geverifieerde gebruikers en beheerders. Authenticatie stelt identiteit vast; configuratie of de geselecteerde authenticatiemethode bepaalt het toegangsniveau.
 
 ## Beschikbare methoden in 1.12.2
 

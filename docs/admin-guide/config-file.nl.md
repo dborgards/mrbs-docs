@@ -194,7 +194,7 @@ Test terugkerende, meerdaagse en beheerdersboekingen op de beleidsgrens.
 
 ## E-mail
 
-Kies een backend en configureer afzender, ontvangers, gebeurtenissen en transport:
+Kies een verzendmethode en configureer afzender, ontvangers, gebeurtenissen en verbinding:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ Databasewijzigingen moeten eerst worden voltooid. Voor een aangepaste kolom `ent
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Het opgenomen bestand zou alleen de verwachte waarden moeten retourneren of toewijzen en leesbaar moeten zijn door de runtime PHP. Houd het buiten de webroot.
+Het opgenomen bestand mag alleen de verwachte waarden retourneren of toewijzen en moet leesbaar zijn voor het PHP-proces. Bewaar het buiten de openbare hoofdmap van de webserver.
 
 Omgevingsvariabelen kunnen ook expliciet worden gelezen:
 

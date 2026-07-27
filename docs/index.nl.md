@@ -72,7 +72,7 @@ MRBS is een gratis webgebaseerde applicatie voor het boeken van vergaderruimtes 
 - Flexibele terugkerende boekingen
 - Conflictpreventie en configureerbaar boekingsbeleid
 - MySQL en PostgreSQL ondersteuning
-- Meerdere authenticatie-backends en toegangsniveaus
+- Meerdere authenticatiemethoden en toegangsniveaus
 - E-mailmeldingen, rapporten en agenda-export
 - Meerdere talen en configuratie per gebied
 

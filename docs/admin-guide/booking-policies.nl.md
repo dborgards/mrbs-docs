@@ -1,6 +1,6 @@
 # Boekingsbeleid
 
-Het boekingsbeleid wordt primair per gebied geconfigureerd. Gebruik het om operationele regels uit te drukken in plaats van erop te vertrouwen dat gebruikers deze onthouden.
+Het boekingsbeleid wordt voornamelijk per gebied ingesteld. Gebruik het om operationele regels af te dwingen, zodat gebruikers ze niet zelf hoeven te onthouden.
 
 ## Tijdsgrenzen
 

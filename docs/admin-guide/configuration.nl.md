@@ -1,6 +1,6 @@
 # Configuratie
 
-MRBS laadt standaardwaarden uit de applicatie en past vervolgens installatiespecifieke overschrijvingen toe.
+MRBS laadt eerst de standaardwaarden van de applicatie en past daarna de afwijkingen voor de betreffende installatie toe.
 
 ## Configuratiebestanden
 

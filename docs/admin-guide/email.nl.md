@@ -2,9 +2,9 @@
 
 MRBS kan beheerders, kamercontacten, makers van boekingen en andere ontvangers op de hoogte stellen wanneer boekingen veranderen.
 
-## Kies een backend
+## Kies een verzendmethode
 
-MRBS 1.12.2 ondersteunt PHP mail, Sendmail, qmail en SMTP backends. SMTP is meestal de gemakkelijkste optie om een ​​diagnose te stellen en te beveiligen.
+MRBS 1.12.2 ondersteunt PHP mail, Sendmail, qmail en SMTP. SMTP is doorgaans de eenvoudigste optie om problemen mee vast te stellen en de verbinding te beveiligen.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

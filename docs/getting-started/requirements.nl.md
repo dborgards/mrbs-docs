@@ -30,7 +30,7 @@ Installeer de extensie voor de database die u wilt gebruiken, samen met de verei
 | `intl` | Aanbevolen | Lokaalbewuste opmaak en sortering |
 | `mbstring` | Aanbevolen | Multibyte-stringverwerking |
 
-Voor andere functies kunnen aanvullende uitbreidingen nodig zijn. LDAP authenticatiebehoeften `ldap`; IMAP-authenticatie vereist `imap`; en sommige integraties hebben hun eigen vereisten.
+Voor andere functies kunnen aanvullende uitbreidingen nodig zijn. LDAP-authenticatiebehoeften `ldap`; IMAP-authenticatie vereist `imap`; en sommige integraties hebben hun eigen vereisten.
 
 Controleer de actieve opdrachtregel-installatie PHP met:
 

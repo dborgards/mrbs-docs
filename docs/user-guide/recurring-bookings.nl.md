@@ -19,7 +19,7 @@ De exacte aangeboden patronen zijn afhankelijk van de geconfigureerde kalendermo
 MRBS maakt onderscheid tussen een genummerde weekdag en de laatste weekdag van een maand.
 
 - Met **Vijfde maandag** wordt alleen een gebeurtenis gemaakt in maanden die vijf maandagen bevatten.
-- **Last Monday** gebruikt de vierde maandag wanneer een maand er slechts vier heeft.
+- **Laatste maandag** gebruikt de vierde maandag wanneer een maand slechts vier maandagen telt.
 
 Hetzelfde onderscheid geldt bij het terugtellen vanaf het einde van de maand.
 
