@@ -933,7 +933,6 @@ plugins:
             "Glossary": "Glossário"
             "Contributing": "Contribuindo"
             "Improve this manual": "Melhore este manual"
-
         - locale: ro
           name: Română
           build: true
@@ -1763,6 +1762,7 @@ plugins:
             "Glossary": "詞彙表"
             "Contributing": "貢獻"
             "Improve this manual": "改進本手冊"
+
 
 
 
