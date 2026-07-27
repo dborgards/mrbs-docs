@@ -1,4 +1,4 @@
-# Površine i sobe
+# Oblasti i prostorije
 
 Površine i sobe su srž MRBS instalacije.
 
@@ -35,7 +35,7 @@ Podešavanja sačuvana za postojeću oblast se čuvaju u bazi podataka.
 
     `areadefaults.inc.php` snabdeva podrazumevane vrednosti za **nove** oblasti. Promena ne ažurira postojeće oblasti. Uredite postojeće oblasti preko **Sobe**.
 
-## Podešavanja sobe
+## Podešavanja prostorije
 
 Dajte svakoj sobi jedinstveno, prepoznatljivo ime. Opisi mogu da uključuju kapacitet, opremu, pristupačnost ili uputstva za lokaciju.
 
@@ -47,7 +47,7 @@ Režim perioda zamenjuje vreme na satu imenovanim terminima, kao što su lekcije
 
 Promene u rasporedu uživo mogu uticati na to kako se prikazuju postojeće rezervacije. Planirajte i testirajte značajne promene perioda pre nego što ih primenite u proizvodnji.
 
-## Prilagođena polja sobe
+## Prilagođena polja prostorije
 
 MRBS može prikazati dodatne kolone baze podataka u sobama. Prilagođena polja zahtevaju promenu šeme i konfiguraciju za oznake ili opcije izbora.
 

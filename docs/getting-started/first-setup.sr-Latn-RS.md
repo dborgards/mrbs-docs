@@ -15,14 +15,14 @@ Ako ste izabrali drugu pozadinu za autentifikaciju, definišite njeno administra
 **oblast** grupiše sobe koje dele lokaciju, red vožnje ili politiku rezervacije. Primeri uključuju zgradu, kancelariju, kampus ili kolekciju opreme.
 
 1. Prijavite se kao administrator.
-2. Otvoreno **Sobe**.
+2. Otvorite **Prostorije**.
 3. Dodajte oblast.
 4. Podesite njegovu vremensku zonu, radno vreme, vremensku rezoluciju i politiku rezervacije.
 5. Sačuvajte oblast.
 
 Podešavanja oblasti sačuvana u bazi podataka primenjuju se na tu oblast. Promene u `areadefaults.inc.php` ili ekvivalentne zamene utiču samo na oblasti kreirane kasnije.
 
-## Napravite sobu
+## Napravite prostoriju
 
 Svaki resurs koji se može rezervisati je predstavljen kao soba.
 
@@ -30,7 +30,7 @@ Svaki resurs koji se može rezervisati je predstavljen kao soba.
 2. Dodajte sobu.
 3. Dajte mu jasan naziv i opis.
 4. Dodajte kontakt detalje ili adresu administratora ako je potrebno.
-5. Sačuvaj sobu.
+5. Sačuvajte prostoriju.
 
 Sobe mogu predstavljati više od fizičkih prostorija za sastanke—na primer vozila, oprema, stolovi ili prostori za učenje.
 
