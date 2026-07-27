@@ -115,7 +115,7 @@ Katso [numero 4011](https://github.com/meeting-room-booking-system/mrbs-code/iss
 
 ### Miksi varauksen tekijä ei näe Muokkaa tai Poista?
 
-Tarkista nykyisen alueen varauskäytännöt numerosta **Rooms**. Ennakko-/tulevaisuuden muokkausrajoitukset ja aiempien varausten säännöt voivat poistaa nämä toimet jopa sisällöntuottajalta. Vahvista myös kirjautuneen henkilöllisyys, omistajuus, järjestelmänvalvojan tila ja se, onko kohde yksi esiintymä vai sarja.
+Tarkista nykyisen alueen varauskäytännöt numerosta **Huoneet**. Ennakko-/tulevaisuuden muokkausrajoitukset ja aiempien varausten säännöt voivat poistaa nämä toimet jopa sisällöntuottajalta. Vahvista myös kirjautuneen henkilöllisyys, omistajuus, järjestelmänvalvojan tila ja se, onko kohde yksi esiintymä vai sarja.
 
 Numeron `areadefaults.inc.php` muuttaminen ei päivitä olemassa olevaa aluetta. Katso [numero 3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) ja [Varauskäytännöt](../admin-guide/booking-policies.md).
 

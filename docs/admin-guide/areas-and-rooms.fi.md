@@ -1,4 +1,4 @@
-# Alueet ja huoneet
+# Tilat ja huoneet
 
 Alueet ja huoneet ovat MRBS-asennuksen ydin.
 
@@ -33,9 +33,9 @@ Olemassa olevalle alueelle tallennetut asetukset tallennetaan tietokantaan.
 
 !!! important
 
-    `areadefaults.inc.php` toimittaa oletusasetukset **uudelle** alueelle. Sen muuttaminen ei päivitä olemassa olevia alueita. Muokkaa olemassa olevia alueita kohdassa **Rooms**.
+    `areadefaults.inc.php` toimittaa oletusasetukset **uudelle** alueelle. Sen muuttaminen ei päivitä olemassa olevia alueita. Muokkaa olemassa olevia alueita kohdassa **Huoneet**.
 
-## Huoneen asetukset
+## Huoneasetukset
 
 Anna jokaiselle huoneelle ainutlaatuinen, tunnistettava nimi. Kuvaukset voivat sisältää kapasiteettia, laitteita, saavutettavuutta tai sijaintia koskevia ohjeita.
 

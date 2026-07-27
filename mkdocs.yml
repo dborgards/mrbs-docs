@@ -1169,7 +1169,7 @@ plugins:
             "Recurring bookings": "Toistuvat varaukset"
             "Search and reports": "Haku ja raportit"
             "Administrator guide": "Järjestelmänvalvojan opas"
-            "Areas and rooms": "Alueet ja huoneet"
+            "Areas and rooms": "Tilat ja huoneet"
             "Users and permissions": "Käyttäjät ja käyttöoikeudet"
             "Configuration": "Kokoonpano"
             "config.inc.php in depth": "config.inc.php perusteellisesti"

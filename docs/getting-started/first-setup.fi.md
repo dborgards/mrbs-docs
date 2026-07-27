@@ -15,10 +15,10 @@ Jos valitsit toisen todennuksen taustaohjelman, määritä sen järjestelmänval
 **alue** ryhmittelee huoneita, joilla on yhteinen sijainti, aikataulu tai varauskäytäntö. Esimerkkejä ovat rakennus, toimisto, kampus tai laitekokoelma.
 
 1. Kirjaudu sisään järjestelmänvalvojana.
-2. Avoinna **Huoneet**.
+2. Avaa **Huoneet**.
 3. Lisää alue.
 4. Aseta sen aikavyöhyke, aukioloajat, aikaresoluutio ja varauskäytäntö.
-5. Säästä alue.
+5. Tallenna alue.
 
 Tietokantaan tallennetut alueasetukset koskevat kyseistä aluetta. Muutokset numeroon `areadefaults.inc.php` tai vastaavat ohitukset vaikuttavat vain myöhemmin luotuihin alueisiin.
 
@@ -26,11 +26,11 @@ Tietokantaan tallennetut alueasetukset koskevat kyseistä aluetta. Muutokset num
 
 Jokainen varattavissa oleva resurssi esitetään huoneena.
 
-1. Avaa alue numerosta **Rooms**.
+1. Avaa alue kohdasta **Huoneet**.
 2. Lisää huone.
 3. Anna sille selkeä nimi ja kuvaus.
 4. Lisää tarvittaessa yhteystiedot tai ylläpitäjän osoite.
-5. Säästä huone.
+5. Tallenna huone.
 
 Huoneet voivat edustaa muutakin kuin fyysisiä kokoustiloja – esimerkiksi ajoneuvoja, laitteita, työpöytää tai opetustiloja.
 
