@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Områdeverdier som allerede er lagret i databasen er redigert gjennom **Rooms**. Å endre `areadefaults.inc.php` eller en overstyring i `config.inc.php` omskriver ikke eksisterende områder.
+    Områdeverdier som allerede er lagret i databasen er redigert gjennom **Rom**. Å endre `areadefaults.inc.php` eller en overstyring i `config.inc.php` omskriver ikke eksisterende områder.
 
 ## PHP syntaks
 

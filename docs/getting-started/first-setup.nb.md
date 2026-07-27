@@ -15,7 +15,7 @@ Hvis du valgte en annen autentiseringsbackend, må du definere administratortilo
 Et **område** grupperer rom som deler en plassering, tidsplan eller bestillingspolicy. Eksempler inkluderer en bygning, kontor, campus eller samling av utstyr.
 
 1. Logg på som administrator.
-2. Åpne **Rooms**.
+2. Åpne **Rom**.
 3. Legg til et område.
 4. Angi tidssone, åpningstider, tidsoppløsning og bestillingspolicy.
 5. Lagre området.
@@ -26,11 +26,11 @@ Områdeinnstillinger som er lagret i databasen, gjelder for dette området. Endr
 
 Hver reserverbare ressurs er representert som et rom.
 
-1. Åpne området fra **Rooms**.
+1. Åpne området fra **Rom**.
 2. Legg til et rom.
 3. Gi den et tydelig navn og beskrivelse.
 4. Legg til kontaktdetaljer eller en administratoradresse om nødvendig.
-5. Redd rommet.
+5. Lagre rommet.
 
 Rom kan representere mer enn fysiske møterom – for eksempel kjøretøy, utstyr, skrivebord eller undervisningsrom.
 

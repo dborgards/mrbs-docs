@@ -33,7 +33,7 @@ Innstillinger lagret for et eksisterende område lagres i databasen.
 
 !!! important
 
-    `areadefaults.inc.php` leverer standardinnstillinger for **new**-områder. Å endre den oppdaterer ikke eksisterende områder. Rediger eksisterende områder gjennom **Rooms**.
+    `areadefaults.inc.php` leverer standardinnstillinger for **nye**-områder. Å endre den oppdaterer ikke eksisterende områder. Rediger eksisterende områder gjennom **Rom**.
 
 ## Rominnstillinger
 

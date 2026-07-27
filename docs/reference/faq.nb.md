@@ -115,7 +115,7 @@ Se [utgave #4011](https://github.com/meeting-room-booking-system/mrbs-code/issue
 
 ### Hvorfor kan ikke en bestillingsskaper se Rediger eller Slett?
 
-Sjekk det eksisterende områdets bestillingspolicy gjennom **Rooms**. Forhånds-/fremtidige redigeringsgrenser og regler for tidligere bestillinger kan fjerne disse handlingene selv fra skaperen. Bekreft også pålogget identitet, eierskap, administratorstatus og om elementet er én forekomst eller en serie.
+Sjekk det eksisterende områdets bestillingspolicy gjennom **Rom**. Forhånds-/fremtidige redigeringsgrenser og regler for tidligere bestillinger kan fjerne disse handlingene selv fra skaperen. Bekreft også pålogget identitet, eierskap, administratorstatus og om elementet er én forekomst eller en serie.
 
 Å endre `areadefaults.inc.php` oppdaterer ikke et eksisterende område. Se [utgave #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) og [Bestillingsregler](../admin-guide/booking-policies.md).
 
