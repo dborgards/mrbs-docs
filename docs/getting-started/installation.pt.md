@@ -39,7 +39,7 @@ Configure o servidor web de modo a que `/var/www/mrbs` seja a raiz do documento 
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Reveja `grant.pg.sql` se a conta da base de dados de tempo de execução necessitar de permissões explícitas.
+    Reveja `grant.pg.sql` se a conta da base de dados da aplicação necessitar de permissões explícitas.
 
 Os scripts de esquema utilizam o prefixo de tabela `mrbs_`. Se alterar `$db_tbl_prefix`, aplique o mesmo prefixo de forma consistente ao esquema.
 

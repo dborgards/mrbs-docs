@@ -1,8 +1,8 @@
 # Configuração
 
-MRBS carrega os padrões da aplicação e aplica substituições específicas da instalação.
+O MRBS carrega primeiro os valores predefinidos da aplicação e aplica depois as substituições específicas da instalação.
 
-## Arquivos de configuração
+## Ficheiros de configuração
 
 | Arquivo | Objetivo | Editar diretamente? |
 | --- | --- | --- |

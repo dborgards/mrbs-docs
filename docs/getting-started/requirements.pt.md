@@ -49,13 +49,13 @@ Criar:
 - uma conta de base de dados MRBS pode ser utilizada em tempo de execução; e
 - credenciais com direitos de alteração de esquema para instalação e atualizações.
 
-A conta de atualização pode ser separada da conta de tempo de execução com privilégios mais baixos. Faça sempre o backup da base de dados antes de uma atualização.
+A conta de atualização pode ser separada da conta da aplicação com privilégios mais baixos. Faça sempre o backup da base de dados antes de uma atualização.
 
 ## Antes de continuar
 
 Deveria saber:
 
-- o fuso horário dos quartos reservados;
+- o fuso horário dos salas reservados;
 - se irá utilizar MySQL/MariaDB ou PostgreSQL;
 - o host da base de dados, nome, nome de utilizador e palavra-passe;
 - o URL público no qual o MRBS será veiculado; e

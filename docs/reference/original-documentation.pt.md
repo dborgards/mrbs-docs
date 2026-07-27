@@ -17,6 +17,6 @@ Este manual reorganiza a documentação enviada com o MRBS 1.12.2. Os arquivos o
 
 Procure os ficheiros de origem exatos do lançamento em [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.12.2).
 
-## Fonte da verdade
+## Fonte oficial
 
 Quando este manual e o código 1.12.2 discordam, o código e os comentários enviados com a versão definem o comportamento real. Por favor, comunique a discrepância na documentação para que ambos possam estar alinhados.

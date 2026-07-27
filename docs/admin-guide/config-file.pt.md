@@ -255,7 +255,7 @@ As alterações na base de dados devem ser concluídas primeiro. Uma coluna pers
 require '/etc/mrbs/database-secrets.php';
 ```
 
-O ficheiro incluído deve devolver ou atribuir apenas os valores esperados e ser legível pelo tempo de execução PHP. Mantenha-o fora da raiz da web.
+O ficheiro incluído deve devolver ou atribuir apenas os valores esperados e ser legível pelo ambiente PHP. Mantenha-o fora da raiz da web.
 
 As variáveis de ambiente também podem ser lidas explicitamente:
 

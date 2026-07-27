@@ -1,6 +1,6 @@
 # Melhore este manual
 
-O manual é mantido como Markdown no diretório `docs/` e construído com o MkDocs.
+O manual está escrito em Markdown no diretório `docs/` e é gerado com o MkDocs.
 
 ## Visualização local
 

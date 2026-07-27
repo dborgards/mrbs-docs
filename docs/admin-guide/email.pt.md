@@ -1,8 +1,8 @@
 # Notificações por e-mail
 
-MRBS pode notificar administradores, contactos de sala, criadores de reservas e outros destinatários quando as reservas mudam.
+O MRBS pode notificar administradores, responsáveis pelas salas, autores das reservas e outros destinatários quando uma reserva é alterada.
 
-## Escolha um back-end
+## Escolha um método de envio
 
 MRBS 1.12.2 suporta backends PHP mail, Sendmail, qmail e SMTP. SMTP é, geralmente, a opção mais fácil de diagnosticar e proteger.
 

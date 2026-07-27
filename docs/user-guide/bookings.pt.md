@@ -2,7 +2,7 @@
 
 ## Crie uma reserva
 
-Selecione um horário disponível na visualização diária ou semanal. Também pode arrastar um intervalo de células quando a seleção por arrastar estiver ativada.
+Selecione um horário livre na vista diária ou semanal. Se a seleção por arrastamento estiver ativa, também pode marcar um intervalo de células.
 
 Preencha o formulário de reserva:
 

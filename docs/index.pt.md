@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Salas de reunião, sem rasto de papel
+# Reserva de salas de reunião sem formulários em papel
 
 MRBS é uma aplicação gratuita baseada na web para reserva de salas de reunião e outros recursos partilhados. Este manual abrange **MRBS 1.12.2**.
 

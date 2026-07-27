@@ -1,6 +1,6 @@
 # Políticas de reserva
 
-A política de reservas é configurada principalmente por área. Utilize-o para expressar regras operacionais, em vez de depender dos utilizadores para as lembrar.
+As políticas de reserva são configuradas principalmente por área. Utilize-as para aplicar regras operacionais, em vez de depender da memória dos utilizadores.
 
 ## Limites de tempo
 

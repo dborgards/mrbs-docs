@@ -41,7 +41,7 @@ Esta página mapeia as tarefas comuns para o grupo de definições relevante em 
 
 | Tarefa | Configuração |
 | --- | --- |
-| Selecione back-end | `$mail_settings['admin_backend']` |
+| Selecione o método de envio | `$mail_settings['admin_backend']` |
 | Remetente | `$mail_settings['from']` |
 | Destinatários padrão | `$mail_settings['recipients']` |
 | Reserva de eventos | `$mail_settings['on_new']`, `on_change`, `on_delete` |
@@ -55,7 +55,7 @@ Esta página mapeia as tarefas comuns para o grupo de definições relevante em 
 | Intervalo de relatório padrão | `$default_report_days` |
 | Separadores e codificação CSV | `$csv_*` definições |
 | Chaves de relatório público | `$report_keys_enabled`, `$report_keys` |
-| Lista de permissões de áreas/quartos públicos | `$report_open_areas`, `$report_open_rooms` |
+| Lista de permissões de áreas/salas públicos | `$report_open_areas`, `$report_open_rooms` |
 
 ## Padrões de área
 

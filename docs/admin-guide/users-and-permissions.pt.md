@@ -2,7 +2,7 @@
 
 MRBS utiliza três níveis de acesso:
 
-| Nível | Significado | Capacidades típicas |
+| Nível | Significado | Permissões habituais |
 | --- | --- | --- |
 | 0 | Utilizador desconhecido | Ver informação permitida ao público |
 | 1 | Utilizador autenticado | Crie reservas e gerencie as suas próprias reservas |

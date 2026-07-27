@@ -8,11 +8,11 @@ O método de autenticação predefinido é `db`. Numa nova instalação, MRBS so
 
 Utilize uma conta exclusiva com uma palavra-passe forte. Crie contas separadas de não administrador para reservas normais, em vez de utilizar a conta de administrador para o trabalho diário.
 
-Se tiver selecionado outro back-end de autenticação, defina o seu mapeamento de administrador antes de continuar. Consulte [Autenticação](../authentication/index.md).
+Se tiver selecionado outro método de autenticação, defina o seu mapeamento de administrador antes de continuar. Consulte [Autenticação](../authentication/index.md).
 
 ## Crie uma área
 
-Uma **área** agrupa quartos que partilham um local, horário ou política de reserva. Os exemplos incluem um edifício, escritório, campus ou conjunto de equipamento.
+Uma **área** agrupa salas que partilham um local, horário ou política de reserva. Os exemplos incluem um edifício, escritório, campus ou conjunto de equipamento.
 
 1. Faça login como administrador.
 2. Abrir **Quartos**.
@@ -38,7 +38,7 @@ As salas podem representar mais do que salas de reunião físicas – por exempl
 
 Abra uma vista de calendário, escolha um horário disponível e crie uma breve reserva de teste. Verifique se:
 
-- a reserva aparece no quarto e fuso horário previstos;
+- a reserva aparece no sala e fuso horário previstos;
 - outra reserva sobreposta for rejeitada;
 - o criador pode editar ou eliminar a reserva;
 - um administrador pode geri-lo; e

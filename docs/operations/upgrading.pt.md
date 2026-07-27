@@ -29,7 +29,7 @@ Em particular:
 
 MRBS atualiza os esquemas históricos suportados automaticamente quando a aplicação é executada pela primeira vez. Pode solicitar credenciais de base de dados com direitos para alterar tabelas.
 
-Utilize uma conta de atualização dedicada se a conta de tempo de execução normal não puder alterar o esquema.
+Utilize uma conta de atualização dedicada se a conta da aplicação normal não puder alterar o esquema.
 
 ## Verificação
 

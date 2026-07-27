@@ -1,6 +1,6 @@
 # Texto e traduções
 
-MRBS separa o vocabulário da aplicação, o texto específico do site, as páginas de Ajuda e este manual do MkDocs. Escolha a camada correta para que as atualizações permaneçam geríveis.
+O MRBS separa o vocabulário da aplicação, os textos específicos do site, as páginas de Ajuda e este manual MkDocs. Escolha a camada adequada para facilitar futuras atualizações.
 
 | Tarefa | Localização correta |
 | --- | --- |

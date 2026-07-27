@@ -1,6 +1,6 @@
 # Segurança
 
-A segurança depende do servidor web, PHP, base de dados, configuração MRBS e do fornecedor de identidade selecionado.
+A segurança depende do servidor Web, do PHP, da base de dados, da configuração do MRBS e do fornecedor de identidade selecionado.
 
 ## Mantenha o software atualizado
 

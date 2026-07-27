@@ -39,7 +39,7 @@ Verifique o fuso horário da sala, o fuso horário da área, o fuso horário glo
 
 ## E-mail não chega
 
-Verifique o evento ativado e a função do destinatário e, em seguida, verifique o endereço do remetente, o back-end, o transporte SMTP, a autenticação, o TLS e os registos do servidor de e-mail. Teste criar, alterar e eliminar separadamente.
+Verifique o evento e o tipo de destinatário ativados e, em seguida, o endereço do remetente, o método de envio, a ligação SMTP, a autenticação, o TLS e os registos do servidor de correio. Teste separadamente a criação, alteração e eliminação.
 
 ## Uma alteração na configuração não tem qualquer efeito
 
@@ -48,7 +48,7 @@ As causas comuns incluem:
 - editando um ficheiro padrão em vez de `config.inc.php`;
 - alterar os padrões de área quando a área existente tem definições de base de dados;
 - editar uma implementação ou um site diferente no modo multisite;
-- PHP cache de código de operação; e
+- cache opcode do PHP; e
 - uma atribuição de configuração posterior substituindo a anterior.
 
 ## Recolher diagnósticos úteis

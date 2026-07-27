@@ -1,6 +1,6 @@
 # Pesquisa e relatórios
 
-A pesquisa ajuda os utilizadores a encontrar reservas. Os relatórios fornecem resultados estruturados para um intervalo de datas e podem ser exportados.
+A pesquisa ajuda os utilizadores a localizar reservas. Os relatórios apresentam resultados estruturados para um intervalo de datas e podem ser exportados.
 
 ## Pesquisar
 

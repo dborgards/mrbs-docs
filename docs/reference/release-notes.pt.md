@@ -15,10 +15,10 @@ O lançamento inclui:
 
 Mudanças notáveis incluem:
 
-- PHP Correções de compatibilidade 8.5;
+- correções de compatibilidade com PHP 8.5;
 - deteção melhorada de drivers PDO em falta;
 - recomendações para as extensões `intl` e `mbstring`;
-- Atualizações do PHPMailer;
+- atualizações do PHPMailer;
 - melhorias no manuseamento da localidade e do idioma; e
 - dados de URL de fuso horário atualizados.
 

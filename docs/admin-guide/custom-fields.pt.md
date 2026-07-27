@@ -1,6 +1,6 @@
 # Campos personalizados
 
-MRBS 1.12.2 pode descobrir colunas adicionais da base de dados e utilizá-las como campos para reservas, quartos e utilizadores. Os campos personalizados são, portanto, extensões de esquema e não definições que criam colunas automaticamente.
+MRBS 1.12.2 pode descobrir colunas adicionais da base de dados e utilizá-las como campos para reservas, salas e utilizadores. Os campos personalizados são, portanto, extensões de esquema e não definições que criam colunas automaticamente.
 
 !!! warning "Faça backup primeiro"
 

@@ -1,10 +1,10 @@
 # Calendário e navegação
 
-MRBS apresenta reservas por área e quarto. Utilize as visualizações de calendário para alternar entre datas, comparar disponibilidade e abrir detalhes de reserva.
+MRBS apresenta reservas por área e sala. Utilize as visualizações de calendário para alternar entre datas, comparar disponibilidade e abrir detalhes de reserva.
 
-## Escolha uma área e quarto
+## Escolha uma área e sala
 
-Uma área contém uma ou mais salas ou recursos. Selecione primeiro uma área e depois escolha um quarto individual ou a opção de visualizar todos os quartos, quando disponíveis.
+Uma área contém uma ou mais salas ou recursos. Selecione primeiro uma área e depois escolha um sala individual ou a opção de visualizar todos os salas, quando disponíveis.
 
 A sua instalação pode recordar a última área, sala e vista selecionada no browser.
 
@@ -12,8 +12,8 @@ A sua instalação pode recordar a última área, sala e vista selecionada no br
 
 | Ver | Melhor para |
 | --- | --- |
-| Dia | Comparar quartos e encontrar um horário disponível |
-| Semana | Revendo um quarto ao longo de vários dias |
+| Dia | Comparar salas e encontrar um horário disponível |
+| Semana | Revendo um sala ao longo de vários dias |
 | Mês | Vendo distribuição de reservas e disponibilidade a longo prazo |
 | Ano | Planeamento de alto nível, quando habilitado |
 
