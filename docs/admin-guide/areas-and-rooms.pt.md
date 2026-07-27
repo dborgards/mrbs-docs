@@ -1,4 +1,4 @@
-# Áreas e quartos
+# Áreas e salas
 
 As áreas e as salas são o núcleo de uma instalação MRBS.
 
@@ -14,7 +14,7 @@ Utilize uma área para recursos que partilhem o comportamento de agendamento. Bo
 
 Utilize salas para os recursos individuais que as pessoas reservam.
 
-## Configurações de área
+## Definições da área
 
 A administração da área controla configurações como:
 
@@ -33,9 +33,9 @@ As definições guardadas para uma área existente são armazenadas na base de d
 
 !!! important
 
-    `areadefaults.inc.php` fornece normas para as áreas **new**. Alterá-lo não atualiza as áreas existentes. Edite as áreas existentes através de **Rooms**.
+    `areadefaults.inc.php` fornece normas para as áreas **novas**. Alterá-lo não atualiza as áreas existentes. Edite as áreas existentes através de **Salas**.
 
-## Configurações da sala
+## Definições da sala
 
 Dê a cada divisão um nome único e reconhecível. As descrições podem incluir a capacidade, o equipamento, a acessibilidade ou as instruções de localização.
 
@@ -47,7 +47,7 @@ O modo período substitui os horários do relógio por intervalos nomeados, como
 
 As alterações num horário em tempo real podem afetar a forma como as reservas existentes são apresentadas. Planeie e teste alterações significativas no período antes de as aplicar na produção.
 
-## Campos de sala personalizados
+## Campos personalizados da sala
 
 MRBS pode apresentar colunas adicionais da base de dados nas salas. Os campos personalizados requerem uma alteração de esquema e a configuração de etiquetas ou opções de seleção.
 

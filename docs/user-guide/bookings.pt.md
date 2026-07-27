@@ -8,7 +8,7 @@ Preencha o formulário de reserva:
 
 - título ou breve descrição;
 - data e hora de início e de fim;
-- quarto;
+- sala;
 - tipo de reserva;
 - descrição e quaisquer campos personalizados; e
 - opções de privacidade, confirmação ou registo quando ativadas.
@@ -17,7 +17,7 @@ Guarde a reserva. MRBS verifica o pedido em relação às reservas existentes e 
 
 !!! tip
 
-    Se vários utilizadores tentarem reservar o mesmo quarto e horário, a primeira reserva válida guardada será a vencedora. Solicitações conflituantes posteriores são rejeitadas.
+    Se vários utilizadores tentarem reservar o mesma sala e horário, a primeira reserva válida guardada será a vencedora. Solicitações conflituantes posteriores são rejeitadas.
 
 ## Editar uma reserva
 
@@ -30,7 +30,7 @@ Alterar a sala, a data ou a duração faz com que o MRBS verifique novamente os 
 Abra a reserva e escolha eliminar. Normalmente precisa de ser:
 
 - o utilizador que criou a reserva;
-- um administrador de reservas da área ou quarto; ou
+- um administrador de reservas da área ou sala; ou
 - um administrador do sistema.
 
 A exclusão de uma reserva recorrente pode oferecer a escolha entre uma ocorrência e a série completa. Reveja a confirmação com atenção.
@@ -47,6 +47,6 @@ As áreas podem exigir aprovação de reserva. Uma reserva pendente é registada
 
 A confirmação é uma funcionalidade separada. Dependendo da configuração, os utilizadores podem ser solicitados a confirmar uma reserva ou os administradores podem enviar lembretes.
 
-## Cadastro
+## Registo
 
 Quando o registo está ativado, uma reserva pode aceitar participantes até um limite configurado e dentro de uma janela de registo opcional. O criador da reserva e os administradores controlam se os registos são visíveis e quem pode registar outros utilizadores.

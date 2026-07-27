@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Os valores de área já armazenados na base de dados são editados através de **Rooms**. Alterar `areadefaults.inc.php` ou substituir `config.inc.php` não reescreve as áreas existentes.
+    Os valores de área já armazenados na base de dados são editados através de **Salas**. Alterar `areadefaults.inc.php` ou substituir `config.inc.php` não reescreve as áreas existentes.
 
 ## Sintaxe PHP
 

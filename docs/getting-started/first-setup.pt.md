@@ -12,7 +12,7 @@ Se tiver selecionado outro back-end de autenticação, defina o seu mapeamento d
 
 ## Crie uma área
 
-Uma **area** agrupa quartos que partilham um local, horário ou política de reserva. Os exemplos incluem um edifício, escritório, campus ou conjunto de equipamento.
+Uma **área** agrupa quartos que partilham um local, horário ou política de reserva. Os exemplos incluem um edifício, escritório, campus ou conjunto de equipamento.
 
 1. Faça login como administrador.
 2. Abrir **Quartos**.
@@ -27,10 +27,10 @@ As definições de área armazenadas na base de dados aplicam-se a essa área. A
 Cada recurso reservável é representado como uma sala.
 
 1. Abra a área de **Quartos**.
-2. Adicione um quarto.
+2. Adicione uma sala.
 3. Dê-lhe um nome e uma descrição claros.
 4. Adicione os dados de contacto ou um endereço de administrador, se necessário.
-5. Guarde o quarto.
+5. Guarde a sala.
 
 As salas podem representar mais do que salas de reunião físicas – por exemplo, veículos, equipamentos, mesas ou espaços de ensino.
 
