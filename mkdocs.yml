@@ -1389,7 +1389,7 @@ plugins:
             "Recurring bookings": "Повторяющиеся бронирования"
             "Search and reports": "Поиск и отчеты"
             "Administrator guide": "Руководство администратора"
-            "Areas and rooms": "Площади и комнаты"
+            "Areas and rooms": "Местоположения и помещения"
             "Users and permissions": "Пользователи и разрешения"
             "Configuration": "Конфигурация"
             "config.inc.php in depth": "Подробности о config.inc.php"
