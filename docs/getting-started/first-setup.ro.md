@@ -15,14 +15,14 @@ Dacă ați selectat un alt backend de autentificare, definiți maparea administr
 O **zonă** grupează camere care au o locație, un orar sau o politică de rezervare. Exemplele includ o clădire, un birou, un campus sau o colecție de echipamente.
 
 1. Conectați-vă ca administrator.
-2. Deschideți **Camere**.
+2. Deschideți **Săli**.
 3. Adăugați o zonă.
 4. Setați fusul orar, orele de deschidere, rezoluția orară și politica de rezervare.
 5. Salvați zona.
 
 Setările zonei stocate în baza de date se aplică zonei respective. Modificările aduse `areadefaults.inc.php` sau modificările echivalente afectează numai zonele create ulterior.
 
-## Creați o cameră
+## Creați o sală
 
 Fiecare resursă rezervabilă este reprezentată ca o cameră.
 
@@ -30,7 +30,7 @@ Fiecare resursă rezervabilă este reprezentată ca o cameră.
 2. Adăugați o cameră.
 3. Dați-i un nume și o descriere clare.
 4. Adăugați detalii de contact sau o adresă de administrator dacă este necesar.
-5. Salvează camera.
+5. Salvați sala.
 
 Sălile pot reprezenta mai mult decât săli de întâlnire fizice, de exemplu vehicule, echipamente, birouri sau spații de predare.
 

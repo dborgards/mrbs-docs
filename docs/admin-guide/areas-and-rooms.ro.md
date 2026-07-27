@@ -1,4 +1,4 @@
-# Zone si camere
+# Zone și săli
 
 Zonele și încăperile sunt nucleul unei instalații MRBS.
 
@@ -14,7 +14,7 @@ Utilizați o zonă pentru resurse care împărtășesc comportamentul de program
 
 Folosiți camere pentru resursele individuale rezervate de oameni.
 
-## Setări de zonă
+## Setări zonă
 
 Administrarea zonei controlează setări precum:
 
@@ -35,7 +35,7 @@ Setările salvate pentru o zonă existentă sunt stocate în baza de date.
 
     `areadefaults.inc.php` furnizează valori implicite pentru zonele **nou**. Schimbarea acesteia nu actualizează zonele existente. Editați zonele existente prin **Camere**.
 
-## Setările camerei
+## Setări sală
 
 Dați fiecărei camere un nume unic, de recunoscut. Descrierile pot include instrucțiuni privind capacitatea, echipamentul, accesibilitatea sau locația.
 
@@ -47,7 +47,7 @@ Modul perioadă înlocuiește orele de ceas cu intervale numite, cum ar fi lecț
 
 Modificările unui orar live pot afecta modul în care sunt afișate rezervările existente. Planificați și testați modificările semnificative ale perioadei înainte de a le aplica în producție.
 
-## Câmpuri personalizate pentru cameră
+## Câmpuri personalizate pentru sală
 
 MRBS poate afișa coloane de baze de date suplimentare pe camere. Câmpurile personalizate necesită o modificare a schemei și o configurare pentru etichete sau opțiuni de selecție.
 
