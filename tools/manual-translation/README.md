@@ -74,7 +74,9 @@ For each language, the script:
 4. writes files using the `<name>.<locale>.md` convention;
 5. updates the locale block in `mkdocs.yml` and keeps English first followed by
    the displayed native language names in alphabetical order;
-6. compares structural and technical values with the English source;
+6. compares structural and technical values with the English source, rejects
+   longer untranslated English passages and detects duplicate language
+   variants;
 7. runs `.venv/bin/mkdocs build --strict`;
 8. stages only `mkdocs.yml` and the files for that language; and
 9. creates one local commit.
@@ -127,6 +129,10 @@ translation targets in this helper.
 
 Language metadata and translation-provider target codes are defined in
 `LANGUAGES`. Navigation labels are defined in `NAV_LABELS`.
+
+European and Brazilian Portuguese deliberately use separate translation target
+codes. Do not collapse them to the generic `pt` target: doing so can produce
+identical Brazilian text for both variants.
 
 The tool currently expects exactly 29 English non-architecture pages. If the
 manual gains or loses an English page, update the expected count in

@@ -48,10 +48,10 @@ LANGUAGES = collections.OrderedDict([
     ("nb", {"name": "Norsk bokmål", "target": "no", "english": "Norwegian Bokmål"}),
     ("nl", {"name": "Nederlands", "target": "nl", "english": "Dutch"}),
     ("pl", {"name": "Polski", "target": "pl", "english": "Polish"}),
-    ("pt", {"name": "Português", "target": "pt", "english": "Portuguese"}),
+    ("pt", {"name": "Português", "target": "pt-PT", "english": "Portuguese"}),
     ("pt-BR", {
         "name": "Português do Brasil",
-        "target": "pt",
+        "target": "pt-BR",
         "english": "Brazilian Portuguese",
         "theme": "pt-BR",
     }),
@@ -168,6 +168,25 @@ TECHNICAL_RE = re.compile(
     r"(?:MRBS|PHP|LDAP|SAML|MySQL|PostgreSQL|PDO|SMTP|TLS|"
     r"HTTPS|HTTP|SQLSTATE|IANA)"
 )
+ENGLISH_WORD_RE = re.compile(r"[A-Za-z][A-Za-z'-]*")
+ENGLISH_STOPWORDS = {
+    "a", "about", "after", "all", "also", "an", "and", "any", "are", "as",
+    "at", "be", "been", "before", "between", "but", "by", "can", "could",
+    "each", "for", "from", "has", "have", "how", "if", "in", "into", "is",
+    "it", "its", "may", "must", "not", "of", "on", "only", "or", "other",
+    "should", "than", "that", "the", "their", "them", "then", "there",
+    "these", "they", "this", "those", "to", "was", "were", "what", "when",
+    "where", "which", "while", "who", "will", "with", "without", "would",
+    "you", "your",
+}
+LANGUAGE_FORBIDDEN_PATTERNS = {
+    "it": [
+        re.compile(r"(?m);\s+[EO]\s*$"),
+    ],
+    "pl": [
+        re.compile(r"(?m);\s+I\s*$"),
+    ],
+}
 PLACEHOLDER_RE = re.compile(r"__ZXQ_[A-Z]{10}__")
 LOOSE_PLACEHOLDER_RE = re.compile(r"__ZXQ_[A-Z]{6,16}__")
 SEGMENT_RE = re.compile(r"\s*__ZXQSEG_[A-Z]{10}__\s*")
@@ -856,6 +875,54 @@ def exact_items(pattern: re.Pattern[str], text: str) -> collections.Counter[str]
     return collections.Counter(pattern.findall(text))
 
 
+def prose_for_language_check(text: str) -> str:
+    text = FENCE_RE.sub(" ", text)
+    text = INLINE_CODE_RE.sub(" ", text)
+    text = re.sub(r"!\[[^\]\n]*\]\([^)\n]+\)", " ", text)
+    text = re.sub(r"\[([^\]\n]+)\]\([^)\n]+\)", r" \1 ", text)
+    text = re.sub(r"https?://\S+", " ", text)
+    text = re.sub(r"<[^>\n]+>", " ", text)
+    text = re.sub(r":[a-z0-9_-]+:", " ", text, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", text)
+
+
+def untranslated_english_sequences(original: str, translated: str) -> list[str]:
+    source_words = [
+        word.lower()
+        for word in ENGLISH_WORD_RE.findall(prose_for_language_check(original))
+    ]
+    target = f" {prose_for_language_check(translated).lower()} "
+    matches = []
+    for index in range(len(source_words) - 3):
+        words = source_words[index:index + 4]
+        if sum(word in ENGLISH_STOPWORDS for word in words) < 2:
+            continue
+        phrase = " ".join(words)
+        if f" {phrase} " in target:
+            matches.append(phrase)
+    return list(dict.fromkeys(matches))
+
+
+def validate_distinct_language(code: str, paths: list[Path]) -> None:
+    translated = [path.read_text(encoding="utf-8") for path in paths]
+    for other_code in LANGUAGES:
+        if other_code == code:
+            continue
+        other_paths = [
+            path.with_name(
+                path.name.removesuffix(f".{code}.md") + f".{other_code}.md"
+            )
+            for path in paths
+        ]
+        if not all(path.is_file() for path in other_paths):
+            continue
+        other = [path.read_text(encoding="utf-8") for path in other_paths]
+        if translated == other:
+            raise RuntimeError(
+                f"{code}: all translated pages are identical to {other_code}"
+            )
+
+
 def validate_language(code: str, paths: list[Path]) -> None:
     if len(paths) != 29:
         raise RuntimeError(f"{code}: expected 29 translated files, found {len(paths)}")
@@ -878,6 +945,20 @@ def validate_language(code: str, paths: list[Path]) -> None:
             raise RuntimeError(f"{target.relative_to(REPO)}: placeholder remains")
         if original == translated:
             raise RuntimeError(f"{target.relative_to(REPO)}: content was not translated")
+        untranslated = untranslated_english_sequences(original, translated)
+        if untranslated:
+            raise RuntimeError(
+                f"{target.relative_to(REPO)}: untranslated English text "
+                f"({untranslated[0]!r})"
+            )
+        for pattern in LANGUAGE_FORBIDDEN_PATTERNS.get(code, []):
+            match = pattern.search(translated)
+            if match:
+                raise RuntimeError(
+                    f"{target.relative_to(REPO)}: translation artifact "
+                    f"{match.group(0)!r}"
+                )
+    validate_distinct_language(code, paths)
 
 
 def commit_language(
