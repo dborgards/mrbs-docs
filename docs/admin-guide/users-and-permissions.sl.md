@@ -26,12 +26,12 @@ Ne ustvarjajte podvojenih lokalnih poverilnic, če je zunanji ponudnik vir resni
 
 Kontakti območij in sob lahko prejemajo obvestila in, odvisno od politike, upravljajo rezervacije za svoje vire. Uporabite te vloge za delegiranje vsakodnevnega dela, ne da bi dodelili upravljanje celotnega sistema.
 
-## Restrict capabilities
+## Omejite zmogljivosti
 
 MRBS 1.12.2 vključuje nastavitve za omejevanje:
 
 - javni dostop;
-- who can create bookings;
+- kdo lahko ustvari rezervacije;
 - ponavljajoče se, večdnevne ali večsobne rezervacije;
 - kopiranje rezervacij drugih uporabnikov;
 - vidnost drugih uporabnikov in registrantov;

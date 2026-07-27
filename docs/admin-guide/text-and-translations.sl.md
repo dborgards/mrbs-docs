@@ -66,11 +66,11 @@ $override_locale = 'de-DE';
 $cli_language = 'de';
 ```
 
-`$override_locale` must also be supported by the server operating system. `$cli_language` controls commands run outside the browser. For diagnosis, `$language_debug = true` writes language and locale information to the error log; po odpravi težave znova onemogočite.
+`$override_locale` mora podpirati tudi operacijski sistem strežnika. `$cli_language` nadzoruje ukaze, ki se izvajajo zunaj brskalnika. Za diagnozo `$language_debug = true` zapiše informacije o jeziku in področnih nastavitvah v dnevnik napak; po odpravi težave znova onemogočite.
 
 ## Dodajte ali vzdržujte jezik aplikacije
 
-Angleška datoteka je referenca in nadomestna datoteka. To create a language whose detected token is `xx`:
+Angleška datoteka je referenca in nadomestna datoteka. Če želite ustvariti jezik, katerega zaznani žeton je `xx`:
 
 ```console
 cp web/lang/lang.en web/lang/lang.xx
@@ -78,34 +78,34 @@ cp web/lang/lang.en web/lang/lang.xx
 
 Nato:
 
-1. Keep the PHP opening line and every `$vocab` key.
+1. Ohranite začetno vrstico PHP in vsak ključ `$vocab`.
 2. Prevedite vrednosti nizov, ne imen žetonov.
 3. Shranite datoteko kot UTF-8.
 4. Ne uporabljajte entitet HTML razen `&nbsp;`; neposredno zapisati znake UTF-8.
-5. Preserve substitution markers and intentional markup.
+5. Ohranite nadomestne oznake in namerno oznako.
 6. Preverite sintakso PHP.
 
 ```console
 php -l web/lang/lang.xx
 ```
 
-MRBS first loads the English reference and then the selected language, so missing tokens fall back to English.
+MRBS najprej naloži angleško referenco in nato izbrani jezik, tako da se manjkajoči žetoni vrnejo v angleščino.
 
 ### Preverite popolnost
 
-`checklang.php` compares language files with `lang.en`. For a development instance, place or keep it in the MRBS web directory and open:
+`checklang.php` primerja jezikovne datoteke z `lang.en`. Za razvojni primerek ga postavite ali obdržite v spletnem imeniku MRBS in odprite:
 
 ```text
 https://example.invalid/mrbs/checklang.php?lang[]=xx
 ```
 
-Without a language selection it offers all installed language files. The optional update function writes files and therefore requires write access; avoid that on production and review generated changes. Restrict or remove this development utility from a public deployment when the check is complete.
+Brez izbire jezika ponuja vse nameščene jezikovne datoteke. Izbirna funkcija posodabljanja piše datoteke in zato zahteva dostop za pisanje; izogibajte se temu pri proizvodnji in pregledujte ustvarjene spremembe. Ko je preverjanje končano, omejite ali odstranite ta razvojni pripomoček iz javne uporabe.
 
-Syntax checking and `checklang.php` catch different problems: use both.
+Preverjanje sintakse in `checklang.php` ulovita različne težave: uporabite oboje.
 
 ## Prevedite stran pomoči v aplikaciji
 
-Besedilo pomoči ne izvira iz `$vocab`. It is stored separately:
+Besedilo pomoči ne izvira iz `$vocab`. Shranjuje se ločeno:
 
 ```text
 web/site_faq/site_faq.html
@@ -120,9 +120,9 @@ Izberite pripono brez podčrtaja:
 $faqfilelang = 'de';
 ```
 
-Older values such as `'_de'` are accepted for compatibility but deprecated. The setting is independent of the browser language, so test that the selected FAQ matches the intended audience. Local edits to shipped FAQ files must be recorded and reapplied or merged during an upgrade.
+Starejše vrednosti, kot je `'_de'`, so sprejete zaradi združljivosti, vendar so zastarele. Nastavitev je neodvisna od jezika brskalnika, zato preverite, ali se izbrana pogosta vprašanja ujemajo s predvidenim občinstvom. Lokalne popravke poslanih datotek s pogostimi vprašanji je treba zabeležiti in ponovno uporabiti ali združiti med nadgradnjo.
 
-## Translate this manual
+## Prevedite ta priročnik
 
 Spletno mesto z dokumentacijo uporablja datoteke pripon:
 
@@ -133,13 +133,13 @@ docs/admin-guide/custom-fields.fr.md
 docs/admin-guide/custom-fields.es.md
 ```
 
-Angleščina je nadomestna dokumentacija. These files do not affect the MRBS application UI or its Help page.
+Angleščina je nadomestna dokumentacija. Te datoteke ne vplivajo na uporabniški vmesnik aplikacije MRBS ali njeno stran s pomočjo.
 
-## Upgrade-safe workflow
+## Potek dela, varen za nadgradnjo
 
 1. Vnesite besedilo samo za spletno mesto v `$vocab_override`.
 2. Hranite seznam lokalno vzdrževanih jezikov in datotek s pogostimi vprašanji.
-3. Compare a new `lang.en` with the previous version for added or changed tokens.
+3. Primerjajte novo `lang.en` s prejšnjo različico za dodane ali spremenjene žetone.
 4. Zaženite `php -l` pri vsaki spremenjeni jezikovni datoteki.
 5. Zaženite `checklang.php` na instanci z omejenim razvojem.
 6. Oglejte si spremembe pogostih vprašanj ločeno.

@@ -19,7 +19,7 @@ Konfigurirajte spletni strežnik tako, da je `/var/www/mrbs` koren dokumenta apl
 
     Izdaja vsebuje skripte baze podatkov in projektne datoteke zunaj `web/`. Ni nujno, da so javno dostopni.
 
-## 2. Create the database
+## 2. Ustvarite bazo podatkov
 
 === "MySQL ali MariaDB"
 

@@ -1,4 +1,4 @@
-# Database authentication
+# Preverjanje pristnosti baze podatkov
 
 Privzeta metoda `db` shranjuje uporabnike, zgoščene vrednosti gesel, polja profila in ravni dostopa v bazi podatkov MRBS.
 

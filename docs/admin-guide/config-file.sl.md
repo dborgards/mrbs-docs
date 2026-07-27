@@ -1,21 +1,21 @@
 # `config.inc.php` v globino
 
-`web/config.inc.php` is the installation-owned configuration file for MRBS. It contains site-specific behavior and usually contains secrets. Treat it as production configuration, not as an application source file.
+`web/config.inc.php` je konfiguracijska datoteka v lasti namestitve za MRBS. Vsebuje vedenje, specifično za spletno mesto, in običajno vsebuje skrivnosti. Obravnavajte jo kot produkcijsko konfiguracijo, ne kot izvorno datoteko aplikacije.
 
-## Create the file
+## Ustvarite datoteko
 
-MRBS ships `web/config.inc.php-sample`, but deliberately does not ship an active `config.inc.php`.
+MRBS pošilja `web/config.inc.php-sample`, vendar namenoma ne pošilja aktivnega `config.inc.php`.
 
 ```console
 cd /var/www/mrbs
 cp config.inc.php-sample config.inc.php
 ```
 
-Start with the sample from the same MRBS release. Ne prenašajte starega vzorca naprej nespremenjenega.
+Začnite z vzorcem iz iste izdaje MRBS. Ne prenašajte starega vzorca naprej nespremenjenega.
 
 ## Kako se naloži konfiguracija
 
-The shared bootstrap loads configuration in this order:
+Skupni zagon naloži konfiguracijo v tem vrstnem redu:
 
 1. `systemdefaults.inc.php`
 2. `areadefaults.inc.php`
@@ -23,7 +23,7 @@ The shared bootstrap loads configuration in this order:
 4. `site_config.inc`
 5. notranja validacija in obravnavanje združljivosti
 
-Kasnejše dodelitve preglasijo prejšnje. This is why a short `config.inc.php` can replace application defaults without modifying release files.
+Kasnejše dodelitve preglasijo prejšnje. Zato lahko kratek `config.inc.php` nadomesti privzete nastavitve aplikacije brez spreminjanja datotek izdaje.
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Area values already stored in the database are edited through **Rooms**. Changing `areadefaults.inc.php` or an override in `config.inc.php` does not rewrite existing areas.
+    Vrednosti površin, ki so že shranjene v bazi podatkov, se urejajo prek **Sobe**. Spreminjanje `areadefaults.inc.php` ali preglasitev v `config.inc.php` ne prepiše obstoječih območij.
 
 ## PHP sintaksa
 
@@ -55,18 +55,18 @@ $mail_settings['disabled'] = false;   // Correct
 $mail_settings['disabled'] = "false"; // Wrong: this is a non-empty string
 ```
 
-Arrays can use either supported PHP syntax:
+Nizi lahko uporabljajo eno od podprtih sintaks PHP:
 
 ```php
 $auth['admin'] = array('alice', 'bob');
 $report_open_areas = [1, 3];
 ```
 
-Ne dodajajte zaključne oznake `?>`. It can introduce accidental output and break headers or cookies.
+Ne dodajajte zaključne oznake `?>`. Lahko povzroči naključne izpise in prekine glave ali piškotke.
 
 ## Minimalne nastavitve
 
-A new site normally needs a room timezone and database connection:
+Novo spletno mesto običajno potrebuje časovni pas sobe in povezavo z bazo podatkov:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -128,9 +128,9 @@ Zunanji URL mora uporabljati shemo in gostitelja, ki ju vidijo uporabniki. Konfi
 Po spremembi obnašanja URL-ja preizkusite:
 
 - preusmeritve po prijavi;
-- links in email;
+- povezave v e-pošti;
 - iCalendar URL-ji;
-- kiosk exit links;
+- povezave za izhod iz kioska;
 - večstranske povezave; in
 - HTTP-na-HTTPS preusmeri.
 
@@ -178,7 +178,7 @@ $kiosk_mode_enabled = false;
 
 Oblikovanje datuma in časa je odvisno od področnih nastavitev. Kopirajte celoten ustrezni vnos `$datetime_formats`, ko preglasite format, namesto da ga delno rekonstruirate.
 
-## Booking rules
+## Pravila rezervacije
 
 Številna pravila rezervacij pripadajo območju in se upravljajo v bazi podatkov. Globalne nastavitve lahko naložijo omejitve na območjih ali omejijo zmogljivosti.
 
@@ -209,7 +209,7 @@ $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
 
-Omogočite preverjanje potrdila. See [E-poštna obvestila](email.md).
+Omogočite preverjanje potrdila. Glej [E-poštna obvestila](email.md).
 
 ## Jezik in lokalno besedilo
 
@@ -228,11 +228,11 @@ $vocab_override['fr']['mrbs'] = 'Réservation de ressources';
 $vocab_override['es']['mrbs'] = 'Reserva de recursos';
 ```
 
-Using `$vocab_override` preserves local wording during upgrades. The complete workflow is covered in [Besedilo in prevodi](text-and-translations.md).
+Uporaba `$vocab_override` ohranja lokalno besedilo med nadgradnjami. Celoten potek dela je zajet v [Besedilo in prevodi](text-and-translations.md).
 
 ## Polja po meri
 
-Custom database columns can be labelled and shaped through configuration:
+Stolpce zbirke podatkov po meri je mogoče označiti in oblikovati s konfiguracijo:
 
 ```php
 $vocab_override['en']['room.coffee_machine'] = 'Coffee machine';
@@ -245,42 +245,42 @@ $is_mandatory_field['entry.catering'] = true;
 $is_private_field['entry.refreshments'] = true;
 ```
 
-Najprej je treba dokončati spremembe baze podatkov. An `entry` custom column requires an identical column in `repeat`. See [Polja po meri](custom-fields.md) for supported types, schema examples, validation, privacy, field order, and testing.
+Najprej je treba dokončati spremembe baze podatkov. Stolpec po meri `entry` zahteva identičen stolpec v `repeat`. Glejte [Polja po meri](custom-fields.md) za podprte vrste, primere shem, preverjanje, zasebnost, vrstni red polj in testiranje.
 
-## Include secrets from another file
+## Vključite skrivnosti iz druge datoteke
 
-`config.inc.php` can include another file, but the path must be absolute:
+`config.inc.php` lahko vključuje drugo datoteko, vendar mora biti pot absolutna:
 
 ```php
 require '/etc/mrbs/database-secrets.php';
 ```
 
-The included file should return or assign only the expected values and be readable by the PHP runtime. Keep it outside the web root.
+Vključena datoteka mora vrniti ali dodeliti samo pričakovane vrednosti in biti berljiva v izvajalnem okolju PHP. Naj bo zunaj spletnega korena.
 
-Environment variables can also be read explicitly:
+Spremenljivke okolja je mogoče prebrati tudi eksplicitno:
 
 ```php
 $db_password = getenv('MRBS_DB_PASSWORD');
 ```
 
-Validate that a required value exists instead of silently accepting an empty secret.
+Preverite, ali zahtevana vrednost obstaja, namesto da tiho sprejmete prazno skrivnost.
 
 ## Multisite
 
-Multisite uses global configuration plus a site-specific configuration under `sites/<site>/`. At minimum, every site needs an isolated table prefix:
+Multisite uporablja globalno konfiguracijo in konfiguracijo, specifično za spletno mesto pod `sites/<site>/`. Vsako spletno mesto potrebuje najmanj izolirano predpono tabele:
 
 ```php
 $multisite = true;
 $db_tbl_prefix = 'berlin_';
 ```
 
-Authentication, mail, theme, and other settings can differ by site. Glej [Multisite](../operations/multisite.md).
+Preverjanje pristnosti, pošta, tema in druge nastavitve se lahko razlikujejo glede na mesto. Glej [Multisite](../operations/multisite.md).
 
 ## Odpravljanje napak
 
-Enable debug behavior only temporarily and never expose it to untrusted users. Integration-specific debug output can contain directory data, headers, mail server details, or personal information.
+Vedenje odpravljanja napak omogočite samo začasno in ga nikoli ne izpostavljajte uporabnikom, ki jim ne zaupate. Izhodni podatki za odpravljanje napak, specifični za integracijo, lahko vsebujejo podatke imenika, glave, podrobnosti poštnega strežnika ali osebne podatke.
 
-Keep credential logging disabled:
+Beleženje poverilnic naj bo onemogočeno:
 
 ```php
 $auth['log_credentials'] = false;
@@ -288,16 +288,16 @@ $auth['log_credentials'] = false;
 
 ## Vzdrževanje, varno za nadgradnjo
 
-For every MRBS upgrade:
+Za vsako nadgradnjo MRBS:
 
-1. Back up the active configuration.
-2. Start from the new release's `config.inc.php-sample`.
-3. Compare old overrides with new defaults.
-4. Transfer only intentional settings.
-5. Remove obsolete variables reported by compatibility checks.
-6. Run syntax validation and functional tests.
+1. Varnostno kopirajte aktivno konfiguracijo.
+2. Začnite z novo izdajo `config.inc.php-sample`.
+3. Primerjajte stare preglasitve z novimi privzetimi nastavitvami.
+4. Prenos samo namernih nastavitev.
+5. Odstranite zastarele spremenljivke, o katerih poročajo preverjanja združljivosti.
+6. Izvedite validacijo sintakse in funkcionalne teste.
 
-Avoid copying the complete old defaults into the new configuration; ki skrije nove privzete nastavitve in oteži poznejše nadgradnje.
+Izogibajte se kopiranju vseh starih privzetih nastavitev v novo konfiguracijo; ki skrije nove privzete nastavitve in oteži poznejše nadgradnje.
 
 ## Kontrolni seznam za preverjanje veljavnosti
 
@@ -308,18 +308,18 @@ php -l /var/www/mrbs/config.inc.php
 Nato preverite:
 
 - različice aplikacije in zbirke podatkov na **Help**;
-- database connection and table prefix;
-- room timezone and daylight-saving behavior;
+- povezava z bazo podatkov in predpona tabele;
+- časovni pas sobe in poletni čas;
 - prijava, odjava, preslikava poteka in skrbnik;
-- public and private views;
+- javni in zasebni pogledi;
 - ustvarjanje, urejanje, brisanje, ponavljanje in meje pravilnika;
-- email sender, recipients, and TLS;
+- pošiljatelj elektronske pošte, prejemniki in TLS;
 - poročila, izvozi, kiosk in več mest, kjer se uporabljajo; in
-- logs without passwords or private data.
+- dnevnike brez gesel ali zasebnih podatkov.
 
-## Recommended file layout
+## Priporočena postavitev datoteke
 
-Keep the file short and grouped:
+Naj bo datoteka kratka in združena:
 
 ```php
 <?php

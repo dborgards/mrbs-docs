@@ -45,6 +45,6 @@ Za vsako pomembno pravilo preizkusite:
 - tik izven meje;
 - ponavljajoča se serija;
 - večdnevna rezervacija;
-- a normal user;
+- navaden uporabnik;
 - skrbnik; in
 - rezervacija se je premikala med območji.

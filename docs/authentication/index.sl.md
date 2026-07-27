@@ -43,7 +43,7 @@ MRBS prepozna neznane uporabnike, overjene uporabnike in skrbnike. Avtentikacija
 - Izogibajte se `config` za velike ali internetne namestitve.
 - Uporabite `none` samo, če so dejanja rezervacije namerno neomejena in druge kontrole zagotavljajo ustrezno mejo.
 
-## Test before rollout
+## Test pred uvedbo
 
 Preverite uspešno in neuspešno prijavo, odjavo, potek seje, onemogočene račune, skrbniško preslikavo in vedenje, ko ponudnik identitete ni na voljo.
 

@@ -2,29 +2,29 @@
 
 MRBS naloži privzete nastavitve iz aplikacije, nato pa uporabi preglasitve, specifične za namestitev.
 
-## Configuration files
+## Konfiguracijske datoteke
 
 | Datoteka | Namen | Urediti neposredno? |
 | --- | --- | --- |
-| `config.inc.php` | Site-specific settings and secrets | ja |
-| `config.inc.php-sample` | Starting point for a new configuration | Kopiraj |
-| `systemdefaults.inc.php` | Documented application defaults | št |
-| `areadefaults.inc.php` | Defaults for newly created areas | št |
+| `config.inc.php` | Nastavitve in skrivnosti, specifične za spletno mesto | ja |
+| `config.inc.php-sample` | Izhodišče za novo konfiguracijo | Kopiraj |
+| `systemdefaults.inc.php` | Dokumentirane privzete nastavitve aplikacije | št |
+| `areadefaults.inc.php` | Privzete vrednosti za novo ustvarjena območja | št |
 
-To change a setting, copy the relevant assignment from a defaults file into `config.inc.php`, then change the copied value.
+Če želite spremeniti nastavitev, kopirajte ustrezno dodelitev iz privzete datoteke v `config.inc.php` in nato spremenite kopirano vrednost.
 
 ```php
 // Copied from systemdefaults.inc.php and overridden for this site.
 $default_view = "week";
 ```
 
-!!! danger "Do not expose configuration"
+!!! danger "Ne izpostavljaj konfiguracije"
 
-    `config.inc.php` contains database and possibly mail or identity-provider credentials. Restrict file access and never commit a production configuration.
+    `config.inc.php` vsebuje podatkovno bazo in morda pošto ali poverilnice ponudnika identitete. Omejite dostop do datoteke in nikoli ne izdajte produkcijske konfiguracije.
 
 ## Minimalna konfiguracija
 
-A new installation normally requires:
+Nova namestitev običajno zahteva:
 
 ```php
 $timezone = "Europe/Berlin";
@@ -39,13 +39,13 @@ $db_tbl_prefix = "mrbs_";
 
 ## Privzete nastavitve sistema in območja
 
-System defaults apply globally unless overridden. Area defaults initialize new area records.
+Sistemske privzete nastavitve veljajo globalno, razen če jih preglasite. Privzete nastavitve območja inicializirajo nove zapise območja.
 
-For existing areas, use the administration interface. This is a common source of confusion: changing an area default does not rewrite existing database records.
+Za obstoječa področja uporabite skrbniški vmesnik. To je pogost vir zmede: sprememba privzetega območja ne prepiše obstoječih zapisov baze podatkov.
 
 ## Organizirajte lokalne preglasitve
 
-Keep related overrides together:
+Ohranite povezane preglasitve skupaj:
 
 ```php
 /******************
@@ -61,19 +61,19 @@ $mail_settings['admin_backend'] = 'smtp';
 $smtp_settings['host'] = 'mail.example.org';
 ```
 
-Dodajte kratek razlog za neočitne nastavitve. Avoid copying the whole defaults file because that makes future upgrades harder to review.
+Dodajte kratek razlog za neočitne nastavitve. Izogibajte se kopiranju celotne privzete datoteke, ker je zaradi tega težje pregledati prihodnje nadgradnje.
 
-## Apply changes safely
+## Varno uveljavite spremembe
 
 1. Varnostno kopiraj `config.inc.php`.
-2. Change one related group of settings.
-3. Check PHP syntax:
+2. Spremenite eno povezano skupino nastavitev.
+3. Preverite sintakso PHP:
 
    ```console
    php -l config.inc.php
    ```
 
-4. Test as an administrator, normal user, and signed-out visitor.
-5. Keep credentials out of logs, screenshots, and issue reports.
+4. Preizkusite kot skrbnik, običajni uporabnik in odjavljeni obiskovalec.
+5. Poverilnice naj ne bodo v dnevnikih, posnetkih zaslona in poročilih o težavah.
 
-Use the [sklic na konfiguracijo](../reference/configuration.md) to find the right group of settings. For a complete setup and maintenance workflow, see [`config.inc.php` v globino](config-file.md).
+Uporabite [sklic na konfiguracijo](../reference/configuration.md), da poiščete pravo skupino nastavitev. Za celoten potek dela namestitve in vzdrževanja glejte [`config.inc.php` v globino](config-file.md).

@@ -43,7 +43,7 @@ Sporočila lahko vključujejo:
 - oblikovanje HTML; in
 - prilogo iCalendar.
 
-Consider privacy before including full details. E-pošta zapusti mejo nadzora dostopa aplikacije.
+Pred vključitvijo vseh podrobnosti upoštevajte zasebnost. E-pošta zapusti mejo nadzora dostopa aplikacije.
 
 ## Varnost prometa
 
@@ -61,11 +61,11 @@ Namestite pravilnega overitelja potrdil, namesto da onemogočite preverjanje.
 
 Ustvarite, spremenite in izbrišite testno rezervacijo. Preverite:
 
-- sender and reply-to addresses;
-- intended To and Cc recipients;
-- area and room administrator delivery;
+- naslov pošiljatelja in naslov za odgovor;
+- namenjeni prejemniki Za in Kp;
+- dostava skrbnika območja in sobe;
 - upodabljanje HTML in navadnega besedila;
-- iCalendar attachment behavior; in
+- obnašanje priloge iCalendar; in
 - poštni strežnik beleži, ko sporočilo ne prispe.
 
 Omogočite `$mail_settings['debug']` samo začasno in zagotovite, da izhodni podatki za odpravljanje napak ne morejo razkriti poverilnic uporabnikom.

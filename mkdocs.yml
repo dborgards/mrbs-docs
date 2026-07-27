@@ -1099,7 +1099,6 @@ plugins:
             "Glossary": "Glosar"
             "Contributing": "Prispevam"
             "Improve this manual": "Izboljšajte ta priročnik"
-
         - locale: sr-Latn-RS
           name: Srpski (latinica)
           build: true
@@ -1765,6 +1764,7 @@ plugins:
             "Glossary": "詞彙表"
             "Contributing": "貢獻"
             "Improve this manual": "改進本手冊"
+
 
 markdown_extensions:
   - admonition

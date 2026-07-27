@@ -1,21 +1,21 @@
 # Polja po meri
 
-MRBS 1.12.2 can discover additional database columns and use them as fields for bookings, rooms, and users. Custom fields are therefore schema extensions, not settings that create columns automatically.
+MRBS 1.12.2 lahko odkrije dodatne stolpce zbirke podatkov in jih uporabi kot polja za rezervacije, sobe in uporabnike. Polja po meri so torej razširitve sheme in ne nastavitve, ki samodejno ustvarijo stolpce.
 
-!!! warning "Back up first"
+!!! warning »Najprej varnostno kopiraj«
 
-    Back up the database and test the change on a non-production instance. MRBS upgrades do not create, migrate, or remove site-specific columns.
+    Varnostno kopirajte bazo podatkov in preizkusite spremembo na neprodukcijskem primerku. MRBS nadgradnje ne ustvarijo, preselijo ali odstranijo stolpcev, specifičnih za spletno mesto.
 
-## Where custom fields are supported
+## Kjer so podprta polja po meri
 
 | Tabela baze podatkov | Namen | Pomembno pravilo |
 | --- | --- | --- |
-| `entry` | Extra data for an individual booking | Add the identical column to `repeat` |
-| `repeat` | Predloga podatkov za ponavljajočo se rezervacijo | Keep name, type, length, nullability, and default identical to `entry` |
+| `entry` | Dodatni podatki za individualno rezervacijo | Dodajte enak stolpec v `repeat` |
+| `repeat` | Predloga podatkov za ponavljajočo se rezervacijo | Naj bodo ime, vrsta, dolžina, možnost ničnosti in privzeti podatki enaki `entry` |
 | `room` | Dodatne lastnosti sobe ali vira | Prikazano in urejeno s podatki o sobi |
 | `users` | Dodatni podatki uporabniškega profila | Uporablja se samo s preverjanjem pristnosti baze podatkov |
 
-An `entry` column without an identical `repeat` column causes recurring booking operations to fail. Par obravnavajte kot eno spremembo sheme.
+Stolpec `entry` brez identičnega stolpca `repeat` povzroči neuspeh ponavljajočih se operacij rezervacije. Par obravnavajte kot eno spremembo sheme.
 
 V imenu stolpca uporabite samo črke, številke in podčrtaje. Za združljivost z PostgreSQL ga začnite s črko ali podčrtajem. Dajte prednost stabilnim imenom z malimi črkami, kot je `participant_count` ali `catering`.
 
@@ -27,7 +27,7 @@ V imenu stolpca uporabite samo črke, številke in podčrtaje. Za združljivost 
 | `VARCHAR` | Vnos besedila ali večvrstično besedilo, odvisno od njegove največje dolžine |
 | `DATE` | Vnos datuma |
 | `DECIMAL` / `NUMERIC` | Vnos številke |
-| `INT` | Integer input |
+| `INT` | Vnos celega števila |
 | `SMALLINT` / `TINYINT` | Potrditveno polje, interpretirano kot logična vrednost |
 
 Uporabite `SMALLINT` za logična polja po meri na PostgreSQL in `TINYINT` na MySQL. Samodejna obravnava polj po meri ne podpira drugih vrst stolpcev.
@@ -85,7 +85,7 @@ Za preglasitve besedišča, jezikovne datoteke in prevedene strani pomoči glejt
 
 ## Izberite vedenje vnosa
 
-### Fixed choices
+### Fiksne izbire
 
 `$select_options` nadomesti prosti vnos z izbranim seznamom:
 
@@ -160,7 +160,7 @@ $vocab_override['en']['entry.catering.placeholder'] =
 
 Vzorci na strani odjemalca izboljšajo povratne informacije, vendar polja ne spremenijo v varno mesto za skrivnosti ali nezaupljive oznake.
 
-## Control field order
+## Vrstni red kontrolnih polj
 
 Polja za rezervacije izrecno postavite na strani za ustvarjanje in ogled:
 
@@ -183,7 +183,7 @@ $report_search_field_order = array(
 );
 ```
 
-## Complete example
+## Popolni primer
 
 Po dodajanju `catering` v obe tabeli rezervacij:
 
