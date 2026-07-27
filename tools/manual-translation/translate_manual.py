@@ -83,6 +83,290 @@ LANGUAGES = collections.OrderedDict([
     }),
 ])
 
+MANUAL_TERMS = {
+    "ca": {
+        "area": "àrea", "rooms": "Aules", "new": "noves",
+        "headings": ["Àrees i aules", "Configuració de l'àrea",
+                     "Configuració de l'aula", "Camps personalitzats de l'aula"],
+    },
+    "cs": {
+        "area": "oblast", "rooms": "Místnosti", "new": "nové",
+        "headings": ["Oblasti a místnosti", "Nastavení oblasti",
+                     "Nastavení místnosti", "Vlastní pole místnosti"],
+    },
+    "da": {
+        "area": "område", "rooms": "Rum", "new": "nye",
+        "headings": ["Områder og rum", "Områdeindstillinger",
+                     "Rumindstillinger", "Brugerdefinerede rumfelter"],
+    },
+    "el": {
+        "area": "περιοχή", "rooms": "Αίθουσες", "new": "νέες",
+        "headings": ["Περιοχές και αίθουσες", "Ρυθμίσεις περιοχής",
+                     "Ρυθμίσεις αίθουσας", "Προσαρμοσμένα πεδία αίθουσας"],
+    },
+    "eu": {
+        "area": "baliabide mota", "rooms": "Baliabideak", "new": "berrietarako",
+        "headings": ["Baliabide motak eta baliabideak",
+                     "Baliabide motaren ezarpenak",
+                     "Baliabidearen ezarpenak",
+                     "Baliabidearen eremu pertsonalizatuak"],
+    },
+    "fi": {
+        "area": "alue", "rooms": "Huoneet", "new": "uusille",
+        "headings": ["Tilat ja huoneet", "Alueasetukset",
+                     "Huoneasetukset", "Mukautetut huonekentät"],
+    },
+    "he": {
+        "area": "אזור", "rooms": "חדרים", "new": "חדשים",
+        "headings": ["אזורים וחדרים", "הגדרות אזור",
+                     "הגדרות החדר", "שדות חדרים מותאמים אישית"],
+    },
+    "hu": {
+        "area": "hely", "rooms": "Tárgyalók", "new": "új",
+        "headings": ["Helyek és tárgyalók", "Helybeállítások",
+                     "Tárgyalóbeállítások", "Egyéni tárgyalómezők"],
+    },
+    "id": {
+        "area": "area", "rooms": "Ruangan", "new": "baru",
+        "headings": ["Area dan ruangan", "Pengaturan area",
+                     "Pengaturan ruangan", "Bidang ruangan khusus"],
+    },
+    "it": {
+        "area": "area", "rooms": "Sale", "new": "nuove",
+        "headings": ["Aree e sale", "Impostazioni dell'area",
+                     "Impostazioni della sala", "Campi personalizzati della sala"],
+    },
+    "ja": {
+        "area": "部署", "rooms": "部屋", "new": "新しい",
+        "headings": ["部署と部屋", "部署の設定",
+                     "部屋の設定", "部屋のカスタムフィールド"],
+    },
+    "ko": {
+        "area": "지역", "rooms": "회의실", "new": "새",
+        "headings": ["지역 및 회의실", "지역 설정",
+                     "회의실 설정", "회의실 사용자 정의 필드"],
+    },
+    "ms": {
+        "area": "lokasi", "rooms": "Bilik", "new": "baharu",
+        "headings": ["Lokasi dan bilik", "Tetapan lokasi",
+                     "Tetapan bilik", "Medan bilik tersuai"],
+    },
+    "nb": {
+        "area": "område", "rooms": "Rom", "new": "nye",
+        "headings": ["Områder og rom", "Områdeinnstillinger",
+                     "Rominnstillinger", "Egendefinerte romfelt"],
+    },
+    "nl": {
+        "area": "gebouw", "rooms": "Ruimtes", "new": "nieuwe",
+        "headings": ["Gebouwen en ruimtes", "Gebouwinstellingen",
+                     "Ruimte-instellingen", "Aangepaste ruimtevelden"],
+    },
+    "pl": {
+        "area": "strefa", "rooms": "Pokoje", "new": "nowych",
+        "headings": ["Strefy i pokoje", "Ustawienia strefy",
+                     "Ustawienia pokoju", "Niestandardowe pola pokoju"],
+    },
+    "pt": {
+        "area": "área", "rooms": "Salas", "new": "novas",
+        "headings": ["Áreas e salas", "Definições da área",
+                     "Definições da sala", "Campos personalizados da sala"],
+    },
+    "pt-BR": {
+        "area": "área", "rooms": "Salas", "new": "novas",
+        "headings": ["Áreas e salas", "Configurações da área",
+                     "Configurações da sala", "Campos personalizados da sala"],
+    },
+    "ro": {
+        "area": "zonă", "rooms": "Săli", "new": "noi",
+        "headings": ["Zone și săli", "Setări zonă",
+                     "Setări sală", "Câmpuri personalizate pentru sală"],
+    },
+    "ru": {
+        "area": "местоположение", "rooms": "Помещения", "new": "новых",
+        "headings": ["Местоположения и помещения",
+                     "Настройки местоположения",
+                     "Настройки помещения",
+                     "Пользовательские поля помещения"],
+    },
+    "sk": {
+        "area": "oblasť rezervácie", "rooms": "Zdroje", "new": "nové",
+        "headings": ["Oblasti a zdroje", "Nastavenia oblasti",
+                     "Nastavenia zdroja", "Vlastné polia zdroja"],
+    },
+    "sl": {
+        "area": "področje", "rooms": "Prostori", "new": "nova",
+        "headings": ["Področja in prostori", "Nastavitve področja",
+                     "Nastavitve prostora", "Polja prostora po meri"],
+    },
+    "sr-Latn-RS": {
+        "area": "oblast", "rooms": "Prostorije", "new": "nove",
+        "headings": ["Oblasti i prostorije", "Podešavanja oblasti",
+                     "Podešavanja prostorije", "Prilagođena polja prostorije"],
+    },
+    "sv": {
+        "area": "område", "rooms": "Rum", "new": "nya",
+        "headings": ["Områden och rum", "Områdesinställningar",
+                     "Rumsinställningar", "Anpassade rumsfält"],
+    },
+    "th": {
+        "area": "พื้นที่", "rooms": "ห้อง", "new": "ใหม่",
+        "headings": ["พื้นที่และห้อง", "การตั้งค่าพื้นที่",
+                     "การตั้งค่าห้อง", "ฟิลด์ห้องที่กำหนดเอง"],
+    },
+    "tr": {
+        "area": "alan", "rooms": "Salonlar", "new": "yeni",
+        "headings": ["Alanlar ve salonlar", "Alan ayarları",
+                     "Salon ayarları", "Özel salon alanları"],
+    },
+    "zh-Hans": {
+        "area": "区域", "rooms": "房间", "new": "新",
+        "headings": ["区域和房间", "区域设置",
+                     "房间设置", "自定义房间字段"],
+    },
+    "zh-Hant": {
+        "area": "區域", "rooms": "會議室／設備", "new": "新",
+        "headings": ["區域和會議室／設備", "區域設定",
+                     "會議室／設備設定", "自訂會議室／設備欄位"],
+    },
+}
+
+LANGUAGE_REFINEMENTS = {
+    "ca": {
+        "An **àrea**": "Una **àrea**",
+        "2. Obert **Aules**.": "2. Obriu **Aules**.",
+        "5. Salva la zona.": "5. Deseu l'àrea.",
+        "## Crea una habitació": "## Creeu una aula",
+        "2. Afegeix una habitació.": "2. Afegiu una aula.",
+        "5. Guarda l'habitació.": "5. Deseu l'aula.",
+    },
+    "cs": {
+        "5. Zachraňte oblast.": "5. Uložte oblast.",
+        "2. Otevřete **Pokoje**.": "2. Otevřete **Místnosti**.",
+        "2. Přidat pokoj.": "2. Přidejte místnost.",
+    },
+    "da": {
+        "2. Åbn **Værelser**.": "2. Åbn **Rum**.",
+        "2. Tilføj et værelse.": "2. Tilføj et rum.",
+        "5. Red rummet.": "5. Gem rummet.",
+    },
+    "el": {
+        "2. Ανοιχτά **Δωμάτια**.": "2. Ανοίξτε τις **Αίθουσες**.",
+        "5. Σώστε την περιοχή.": "5. Αποθηκεύστε την περιοχή.",
+        "5. Σώστε το δωμάτιο.": "5. Αποθηκεύστε την αίθουσα.",
+    },
+    "eu": {
+        "Ireki **Logelak**.": "Ireki **Baliabideak**.",
+        "## Sortu gela bat": "## Sortu baliabide bat",
+    },
+    "fi": {
+        "2. Avoinna **Huoneet**.": "2. Avaa **Huoneet**.",
+        "5. Säästä alue.": "5. Tallenna alue.",
+        "1. Avaa alue numerosta **Huoneet**.": "1. Avaa alue kohdasta **Huoneet**.",
+        "5. Säästä huone.": "5. Tallenna huone.",
+    },
+    "he": {
+        "2. פתוח **חדרים**.": "2. פתחו את **חדרים**.",
+        "5. הצילו את החדר.": "5. שמרו את החדר.",
+    },
+    "hu": {
+        "2. Nyitva **Szobák**.": "2. Nyissa meg a **Tárgyalók** oldalt.",
+        "5. Mentsd meg a területet.": "5. Mentse a helyet.",
+        "5. Mentsd meg a szobát.": "5. Mentse a tárgyalót.",
+    },
+    "id": {
+        "5. Selamatkan area tersebut.": "5. Simpan area tersebut.",
+    },
+    "it": {
+        "2. Apri **Camere**.": "2. Apri **Sale**.",
+        "5. Salvare la zona.": "5. Salva l'area.",
+        "## Crea una stanza": "## Crea una sala",
+    },
+    "ja": {
+        "2. **客室**をオープンします。": "2. **部屋**を開きます。",
+    },
+    "ko": {
+        "**지역**는": "**지역**은",
+        "## 방 만들기": "## 회의실 만들기",
+        "2. 방을 추가하세요.": "2. 회의실을 추가하세요.",
+        "5. 방을 저장하십시오.": "5. 회의실을 저장하십시오.",
+    },
+    "ms": {
+        "5. Selamatkan kawasan itu.": "5. Simpan lokasi tersebut.",
+    },
+    "nb": {
+        "5. Redd rommet.": "5. Lagre rommet.",
+    },
+    "nl": {
+        "2. Open **Kamers**.": "2. Open **Ruimtes**.",
+        "## Maak een kamer": "## Maak een ruimte",
+        "2. Voeg een kamer toe.": "2. Voeg een ruimte toe.",
+        "5. Bewaar de kamer.": "5. Bewaar de ruimte.",
+    },
+    "pl": {
+        "2. Otwórz **Pokoje**.": "2. Otwórz **Pokoje**.",
+    },
+    "pt": {
+        "## Crie uma sala": "## Crie uma sala",
+        "2. Adicione um quarto.": "2. Adicione uma sala.",
+        "5. Guarde o quarto.": "5. Guarde a sala.",
+        "- quarto;": "- sala;",
+        "mesmo quarto": "mesma sala",
+        "área ou quarto": "área ou sala",
+        "## Cadastro": "## Registo",
+    },
+    "pt-BR": {
+        "2. Adicione um quarto.": "2. Adicione uma sala.",
+        "5. Salve o quarto.": "5. Salve a sala.",
+        "- quarto;": "- sala;",
+        "mesmo quarto": "mesma sala",
+        "área ou quarto": "área ou sala",
+    },
+    "ro": {
+        "2. Deschideți **Camere**.": "2. Deschideți **Săli**.",
+        "## Creați o cameră": "## Creați o sală",
+        "5. Salvează camera.": "5. Salvați sala.",
+    },
+    "ru": {
+        "Зона **местоположение**": "**Местоположение**",
+        "2. Открыто **Комнаты**.": "2. Откройте **Помещения**.",
+        "## Создать комнату": "## Создать помещение",
+        "2. Добавить комнату.": "2. Добавьте помещение.",
+        "5. Сохраните комнату.": "5. Сохраните помещение.",
+    },
+    "sk": {
+        "2. Otvorte **Izby**.": "2. Otvorte **Zdroje**.",
+        "## Vytvorte si izbu": "## Vytvorte zdroj",
+    },
+    "sl": {
+        "2. Odprite **Sobe**.": "2. Odprite **Prostori**.",
+        "## Ustvari sobo": "## Ustvarite prostor",
+        "5. Reši sobo.": "5. Shranite prostor.",
+    },
+    "sr-Latn-RS": {
+        "2. Otvoreno **Sobe**.": "2. Otvorite **Prostorije**.",
+        "## Napravite sobu": "## Napravite prostoriju",
+        "5. Sačuvaj sobu.": "5. Sačuvajte prostoriju.",
+    },
+    "sv": {
+        "Ett **område**": "Ett **område**",
+        "2. Öppet **Rum**.": "2. Öppna **Rum**.",
+        "5. Rädda rummet.": "5. Spara rummet.",
+    },
+    "th": {},
+    "tr": {
+        "2. **Odalar**'yi açın.": "2. **Salonlar** bölümünü açın.",
+        "## Bir oda oluştur": "## Bir salon oluştur",
+        "5. Odayı kurtar.": "5. Salonu kaydedin.",
+    },
+    "zh-Hans": {
+        "2. 开放**客房**。": "2. 打开**房间**。",
+    },
+    "zh-Hant": {
+        "2. 開放**客房**。": "2. 開啟**會議室／設備**。",
+        "## 創建一個房間": "## 建立會議室／設備",
+    },
+}
+
 NAV_LABELS = [
     "Home",
     "Getting started",
@@ -706,6 +990,80 @@ def translate_documents(code: str, config: dict[str, object]) -> list[Path]:
     return written
 
 
+def apply_manual_refinements(code: str, paths: list[Path]) -> None:
+    terms = MANUAL_TERMS[code]
+    replacements = {
+        "**Rooms**": f"**{terms['rooms']}**",
+        "**area**": f"**{terms['area']}**",
+        "**Area**": f"**{terms['area']}**",
+        "**new**": f"**{terms['new']}**",
+    }
+    replacements.update(LANGUAGE_REFINEMENTS.get(code, {}))
+
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        for source, target in replacements.items():
+            if source != target:
+                text = text.replace(source, target)
+
+        if path.name == f"areas-and-rooms.{code}.md":
+            lines = text.splitlines(keepends=True)
+            heading_positions = [
+                index
+                for index, line in enumerate(lines)
+                if re.match(r"^#{1,3}\s+", line)
+            ]
+            if len(heading_positions) != 6:
+                raise RuntimeError(
+                    f"{path.relative_to(REPO)}: expected six headings"
+                )
+            for heading_index, value in zip(
+                (0, 2, 3, 5),
+                terms["headings"],
+            ):
+                line_index = heading_positions[heading_index]
+                marker = lines[line_index].split(maxsplit=1)[0]
+                newline = "\n" if lines[line_index].endswith("\n") else ""
+                lines[line_index] = f"{marker} {value}{newline}"
+            text = "".join(lines)
+
+        path.write_text(text, encoding="utf-8")
+
+
+def update_navigation_term(code: str) -> None:
+    text = MKDOCS.read_text(encoding="utf-8")
+    start_match = re.search(
+        rf"(?m)^        - locale: {re.escape(code)}\n",
+        text,
+    )
+    if not start_match:
+        raise RuntimeError(f"Could not find locale block for {code}")
+    next_locale = re.search(r"(?m)^        - locale: ", text[start_match.end():])
+    markdown = text.find("\nmarkdown_extensions:\n", start_match.end())
+    if next_locale:
+        end = start_match.end() + next_locale.start()
+    elif markdown >= 0:
+        end = markdown + 1
+    else:
+        raise RuntimeError(f"Could not find end of locale block for {code}")
+    block = text[start_match.start():end]
+    value = json.dumps(
+        MANUAL_TERMS[code]["headings"][0],
+        ensure_ascii=False,
+    )
+    block, count = re.subn(
+        r'(?m)^(\s+"Areas and rooms":\s+).*$',
+        rf"\g<1>{value}",
+        block,
+    )
+    if count != 1:
+        raise RuntimeError(f"Could not update Areas and rooms navigation for {code}")
+    MKDOCS.write_text(
+        text[:start_match.start()] + block + text[end:],
+        encoding="utf-8",
+    )
+
+
 def translate_link_labels(
     documents: list[tuple[Path, str]],
     config: dict[str, object],
@@ -945,6 +1303,11 @@ def validate_language(code: str, paths: list[Path]) -> None:
             raise RuntimeError(f"{target.relative_to(REPO)}: placeholder remains")
         if original == translated:
             raise RuntimeError(f"{target.relative_to(REPO)}: content was not translated")
+        for marker in ("**Rooms**", "**area**", "**Area**", "**new**"):
+            if marker in translated:
+                raise RuntimeError(
+                    f"{target.relative_to(REPO)}: untranslated UI term {marker!r}"
+                )
         untranslated = untranslated_english_sequences(original, translated)
         if untranslated:
             raise RuntimeError(
@@ -967,13 +1330,18 @@ def commit_language(
     paths: list[Path],
     *,
     amend: bool = False,
+    refinement: bool = False,
 ) -> None:
     run(["git", "add", "mkdocs.yml", *[str(path.relative_to(REPO)) for path in paths]])
     run(["git", "diff", "--cached", "--check"])
     if amend:
         run(["git", "commit", "--amend", "--no-edit"])
     else:
-        run(["git", "commit", "-m", f"docs(i18n): add {config['english']} manual"])
+        action = "refine" if refinement else "add"
+        run([
+            "git", "commit", "-m",
+            f"docs(i18n): {action} {config['english']} manual",
+        ])
 
 
 def process(code: str, *, amend: bool = False) -> None:
@@ -981,8 +1349,10 @@ def process(code: str, *, amend: bool = False) -> None:
     config = LANGUAGES[code]
     remove_language_config(code)
     paths = translate_documents(code, config)
+    apply_manual_refinements(code, paths)
     print(f"[{code}] translating navigation", flush=True)
     nav = translate_navigation(config)
+    nav["Areas and rooms"] = MANUAL_TERMS[code]["headings"][0]
     add_language_config(code, config, nav)
     validate_language(code, paths)
     print(f"[{code}] running strict build", flush=True)
@@ -1046,10 +1416,18 @@ def main() -> None:
                     normalize_markdown(path.read_text(encoding="utf-8")),
                     encoding="utf-8",
                 )
+            apply_manual_refinements(code, paths)
+            update_navigation_term(code)
             validate_language(code, paths)
             print(f"[{code}] running strict build", flush=True)
             run([".venv/bin/mkdocs", "build", "--strict"], capture=True)
-            commit_language(code, config, paths, amend=args.amend)
+            commit_language(
+                code,
+                config,
+                paths,
+                amend=args.amend,
+                refinement=True,
+            )
             print(f"[{code}] committed", flush=True)
         else:
             process(code, amend=args.amend)

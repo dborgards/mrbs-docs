@@ -74,12 +74,14 @@ For each language, the script:
 4. writes files using the `<name>.<locale>.md` convention;
 5. updates the locale block in `mkdocs.yml` and keeps English first followed by
    the displayed native language names in alphabetical order;
-6. compares structural and technical values with the English source, rejects
+6. applies the reviewed MRBS interface terminology from `MANUAL_TERMS` and
+   targeted language corrections from `LANGUAGE_REFINEMENTS`;
+7. compares structural and technical values with the English source, rejects
    longer untranslated English passages and detects duplicate language
    variants;
-7. runs `.venv/bin/mkdocs build --strict`;
-8. stages only `mkdocs.yml` and the files for that language; and
-9. creates one local commit.
+8. runs `.venv/bin/mkdocs build --strict`;
+9. stages only `mkdocs.yml` and the files for that language; and
+10. creates one local commit.
 
 If a language fails validation or the build, no commit is created for that
 language. Later languages in the same invocation are not processed.
@@ -128,7 +130,10 @@ translation targets in this helper.
 ## Maintaining the helper
 
 Language metadata and translation-provider target codes are defined in
-`LANGUAGES`. Navigation labels are defined in `NAV_LABELS`.
+`LANGUAGES`. Navigation labels are defined in `NAV_LABELS`. Reviewed MRBS terms
+and corrections for recurring machine-translation mistakes are defined in
+`MANUAL_TERMS` and `LANGUAGE_REFINEMENTS`; keep them aligned with the
+application strings in `web/lang/`.
 
 European and Brazilian Portuguese deliberately use separate translation target
 codes. Do not collapse them to the generic `pt` target: doing so can produce
