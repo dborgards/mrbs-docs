@@ -1,6 +1,6 @@
 # Yapılandırma referansı
 
-Bu sayfa, ortak görevleri MRBS 1.12.2'deki ilgili ayar grubuyla eşler. Yetkili varsayılanlar ve ayrıntılı yorumlar, 1.12.2 sürümünden itibaren `web/systemdefaults.inc.php` ve `web/areadefaults.inc.php`'de kalmıştır.
+Bu sayfa, sık yapılan işleri MRBS 1.12.2'deki ilgili ayar gruplarıyla eşleştirir. Resmî varsayılan değerler ve ayrıntılı açıklamalar 1.12.2 sürümündeki `web/systemdefaults.inc.php` ve `web/areadefaults.inc.php` dosyalarındadır.
 
 ## Temel ayarlar
 
@@ -41,7 +41,7 @@ Bu sayfa, ortak görevleri MRBS 1.12.2'deki ilgili ayar grubuyla eşler. Yetkili
 
 | Görev | Ayar |
 | --- | --- |
-| Arka uç seçin | `$mail_settings['admin_backend']` |
+| Gönderim yöntemini seçin | `$mail_settings['admin_backend']` |
 | Gönderen | `$mail_settings['from']` |
 | Varsayılan alıcılar | `$mail_settings['recipients']` |
 | Rezervasyon etkinlikleri | `$mail_settings['on_new']`, `on_change`, `on_delete` |

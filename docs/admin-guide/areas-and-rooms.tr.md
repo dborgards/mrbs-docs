@@ -1,6 +1,6 @@
 # Alanlar ve salonlar
 
-Alanlar ve odalar bir MRBS kurulumun temelini oluşturur.
+Alanlar ve odalar bir MRBS kurulumunun temel yapısını oluşturur.
 
 ## Hiyerarşiyi planlayın
 

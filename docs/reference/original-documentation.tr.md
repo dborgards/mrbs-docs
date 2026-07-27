@@ -1,6 +1,6 @@
 # Orijinal belgeler
 
-Bu kılavuz, MRBS 1.12.2 ile birlikte gönderilen belgeleri yeniden düzenler. Orijinal dosyalar, ayrıntılı tarihi ve teknik kaynaklar olarak değerini koruyor.
+Bu kılavuz, MRBS 1.12.2 ile gelen belgeleri yeni bir yapıda düzenler. Özgün dosyalar ayrıntılı teknik ve tarihsel bilgi kaynakları olarak değerini korur.
 
 | Dosya | İçerik |
 | --- | --- |

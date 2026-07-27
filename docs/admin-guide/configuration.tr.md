@@ -1,6 +1,6 @@
 # Yapılandırma
 
-MRBS uygulamadan varsayılanları yükler, ardından kuruluma özel geçersiz kılmaları uygular.
+MRBS önce uygulamanın varsayılan değerlerini yükler, ardından kuruluma özgü ayarları uygular.
 
 ## Yapılandırma dosyaları
 

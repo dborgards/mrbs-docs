@@ -1,6 +1,6 @@
 # Harici kimlik sağlayıcıları
 
-MRBS 1.12.2 mevcut birçok kimlik sistemiyle entegre olabilir. Kuruluşunuz tarafından halihazırda uygulanan ve desteklenen yöntemi tercih edin.
+MRBS 1.12.2 mevcut birçok kimlik yönetim sistemiyle bütünleştirilebilir. Öncelikle kuruluşunuzun zaten işlettiği ve desteklediği yöntemi kullanın.
 
 ## CAS
 

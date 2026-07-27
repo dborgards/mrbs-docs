@@ -1,6 +1,6 @@
 # Özel alanlar
 
-MRBS 1.12.2 ek veritabanı sütunlarını keşfedebilir ve bunları rezervasyonlar, odalar ve kullanıcılar için alanlar olarak kullanabilir. Bu nedenle özel alanlar, sütunları otomatik olarak oluşturan ayarlar değil, şema uzantılarıdır.
+MRBS 1.12.2 ek veritabanı sütunlarını algılayabilir ve bunları rezervasyon, oda ve kullanıcı alanları olarak kullanabilir. Bu nedenle özel alanlar, sütunları otomatik oluşturan ayarlar değil, veritabanı şemasının uzantılarıdır.
 
 !!! warning "Önce yedekle"
 

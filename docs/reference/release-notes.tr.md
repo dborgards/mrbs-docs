@@ -1,6 +1,6 @@
 # MRBS 1.12.2 sürüm notları
 
-MRBS 1.12.2, 26 Mayıs 2026'da yayımlandı. Bu kılavuz, söz konusu sürüm için yazılmıştır.
+MRBS 1.12.2, 26 Mayıs 2026 tarihinde yayımlandı. Bu kılavuz özellikle bu sürümü açıklar.
 
 ## Güvenlik
 

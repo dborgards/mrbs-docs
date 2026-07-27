@@ -4,9 +4,9 @@ hide:
   - toc
 ---
 
-# Kağıt izi olmayan toplantı odaları
+# Toplantı odalarını kâğıtsız rezerve edin
 
-MRBS toplantı odaları ve diğer paylaşılan kaynakların rezervasyonu için ücretsiz, web tabanlı bir uygulamadır. Bu kılavuz **MRBS 1.12.2**'yi kapsar.
+MRBS, toplantı odalarını ve diğer ortak kaynakları rezerve etmek için kullanılan ücretsiz bir web uygulamasıdır. Bu kılavuz **MRBS 1.12.2** sürümünü açıklar.
 
 <div class="grid cards" markdown>
 
@@ -72,7 +72,7 @@ MRBS toplantı odaları ve diğer paylaşılan kaynakların rezervasyonu için �
 - Esnek yinelenen rezervasyonlar
 - Çatışma önleme ve yapılandırılabilir rezervasyon politikaları
 - MySQL ve PostgreSQL desteği
-- Çoklu kimlik doğrulama arka uçları ve erişim düzeyleri
+- Birden fazla kimlik doğrulama yöntemi ve erişim düzeyi
 - E-posta bildirimleri, raporlar ve takvimi dışa aktarma
 - Çoklu dil ve alan başına yapılandırma
 

@@ -1,10 +1,10 @@
 # E-posta bildirimleri
 
-MRBS rezervasyonlar değiştiğinde yöneticilere, oda kişilerine, rezervasyon oluşturuculara ve diğer alıcılara bildirimde bulunabilir.
+Bir rezervasyon değiştiğinde MRBS yöneticilere, oda sorumlularına, rezervasyonu oluşturan kişiye ve diğer alıcılara bildirim gönderebilir.
 
-## Bir arka uç seçin
+## Gönderim yöntemini seçin
 
-MRBS 1.12.2, PHP posta, Sendmail, qmail ve SMTP arka uçlarını destekler. SMTP genellikle teşhis ve güvenlik için en kolay seçenektir.
+MRBS 1.12.2 e-postayı PHP mail, Sendmail, qmail veya SMTP üzerinden gönderebilir. SMTP genellikle sorun gidermesi ve güvenli yapılandırması en kolay seçenektir.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';

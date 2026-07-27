@@ -1290,7 +1290,7 @@ plugins:
             "Authentication": "Kimlik doğrulama"
             "Choose a method": "Bir yöntem seçin"
             "Database authentication": "Veritabanı kimlik doğrulaması"
-            "LDAP authentication": "LDAP kimlik doğrulama"
+            "LDAP authentication": "LDAP ile kimlik doğrulama"
             "External identity providers": "Harici kimlik sağlayıcıları"
             "Operations": "Operasyonlar"
             "Security": "Güvenlik"

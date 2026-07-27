@@ -1,6 +1,6 @@
 # Güvenlik
 
-Güvenlik web sunucusuna, PHP, veritabanına, MRBS yapılandırmasına ve seçilen kimlik sağlayıcıya bağlıdır.
+Sistemin güvenliği web sunucusuna, PHP'ye, veritabanına, MRBS yapılandırmasına ve seçilen kimlik sağlayıcısına bağlıdır.
 
 ## Yazılımı güncel tutun
 
@@ -18,7 +18,7 @@ PHP veritabanını, web sunucusunu ve işletim sistemini desteklenen satıcı ya
 
 ## Veritabanı ayrıcalıkları
 
-Özel bir çalışma zamanı veritabanı hesabı kullanın. Yalnızca uygulamanın gerektirdiği ayrıcalıkları verin. Operasyonel olarak pratik olduğu durumlarda yükseltmeler için ayrı bir şema değiştirme hesabı kullanın.
+Uygulamaya özel bir veritabanı hesabı kullanın ve yalnızca gereken ayrıcalıkları verin. İşletim açısından uygunsa yükseltmelerde şema değişiklikleri için ayrı bir hesap kullanın.
 
 Yedeklemeler rezervasyon ve kullanıcı verilerini içerir ve üretim veritabanıyla aynı korumayı gerektirir.
 

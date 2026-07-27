@@ -1,6 +1,6 @@
 # Arama ve raporlar
 
-Arama, kullanıcıların rezervasyonları bulmasına yardımcı olur. Raporlar bir tarih aralığı için yapılandırılmış sonuçlar sağlar ve dışa aktarılabilir.
+Arama işlevi kullanıcıların rezervasyonları bulmasına yardımcı olur. Raporlar seçilen tarih aralığı için yapılandırılmış sonuçlar sunar ve dışa aktarılabilir.
 
 ## Ara
 

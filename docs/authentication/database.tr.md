@@ -1,6 +1,6 @@
 # Veritabanı kimlik doğrulaması
 
-Varsayılan `db` yöntemi, kullanıcıları, parola karmalarını, profil alanlarını ve erişim düzeylerini MRBS veritabanında saklar.
+Varsayılan `db` yöntemi kullanıcıları, parola özetlerini, profil alanlarını ve erişim düzeylerini MRBS veritabanında saklar.
 
 ```php
 $auth["type"] = "db";

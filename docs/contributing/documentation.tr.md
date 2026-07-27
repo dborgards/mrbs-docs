@@ -1,6 +1,6 @@
 # Bu kılavuzu geliştirin
 
-Kılavuz `docs/` dizininde Markdown olarak tutulur ve MkDocs ile oluşturulmuştur.
+Kılavuzun kaynak metni `docs/` dizininde Markdown biçiminde tutulur; web sitesi MkDocs ile oluşturulur.
 
 ## Yerel önizleme
 

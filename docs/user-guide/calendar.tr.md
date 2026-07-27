@@ -1,6 +1,6 @@
 # Takvim ve gezinme
 
-MRBS alana ve odaya göre rezervasyonlar sunar. Tarihler arasında geçiş yapmak, müsaitlik durumunu karşılaştırmak ve rezervasyon ayrıntılarını açmak için takvim görünümlerini kullanın.
+MRBS rezervasyonları alan ve odaya göre gösterir. Tarihler arasında gezinmek, uygunluk durumunu karşılaştırmak ve rezervasyon ayrıntılarını açmak için takvim görünümlerini kullanın.
 
 ## Bir alan ve oda seçin
 

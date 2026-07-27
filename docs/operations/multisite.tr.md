@@ -1,6 +1,6 @@
 # Çok bölgeli
 
-Çoklu site modu, bir MRBS kod kurulumunun mantıksal olarak ayrı birçok siteye hizmet etmesine olanak tanır.
+Çoklu site modu, tek bir MRBS kurulumunun mantıksal olarak birbirinden ayrılmış birden fazla siteye hizmet vermesini sağlar.
 
 ```php
 $multisite = true;

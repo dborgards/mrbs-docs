@@ -1,6 +1,6 @@
 # Yinelenen rezervasyonlar
 
-Yinelenen rezervasyonlar, bir rezervasyon formundan bir seri oluşturur. Haftalık ekip toplantıları, aylık incelemeler, öğretim dönemleri ve diğer düzenli etkinlikler için kullanışlıdırlar.
+Yinelenen rezervasyon, tek bir formdan bir rezervasyon dizisi oluşturur. Haftalık ekip toplantıları, aylık toplantılar, dersler ve diğer düzenli etkinlikler için kullanışlıdır.
 
 ## Bir seri oluşturun
 

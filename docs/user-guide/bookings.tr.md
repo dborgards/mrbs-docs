@@ -2,7 +2,7 @@
 
 ## Rezervasyon oluştur
 
-Gün veya hafta görünümünde uygun bir zaman seçin. Sürükleme seçimi etkinleştirildiğinde ayrıca bir hücre aralığı boyunca da sürükleyebilirsiniz.
+Gün veya hafta görünümünde boş bir zaman aralığı seçin. Sürükleyerek seçim etkinse bitişik bir hücre aralığını da işaretleyebilirsiniz.
 
 Rezervasyon formunu doldurun:
 

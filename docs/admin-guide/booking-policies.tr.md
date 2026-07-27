@@ -1,6 +1,6 @@
 # Rezervasyon politikaları
 
-Rezervasyon politikası öncelikle alan başına yapılandırılır. Kullanıcıların bunları hatırlamasına güvenmek yerine operasyonel kuralları ifade etmek için kullanın.
+Rezervasyon ilkeleri öncelikle alan bazında yapılandırılır. Kullanıcıların kuralları hatırlamasına güvenmek yerine çalışma kurallarını bu ilkelerle tanımlayın.
 
 ## Zaman sınırları
 

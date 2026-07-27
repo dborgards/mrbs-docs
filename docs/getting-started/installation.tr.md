@@ -1,10 +1,10 @@
 # Kurulum
 
-MRBS kurulumunun üç bölümü vardır: uygulama dosyaları, veritabanı tabloları ve site yapılandırması.
+Bir MRBS kurulumu üç bölümden oluşur: uygulama dosyaları, veritabanı tabloları ve site yapılandırması.
 
 ## 1. Uygulama dosyalarını yükleyin
 
-MRBS 1.12.2 sürümünü indirin ve web kökünün dışında açın. `web/` dizininin içeriğini, MRBS'nin bulunması gereken URL'de yayınlayın.
+MRBS 1.12.2 sürümünü indirin ve arşivi web sunucusunun herkese açık belge kökünün dışında açın. `web/` dizininin içeriğini MRBS'nin erişilebilir olacağı adreste yayımlayın.
 
 Örneğin:
 
@@ -39,7 +39,7 @@ Web sunucusunu, `/var/www/mrbs` uygulama belgesi kökü olacak veya özel bir yo
     psql -a -f tables.pg.sql mrbs
     ```
 
-    Çalışma zamanı veritabanı hesabının açık izinlere ihtiyacı varsa `grant.pg.sql`'yi inceleyin.
+    Uygulamanın veritabanı hesabı için açıkça izin vermeniz gerekiyorsa `grant.pg.sql` dosyasını inceleyin.
 
 Şema komut dosyaları `mrbs_` tablo önekini kullanır. `$db_tbl_prefix` değerini değiştirirseniz aynı öneki şemaya tutarlı bir şekilde uygulayın.
 

@@ -1,6 +1,6 @@
 # `config.inc.php` derinlemesine
 
-`web/config.inc.php`, MRBS için kurulumun sahip olduğu yapılandırma dosyasıdır. Siteye özgü davranışlar içerir ve genellikle sırlar içerir. Bunu bir uygulama kaynak dosyası olarak değil, üretim konfigürasyonu olarak değerlendirin.
+`web/config.inc.php`, ilgili MRBS kurulumuna ait yapılandırma dosyasıdır. Siteye özgü davranışları belirler ve genellikle gizli bilgiler içerir. Bu dosyayı uygulama kaynak kodu olarak değil, üretim yapılandırması olarak değerlendirin.
 
 ## Dosyayı oluştur
 
@@ -194,7 +194,7 @@ Yinelenen, çok günlü ve yönetici ayırmalarını politika sınırında test 
 
 ## E-posta
 
-Bir arka uç seçin ve göndereni, alıcıları, etkinlikleri ve aktarımı yapılandırın:
+Gönderim yöntemini seçin; göndereni, alıcıları, olayları ve bağlantıyı yapılandırın:
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -255,7 +255,7 @@ $is_private_field['entry.refreshments'] = true;
 require '/etc/mrbs/database-secrets.php';
 ```
 
-Dahil edilen dosya yalnızca beklenen değerleri döndürmeli veya atamalıdır ve PHP çalışma zamanı tarafından okunabilir olmalıdır. Web kökünün dışında tutun.
+Eklenen dosya yalnızca beklenen değerleri döndürmeli veya atamalı ve PHP işlemi tarafından okunabilmelidir. Dosyayı web sunucusunun herkese açık belge kökünün dışında tutun.
 
 Ortam değişkenleri ayrıca açıkça okunabilir:
 

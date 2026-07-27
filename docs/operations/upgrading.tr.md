@@ -1,6 +1,6 @@
 # Yükseltme
 
-Uygulama ve veritabanı değişikliği olarak MRBS yükseltme planlayın.
+MRBS yükseltmesini hem uygulama hem de veritabanı değişikliği olarak ele alın.
 
 ## Yükseltmeden önce
 
@@ -29,7 +29,7 @@ Yeni sürümün temiz bir kopyasını yükleyin. Eski uygulama dosyalarını de�
 
 MRBS uygulama ilk çalıştırıldığında desteklenen geçmiş şemaları otomatik olarak yükseltir. Tabloları değiştirme haklarına sahip veritabanı kimlik bilgileri isteyebilir.
 
-Normal çalışma zamanı hesabı şemayı değiştiremezse özel bir yükseltme hesabı kullanın.
+Uygulamanın normal veritabanı hesabı şemayı değiştiremiyorsa yükseltme için ayrı bir hesap kullanın.
 
 ## Doğrulama
 

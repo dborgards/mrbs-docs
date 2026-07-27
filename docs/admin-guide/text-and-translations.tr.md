@@ -1,6 +1,6 @@
 # Metin ve çeviriler
 
-MRBS uygulama kelime dağarcığını, siteye özel ifadeleri, Yardım sayfalarını ve bu MkDocs kılavuzunu ayırır. Yükseltmelerin yönetilebilir kalması için doğru katmanı seçin.
+MRBS uygulama sözlüğünü, siteye özgü metinleri, Yardım sayfalarını ve bu MkDocs kılavuzunu birbirinden ayırır. Yükseltmelerin yönetilebilir kalması için değişikliği doğru düzeyde yapın.
 
 | Görev | Doğru konum |
 | --- | --- |
@@ -44,7 +44,7 @@ Dil dizeleri `%s`, `%d` gibi `printf` işaretlerini veya `%1$d` gibi konumsal fo
 
 Ayrıca kasıtlı HTML parçalarını, noktalama işaretlerinin anlamlarını ve çevresindeki boşlukları da koruyun. Uygun olduğu yerde sıfır, bir ve çok sayımlarıyla dizeleri test edin.
 
-## Çalışma zamanı dilini seçin
+## Arayüz dilini seçin
 
 Varsayılan olarak MRBS tarayıcıdan bir dil seçer:
 

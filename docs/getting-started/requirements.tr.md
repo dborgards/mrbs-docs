@@ -1,6 +1,6 @@
 # Gereksinimler
 
-MRBS 1.12.2, MySQL, MariaDB veya PostgreSQL tarafından desteklenen bir PHP uygulamasıdır. Dosyaları yüklemeden önce uygulama sunucusunu ve veritabanını hazırlayın.
+MRBS 1.12.2, MySQL, MariaDB veya PostgreSQL kullanan bir PHP uygulamasıdır. Kurulumdan önce web sunucusunu ve veritabanını hazırlayın.
 
 ## Desteklenen platform
 
@@ -18,7 +18,7 @@ MRBS, PHP tarafından desteklenen herhangi bir web sunucusu altında çalışabi
 
     Bunlar MRBS 1.12.2 ile yayınlanan gereksinimlerdir. İşletim sisteminiz ve veritabanı satıcınız daha yeni desteklenen sürümleri zorunlu kılabilir.
 
-## PHP uzantılar
+## PHP uzantıları
 
 Kullanmayı düşündüğünüz veritabanının uzantısını aşağıdaki gerekli ve önerilen uzantılarla birlikte yükleyin.
 
@@ -30,7 +30,7 @@ Kullanmayı düşündüğünüz veritabanının uzantısını aşağıdaki gerek
 | `intl` | Önerilen | Yerel ayara duyarlı biçimlendirme ve harmanlama |
 | `mbstring` | Önerilen | Çok baytlı dize işleme |
 
-Diğer özellikler ek uzantılar gerektirebilir. LDAP kimlik doğrulama ihtiyaçları `ldap`; IMAP kimlik doğrulaması gereksinimleri `imap`; ve bazı entegrasyonların kendi gereksinimleri vardır.
+Diğer özellikler ek uzantılar gerektirebilir. LDAP ile kimlik doğrulama `ldap`, IMAP ile kimlik doğrulama ise `imap` uzantısını gerektirir; bazı entegrasyonların da kendi gereksinimleri vardır.
 
 Aktif komut satırı PHP kurulumunu aşağıdakilerle kontrol edin:
 
@@ -46,10 +46,10 @@ Web sunucusu farklı bir PHP kurulum kullanabilir. Kurulumdan sonra yönetici, w
 Oluştur:
 
 - MRBS için boş bir veritabanı;
-- MRBS çalışma zamanında kullanılabilecek bir veritabanı hesabı; ve
+- MRBS uygulamasının kullanacağı bir veritabanı hesabı ve
 - kurulum ve yükseltmeler için şema değiştirme haklarına sahip kimlik bilgileri.
 
-Yükseltme hesabı, daha düşük ayrıcalıklı çalışma zamanı hesabından ayrı olabilir. Yükseltme işleminden önce daima veritabanını yedekleyin.
+Yükseltme hesabı, uygulamanın kullandığı daha düşük ayrıcalıklı hesaptan ayrı olabilir. Yükseltmeden önce veritabanını mutlaka yedekleyin.
 
 ## Devam etmeden önce
 

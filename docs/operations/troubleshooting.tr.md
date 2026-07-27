@@ -1,6 +1,6 @@
 # Sorun giderme
 
-Belirtiyle başlayın, ardından kimlik bilgilerini açığa çıkarmadan ilgili katmanı doğrulayın.
+Gözlenen belirtiden başlayın, ardından kimlik bilgilerini açığa çıkarmadan ilgili bileşeni denetleyin.
 
 ## Boş sayfa veya sunucu hatası
 
@@ -39,7 +39,7 @@ Odanın saat dilimini, bölge saat dilimini, genel `$timezone`, PHP saat dilimin
 
 ## E-posta gelmiyor
 
-Etkinleştirilen olayı ve alıcı rolünü doğrulayın, ardından gönderen adresini, arka ucu, SMTP aktarımı, kimlik doğrulamayı, TLS ve posta sunucusu günlüklerini kontrol edin. Oluşturma, değiştirme ve silme işlemlerini ayrı ayrı test edin.
+Olayın etkin olduğunu ve alıcı rolünü doğrulayın. Ardından gönderen adresini, gönderim yöntemini, SMTP bağlantısını, kimlik doğrulamayı, TLS'yi ve posta sunucusu günlüklerini kontrol edin. Oluşturma, değiştirme ve silme işlemlerini ayrı ayrı test edin.
 
 ## Yapılandırma değişikliğinin hiçbir etkisi yoktur
 

@@ -1,6 +1,6 @@
 # İlk kurulum
 
-MRBS normal kullanıcılara açılmadan önce bu adımları tamamlayın.
+MRBS'yi normal kullanıcıların erişimine açmadan önce aşağıdaki adımları tamamlayın.
 
 ## İlk yöneticiyi oluşturun
 
@@ -54,7 +54,7 @@ Yönetici olarak **Yardım** öğesini açın ve onaylayın:
 - beklenen veritabanı sistemi bağlı;
 - amaçlanan kimlik doğrulama ve oturum yöntemlerinin etkin olması;
 - sunucu saati ve oda saat diliminin doğru olması; ve
-- gerekli PHP uzantılar yüklendi.
+- gerekli PHP uzantıları yüklendi.
 
 Ardından şunları inceleyin:
 

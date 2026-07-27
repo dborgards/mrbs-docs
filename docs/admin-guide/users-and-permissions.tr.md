@@ -1,6 +1,6 @@
 # Kullanıcılar ve izinler
 
-MRBS üç erişim düzeyi kullanır:
+MRBS üç erişim düzeyini birbirinden ayırır:
 
 | Seviye | Anlamı | Tipik yetenekler |
 | --- | --- | --- |

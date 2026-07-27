@@ -1,6 +1,6 @@
-# LDAP kimlik doğrulama
+# LDAP ile kimlik doğrulama
 
-LDAP kimlik doğrulaması, MRBS kullanıcıları OpenLDAP veya Microsoft Active Directory gibi bir LDAP dizinine göre doğrular.
+LDAP kimlik doğrulaması, MRBS kullanıcılarını OpenLDAP veya Microsoft Active Directory gibi bir LDAP dizininde doğrular.
 
 ```php
 $auth["type"] = "ldap";

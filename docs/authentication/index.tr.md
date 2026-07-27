@@ -1,6 +1,6 @@
 # Bir kimlik doğrulama yöntemi seçin
 
-Kimlik doğrulama iki ayrı soruyu yanıtlar:
+Kimlik doğrulama iki ayrı konuyu kapsar:
 
 1. **Oturum yöntemi:** MRBS kullanıcı kimliğini nasıl elde eder ve hatırlar.
 2. **Kimlik doğrulama yöntemi:** kimlik bilgilerini nasıl MRBS doğrular.
@@ -14,7 +14,7 @@ $auth["type"] = "db";
 
 ## Erişim düzeyleri
 
-MRBS bilinmeyen kullanıcıları, kimliği doğrulanmış kullanıcıları ve yöneticileri tanır. Kimlik doğrulama kimliği oluşturur; yapılandırma veya seçilen arka uç erişim düzeyini belirler.
+MRBS bilinmeyen kullanıcıları, kimliği doğrulanmış kullanıcıları ve yöneticileri ayırır. Kimlik doğrulama kullanıcının kimliğini belirler; yapılandırma ve seçilen yöntem ise erişim düzeyini belirler.
 
 ## 1.12.2'deki mevcut yöntemler
 
