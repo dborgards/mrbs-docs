@@ -115,7 +115,7 @@ Se [nummer #4011](https://github.com/meeting-room-booking-system/mrbs-code/issue
 
 ### Varför kan en bokningsskapare inte se Redigera eller Ta bort?
 
-Kontrollera det befintliga områdets bokningspolicy genom **Rooms**. Förhands-/framtida redigeringsgränser och regler för tidigare bokningar kan ta bort dessa åtgärder även från skaparen. Bekräfta även inloggad identitet, ägande, administratörsstatus och om objektet är en förekomst eller en serie.
+Kontrollera det befintliga områdets bokningspolicy genom **Rum**. Förhands-/framtida redigeringsgränser och regler för tidigare bokningar kan ta bort dessa åtgärder även från skaparen. Bekräfta även inloggad identitet, ägande, administratörsstatus och om objektet är en förekomst eller en serie.
 
 Att ändra `areadefaults.inc.php` uppdaterar inte ett befintligt område. Se [nummer #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) och [Bokningspolicy](../admin-guide/booking-policies.md).
 

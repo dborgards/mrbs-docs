@@ -1,4 +1,4 @@
-# Ytor och rum
+# Områden och rum
 
 Ytor och rum är kärnan i en MRBS installation.
 
@@ -33,7 +33,7 @@ Inställningar som sparats för ett befintligt område lagras i databasen.
 
 !!! important
 
-    `areadefaults.inc.php` tillhandahåller standardinställningar för **new** områden. Att ändra det uppdaterar inte befintliga områden. Redigera befintliga områden genom **Rooms**.
+    `areadefaults.inc.php` tillhandahåller standardinställningar för **nya** områden. Att ändra det uppdaterar inte befintliga områden. Redigera befintliga områden genom **Rum**.
 
 ## Rumsinställningar
 

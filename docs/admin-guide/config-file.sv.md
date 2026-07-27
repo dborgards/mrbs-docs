@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Områdesvärden som redan är lagrade i databasen redigeras genom **Rooms**. Att ändra `areadefaults.inc.php` eller en åsidosättning i `config.inc.php` skriver inte om befintliga områden.
+    Områdesvärden som redan är lagrade i databasen redigeras genom **Rum**. Att ändra `areadefaults.inc.php` eller en åsidosättning i `config.inc.php` skriver inte om befintliga områden.
 
 ## PHP syntax
 

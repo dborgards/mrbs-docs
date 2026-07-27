@@ -12,10 +12,10 @@ Om du valde en annan autentiseringsbackend, definiera dess administratörsmappni
 
 ## Skapa ett område
 
-Ett **area** grupperar rum som delar en plats, tidtabell eller bokningspolicy. Exempel inkluderar en byggnad, kontor, campus eller samling av utrustning.
+Ett **område** grupperar rum som delar en plats, tidtabell eller bokningspolicy. Exempel inkluderar en byggnad, kontor, campus eller samling av utrustning.
 
 1. Logga in som administratör.
-2. Öppet **Rum**.
+2. Öppna **Rum**.
 3. Lägg till ett område.
 4. Ställ in dess tidszon, öppettider, tidsupplösning och bokningspolicy.
 5. Spara området.
@@ -26,11 +26,11 @@ Områdesinställningar som lagras i databasen gäller för det området. Ändrin
 
 Varje bokningsbar resurs representeras som ett rum.
 
-1. Öppna området från **Rooms**.
+1. Öppna området från **Rum**.
 2. Lägg till ett rum.
 3. Ge det ett tydligt namn och beskrivning.
 4. Lägg till kontaktuppgifter eller en administratörsadress om det behövs.
-5. Rädda rummet.
+5. Spara rummet.
 
 Rum kan representera mer än fysiska mötesrum – till exempel fordon, utrustning, skrivbord eller undervisningslokaler.
 
