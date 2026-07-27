@@ -1005,6 +1005,10 @@ def apply_manual_refinements(code: str, paths: list[Path]) -> None:
         for source, target in replacements.items():
             if source != target:
                 text = text.replace(source, target)
+        if code == "it":
+            text = re.sub(r"(?m); ([EO])\s*$", lambda match: f"; {match.group(1).lower()}", text)
+        elif code == "pl":
+            text = re.sub(r"(?m); I\s*$", "; i", text)
 
         if path.name == f"areas-and-rooms.{code}.md":
             lines = text.splitlines(keepends=True)
