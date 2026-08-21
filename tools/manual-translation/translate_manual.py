@@ -328,6 +328,11 @@ LANGUAGE_REFINEMENTS = {
     },
     "nb": {
         "5. Redd rommet.": "5. Lagre rommet.",
+        "[krav]": "[kravene]",
+        "[installasjonsveiledning]": "[installasjonsveiledningen]",
+        "[første oppsett]": "[det første oppsettet]",
+        "[oppgraderingsguide]": "[oppgraderingsguiden]",
+        "[1.12.2 versjonsnotater]": "[versjonsnotatene for 1.12.2]",
     },
     "nl": {
         "2. Open **Kamers**.": "2. Open **Ruimtes**.",

@@ -48,15 +48,15 @@ MRBS er en gratis, nettbasert applikasjon for bestilling av møterom og andre de
 
 === "Ny installasjon"
 
-    1. Sjekk [krav](getting-started/requirements.md).
-    2. Følg [installasjonsveiledning](getting-started/installation.md).
-    3. Fullfør [første oppsett](getting-started/first-setup.md).
+    1. Sjekk [kravene](getting-started/requirements.md).
+    2. Følg [installasjonsveiledningen](getting-started/installation.md).
+    3. Fullfør [det første oppsettet](getting-started/first-setup.md).
 
 === "Eksisterende installasjon"
 
-    1. Les [oppgraderingsguide](operations/upgrading.md).
+    1. Les [oppgraderingsguiden](operations/upgrading.md).
     2. Sikkerhetskopier både databasen og konfigurasjonen.
-    3. Se gjennom [1.12.2 versjonsnotater](reference/release-notes.md).
+    3. Se gjennom [versjonsnotatene for 1.12.2](reference/release-notes.md).
 
 === "Må konfigurere noe"
 
