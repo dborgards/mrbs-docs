@@ -48,15 +48,15 @@ MRBS é um aplicativo gratuito baseado na web para reserva de salas de reunião 
 
 === "Nova instalação"
 
-    1. Verifique o [requisitos](getting-started/requirements.md).
+    1. Verifique os [requisitos](getting-started/requirements.md).
     2. Siga o [guia de instalação](getting-started/installation.md).
-    3. Preencha o [primeira configuração](getting-started/first-setup.md).
+    3. Conclua a [primeira configuração](getting-started/first-setup.md).
 
 === "Instalação existente"
 
     1. Leia o [guia de atualização](operations/upgrading.md).
     2. Faça backup do banco de dados e da configuração.
-    3. Revise o [Notas de versão 1.12.2](reference/release-notes.md).
+    3. Revise as [notas de versão 1.12.2](reference/release-notes.md).
 
 === "Preciso configurar algo"
 

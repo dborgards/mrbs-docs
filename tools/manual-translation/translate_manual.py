@@ -395,6 +395,11 @@ LANGUAGE_REFINEMENTS = {
         "- quarto;": "- sala;",
         "mesmo quarto": "mesma sala",
         "área ou quarto": "área ou sala",
+        "Verifique o [requisitos]": "Verifique os [requisitos]",
+        "Preencha o [primeira configuração]":
+            "Conclua a [primeira configuração]",
+        "Revise o [Notas de versão 1.12.2]":
+            "Revise as [notas de versão 1.12.2]",
     },
     "ro": {
         "2. Deschideți **Camere**.": "2. Deschideți **Săli**.",
