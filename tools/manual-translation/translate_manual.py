@@ -379,6 +379,15 @@ LANGUAGE_REFINEMENTS = {
         "mesmo quarto": "mesma sala",
         "área ou quarto": "área ou sala",
         "## Cadastro": "## Registo",
+        "2. Abrir **Quartos**.": "2. Abra **Salas**.",
+        "1. Abra a área de **Quartos**.": "1. Abra a área em **Salas**.",
+        "ficheiro de idioma enviado": "ficheiro de idioma fornecido",
+        "renomear “Quarto”": "renomear “Sala”",
+        "Verifique o [requisitos]": "Verifique os [requisitos]",
+        "Preencha o [primeira configuração]":
+            "Conclua a [primeira configuração]",
+        "Reveja o [Notas de versão 1.12.2]":
+            "Reveja as [notas de versão 1.12.2]",
     },
     "pt-BR": {
         "2. Adicione um quarto.": "2. Adicione uma sala.",

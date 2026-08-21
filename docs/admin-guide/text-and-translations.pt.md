@@ -11,7 +11,7 @@ O MRBS separa o vocabulário da aplicação, os textos específicos do site, as 
 
 ## Substituir o texto de um site
 
-Não edite um ficheiro de idioma enviado apenas para renomear “Quarto” ou alterar o título do site. Encontre o token em `web/lang/lang.en` e substitua-o:
+Não edite um ficheiro de idioma fornecido apenas para renomear “Sala” ou alterar o título do site. Encontre o token em `web/lang/lang.en` e substitua-o:
 
 ```php
 $vocab_override['en']['mrbs'] = 'Resource Booking';

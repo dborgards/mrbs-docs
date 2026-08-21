@@ -15,7 +15,7 @@ Se tiver selecionado outro método de autenticação, defina o seu mapeamento de
 Uma **área** agrupa salas que partilham um local, horário ou política de reserva. Os exemplos incluem um edifício, escritório, campus ou conjunto de equipamento.
 
 1. Faça login como administrador.
-2. Abrir **Quartos**.
+2. Abra **Salas**.
 3. Adicione uma área.
 4. Defina o seu fuso horário, horário de funcionamento, resolução de horários e política de reservas.
 5. Guarde a área.
@@ -26,7 +26,7 @@ As definições de área armazenadas na base de dados aplicam-se a essa área. A
 
 Cada recurso reservável é representado como uma sala.
 
-1. Abra a área de **Quartos**.
+1. Abra a área em **Salas**.
 2. Adicione uma sala.
 3. Dê-lhe um nome e uma descrição claros.
 4. Adicione os dados de contacto ou um endereço de administrador, se necessário.
