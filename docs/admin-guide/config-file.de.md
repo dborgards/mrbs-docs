@@ -59,6 +59,13 @@ $mail_settings['disabled'] = false;   // Richtig
 $mail_settings['disabled'] = "false"; // Falsch: nichtleere Zeichenkette
 ```
 
+Für Arrays können beide von PHP unterstützten Schreibweisen verwendet werden:
+
+```php
+$auth['admin'] = array('alice', 'bob');
+$report_open_areas = [1, 3];
+```
+
 Kein schließendes `?>` einfügen. Unbeabsichtigte Ausgabe kann Header und
 Cookies beschädigen.
 
@@ -102,7 +109,19 @@ $db_host = '127.0.0.1';
 $db_port = 3306;
 ```
 
-Das Tabellenpräfix muss zum installierten Schema passen. Persistente
+PostgreSQL-Installationen mit mehreren Schemas können Folgendes setzen:
+
+```php
+$db_schema = 'public';
+```
+
+Das Tabellenpräfix muss zum installierten Schema passen:
+
+```php
+$db_tbl_prefix = 'mrbs_';
+```
+
+Persistente
 Verbindungen nur nach Messung und Prüfung von Transaktionen und Sperren
 aktivieren.
 
@@ -130,7 +149,8 @@ $auth["session"] = "php";
 ```
 
 Beispielbenutzer und -passwörter nicht übernehmen. Administratoren explizit
-zuordnen und normale Benutzer separat testen.
+zuordnen und normale Benutzer separat testen. Siehe
+[Authentifizierung](../authentication/index.md).
 
 ## Zugriffsregeln
 
@@ -186,7 +206,8 @@ $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'dieses-passwort-ersetzen';
 ```
 
-Zertifikatsprüfung eingeschaltet lassen.
+Zertifikatsprüfung eingeschaltet lassen. Siehe
+[E-Mail-Benachrichtigungen](email.md).
 
 ## Sprache und eigene Texte
 
@@ -251,7 +272,8 @@ $db_tbl_prefix = 'berlin_';
 ```
 
 Jede Site benötigt mindestens getrennte Tabellen. Auch Authentifizierung,
-Mail und Theme können sitespezifisch überschrieben werden.
+Mail und Theme können sitespezifisch überschrieben werden. Siehe
+[Multisite](../operations/multisite.md).
 
 ## Debugging
 

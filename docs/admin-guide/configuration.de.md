@@ -16,6 +16,7 @@ Eine gewünschte Zuweisung aus einer Vorgabedatei nach `config.inc.php`
 kopieren:
 
 ```php
+// Aus systemdefaults.inc.php kopiert und für diese Installation überschrieben.
 $default_view = "week";
 ```
 
@@ -47,9 +48,24 @@ Datenbankwerte nicht.
 
 ## Lokale Überschreibungen ordnen
 
-Zusammengehörige Werte gruppieren und nicht offensichtliche Entscheidungen
-kurz begründen. Nicht die gesamte Vorgabedatei kopieren, da dies die Prüfung
-späterer Upgrades erschwert.
+Zusammengehörige Werte gruppieren:
+
+```php
+/******************
+ * Authentifizierung
+ ******************/
+$auth["type"] = "db";
+$auth["session"] = "php";
+
+/********
+ * E-Mail
+ ********/
+$mail_settings['admin_backend'] = 'smtp';
+$smtp_settings['host'] = 'mail.example.org';
+```
+
+Nicht offensichtliche Entscheidungen kurz begründen. Nicht die gesamte
+Vorgabedatei kopieren, da dies die Prüfung späterer Upgrades erschwert.
 
 ## Änderungen sicher anwenden
 

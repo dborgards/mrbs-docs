@@ -34,7 +34,12 @@ cp -R mrbs-1.12.2/web /var/www/mrbs
     psql -a -f tables.pg.sql mrbs
     ```
 
-Die Schemadateien verwenden standardmäßig das Präfix `mrbs_`.
+    Falls das Laufzeitkonto ausdrückliche Berechtigungen benötigt, ist
+    `grant.pg.sql` zu prüfen.
+
+Die Schemadateien verwenden standardmäßig das Präfix `mrbs_`. Wird
+`$db_tbl_prefix` geändert, muss dasselbe Präfix auch durchgängig im Schema
+verwendet werden.
 
 ## 3. Konfiguration erstellen
 
@@ -55,12 +60,24 @@ $db_password = "dieses-passwort-ersetzen";
 $db_tbl_prefix = "mrbs_";
 ```
 
-Für PostgreSQL `$dbsys = "pgsql";` verwenden. `config.inc.php` enthält
-Zugangsdaten und darf nur für vertrauenswürdige Konten lesbar sein.
+Für PostgreSQL verwenden:
+
+```php
+$dbsys = "pgsql";
+```
+
+`config.inc.php` enthält Zugangsdaten und darf nur für das Webserverkonto und
+vertrauenswürdige Administratoren lesbar sein.
 
 ## 4. MRBS öffnen
 
-Die konfigurierte URL im Browser öffnen. Bei der voreingestellten
+Die konfigurierte URL im Browser öffnen, zum Beispiel:
+
+```text
+https://raeume.example.org/
+```
+
+Bei der voreingestellten
 `db`-Authentifizierung fordert MRBS zur Erstellung des ersten Administrators
 auf. Weiter mit der [Ersteinrichtung](first-setup.md).
 

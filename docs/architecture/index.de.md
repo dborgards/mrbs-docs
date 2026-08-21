@@ -3,6 +3,11 @@
 Diese Architekturdokumentation folgt den zwölf Abschnitten von
 [arc42](https://arc42.org/) und beschreibt **MRBS 1.12.2**.
 
+Sie beschreibt das veröffentlichte System auf Grundlage des Quellcodes, der
+Datenbankschemata und der mit dem Tag `v1.12.2` ausgelieferten Konfiguration.
+
+## System auf einen Blick
+
 MRBS ist eine serverseitig gerenderte PHP-Anwendung. Seitencontroller unter
 `web/` verwenden einen gemeinsamen Bootstrap, Anwendungscode unter
 `web/lib/MRBS/` und MySQL/MariaDB oder PostgreSQL zur Persistenz.
@@ -31,6 +36,19 @@ flowchart LR
 11. [Risiken und technische Schulden](11-risks-and-technical-debt.md)
 12. [Glossar](12-glossary.md)
 
-Die Beschreibung wurde aus Quellcode, Datenbankschemata und Konfiguration des
-Tags `v1.12.2` abgeleitet. Architekturänderungen sollten den betroffenen
-Abschnitt im selben Änderungssatz aktualisieren.
+## Nachweise und Pflege
+
+Wichtige Quellen sind:
+
+- `web/defaultincludes.inc` für die Reihenfolge des gemeinsamen Bootstraps;
+- `web/lib/MRBS/` für die namensbasierten Anwendungskomponenten;
+- `web/mrbs_auth.inc` für die Einbindung von Authentifizierung und
+  Autorisierung;
+- `tables.my.sql` und `tables.pg.sql` für die Persistenz;
+- `systemdefaults.inc.php` und `areadefaults.inc.php` für die Konfiguration;
+- `AUTHENTICATION`, `INSTALL` und `UPGRADE` für die betrieblichen Vorgaben.
+
+Bei Architekturänderungen ist der betroffene arc42-Abschnitt im selben
+Änderungssatz zu aktualisieren. Bedeutende neue Entscheidungen gehören in den
+Abschnitt für Architekturentscheidungen und nicht nur in die Beschreibung des
+resultierenden Codes.
