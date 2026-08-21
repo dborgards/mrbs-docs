@@ -44,13 +44,13 @@ MRBS 是一款免费的 Web 应用程序，用于预订会议室和其他共享�
 
 </div>
 
-## 选择你的道路
+## 选择适合您的路径
 
 === “新安装”
 
-    1. 检查[要求](getting-started/requirements.md)。
-    2. 关注[安装指南](getting-started/installation.md)。
-    3. 完成[第一次设置](getting-started/first-setup.md)。
+    1. 检查[系统要求](getting-started/requirements.md)。
+    2. 按照[安装指南](getting-started/installation.md)操作。
+    3. 完成[初始设置](getting-started/first-setup.md)。
 
 === “现有安装”
 

@@ -634,6 +634,13 @@ LANGUAGE_REFINEMENTS = {
     },
     "zh-Hans": {
         "2. 开放**客房**。": "2. 打开**房间**。",
+        "## 选择你的道路": "## 选择适合您的路径",
+        "1. 检查[要求](getting-started/requirements.md)。":
+            "1. 检查[系统要求](getting-started/requirements.md)。",
+        "2. 关注[安装指南](getting-started/installation.md)。":
+            "2. 按照[安装指南](getting-started/installation.md)操作。",
+        "3. 完成[第一次设置](getting-started/first-setup.md)。":
+            "3. 完成[初始设置](getting-started/first-setup.md)。",
     },
     "zh-Hant": {
         "2. 開放**客房**。": "2. 開啟**會議室／設備**。",
