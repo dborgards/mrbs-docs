@@ -12,7 +12,7 @@ Jika Anda memilih metode autentikasi lain, tentukan pemetaan administratornya se
 
 ## Buat sebuah area
 
-**area** mengelompokkan ruangan yang berbagi lokasi, jadwal, atau kebijakan pemesanan. Contohnya seperti gedung, kantor, kampus, atau koleksi peralatan.
+**Area** mengelompokkan ruangan yang berbagi lokasi, jadwal, atau kebijakan pemesanan. Contohnya seperti gedung, kantor, kampus, atau koleksi peralatan.
 
 1. Masuk sebagai administrator.
 2. Buka **Ruangan**.

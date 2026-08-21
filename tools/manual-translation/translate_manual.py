@@ -280,6 +280,9 @@ LANGUAGE_REFINEMENTS = {
     },
     "id": {
         "5. Selamatkan area tersebut.": "5. Simpan area tersebut.",
+        "**area** mengelompokkan": "**Area** mengelompokkan",
+        "[1.12.2 catatan rilis]": "[catatan rilis 1.12.2]",
+        "kebijakan kawasan": "kebijakan area",
     },
     "it": {
         "2. Apri **Camere**.": "2. Apri **Sale**.",

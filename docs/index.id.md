@@ -56,7 +56,7 @@ MRBS adalah aplikasi berbasis web gratis untuk memesan ruang pertemuan dan sumbe
 
     1. Baca [panduan peningkatan](operations/upgrading.md).
     2. Cadangkan database dan konfigurasi.
-    3. Tinjau [1.12.2 catatan rilis](reference/release-notes.md).
+    3. Tinjau [catatan rilis 1.12.2](reference/release-notes.md).
 
 === "Perlu mengkonfigurasi sesuatu"
 
