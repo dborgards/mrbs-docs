@@ -28,7 +28,7 @@ Ogni risorsa prenotabile è rappresentata come una sala.
 
 1. Apri l'area da **Sale**.
 2. Aggiungi una sala.
-3. Dategli un nome e una descrizione chiari.
+3. Dagli un nome e una descrizione chiari.
 4. Aggiungi i dettagli di contatto o l'indirizzo di un amministratore, se richiesto.
 5. Salva la sala.
 

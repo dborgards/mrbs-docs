@@ -288,6 +288,18 @@ LANGUAGE_REFINEMENTS = {
         "2. Apri **Camere**.": "2. Apri **Sale**.",
         "5. Salvare la zona.": "5. Salva l'area.",
         "## Crea una stanza": "## Crea una sala",
+        "3. Dategli un nome e una descrizione chiari.":
+            "3. Dagli un nome e una descrizione chiari.",
+        "Controlla il [requisiti]": "Controlla i [requisiti]",
+        "Segui il [guida all'installazione]":
+            "Segui la [guida all'installazione]",
+        "Completa [prima configurazione]":
+            "Completa la [prima configurazione]",
+        "Leggi il [guida all'aggiornamento]":
+            "Leggi la [guida all'aggiornamento]",
+        "Eseguire il backup sia": "Esegui il backup sia",
+        "Rivedi il [Note sulla versione 1.12.2]":
+            "Rivedi le [note sulla versione 1.12.2]",
     },
     "ja": {
         "2. **客室**をオープンします。": "2. **部屋**を開きます。",

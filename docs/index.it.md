@@ -48,15 +48,15 @@ MRBS è un'applicazione gratuita basata sul Web per la prenotazione di sale riun
 
 === "Nuova installazione"
 
-    1. Controlla il [requisiti](getting-started/requirements.md).
-    2. Segui il [guida all'installazione](getting-started/installation.md).
-    3. Completa [prima configurazione](getting-started/first-setup.md).
+    1. Controlla i [requisiti](getting-started/requirements.md).
+    2. Segui la [guida all'installazione](getting-started/installation.md).
+    3. Completa la [prima configurazione](getting-started/first-setup.md).
 
 === "Installazione esistente"
 
-    1. Leggi il [guida all'aggiornamento](operations/upgrading.md).
-    2. Eseguire il backup sia del database che della configurazione.
-    3. Rivedi il [Note sulla versione 1.12.2](reference/release-notes.md).
+    1. Leggi la [guida all'aggiornamento](operations/upgrading.md).
+    2. Esegui il backup sia del database che della configurazione.
+    3. Rivedi le [note sulla versione 1.12.2](reference/release-notes.md).
 
 === "È necessario configurare qualcosa"
 
