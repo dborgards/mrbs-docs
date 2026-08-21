@@ -8,11 +8,11 @@ Varsayılan kimlik doğrulama yöntemi `db`'dir. Yeni bir kurulumda MRBS sizden 
 
 Güçlü bir şifreye sahip benzersiz bir hesap kullanın. Günlük işler için yönetici hesabını kullanmak yerine normal rezervasyonlar için yönetici olmayan ayrı hesaplar oluşturun.
 
-Başka bir kimlik doğrulama arka ucu seçtiyseniz devam etmeden önce yönetici eşlemesini tanımlayın. Bakınız [Kimlik doğrulama](../authentication/index.md).
+Başka bir kimlik doğrulama yöntemi seçtiyseniz devam etmeden önce yönetici eşlemesini tanımlayın. Bkz. [Kimlik doğrulama](../authentication/index.md).
 
 ## Bir alan oluştur
 
-**alan** konumu, tarifeyi veya rezervasyon politikasını paylaşan odaları gruplandırır. Örnekler arasında bir bina, ofis, kampüs veya ekipman koleksiyonu yer alır.
+**Alan**, konumu, programı veya rezervasyon politikasını paylaşan salonları gruplandırır. Örnekler arasında bir bina, ofis, kampüs veya ekipman koleksiyonu yer alır.
 
 1. Yönetici olarak oturum açın.
 2. **Salonlar** bölümünü açın.
@@ -24,21 +24,21 @@ Veritabanında saklanan alan ayarları o alan için geçerlidir. `areadefaults.i
 
 ## Bir salon oluştur
 
-Her rezerve edilebilir kaynak bir oda olarak temsil edilir.
+Her rezerve edilebilir kaynak bir salon olarak temsil edilir.
 
 1. **Salonlar** kısmından alanı açın.
-2. Bir oda ekleyin.
+2. Bir salon ekleyin.
 3. Ona net bir ad ve açıklama verin.
 4. Gerekirse iletişim ayrıntılarını veya yönetici adresini ekleyin.
 5. Salonu kaydedin.
 
-Odalar fiziksel toplantı odalarından daha fazlasını temsil edebilir; örneğin araçlar, ekipmanlar, masalar veya öğretim alanları.
+Salonlar fiziksel toplantı salonlarından daha fazlasını temsil edebilir; örneğin araçları, ekipmanları, masaları veya öğretim alanlarını.
 
 ## Test rezervasyonu yapın
 
 Bir takvim görünümü açın, uygun bir zaman aralığı seçin ve kısa bir test rezervasyonu oluşturun. Şunu doğrulayın:
 
-- rezervasyon beklenen odada ve saat diliminde görünür;
+- rezervasyon beklenen salonda ve saat diliminde görünür;
 - başka bir çakışan rezervasyon reddedilir;
 - yaratıcı rezervasyonu düzenleyebilir veya silebilir;
 - bir yönetici bunu yönetebilir; ve

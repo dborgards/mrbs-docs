@@ -48,19 +48,19 @@ MRBS, toplantı odalarını ve diğer ortak kaynakları rezerve etmek için kull
 
 === "Yeni kurulum"
 
-    1. [gereksinimler](getting-started/requirements.md)'yi kontrol edin.
-    2. [kurulum kılavuzu](getting-started/installation.md)'yi takip edin.
-    3. [ilk kurulum](getting-started/first-setup.md)'yi tamamlayın.
+    1. [Gereksinimleri](getting-started/requirements.md) kontrol edin.
+    2. [Kurulum kılavuzunu](getting-started/installation.md) izleyin.
+    3. [İlk kurulumu](getting-started/first-setup.md) tamamlayın.
 
 === "Mevcut kurulum"
 
-    1. [yükseltme kılavuzu](operations/upgrading.md)'yı okuyun.
+    1. [Yükseltme kılavuzunu](operations/upgrading.md) okuyun.
     2. Hem veritabanını hem de yapılandırmayı yedekleyin.
-    3. [1.12.2 sürüm notları](reference/release-notes.md)'yi inceleyin.
+    3. [1.12.2 sürüm notlarını](reference/release-notes.md) inceleyin.
 
 === "Bir şeyi yapılandırmanız gerekiyor"
 
-    [konfigürasyona genel bakış](admin-guide/configuration.md) ile başlayın, ardından ilgili ayarı bulmak için [konfigürasyon referansı](reference/configuration.md)'yi kullanın.
+    [Yapılandırmaya genel bakış](admin-guide/configuration.md) ile başlayın, ardından ilgili ayarı bulmak için [yapılandırma referansını](reference/configuration.md) kullanın.
 
 !!! info "Sürüme özel belgeler"
 

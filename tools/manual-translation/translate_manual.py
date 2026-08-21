@@ -608,6 +608,29 @@ LANGUAGE_REFINEMENTS = {
         "2. **Odalar**'yi açın.": "2. **Salonlar** bölümünü açın.",
         "## Bir oda oluştur": "## Bir salon oluştur",
         "5. Odayı kurtar.": "5. Salonu kaydedin.",
+        "[gereksinimler](getting-started/requirements.md)'yi":
+            "[Gereksinimleri](getting-started/requirements.md)",
+        "[kurulum kılavuzu](getting-started/installation.md)'yi takip edin":
+            "[Kurulum kılavuzunu](getting-started/installation.md) izleyin",
+        "[ilk kurulum](getting-started/first-setup.md)'yi":
+            "[İlk kurulumu](getting-started/first-setup.md)",
+        "[yükseltme kılavuzu](operations/upgrading.md)'yı":
+            "[Yükseltme kılavuzunu](operations/upgrading.md)",
+        "[1.12.2 sürüm notları](reference/release-notes.md)'yi":
+            "[1.12.2 sürüm notlarını](reference/release-notes.md)",
+        "[konfigürasyona genel bakış](admin-guide/configuration.md)":
+            "[Yapılandırmaya genel bakış](admin-guide/configuration.md)",
+        "[konfigürasyon referansı](reference/configuration.md)'yi":
+            "[yapılandırma referansını](reference/configuration.md)",
+        "kimlik doğrulama arka ucu": "kimlik doğrulama yöntemi",
+        "Bakınız [Kimlik doğrulama]": "Bkz. [Kimlik doğrulama]",
+        "**alan** konumu, tarifeyi": "**Alan**, konumu, programı",
+        "paylaşan odaları gruplandırır": "paylaşan salonları gruplandırır",
+        "bir oda olarak temsil edilir": "bir salon olarak temsil edilir",
+        "Bir oda ekleyin.": "Bir salon ekleyin.",
+        "Odalar fiziksel toplantı odalarından daha fazlasını temsil edebilir; örneğin araçlar, ekipmanlar, masalar veya öğretim alanları.":
+            "Salonlar fiziksel toplantı salonlarından daha fazlasını temsil edebilir; örneğin araçları, ekipmanları, masaları veya öğretim alanlarını.",
+        "beklenen odada ve saat diliminde": "beklenen salonda ve saat diliminde",
     },
     "zh-Hans": {
         "2. 开放**客房**。": "2. 打开**房间**。",
