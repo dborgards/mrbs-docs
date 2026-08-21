@@ -22,7 +22,7 @@ MRBS web-aplikazio librea da, bilera-gelak eta partekatutako beste baliabide bat
 
     ---
 
-    Bilatu gela bat, sortu erreserbak eta kudeatu bilera errepikariak.
+    Bilatu baliabide bat, sortu erreserbak eta kudeatu bilera errepikariak.
 
     [:octicons-arrow-right-24: Erabiltzailearen gida](user-guide/calendar.md)
 
@@ -30,7 +30,7 @@ MRBS web-aplikazio librea da, bilera-gelak eta partekatutako beste baliabide bat
 
     ---
 
-    Konfiguratu eremuak, gelak, erabiltzaileak, autentifikazioa, posta elektronikoa eta erreserba-politikak.
+    Konfiguratu baliabide motak, baliabideak, erabiltzaileak, autentifikazioa, posta elektronikoa eta erreserba-politikak.
 
     [:octicons-arrow-right-24: Administratzailearen gida](admin-guide/areas-and-rooms.md)
 
@@ -74,6 +74,6 @@ MRBS web-aplikazio librea da, bilera-gelak eta partekatutako beste baliabide bat
 - MySQL eta PostgreSQL laguntza
 - Hainbat autentifikazio-metodo eta sarbide-maila
 - Posta elektroniko bidezko jakinarazpenak, txostenak eta egutegia esportatzea
-- Hainbat hizkuntza eta eremu bakoitzeko konfigurazioa
+- Hainbat hizkuntza eta baliabide mota bakoitzeko konfigurazioa
 
 MRBS GNU Lizentzia Publiko Orokorraren arabera banatzen da. Iturburu kodea, deskargak eta arazoen jarraipena [MRBS proiektua GitHub-en](https://github.com/meeting-room-booking-system/mrbs-code) helbidean daude eskuragarri.

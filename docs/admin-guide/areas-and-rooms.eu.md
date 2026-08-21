@@ -1,10 +1,10 @@
-# Eremuak eta gelak
+# Baliabide motak eta baliabideak
 
-Eremuak eta gelak MRBSren instalazioaren muina dira.
+Baliabide motak eta baliabideak MRBSren instalazioaren muina dira.
 
 ## Planifikatu hierarkia
 
-Erabili programazioaren portaera partekatzen duten baliabideetarako eremu bat. Eremuaren muga onak honako hauek dira:
+Erabili programazioaren portaera partekatzen duten baliabideetarako baliabide mota bat. Baliabide motaren muga onak honako hauek dira:
 
 - eraikin edo campus bat;
 - ordu-eremu bat;
@@ -12,11 +12,11 @@ Erabili programazioaren portaera partekatzen duten baliabideetarako eremu bat. E
 - egutegi edo denbora-bereizmen jakin bat; edo
 - erreserba eta pribatutasun politika komun bat.
 
-Erabili gelak jendeak erreserbatzen dituen baliabide indibidualetarako.
+Erabili baliabideak jendeak erreserbatzen dituen elementu indibidualetarako.
 
-## Eremuaren ezarpenak
+## Baliabide motaren ezarpenak
 
-Eremuaren administrazioan ezarpen hauek kontrolatzen dira, besteak beste:
+Baliabide motaren administrazioan ezarpen hauek kontrolatzen dira, besteak beste:
 
 - ordu-eremua;
 - denboran edo aldian oinarritutako programazioa;
@@ -29,26 +29,26 @@ Eremuaren administrazioan ezarpen hauek kontrolatzen dira, besteak beste:
 - erregistroa; eta
 - lehenetsitako erreserba mota.
 
-Lehendik dagoen eremu baterako gordetako ezarpenak datu-basean gordetzen dira.
+Lehendik dagoen baliabide mota baterako gordetako ezarpenak datu-basean gordetzen dira.
 
 !!! important
 
-    `areadefaults.inc.php` **berri** eremuetarako lehenetsiak hornitzen ditu. Aldatzeak ez ditu lehendik dauden eremuak eguneratzen. Editatu lehendik dauden eremuak **Gelak** bidez.
+    `areadefaults.inc.php`-ek baliabide mota **berrietarako** balio lehenetsiak ematen ditu. Fitxategia aldatzeak ez ditu lehendik dauden baliabide motak eguneratzen. Editatu lehendik dauden baliabide motak **Baliabideak** atalean.
 
-## Gelaren ezarpenak
+## Baliabidearen ezarpenak
 
-Eman gela bakoitzari izen berezi eta ezagugarri bat. Deskribapenek edukiera, ekipamendua, irisgarritasuna edo kokapenaren argibideak izan ditzakete.
+Eman baliabide bakoitzari izen berezi eta ezagugarri bat. Deskribapenek edukiera, ekipamendua, irisgarritasuna edo kokapenaren argibideak izan ditzakete.
 
-Administratzailearen kontaktu-eremuak jakinarazpenerako eta eskuordetutako kudeaketarako erabil daitezke. Mantendu helbideak eguneratuta, batez ere eremuko edo gelako administratzaileek erreserba-mezuak jasotzen dituztenean.
+Administratzailearen kontaktu-eremuak jakinarazpenerako eta eskuordetutako kudeaketarako erabil daitezke. Mantendu helbideak eguneratuta, batez ere baliabide motako edo baliabideko administratzaileek erreserba-mezuak jasotzen dituztenean.
 
 ## Aldi modua
 
-Aldi-moduak erloju-orduak izendun zirrikituekin ordezkatzen ditu, hala nola, ikasgaiak edo txandak. Definitu aldiak konfigurazioan haiek erabiltzen dituen eremu bat sortu edo aldatu aurretik.
+Aldi-moduak erloju-orduak izendun zirrikituekin ordezkatzen ditu, hala nola, ikasgaiak edo txandak. Definitu aldiak konfigurazioan haiek erabiltzen dituen baliabide mota bat sortu edo aldatu aurretik.
 
 Zuzeneko ordutegian egindako aldaketek lehendik dauden erreserbak bistaratzeko moduan eragin dezakete. Planifikatu eta probatu aldiko aldaketa esanguratsuak ekoizpenean aplikatu aurretik.
 
-## Gelen eremu pertsonalizatuak
+## Baliabideen eremu pertsonalizatuak
 
-MRBSk datu-baseko zutabe gehigarriak bistaratu ditzake geletan. Eremu pertsonalizatuek eskema-aldaketa eta konfigurazioa behar dituzte etiketetarako edo hautapen-aukeretarako.
+MRBSk datu-baseko zutabe gehigarriak bistaratu ditzake baliabideetan. Eremu pertsonalizatuek eskema-aldaketa eta konfigurazioa behar dituzte etiketetarako edo hautapen-aukeretarako.
 
 Egin datu-basearen babeskopia lehenik, eta jarraitu MRBS 1.12.2 bertsioaren jatorrizko `INSTALL` dokumentuko eremu pertsonalizatuen arauei.

@@ -259,6 +259,53 @@ LANGUAGE_REFINEMENTS = {
     "eu": {
         "Ireki **Logelak**.": "Ireki **Baliabideak**.",
         "## Sortu gela bat": "## Sortu baliabide bat",
+        "## Sortu eremu bat": "## Sortu baliabide mota bat",
+        "**Eremu** batek kokapena, ordutegia edo erreserba-politika partekatzen duten gelak biltzen ditu.":
+            "**Baliabide mota** batek kokapena, ordutegia edo erreserba-politika partekatzen duten baliabideak biltzen ditu.",
+        "2. Ireki **Gelak**.": "2. Ireki **Baliabideak**.",
+        "3. Gehitu eremu bat.": "3. Gehitu baliabide mota bat.",
+        "5. Gorde eremua.": "5. Gorde baliabide mota.",
+        "Datu-basean gordetako eremu-ezarpenak eremu horri aplikatzen zaizkio.":
+            "Datu-basean gordetako baliabide motaren ezarpenak baliabide mota horri aplikatzen zaizkio.",
+        "geroago sortutako eremuei": "geroago sortutako baliabide motei",
+        "Erreserba daitekeen baliabide bakoitza gela gisa irudikatzen da.":
+            "Erreserba daitekeen elementu bakoitza baliabide gisa irudikatzen da.",
+        "1. Ireki eremua **Gelak** atalean.":
+            "1. Ireki baliabide mota **Baliabideak** atalean.",
+        "2. Gehitu gela bat.": "2. Gehitu baliabide bat.",
+        "5. Gorde gela.": "5. Gorde baliabidea.",
+        "Gelak bilera-areto fisikoak baino gehiago irudika ditzakete":
+            "Baliabideek bilera-areto fisikoak baino gehiago irudika ditzakete",
+        "espero den gelan eta ordu-eremuan":
+            "espero den baliabidean eta ordu-eremuan",
+        "gelako ordu-zona": "baliabidearen ordu-zona",
+        "Bilatu gela bat": "Bilatu baliabide bat",
+        "Konfiguratu eremuak, gelak":
+            "Konfiguratu baliabide motak, baliabideak",
+        "eremu bakoitzeko konfigurazioa":
+            "baliabide mota bakoitzeko konfigurazioa",
+        "# Eremuak eta gelak": "# Baliabide motak eta baliabideak",
+        "Eremuak eta gelak MRBSren instalazioaren muina dira.":
+            "Baliabide motak eta baliabideak MRBSren instalazioaren muina dira.",
+        "baliabideetarako eremu bat. Eremuaren muga":
+            "baliabideetarako baliabide mota bat. Baliabide motaren muga",
+        "Erabili gelak jendeak erreserbatzen dituen baliabide indibidualetarako.":
+            "Erabili baliabideak jendeak erreserbatzen dituen elementu indibidualetarako.",
+        "## Eremuaren ezarpenak": "## Baliabide motaren ezarpenak",
+        "Eremuaren administrazioan": "Baliabide motaren administrazioan",
+        "Lehendik dagoen eremu baterako gordetako ezarpenak":
+            "Lehendik dagoen baliabide mota baterako gordetako ezarpenak",
+        "`areadefaults.inc.php` **berri** eremuetarako lehenetsiak hornitzen ditu. Aldatzeak ez ditu lehendik dauden eremuak eguneratzen. Editatu lehendik dauden eremuak **Gelak** bidez.":
+            "`areadefaults.inc.php`-ek baliabide mota **berrietarako** balio lehenetsiak ematen ditu. Fitxategia aldatzeak ez ditu lehendik dauden baliabide motak eguneratzen. Editatu lehendik dauden baliabide motak **Baliabideak** atalean.",
+        "## Gelaren ezarpenak": "## Baliabidearen ezarpenak",
+        "Eman gela bakoitzari": "Eman baliabide bakoitzari",
+        "eremuko edo gelako administratzaileek":
+            "baliabide motako edo baliabideko administratzaileek",
+        "eremu bat sortu edo aldatu aurretik":
+            "baliabide mota bat sortu edo aldatu aurretik",
+        "## Gelen eremu pertsonalizatuak":
+            "## Baliabideen eremu pertsonalizatuak",
+        "bistaratu ditzake geletan": "bistaratu ditzake baliabideetan",
     },
     "fi": {
         "2. Avoinna **Huoneet**.": "2. Avaa **Huoneet**.",

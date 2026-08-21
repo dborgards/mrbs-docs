@@ -10,35 +10,35 @@ Erabili pasahitz sendoa duen administratzaile-kontu esklusibo bat. Sortu adminis
 
 Beste autentifikazio-metodo bat hautatu baduzu, zehaztu administratzaileen mapaketa jarraitu aurretik. Ikusi [Autentifikazioa](../authentication/index.md).
 
-## Sortu eremu bat
+## Sortu baliabide mota bat
 
-**Eremu** batek kokapena, ordutegia edo erreserba-politika partekatzen duten gelak biltzen ditu. Eraikin bat, bulego bat, campus bat edo ekipamendu-multzo bat izan daiteke.
+**Baliabide mota** batek kokapena, ordutegia edo erreserba-politika partekatzen duten baliabideak biltzen ditu. Eraikin bat, bulego bat, campus bat edo ekipamendu-multzo bat izan daiteke.
 
 1. Hasi saioa administratzaile gisa.
-2. Ireki **Gelak**.
-3. Gehitu eremu bat.
+2. Ireki **Baliabideak**.
+3. Gehitu baliabide mota bat.
 4. Ezarri ordu-zona, ordutegia, denbora-tartearen bereizmena eta erreserba-politika.
-5. Gorde eremua.
+5. Gorde baliabide mota.
 
-Datu-basean gordetako eremu-ezarpenak eremu horri aplikatzen zaizkio. `areadefaults.inc.php` edo baliokideen gainidatzeek geroago sortutako eremuei bakarrik eragiten diete.
+Datu-basean gordetako baliabide motaren ezarpenak baliabide mota horri aplikatzen zaizkio. `areadefaults.inc.php` edo baliokideen gainidatzeek geroago sortutako baliabide motei bakarrik eragiten diete.
 
 ## Sortu baliabide bat
 
-Erreserba daitekeen baliabide bakoitza gela gisa irudikatzen da.
+Erreserba daitekeen elementu bakoitza baliabide gisa irudikatzen da.
 
-1. Ireki eremua **Gelak** atalean.
-2. Gehitu gela bat.
+1. Ireki baliabide mota **Baliabideak** atalean.
+2. Gehitu baliabide bat.
 3. Eman izena eta deskribapen argia.
 4. Gehitu harremanetarako xehetasunak edo administratzailearen helbidea beharrezkoa bada.
-5. Gorde gela.
+5. Gorde baliabidea.
 
-Gelak bilera-areto fisikoak baino gehiago irudika ditzakete; adibidez, ibilgailuak, ekipoak, mahaiak edo irakaskuntza-espazioak.
+Baliabideek bilera-areto fisikoak baino gehiago irudika ditzakete; adibidez, ibilgailuak, ekipoak, mahaiak edo irakaskuntza-espazioak.
 
 ## Egin proba erreserba
 
 Ireki egutegi-ikuspegia, aukeratu erabilgarri dagoen ordu-tarte bat eta sortu proba-erreserba labur bat. Egiaztatu honako hau:
 
-- erreserba espero den gelan eta ordu-eremuan agertzen da;
+- erreserba espero den baliabidean eta ordu-eremuan agertzen da;
 - gainjarritako beste erreserba bat baztertzen da;
 - sortzaileak erreserba editatu edo ezabatu dezake;
 - administratzaile batek kudea dezake; eta
@@ -53,7 +53,7 @@ Administratzaile gisa, ireki **Laguntza** eta berretsi:
 - MRBS 1.12.2 bertsioaren berri ematen du;
 - espero den datu-base sistema konektatuta dago;
 - nahi diren autentifikazio- eta saio-metodoak aktibo daude;
-- zerbitzariaren ordua eta gelako ordu-zona zuzenak dira; eta
+- zerbitzariaren ordua eta baliabidearen ordu-zona zuzenak dira; eta
 - beharrezko PHP luzapenak kargatzen dira.
 
 Ondoren, berrikusi:
