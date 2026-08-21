@@ -93,7 +93,7 @@ $ldap_dn_search_password = 'read-from-a-protected-secret';
 
 測試每個目錄的登入、屬性查找、存取過濾器和管理員對映。請參閱[問題#3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) 和`systemdefaults.inc.php` 中的LDAP 部分。
 
-## 預訂、房間和權限
+## 預訂、會議室／設備和權限
 
 ### 為什麼自訂預訂欄位適用於一次預訂但不適用於一系列預訂？
 
@@ -101,11 +101,11 @@ $ldap_dn_search_password = 'read-from-a-protected-secret';
 
 請參閱[問題#3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986)和[自訂欄位](../admin-guide/custom-fields.md)。
 
-### 房間容量是否會妨礙預訂過多的參與者？
+### 會議室／設備容量是否會妨礙預訂過多的參與者？
 
-否，房間`capacity`值為MRBS顯示的房間元資料；它不會自動與預訂的與會者人數進行比較。如果網站必須強制執行此規則，請將相同的參與者計數自訂欄位新增至 `entry` 和 `repeat`，然後實施和維護伺服器端驗證。僅客戶端驗證是不夠的。
+否，會議室／設備`capacity`值為MRBS顯示的會議室／設備元資料；它不會自動與預訂的與會者人數進行比較。如果網站必須強制執行此規則，請將相同的參與者計數自訂欄位新增至 `entry` 和 `repeat`，然後實施和維護伺服器端驗證。僅客戶端驗證是不夠的。
 
-如果啟用註冊，則其事件容量控制該事件的註冊；它不會自動選擇大小合適的房間。請參閱 [問題 #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055)、[區域和房間](../admin-guide/areas-and-rooms.md) 和 [自訂欄位](../admin-guide/custom-fields.md)。
+如果啟用註冊，則其事件容量控制該事件的註冊；它不會自動選擇大小合適的會議室／設備。請參閱 [問題 #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055)、[區域和會議室／設備](../admin-guide/areas-and-rooms.md) 和 [自訂欄位](../admin-guide/custom-fields.md)。
 
 ### 一個區域可以在早上使用 30 分鐘的時段，然後再使用 15 分鐘的時段嗎？
 
@@ -119,9 +119,9 @@ $ldap_dn_search_password = 'read-from-a-protected-secret';
 
 更改 `areadefaults.inc.php` 不會更新現有區域。請參閱[問題#3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994)和[預訂政策](../admin-guide/booking-policies.md)。
 
-### 多房間預訂中選擇的房間是否永久連結？
+### 多會議室／設備預訂中選擇的會議室／設備是否永久連結？
 
-MRBS 建立單獨的預訂條目。如果其中一個群組後來被編輯或刪除，則其他群組就不是持久連結群組。不要將所有選定房間的生成清單複製到每個描述中，除非網站在建立、編輯和刪除操作過程中也維護該清單。
+MRBS 建立單獨的預訂條目。如果其中一個群組後來被編輯或刪除，則其他群組就不是持久連結群組。不要將所有選定會議室／設備的生成清單複製到每個描述中，除非網站在建立、編輯和刪除操作過程中也維護該清單。
 
 請參閱[問題#2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223)。
 
@@ -129,7 +129,7 @@ MRBS 建立單獨的預訂條目。如果其中一個群組後來被編輯或刪
 
 標準 MRBS 使用存取等級 0、1 和 2。其他數位角色和頁面特定權限需要在每次升級後進行本地授權自訂、測試和審核。舊問題的補丁不是受支援的設定選項。
 
-在滿足要求的情況下，偏好標準區域/房間授權和具有狹窄許可名單的公開報告。請參閱[問題#3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999)和[使用者和權限](../admin-guide/users-and-permissions.md)。
+在滿足要求的情況下，偏好標準區域/會議室／設備授權和具有狹窄許可名單的公開報告。請參閱[問題#3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999)和[使用者和權限](../admin-guide/users-and-permissions.md)。
 
 ## 電子郵件、語言和時間
 
@@ -144,7 +144,7 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-對於第一個選項，設定`$mail_settings['recipients']`。對於區域和房間管理員，請在MRBS中維護他們的電子郵件地址。 LDAP 當預訂者收到通知時，使用者需要可讀且正確對應的電子郵件屬性。然後分別測試建立、編輯和刪除事件。
+對於第一個選項，設定`$mail_settings['recipients']`。對於區域和會議室／設備管理員，請在MRBS中維護他們的電子郵件地址。 LDAP 當預訂者收到通知時，使用者需要可讀且正確對應的電子郵件屬性。然後分別測試建立、編輯和刪除事件。
 
 請參閱[問題#3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795)和[電子郵件通知](../admin-guide/email.md)。
 
@@ -158,7 +158,7 @@ $mail_settings['booker'] = true;
 
 按順序檢查：
 
-1. 房間和區域時區；
+1. 會議室／設備和區域時區；
 2. 全球`$timezone`；
 3. PHP的時區和時區資料包；
 4. 受影響日期的夏令時過渡；和
@@ -188,7 +188,7 @@ $report_open_areas = [1];
 $report_open_rooms = [];
 ```
 
-使用不可猜測的金鑰、狹窄的區域/房間允許清單、HTTPS 和受保護的調度程序。註銷時測試確切的輸出。報告 URL 實際上是一種憑證，可能會透過日誌或歷史記錄洩露。
+使用不可猜測的金鑰、狹窄的區域/會議室／設備允許清單、HTTPS 和受保護的調度程序。註銷時測試確切的輸出。報告 URL 實際上是一種憑證，可能會透過日誌或歷史記錄洩露。
 
 請參閱[問題#3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742)和[搜尋和報告](../user-guide/search-and-reports.md)。
 
@@ -200,7 +200,7 @@ $report_open_rooms = [];
 
 ### 每個請求的視圖或主題是否都可以透過設定來獲得？
 
-不需要。諸如將附加房間文字插入特定日曆佈局、連結其他獨立預訂、新增存取等級或替換主題架構等請求可能需要更改程式碼。在應用支援問題的補丁之前：
+不需要。諸如將附加會議室／設備文字插入特定日曆佈局、連結其他獨立預訂、新增存取等級或替換主題架構等請求可能需要更改程式碼。在應用支援問題的補丁之前：
 
 - 檢查1.12.2是否已有設定或擴充點；
 - 將更改保留在生成文件和供應商文件之外；

@@ -645,6 +645,20 @@ LANGUAGE_REFINEMENTS = {
     "zh-Hant": {
         "2. 開放**客房**。": "2. 開啟**會議室／設備**。",
         "## 創建一個房間": "## 建立會議室／設備",
+        "## 選擇你的道路": "## 選擇適合您的路徑",
+        "1. 檢查[要求](getting-started/requirements.md)。":
+            "1. 檢查[系統需求](getting-started/requirements.md)。",
+        "2. 關注[安裝指南](getting-started/installation.md)。":
+            "2. 按照[安裝指南](getting-started/installation.md)操作。",
+        "3. 完成[第一次設定](getting-started/first-setup.md)。":
+            "3. 完成[初始設定](getting-started/first-setup.md)。",
+        "5. 保存該區域。": "5. 儲存該區域。",
+        "1. 從**房間**打開該區域。":
+            "1. 在**會議室／設備**頁面中開啟該區域。",
+        "5. 保存房間。": "5. 儲存會議室／設備。",
+        "| 星期 | 幾天內審查一間房間 |":
+            "| 星期 | 查看單一會議室／設備數天內的預訂 |",
+        "房間": "會議室／設備",
     },
 }
 

@@ -1,6 +1,6 @@
 # 自訂欄位
 
-MRBS 1.12.2 可以辨識額外的資料庫欄位，並將其用於預訂、房間和使用者資料。因此，自訂欄位屬於資料庫綱要擴充，並不是會自動建立欄位的設定項目。
+MRBS 1.12.2 可以辨識額外的資料庫欄位，並將其用於預訂、會議室／設備和使用者資料。因此，自訂欄位屬於資料庫綱要擴充，並不是會自動建立欄位的設定項目。
 
 !!! warning “先備份”
 
@@ -12,7 +12,7 @@ MRBS 1.12.2 可以辨識額外的資料庫欄位，並將其用於預訂、房�
 | --- | --- | --- |
 | `entry` | 個人預訂的額外資料 | 將相同的欄位加入到 `repeat` |
 | `repeat` | 定期預訂的模板資料 | 保持名稱、類型、長度、可為空性和預設值與 `entry` 相同 |
-| `room` | 額外的房間或資源屬性 | 顯示和編輯房間資料 |
+| `room` | 額外的會議室／設備或資源屬性 | 顯示和編輯會議室／設備資料 |
 | `users` | 額外的使用者個人資料資料 | 僅與資料庫身分驗證一起使用 |
 
 沒有相同的 `repeat` 列的 `entry` 列會導致重複預訂操作失敗。將這一對視為一個架構更改。
@@ -50,7 +50,7 @@ ALTER TABLE mrbs_repeat
 
 這兩個語句都適用於 MySQL 和 PostgreSQL。在開啟預訂表格之前驗證兩個表中的結果定義。
 
-### 房間複選框
+### 會議室／設備複選框
 
 === "MySQL"
 
@@ -79,7 +79,7 @@ $vocab_override['fr']['entry.catering'] = 'Restauration';
 $vocab_override['es']['entry.catering'] = 'Catering';
 ```
 
-對於`entry`/`repeat`對，僅定義`entry.catering`；不需要 `repeat.catering` 令牌。房間和使用者欄位使用諸如`room.coffee_machine`和`users.phone`之類的令牌。
+對於`entry`/`repeat`對，僅定義`entry.catering`；不需要 `repeat.catering` 令牌。會議室／設備和使用者欄位使用諸如`room.coffee_machine`和`users.phone`之類的令牌。
 
 有關詞彙覆蓋、語言文件和翻譯的幫助頁面，請參閱 [文字和翻譯](text-and-translations.md)。
 
@@ -226,5 +226,5 @@ $report_search_field_order = array(
 - 必需、私有、選擇、資料清單和驗證行為按角色和區域工作。
 - 標籤以每種設定的語言顯示。
 - 搜尋、報告、電子郵件、行事曆匯出和匯入/匯出顯示安全值。
-- 房間和使用者管理僅顯示預期欄位。
+- 會議室／設備和使用者管理僅顯示預期欄位。
 - 備份和復原過程包括擴充模式。

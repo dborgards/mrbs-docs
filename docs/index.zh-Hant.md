@@ -22,7 +22,7 @@ MRBS 是一款免費的 Web 應用程式，用於預訂會議室和其他共享�
 
     ---
 
-    尋找房間、建立預訂並管理定期會議。
+    尋找會議室／設備、建立預訂並管理定期會議。
 
     [:octicons-arrow-right-24: 使用者指南](user-guide/calendar.md)
 
@@ -30,7 +30,7 @@ MRBS 是一款免費的 Web 應用程式，用於預訂會議室和其他共享�
 
     ---
 
-    設定區域、房間、使用者、身分驗證、電子郵件和預訂策略。
+    設定區域、會議室／設備、使用者、身分驗證、電子郵件和預訂策略。
 
     [:octicons-arrow-right-24: 管理員指南](admin-guide/areas-and-rooms.md)
 
@@ -44,13 +44,13 @@ MRBS 是一款免費的 Web 應用程式，用於預訂會議室和其他共享�
 
 </div>
 
-## 選擇你的道路
+## 選擇適合您的路徑
 
 === “新安裝”
 
-    1. 檢查[要求](getting-started/requirements.md)。
-    2. 關注[安裝指南](getting-started/installation.md)。
-    3. 完成[第一次設定](getting-started/first-setup.md)。
+    1. 檢查[系統需求](getting-started/requirements.md)。
+    2. 按照[安裝指南](getting-started/installation.md)操作。
+    3. 完成[初始設定](getting-started/first-setup.md)。
 
 === “現有安裝”
 

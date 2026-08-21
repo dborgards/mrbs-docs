@@ -55,7 +55,7 @@
 | 預設報告範圍 | `$default_report_days` |
 | CSV 分隔符號和編碼 | `$csv_*`設置 |
 | 公開報告密鑰 | `$report_keys_enabled`, `$report_keys` |
-| 公共區域/房間許可名單 | `$report_open_areas`, `$report_open_rooms` |
+| 公共區域/會議室／設備許可名單 | `$report_open_areas`, `$report_open_rooms` |
 
 ## 區域預設值
 
