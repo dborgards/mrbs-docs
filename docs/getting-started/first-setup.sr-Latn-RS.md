@@ -12,33 +12,33 @@ Ako ste izabrali drugi metod autentifikacije, pre nastavka odredite mapiranje ad
 
 ## Napravite oblast
 
-**oblast** grupiše sobe koje dele lokaciju, red vožnje ili politiku rezervacije. Primeri uključuju zgradu, kancelariju, kampus ili kolekciju opreme.
+**Oblast** grupiše prostorije koje dele lokaciju, raspored ili politiku rezervacije. Primeri uključuju zgradu, kancelariju, kampus ili kolekciju opreme.
 
 1. Prijavite se kao administrator.
 2. Otvorite **Prostorije**.
 3. Dodajte oblast.
-4. Podesite njegovu vremensku zonu, radno vreme, vremensku rezoluciju i politiku rezervacije.
+4. Podesite njenu vremensku zonu, radno vreme, vremensku rezoluciju i politiku rezervacije.
 5. Sačuvajte oblast.
 
 Podešavanja oblasti sačuvana u bazi podataka primenjuju se na tu oblast. Promene u `areadefaults.inc.php` ili ekvivalentne zamene utiču samo na oblasti kreirane kasnije.
 
 ## Napravite prostoriju
 
-Svaki resurs koji se može rezervisati je predstavljen kao soba.
+Svaki resurs koji se može rezervisati predstavljen je kao prostorija.
 
-1. Otvorite oblast od **Sobe**.
-2. Dodajte sobu.
+1. Otvorite oblast u odeljku **Prostorije**.
+2. Dodajte prostoriju.
 3. Dajte mu jasan naziv i opis.
 4. Dodajte kontakt detalje ili adresu administratora ako je potrebno.
 5. Sačuvajte prostoriju.
 
-Sobe mogu predstavljati više od fizičkih prostorija za sastanke—na primer vozila, oprema, stolovi ili prostori za učenje.
+Prostorije mogu predstavljati više od fizičkih prostorija za sastanke — na primer vozila, opremu, stolove ili prostore za učenje.
 
 ## Napravite probnu rezervaciju
 
 Otvorite prikaz kalendara, izaberite raspoloživi termin i napravite kratku probnu rezervaciju. Potvrdite da:
 
-- rezervacija se pojavljuje u očekivanoj sobi i vremenskoj zoni;
+- rezervacija se pojavljuje u očekivanoj prostoriji i vremenskoj zoni;
 - druga rezervacija koja se preklapa je odbijena;
 - kreator može da izmeni ili izbriše rezervaciju;
 - administrator može njime upravljati; i
@@ -50,10 +50,10 @@ Izbrišite probnu rezervaciju kada se verifikacija završi.
 
 Kao administrator, otvorite **Help** i potvrdite:
 
-- MRBS izveštava verzija 1.12.2;
+- MRBS izveštava verziju 1.12.2;
 - povezan je očekivani sistem baze podataka;
 - predviđene metode autentifikacije i sesije su aktivne;
-- vreme servera i vremenska zona sobe su tačni; i
+- vreme servera i vremenska zona prostorije su tačni; i
 - potrebne ekstenzije PHP-a su učitane.
 
 Zatim pregledajte:

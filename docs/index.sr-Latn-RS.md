@@ -48,19 +48,19 @@ MRBS je besplatna aplikacija zasnovana na vebu za rezervisanje sala za sastanke 
 
 === "Nova instalacija"
 
-    1. Proverite [zahtevima](getting-started/requirements.md).
+    1. Proverite [zahteve](getting-started/requirements.md).
     2. Pratite [uputstvo za instalaciju](getting-started/installation.md).
-    3. Popunite [prvo podešavanje](getting-started/first-setup.md).
+    3. Dovršite [prvo podešavanje](getting-started/first-setup.md).
 
 === "Postojeća instalacija"
 
     1. Pročitajte [vodič za nadogradnju](operations/upgrading.md).
     2. Napravite rezervnu kopiju baze podataka i konfiguracije.
-    3. Pregledajte [1.12.2 beleške o izdanju](reference/release-notes.md).
+    3. Pregledajte [beleške o izdanju 1.12.2](reference/release-notes.md).
 
 === „Treba nešto da konfigurišem“
 
-    Počnite sa [pregled konfiguracije](admin-guide/configuration.md), a zatim koristite [referenca konfiguracije](reference/configuration.md) da biste locirali relevantno podešavanje.
+    Počnite sa [pregledom konfiguracije](admin-guide/configuration.md), a zatim koristite [referencu konfiguracije](reference/configuration.md) da biste pronašli relevantno podešavanje.
 
 !!! info „Dokumentacija specifična za izdanje“
 

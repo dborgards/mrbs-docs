@@ -547,6 +547,37 @@ LANGUAGE_REFINEMENTS = {
         "2. Otvoreno **Sobe**.": "2. Otvorite **Prostorije**.",
         "## Napravite sobu": "## Napravite prostoriju",
         "5. Sačuvaj sobu.": "5. Sačuvajte prostoriju.",
+        "[zahtevima]": "[zahteve]",
+        "Popunite [prvo podešavanje]": "Dovršite [prvo podešavanje]",
+        "[1.12.2 beleške o izdanju]": "[beleške o izdanju 1.12.2]",
+        "[pregled konfiguracije]": "[pregledom konfiguracije]",
+        "[referenca konfiguracije]": "[referencu konfiguracije]",
+        "da biste locirali relevantno podešavanje":
+            "da biste pronašli relevantno podešavanje",
+        "**oblast** grupiše sobe": "**Oblast** grupiše prostorije",
+        "red vožnje": "raspored",
+        "Podesite njegovu vremensku zonu": "Podesite njenu vremensku zonu",
+        "Svaki resurs koji se može rezervisati je predstavljen kao soba.":
+            "Svaki resurs koji se može rezervisati predstavljen je kao prostorija.",
+        "Otvorite oblast od **Sobe**":
+            "Otvorite oblast u odeljku **Prostorije**",
+        "Dodajte sobu.": "Dodajte prostoriju.",
+        "Sobe mogu predstavljati više od fizičkih prostorija za sastanke—na primer vozila, oprema, stolovi ili prostori za učenje.":
+            "Prostorije mogu predstavljati više od fizičkih prostorija za sastanke — na primer vozila, opremu, stolove ili prostore za učenje.",
+        "u očekivanoj sobi i vremenskoj zoni":
+            "u očekivanoj prostoriji i vremenskoj zoni",
+        "MRBS izveštava verzija 1.12.2": "MRBS izveštava verziju 1.12.2",
+        "vremenska zona sobe": "vremenska zona prostorije",
+        "otvorenim i zatvorenim issues za MRBS podršku":
+            "otvorenim i zatvorenim zahtevima za podršku za MRBS",
+        "pojavilo u issue": "pojavilo u zahtevu",
+        "## Kako je odabrano ovo često pitanje": "## Kako je odabran ovaj FAQ",
+        "Pregled je pokrio probleme": "Pregled je obuhvatio zahteve",
+        ", i `custom view help`": " i `custom view help`",
+        "Dana 26. jula 2026, samo oznaka `support request` sadržala je 3.076 issues":
+            "Dana 26. jula 2026. samo oznaka `support request` sadržala je 3.076 zahteva",
+        "Veze problema pružaju poreklo, a ne zamenu za trenutnu referencu konfiguracije.":
+            "Veze ka zahtevima dokumentuju poreklo informacija, ali ne zamenjuju trenutnu referencu konfiguracije.",
     },
     "sv": {
         "Ett **område**": "Ett **område**",

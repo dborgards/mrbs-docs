@@ -1,12 +1,12 @@
 # Često postavljana pitanja
 
-Ovaj FAQ sažima pitanja koja se ponavljaju u otvorenim i zatvorenim issues za MRBS podršku. Odgovori su provereni za MRBS 1.12.2; zastarelo rešenje nije uključeno samo zato što se nekada pojavilo u issue.
+Ovaj FAQ sažima pitanja koja se ponavljaju u otvorenim i zatvorenim zahtevima za podršku za MRBS. Odgovori su provereni za MRBS 1.12.2; zastarelo rešenje nije uključeno samo zato što se nekada pojavilo u zahtevu.
 
-## Kako je odabrano ovo često pitanje
+## Kako je odabran ovaj FAQ
 
-Pregled je pokrio probleme koji nose najmanje jednu od ovih oznaka: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, i `custom view help`.
+Pregled je obuhvatio zahteve koji nose najmanje jednu od ovih oznaka: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` i `custom view help`.
 
-Dana 26. jula 2026, samo oznaka `support request` sadržala je 3.076 issues: 1.590 otvorenih i 1.486 zatvorenih. Mnogi su uvezeni istorijski slučajevi, jednokratna prilagođavanja, zahtevi za funkcije ili pitanja bez potvrđenog odgovora. U nastavku su uključena samo pitanja koja se ponavljaju sa odgovorom koji je još uvek koristan za 1.12.2. Veze problema pružaju poreklo, a ne zamenu za trenutnu referencu konfiguracije.
+Dana 26. jula 2026. samo oznaka `support request` sadržala je 3.076 zahteva: 1.590 otvorenih i 1.486 zatvorenih. Mnogi su uvezeni istorijski slučajevi, jednokratna prilagođavanja, zahtevi za funkcije ili pitanja bez potvrđenog odgovora. U nastavku su uključena samo pitanja koja se ponavljaju sa odgovorom koji je još uvek koristan za 1.12.2. Veze ka zahtevima dokumentuju poreklo informacija, ali ne zamenjuju trenutnu referencu konfiguracije.
 
 ## Instalacija i dijagnostika
 
