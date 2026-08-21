@@ -57,9 +57,9 @@ Ta stran povezuje pogosta opravila z ustreznimi skupinami nastavitev MRBS 1.12.2
 | Ključi javnih poročil | `$report_keys_enabled`, `$report_keys` |
 | Dovoljeni javni prostor/soba | `$report_open_areas`, `$report_open_rooms` |
 
-## Privzete nastavitve območja
+## Privzete nastavitve področja
 
-`web/areadefaults.inc.php` vsebuje privzete nastavitve novega območja za:
+`web/areadefaults.inc.php` vsebuje privzete nastavitve novega področja za:
 
 - način časa ali obdobja;
 - resolucija in odpiralni čas;

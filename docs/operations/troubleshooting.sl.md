@@ -35,7 +35,7 @@ Ohranite ločen postopek obnovitve za skrbniški dostop.
 
 ## Časi so napačni
 
-Preverite časovni pas sobe, časovni pas območja, globalni časovni pas `$timezone`, PHP in prehod na poletni čas. Uporabite časovni pas sob, ne nujno strežnika ali skrbnika.
+Preverite časovni pas sobe, časovni pas področja, globalni časovni pas `$timezone`, PHP in prehod na poletni čas. Uporabite časovni pas sob, ne nujno strežnika ali skrbnika.
 
 ## E-pošta ne prispe
 
@@ -46,7 +46,7 @@ Preverite omogočen dogodek in vlogo prejemnika. Nato preverite naslov pošiljat
 Pogosti vzroki vključujejo:
 
 - urejanje privzete datoteke namesto `config.inc.php`;
-- spreminjanje privzetih nastavitev območja, ko ima obstoječe območje nastavitve baze podatkov;
+- spreminjanje privzetih nastavitev področja, ko ima obstoječe področje nastavitve baze podatkov;
 - urejanje druge razmestitve ali mesta v večstranskem načinu;
 - PHP predpomnjenje opcijske kode; in
 - kasnejša konfiguracijska dodelitev preglasi prejšnjo.

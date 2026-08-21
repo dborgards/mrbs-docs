@@ -30,7 +30,7 @@ MRBS je brezplačna spletna aplikacija za rezervacijo sejnih sob in drugih skupn
 
     ---
 
-    Konfigurirajte območja, sobe, uporabnike, preverjanje pristnosti, e-pošto in politiko rezervacij.
+    Konfigurirajte področja, sobe, uporabnike, preverjanje pristnosti, e-pošto in politiko rezervacij.
 
     [:octicons-arrow-right-24: Vodnik za skrbnike](admin-guide/areas-and-rooms.md)
 
@@ -49,18 +49,18 @@ MRBS je brezplačna spletna aplikacija za rezervacijo sejnih sob in drugih skupn
 === "Nova namestitev"
 
     1. Preverite [zahteve](getting-started/requirements.md).
-    2. Sledite [vodnik za namestitev](getting-started/installation.md).
-    3. Izpolnite [prva nastavitev](getting-started/first-setup.md).
+    2. Sledite [vodniku za namestitev](getting-started/installation.md).
+    3. Dokončajte [prvo nastavitev](getting-started/first-setup.md).
 
 === "Obstoječa namestitev"
 
     1. Preberite [vodnik za nadgradnjo](operations/upgrading.md).
     2. Varnostno kopirajte bazo podatkov in konfiguracijo.
-    3. Preglejte [1.12.2 opombe ob izdaji](reference/release-notes.md).
+    3. Preglejte [opombe ob izdaji 1.12.2](reference/release-notes.md).
 
 === "Nekaj moram konfigurirati"
 
-    Začnite z [pregled konfiguracije](admin-guide/configuration.md), nato uporabite [sklic na konfiguracijo](reference/configuration.md), da poiščete ustrezno nastavitev.
+    Začnite s [pregledom konfiguracije](admin-guide/configuration.md), nato uporabite [referenčno dokumentacijo konfiguracije](reference/configuration.md), da poiščete ustrezno nastavitev.
 
 !!! info "Dokumentacija za izdajo"
 
@@ -74,6 +74,6 @@ MRBS je brezplačna spletna aplikacija za rezervacijo sejnih sob in drugih skupn
 - podpora za MySQL in PostgreSQL
 - Več ozadij za preverjanje pristnosti in ravni dostopa
 - E-poštna obvestila, poročila in izvoz koledarja
-- Več jezikov in konfiguracija po območjih
+- Več jezikov in konfiguracija po področjih
 
 MRBS se distribuira pod splošno javno licenco GNU. Izvorna koda, prenosi in sledenje težavam so na voljo na [Projekt MRBS na GitHubu](https://github.com/meeting-room-booking-system/mrbs-code).

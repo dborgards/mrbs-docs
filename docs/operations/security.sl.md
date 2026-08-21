@@ -52,7 +52,7 @@ $auth['log_credentials'] = false;
 Redno pregledujte:
 
 - skrbniški računi;
-- stiki skrbnika območja in sobe;
+- stiki skrbnika področja in sobe;
 - javni ključi poročil;
 - skrivnosti ponudnika identitete;
 - obnovitev varnostne kopije;

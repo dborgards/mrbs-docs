@@ -9,7 +9,7 @@ MRBS najprej naloži privzete vrednosti aplikacije, nato pa uporabi nastavitve p
 | `config.inc.php` | Nastavitve in skrivnosti, specifične za spletno mesto | ja |
 | `config.inc.php-sample` | Izhodišče za novo konfiguracijo | Kopiraj |
 | `systemdefaults.inc.php` | Dokumentirane privzete nastavitve aplikacije | št |
-| `areadefaults.inc.php` | Privzete vrednosti za novo ustvarjena območja | št |
+| `areadefaults.inc.php` | Privzete vrednosti za novo ustvarjena področja | št |
 
 Če želite spremeniti nastavitev, kopirajte ustrezno dodelitev iz privzete datoteke v `config.inc.php` in nato spremenite kopirano vrednost.
 
@@ -37,11 +37,11 @@ $db_password = "replace-this-password";
 $db_tbl_prefix = "mrbs_";
 ```
 
-## Privzete nastavitve sistema in območja
+## Privzete nastavitve sistema in področja
 
-Sistemske privzete nastavitve veljajo globalno, razen če jih preglasite. Privzete nastavitve območja inicializirajo nove zapise območja.
+Sistemske privzete nastavitve veljajo globalno, razen če jih preglasite. Privzete nastavitve področja inicializirajo nove zapise področja.
 
-Za obstoječa področja uporabite skrbniški vmesnik. To je pogost vir zmede: sprememba privzetega območja ne prepiše obstoječih zapisov baze podatkov.
+Za obstoječa področja uporabite skrbniški vmesnik. To je pogost vir zmede: sprememba privzetega področja ne prepiše obstoječih zapisov baze podatkov.
 
 ## Organizirajte lokalne preglasitve
 

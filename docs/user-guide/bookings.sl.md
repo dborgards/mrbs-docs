@@ -13,7 +13,7 @@ Izpolnite obrazec za rezervacijo:
 - opis in morebitna polja po meri; in
 - možnosti zasebnosti, potrditve ali registracije, ko so omogočene.
 
-Shranite rezervacijo. MRBS preveri zahtevo glede na obstoječe rezervacije in politiko rezervacij območja, preden jo zapiše v bazo podatkov.
+Shranite rezervacijo. MRBS preveri zahtevo glede na obstoječe rezervacije in politiko rezervacij področja, preden jo zapiše v bazo podatkov.
 
 !!! tip
 
@@ -30,7 +30,7 @@ Spreminjanje sobe, datuma ali trajanja povzroči, da MRBS ponovno preveri spore 
 Odprite rezervacijo in izberite izbriši. Običajno morate biti:
 
 - uporabnik, ki je ustvaril rezervacijo;
-- skrbnik rezervacij za območje ali sobo; oz
+- skrbnik rezervacij za področje ali sobo; oz
 - sistemski skrbnik.
 
 Brisanje ponavljajoče se rezervacije lahko ponudi izbiro med enim pojavom in celotno serijo. Pozorno preglejte potrditev.
@@ -39,11 +39,11 @@ Brisanje ponavljajoče se rezervacije lahko ponudi izbiro med enim pojavom in ce
 
 Ko so omogočene zasebne rezervacije, se lahko podrobnosti skrijejo pred uporabniki, ki niso ne ustvarjalci ne skrbniki. Koledar lahko še vedno prikazuje, da je čas zaseden.
 
-Obnašanje zasebnosti je konfigurirano za posamezno območje in je lahko obvezno, neobvezno ali preglaseno za določene uporabnike.
+Obnašanje zasebnosti je konfigurirano za posamezno področje in je lahko obvezno, neobvezno ali preglaseno za določene uporabnike.
 
 ## Odobritev in potrditev
 
-Območja lahko zahtevajo odobritev rezervacije. Rezervacija v teku je zabeležena, vendar jo mora odobriti odgovorni skrbnik.
+Področja lahko zahtevajo odobritev rezervacije. Rezervacija v teku je zabeležena, vendar jo mora odobriti odgovorni skrbnik.
 
 Potrditev je ločena funkcija. Odvisno od konfiguracije bodo uporabniki morda pozvani, da potrdijo rezervacijo, ali pa lahko skrbniki pošljejo opomnike.
 

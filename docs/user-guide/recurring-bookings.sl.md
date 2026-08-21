@@ -28,7 +28,7 @@ Enako razlikovanje velja pri štetju nazaj od konca meseca.
 Vsak ustvarjen pojav se preveri. Serija lahko spodleti, ko:
 
 - eden ali več datumov je v nasprotju z obstoječo rezervacijo;
-- dogodek krši območno politiko;
+- dogodek krši področno politiko;
 - serija presega konfigurirano največje število vnosov; oz
 - zahtevani končni datum je izven dovoljenega roka za rezervacijo.
 

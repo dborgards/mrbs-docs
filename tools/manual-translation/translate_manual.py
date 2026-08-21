@@ -516,6 +516,32 @@ LANGUAGE_REFINEMENTS = {
         "2. Odprite **Sobe**.": "2. Odprite **Prostori**.",
         "## Ustvari sobo": "## Ustvarite prostor",
         "5. Reši sobo.": "5. Shranite prostor.",
+        "Območ": "Področ",
+        "območ": "področ",
+        "Sledite [vodnik za namestitev]":
+            "Sledite [vodniku za namestitev]",
+        "Izpolnite [prva nastavitev]": "Dokončajte [prvo nastavitev]",
+        "[1.12.2 opombe ob izdaji]": "[opombe ob izdaji 1.12.2]",
+        "Začnite z [pregled konfiguracije]":
+            "Začnite s [pregledom konfiguracije]",
+        "[sklic na konfiguracijo]":
+            "[referenčno dokumentacijo konfiguracije]",
+        "**področje** združuje sobe": "**Področje** združuje prostore",
+        "predstavljen kot soba": "predstavljen kot prostor",
+        "Odprite področje od **Sobe**":
+            "Odprite področje v razdelku **Prostori**",
+        "Dodajte sobo.": "Dodajte prostor.",
+        "Sobe lahko predstavljajo": "Prostori lahko predstavljajo",
+        "odprtih in zaprtih issues za podporo MRBS":
+            "odprtih in zaprtih zahtevkov za podporo MRBS",
+        "pojavila v issue": "pojavila v zahtevku",
+        "težave z vsaj eno od teh oznak":
+            "zahtevke z vsaj eno od teh oznak",
+        ", in `custom view help`": " in `custom view help`",
+        "26. julija 2026 je samo oznaka `support request` vsebovala 3076 izdaj":
+            "Na dan 26. julija 2026 je imela samo oznaka `support request` 3076 zahtevkov",
+        "Povezave do težav zagotavljajo izvor in ne nadomestitev trenutne reference konfiguracije.":
+            "Povezave do zahtevkov dokazujejo izvor informacij, vendar ne nadomeščajo trenutne referenčne dokumentacije konfiguracije.",
     },
     "sr-Latn-RS": {
         "2. Otvoreno **Sobe**.": "2. Otvorite **Prostorije**.",

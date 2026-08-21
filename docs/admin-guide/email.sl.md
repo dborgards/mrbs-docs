@@ -63,7 +63,7 @@ Ustvarite, spremenite in izbrišite testno rezervacijo. Preverite:
 
 - naslov pošiljatelja in naslov za odgovor;
 - namenjeni prejemniki Za in Kp;
-- dostava skrbnika območja in sobe;
+- dostava skrbnika področja in sobe;
 - upodabljanje HTML in navadnega besedila;
 - obnašanje priloge iCalendar; in
 - poštni strežnik beleži, ko sporočilo ne prispe.

@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Vrednosti površin, ki so že shranjene v bazi podatkov, se urejajo prek **Sobe**. Spreminjanje `areadefaults.inc.php` ali preglasitev v `config.inc.php` ne prepiše obstoječih območij.
+    Vrednosti površin, ki so že shranjene v bazi podatkov, se urejajo prek **Sobe**. Spreminjanje `areadefaults.inc.php` ali preglasitev v `config.inc.php` ne prepiše obstoječih področij.
 
 ## PHP sintaksa
 
@@ -180,7 +180,7 @@ Oblikovanje datuma in časa je odvisno od področnih nastavitev. Kopirajte celot
 
 ## Pravila rezervacije
 
-Številna pravila rezervacij pripadajo območju in se upravljajo v bazi podatkov. Globalne nastavitve lahko naložijo omejitve na območjih ali omejijo zmogljivosti.
+Številna pravila rezervacij pripadajo področju in se upravljajo v bazi podatkov. Globalne nastavitve lahko naložijo omejitve na področjih ali omejijo zmogljivosti.
 
 Preglasitve pravilnika hranite v enem jasno označenem razdelku in dokumentirajte poslovni razlog:
 

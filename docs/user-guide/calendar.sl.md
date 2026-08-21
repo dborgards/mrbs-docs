@@ -1,12 +1,12 @@
 # Koledar in navigacija
 
-MRBS prikazuje rezervacije po območjih in sobah. Koledarski pogledi omogočajo premikanje med datumi, primerjavo razpoložljivosti in odpiranje podrobnosti rezervacij.
+MRBS prikazuje rezervacije po področjih in sobah. Koledarski pogledi omogočajo premikanje med datumi, primerjavo razpoložljivosti in odpiranje podrobnosti rezervacij.
 
-## Izberite območje in sobo
+## Izberite področje in sobo
 
-Območje vsebuje eno ali več sob ali virov. Najprej izberite območje, nato izberite posamezno sobo ali možnost ogleda vseh sob, kjer je na voljo.
+Področje vsebuje eno ali več sob ali virov. Najprej izberite področje, nato izberite posamezno sobo ali možnost ogleda vseh sob, kjer je na voljo.
 
-Vaša namestitev si lahko zapomni zadnje izbrano območje, sobo in pogled v brskalniku.
+Vaša namestitev si lahko zapomni zadnje izbrano področje, sobo in pogled v brskalniku.
 
 ## Pogledi koledarja
 
@@ -26,7 +26,7 @@ Izberite rezervacijo, da si ogledate podrobnosti. Kaj lahko vidite, je odvisno o
 - ali ste prijavljeni;
 - ali je rezervacija zasebna;
 - vaša raven dostopa;
-- območna politika; in
+- področna politika; in
 - polja po meri, specifična za namestitev.
 
 Barve rezervacij običajno predstavljajo vrste rezervacij. MRBS privzeto določa notranje in zunanje vrste, vendar lahko skrbniki spreminjajo oznake in barve.

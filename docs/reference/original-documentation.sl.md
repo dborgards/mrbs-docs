@@ -13,7 +13,7 @@ Ta priročnik dokumentacijo, priloženo MRBS 1.12.2, ureja v novo strukturo. Izv
 | `README.sqlapi` | Podatki o abstrakciji baze podatkov |
 | `web/config.inc.php-sample` | Minimalna konfiguracija spletnega mesta |
 | `web/systemdefaults.inc.php` | Dokumentirane globalne privzete vrednosti |
-| `web/areadefaults.inc.php` | Dokumentirane privzete nastavitve za nova območja |
+| `web/areadefaults.inc.php` | Dokumentirane privzete nastavitve za nova področja |
 
 Prebrskajte točne izvorne datoteke za izdajo na [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.12.2).
 

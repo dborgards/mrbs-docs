@@ -126,13 +126,13 @@ Povsod naj bo polje obvezno:
 $is_mandatory_field['entry.catering'] = true;
 ```
 
-Ali samo na območjih z ID-jema baze podatkov 1 in 3:
+Ali samo na področjih z ID-jema baze podatkov 1 in 3:
 
 ```php
 $is_mandatory_field['entry.catering'] = array(1, 3);
 ```
 
-Obvezna pravila, specifična za določeno območje, veljajo samo za polja `entry`. Pred oddajo morate označiti obvezno potrditveno polje.
+Obvezna pravila, specifična za določeno področje, veljajo samo za polja `entry`. Pred oddajo morate označiti obvezno potrditveno polje.
 
 Zasebna polja po meri so podprta za `entry` in `users`:
 

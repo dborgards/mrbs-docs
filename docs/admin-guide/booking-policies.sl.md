@@ -1,10 +1,10 @@
 # Pravila rezervacije
 
-Pravila rezervacij se nastavljajo predvsem za posamezno območje. Z njimi določite način uporabe, namesto da se zanašate na to, da si bodo uporabniki pravila zapomnili.
+Pravila rezervacij se nastavljajo predvsem za posamezno področje. Z njimi določite način uporabe, namesto da se zanašate na to, da si bodo uporabniki pravila zapomnili.
 
 ## Časovne meje
 
-Območja lahko določijo:
+Področja lahko določijo:
 
 - minimalno in maksimalno obvestilo za ustvarjanje rezervacije;
 - minimalni in maksimalni rok za izbris rezervacije;
@@ -17,11 +17,11 @@ Območja lahko določijo:
 
 MRBS lahko omeji uporabnikovo število rezervacij ali skupni rezervirani čas v dnevu, tednu, mesecu, letu ali vseh prihodnjih rezervacijah.
 
-Omejitve obstajajo na območju in globalnem obsegu. Dokumentirajte nastalo politiko za uporabnike, zlasti kadar velja več omejitev hkrati.
+Omejitve obstajajo na področju in globalnem obsegu. Dokumentirajte nastalo politiko za uporabnike, zlasti kadar velja več omejitev hkrati.
 
 ## Istočasne rezervacije
 
-Privzeto soba ne more vsebovati prekrivajočih se rezervacij. Dodatni pravilnik lahko prepreči uporabniku, da bi imel hkratne rezervacije v sobah ali območjih.
+Privzeto soba ne more vsebovati prekrivajočih se rezervacij. Dodatni pravilnik lahko prepreči uporabniku, da bi imel hkratne rezervacije v sobah ali področjih.
 
 ## Odobritev
 
@@ -47,4 +47,4 @@ Za vsako pomembno pravilo preizkusite:
 - večdnevna rezervacija;
 - navaden uporabnik;
 - skrbnik; in
-- rezervacija se je premikala med območji.
+- rezervacija se je premikala med področji.

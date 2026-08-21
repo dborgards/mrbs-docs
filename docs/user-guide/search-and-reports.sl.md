@@ -13,7 +13,7 @@ Zasebna polja in podrobnosti o rezervaciji ostajajo predmet nadzora dostopa.
 Poročila je mogoče filtrirati po:
 
 - časovno obdobje;
-- območje ali soba;
+- področje ali soba;
 - vrsta rezervacije;
 - ustvarjalec;
 - opis ali druga polja za rezervacijo; in
@@ -33,4 +33,4 @@ Skrbniki lahko izpostavijo izbrana poročila brez običajne avtentikacije z upor
 
 !!! warning
 
-    Dostop do javnega poročila lahko razkrije podatke o rezervaciji. Omejite dovoljena območja in sobe, uporabite ključe, ki jih ni mogoče uganiti, in preverite rezultat, ko ste odjavljeni, preden objavite povezavo.
+    Dostop do javnega poročila lahko razkrije podatke o rezervaciji. Omejite dovoljena področja in sobe, uporabite ključe, ki jih ni mogoče uganiti, in preverite rezultat, ko ste odjavljeni, preden objavite povezavo.

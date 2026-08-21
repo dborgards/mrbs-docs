@@ -1,12 +1,12 @@
 # Pogosta vprašanja
 
-Ta FAQ povzema ponavljajoča se vprašanja iz odprtih in zaprtih issues za podporo MRBS. Odgovori so preverjeni za MRBS 1.12.2; zastarela rešitev ni vključena samo zato, ker se je nekoč pojavila v issue.
+Ta FAQ povzema ponavljajoča se vprašanja iz odprtih in zaprtih zahtevkov za podporo MRBS. Odgovori so preverjeni za MRBS 1.12.2; zastarela rešitev ni vključena samo zato, ker se je nekoč pojavila v zahtevku.
 
 ## Kako je bilo izbrano to pogosto vprašanje
 
-Pregled je zajemal težave z vsaj eno od teh oznak: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, in `custom view help`.
+Pregled je zajemal zahtevke z vsaj eno od teh oznak: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` in `custom view help`.
 
-26. julija 2026 je samo oznaka `support request` vsebovala 3076 izdaj: 1590 odprtih in 1486 zaprtih. Mnogi so uvoženi zgodovinski primeri, enkratne prilagoditve, zahteve po funkcijah ali vprašanja brez potrjenega odgovora. Spodaj so vključena samo ponavljajoča se vprašanja z odgovorom, ki je še uporaben za 1.12.2. Povezave do težav zagotavljajo izvor in ne nadomestitev trenutne reference konfiguracije.
+Na dan 26. julija 2026 je imela samo oznaka `support request` 3076 zahtevkov: 1590 odprtih in 1486 zaprtih. Mnogi so uvoženi zgodovinski primeri, enkratne prilagoditve, zahteve po funkcijah ali vprašanja brez potrjenega odgovora. Spodaj so vključena samo ponavljajoča se vprašanja z odgovorom, ki je še uporaben za 1.12.2. Povezave do zahtevkov dokazujejo izvor informacij, vendar ne nadomeščajo trenutne referenčne dokumentacije konfiguracije.
 
 ## Namestitev in diagnoza
 
@@ -30,7 +30,7 @@ Naj bodo `$db_database`, `$db_login` in `$db_password` skladni z vrednostmi na n
 
 ### Zakaj sprememba konfiguracije nima učinka?
 
-Preverite, ali ste uredili `config.inc.php`, naložen s to uvedbo in mestom. Pozneje dodeljene vrednosti preglasijo prejšnje. Nastavitve, shranjene za obstoječa območja, živijo v bazi podatkov; spreminjanje `areadefaults.inc.php` spremeni privzete nastavitve samo za nova področja. V večstranskem načinu potrdite izbrano mesto in njegovo konfiguracijo. Na koncu počistite ali znova zaženite predpomnjenje kode PHP, kjer je primerno.
+Preverite, ali ste uredili `config.inc.php`, naložen s to uvedbo in mestom. Pozneje dodeljene vrednosti preglasijo prejšnje. Nastavitve, shranjene za obstoječa področja, živijo v bazi podatkov; spreminjanje `areadefaults.inc.php` spremeni privzete nastavitve samo za nova področja. V večstranskem načinu potrdite izbrano mesto in njegovo konfiguracijo. Na koncu počistite ali znova zaženite predpomnjenje kode PHP, kjer je primerno.
 
 Glej [config.inc.php v globino](../admin-guide/config-file.md) in [Odpravljanje težav](../operations/troubleshooting.md).
 
@@ -105,19 +105,19 @@ Glej [issue #3986](https://github.com/meeting-room-booking-system/mrbs-code/issu
 
 Ne. Vrednost sobe `capacity` je metapodatek sobe, ki ga prikaže MRBS; se ne primerja samodejno s številom udeležencev rezervacije. Če mora spletno mesto uveljaviti to pravilo, dodajte enako polje po meri za število udeležencev v `entry` in `repeat`, nato implementirajte in vzdržujte preverjanje na strani strežnika. Samo preverjanje na strani odjemalca ne zadostuje.
 
-Če je registracija omogočena, njegova zmogljivost dogodka nadzoruje registracijo za ta dogodek; ne izbere samodejno primerno velike sobe. Glej [issue #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Območja in sobe](../admin-guide/areas-and-rooms.md) in [Polja po meri](../admin-guide/custom-fields.md).
+Če je registracija omogočena, njegova zmogljivost dogodka nadzoruje registracijo za ta dogodek; ne izbere samodejno primerno velike sobe. Glej [issue #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Področja in sobe](../admin-guide/areas-and-rooms.md) in [Polja po meri](../admin-guide/custom-fields.md).
 
-### Ali lahko eno območje uporablja 30-minutne termine zjutraj in 15-minutne termine pozneje?
+### Ali lahko eno področje uporablja 30-minutne termine zjutraj in 15-minutne termine pozneje?
 
-Ne prek standardne konfiguracije območja. Območje ima eno časovno ločljivost. Uporabite najmanjšo zahtevano ločljivost za cel dan ali ustvarite ločena območja, ko viri in operativni model to dopuščajo. Časovno odvisna ločljivost zahteva stalno prilagajanje kode.
+Ne prek standardne konfiguracije področja. Področje ima eno časovno ločljivost. Uporabite najmanjšo zahtevano ločljivost za cel dan ali ustvarite ločena področja, ko viri in operativni model to dopuščajo. Časovno odvisna ločljivost zahteva stalno prilagajanje kode.
 
 Glej [issue #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
 ### Zakaj ustvarjalec rezervacije ne vidi Uredi ali Izbriši?
 
-Preverite politiko rezervacij obstoječega območja na **Sobe**. Vnaprejšnje/prihodnje omejitve urejanja in pravila za pretekle rezervacije lahko odstranijo ta dejanja celo od ustvarjalca. Potrdite tudi vpisano identiteto, lastništvo, skrbniški status in ali je predmet ena pojavitev ali serija.
+Preverite politiko rezervacij obstoječega področja na **Sobe**. Vnaprejšnje/prihodnje omejitve urejanja in pravila za pretekle rezervacije lahko odstranijo ta dejanja celo od ustvarjalca. Potrdite tudi vpisano identiteto, lastništvo, skrbniški status in ali je predmet ena pojavitev ali serija.
 
-Spreminjanje `areadefaults.inc.php` ne posodobi obstoječega območja. Glej [issue #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) in [Pravila rezervacije](../admin-guide/booking-policies.md).
+Spreminjanje `areadefaults.inc.php` ne posodobi obstoječega področja. Glej [issue #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) in [Pravila rezervacije](../admin-guide/booking-policies.md).
 
 ### Ali so sobe, izbrane pri rezervaciji več sob, trajno povezane?
 
@@ -129,7 +129,7 @@ Glej [issue #2223](https://github.com/meeting-room-booking-system/mrbs-code/issu
 
 Standard MRBS uporablja ravni dostopa 0, 1 in 2. Dodatne številske vloge in dovoljenja, specifična za stran, zahtevajo prilagoditev lokalne avtorizacije, preizkuse in pregled po vsaki nadgradnji. Popravek iz stare izdaje ni podprta konfiguracijska možnost.
 
-Dajte prednost standardnim dodelitvam območij/sob in javnim poročilom z ozkimi seznami dovoljenih, kjer izpolnjujejo zahteve. Glej [issue #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) in [Uporabniki in dovoljenja](../admin-guide/users-and-permissions.md).
+Dajte prednost standardnim dodelitvam področij/sob in javnim poročilom z ozkimi seznami dovoljenih, kjer izpolnjujejo zahteve. Glej [issue #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) in [Uporabniki in dovoljenja](../admin-guide/users-and-permissions.md).
 
 ## E-pošta, jezik in čas
 
@@ -144,7 +144,7 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Za prvo možnost nastavite `$mail_settings['recipients']`. Skrbniki območij in sob ohranite svoje elektronske naslove v MRBS. Uporabniki LDAP potrebujejo berljiv in pravilno preslikan e-poštni atribut, ko je naročnik obveščen. Nato ločeno preizkusite ustvarjanje, urejanje in brisanje dogodkov.
+Za prvo možnost nastavite `$mail_settings['recipients']`. Skrbniki področij in sob ohranite svoje elektronske naslove v MRBS. Uporabniki LDAP potrebujejo berljiv in pravilno preslikan e-poštni atribut, ko je naročnik obveščen. Nato ločeno preizkusite ustvarjanje, urejanje in brisanje dogodkov.
 
 Glej [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) in [E-poštna obvestila](../admin-guide/email.md).
 
@@ -158,7 +158,7 @@ Pustite `$override_locale` prazno, če želite uporabiti samodejno izbiro MRBS. 
 
 Preverite po vrsti:
 
-1. časovni pas sobe in območja;
+1. časovni pas sobe in področja;
 2. globalni `$timezone`;
 3. časovni pas in paket podatkov o časovnem pasu PHP;
 4. prehod prizadetega datuma na poletni čas; in
@@ -188,7 +188,7 @@ $report_open_areas = [1];
 $report_open_rooms = [];
 ```
 
-Uporabite ključ, ki ga ni mogoče uganiti, seznam dovoljenih ozkih območij/sob, HTTPS in zaščiten razporejevalnik. Preizkusite natančen izhod, ko ste odjavljeni. URL poročila je dejansko poverilnica in lahko uhaja skozi dnevnike ali zgodovino.
+Uporabite ključ, ki ga ni mogoče uganiti, seznam dovoljenih ozkih področij/sob, HTTPS in zaščiten razporejevalnik. Preizkusite natančen izhod, ko ste odjavljeni. URL poročila je dejansko poverilnica in lahko uhaja skozi dnevnike ali zgodovino.
 
 Glej [issue #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) in [Iskanje in poročila](../user-guide/search-and-reports.md).
 

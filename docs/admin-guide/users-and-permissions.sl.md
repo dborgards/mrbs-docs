@@ -6,7 +6,7 @@ MRBS razlikuje med tremi ravnmi dostopa:
 | --- | --- | --- |
 | 0 | Neznan uporabnik | Oglejte si informacije, ki so dovoljene za javnost |
 | 1 | Preverjen uporabnik | Ustvarite rezervacije in upravljajte lastne rezervacije |
-| 2 | Administrator | Upravljajte sobe, območja, uporabnike in rezervacije drugih uporabnikov |
+| 2 | Administrator | Upravljajte sobe, področja, uporabnike in rezervacije drugih uporabnikov |
 
 Natančna dovoljenja so odvisna od preverjanja pristnosti, seje in nastavitev pravilnika o rezervaciji.
 
@@ -22,9 +22,9 @@ Pri LDAP, SAML, WordPress, Joomla ali drugem zunanjem ponudniku se poverilnice u
 
 Če je zunanji ponudnik uradni vir uporabniških podatkov, ne ustvarjajte podvojenih lokalnih poverilnic.
 
-## Skrbniki območja in prostorov
+## Skrbniki področja in prostorov
 
-Kontakti območij in sob lahko prejemajo obvestila in, odvisno od politike, upravljajo rezervacije za svoje vire. Uporabite te vloge za delegiranje vsakodnevnega dela, ne da bi dodelili upravljanje celotnega sistema.
+Kontakti področij in sob lahko prejemajo obvestila in, odvisno od politike, upravljajo rezervacije za svoje vire. Uporabite te vloge za delegiranje vsakodnevnega dela, ne da bi dodelili upravljanje celotnega sistema.
 
 ## Omejite zmogljivosti
 
