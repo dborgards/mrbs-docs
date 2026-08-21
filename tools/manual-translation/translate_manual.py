@@ -265,6 +265,7 @@ LANGUAGE_REFINEMENTS = {
         "5. Säästä alue.": "5. Tallenna alue.",
         "1. Avaa alue numerosta **Huoneet**.": "1. Avaa alue kohdasta **Huoneet**.",
         "5. Säästä huone.": "5. Tallenna huone.",
+        "**alue** ryhmittelee": "**Alue** ryhmittelee",
     },
     "he": {
         "2. פתוח **חדרים**.": "2. פתחו את **חדרים**.",

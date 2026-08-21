@@ -12,7 +12,7 @@ Jos valitsit muun todennusmenetelmän, määritä järjestelmänvalvojien vastaa
 
 ## Luo alue
 
-**alue** ryhmittelee huoneita, joilla on yhteinen sijainti, aikataulu tai varauskäytäntö. Esimerkkejä ovat rakennus, toimisto, kampus tai laitekokoelma.
+**Alue** ryhmittelee huoneita, joilla on yhteinen sijainti, aikataulu tai varauskäytäntö. Esimerkkejä ovat rakennus, toimisto, kampus tai laitekokoelma.
 
 1. Kirjaudu sisään järjestelmänvalvojana.
 2. Avaa **Huoneet**.
