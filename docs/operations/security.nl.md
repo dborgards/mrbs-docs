@@ -52,7 +52,7 @@ $auth['log_credentials'] = false;
 Regelmatig beoordelen:
 
 - beheerdersaccounts;
-- contacten van gebieds- en kamerbeheerders;
+- contacten van gebouw- en ruimtebeheerders;
 - sleutels voor openbare rapporten;
 - geheimen van identiteitsproviders;
 - back-upherstel;

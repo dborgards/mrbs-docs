@@ -55,11 +55,11 @@ Deze pagina wijst algemene taken toe aan de relevante instellingengroep in MRBS 
 | Standaardrapportbereik | `$default_report_days` |
 | CSV-scheidingstekens en codering | `$csv_*` instellingen |
 | Sleutels voor openbare rapporten | `$report_keys_enabled`, `$report_keys` |
-| Toelatingslijst voor openbare ruimtes/kamers | `$report_open_areas`, `$report_open_rooms` |
+| Toelatingslijst voor openbare ruimtes/ruimtes | `$report_open_areas`, `$report_open_rooms` |
 
-## Standaardwaarden voor gebied
+## Standaardwaarden voor gebouw
 
-`web/areadefaults.inc.php` bevat standaardwaarden voor nieuwe gebieden voor:
+`web/areadefaults.inc.php` bevat standaardwaarden voor nieuwe gebouwen voor:
 
 - tijd- of periodemodus;
 - resolutie en openingstijden;
@@ -70,4 +70,4 @@ Deze pagina wijst algemene taken toe aan de relevante instellingengroep in MRBS 
 - registratie; en
 - boekingstypes.
 
-Configureer bestaande gebieden via de webinterface.
+Configureer bestaande gebouwen via de webinterface.

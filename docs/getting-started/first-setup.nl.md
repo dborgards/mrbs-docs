@@ -10,35 +10,35 @@ Gebruik een uniek account met een sterk wachtwoord. Maak aparte niet-beheerdersa
 
 Als u een andere authenticatiemethode hebt geselecteerd, definieer dan de beheerderstoewijzing ervan voordat u doorgaat. Zie [Authenticatie](../authentication/index.md).
 
-## Creëer een gebied
+## Creëer een gebouw
 
-Een **gebied** groepeert kamers die een locatie, dienstregeling of boekingsbeleid delen. Voorbeelden hiervan zijn een gebouw, kantoor, campus of verzameling apparatuur.
+Een **gebouw** groepeert ruimtes die een locatie, dienstregeling of boekingsbeleid delen. Voorbeelden hiervan zijn een gebouw, kantoor, campus of verzameling apparatuur.
 
 1. Meld u aan als beheerder.
 2. Open **Ruimtes**.
-3. Voeg een gebied toe.
+3. Voeg een gebouw toe.
 4. Stel de tijdzone, openingstijden, tijdresolutie en boekingsbeleid in.
-5. Bewaar het gebied.
+5. Bewaar het gebouw.
 
-Gebiedsinstellingen die in de database zijn opgeslagen, zijn van toepassing op dat gebied. Wijzigingen in `areadefaults.inc.php` of gelijkwaardige overschrijvingen hebben alleen invloed op gebieden die later zijn gemaakt.
+Gebouwinstellingen die in de database zijn opgeslagen, zijn van toepassing op dat gebouw. Wijzigingen in `areadefaults.inc.php` of gelijkwaardige overschrijvingen hebben alleen invloed op gebouwen die later zijn gemaakt.
 
 ## Maak een ruimte
 
 Elke boekbare bron wordt weergegeven als een ruimte.
 
-1. Open het gebied vanaf **Kamers**.
+1. Open het gebouw vanaf **Ruimtes**.
 2. Voeg een ruimte toe.
 3. Geef het een duidelijke naam en beschrijving.
 4. Voeg indien nodig contactgegevens of een beheerdersadres toe.
 5. Bewaar de ruimte.
 
-Kamers kunnen meer vertegenwoordigen dan fysieke vergaderruimten, bijvoorbeeld voertuigen, apparatuur, bureaus of onderwijsruimtes.
+Ruimtes kunnen meer vertegenwoordigen dan fysieke vergaderruimten, bijvoorbeeld voertuigen, apparatuur, bureaus of onderwijsruimtes.
 
 ## Maak een proefboeking
 
 Open een kalenderweergave, kies een beschikbaar tijdslot en maak een korte testboeking. Controleer of:
 
-- de boeking verschijnt in de verwachte kamer en tijdzone;
+- de boeking verschijnt in de verwachte ruimte en tijdzone;
 - een andere overlappende boeking wordt afgewezen;
 - de maker kan de boeking bewerken of verwijderen;
 - een beheerder kan het beheren; en
@@ -53,7 +53,7 @@ Open als beheerder **Help** en bevestig:
 - MRBS rapporteert versie 1.12.2;
 - het verwachte databasesysteem is aangesloten;
 - de beoogde authenticatie- en sessiemethoden zijn actief;
-- de servertijd en de tijdzone van de kamer zijn correct; en
+- de servertijd en de tijdzone van de ruimte zijn correct; en
 - vereist PHP extensies zijn geladen.
 
 Bekijk vervolgens:

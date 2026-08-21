@@ -35,7 +35,7 @@ Houd een aparte herstelprocedure aan voor beheerderstoegang.
 
 ## De tijden zijn verkeerd
 
-Controleer de tijdzone van de kamer, de tijdzone van het gebied, de globale tijdzone `$timezone`, PHP en de overgang naar zomertijd. Gebruik de tijdzone van de kamers, niet noodzakelijkerwijs de server of beheerder.
+Controleer de tijdzone van de ruimte, de tijdzone van het gebouw, de globale tijdzone `$timezone`, PHP en de overgang naar zomertijd. Gebruik de tijdzone van de ruimtes, niet noodzakelijkerwijs de server of beheerder.
 
 ## E-mail komt niet aan
 
@@ -46,7 +46,7 @@ Controleer de ingeschakelde gebeurtenis en het type ontvanger. Controleer daarna
 Veel voorkomende oorzaken zijn:
 
 - een standaardbestand bewerken in plaats van `config.inc.php`;
-- het wijzigen van de standaardwaarden van gebieden wanneer het bestaande gebied database-instellingen heeft;
+- het wijzigen van de standaardwaarden van gebouwen wanneer het bestaande gebouw database-instellingen heeft;
 - een andere implementatie of site bewerken in multisite-modus;
 - PHP-opcodecache; en
 - een latere configuratietoewijzing die de eerdere overschrijft.

@@ -90,5 +90,5 @@ Bewerk `systemdefaults.inc.php` of `areadefaults.inc.php` niet. Kopieer alleen d
 Deze scheiding is van belang tijdens upgrades:
 
 - `systemdefaults.inc.php` bevat standaardinstellingen voor applicaties;
-- `areadefaults.inc.php` bevat standaardwaarden voor nieuw gemaakte gebieden;
+- `areadefaults.inc.php` bevat standaardwaarden voor nieuw gemaakte gebouwen;
 - `config.inc.php` bevat uw installatiespecifieke overschrijvingen.

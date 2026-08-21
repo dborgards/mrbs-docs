@@ -28,7 +28,7 @@ Hetzelfde onderscheid geldt bij het terugtellen vanaf het einde van de maand.
 Elke gegenereerde gebeurtenis wordt gecontroleerd. Een serie kan mislukken als:
 
 - één of meerdere data conflicteren met een bestaande boeking;
-- een gebeurtenis is in strijd met een gebiedsbeleid;
+- een gebeurtenis is in strijd met een gebouwbeleid;
 - de serie overschrijdt het geconfigureerde maximale aantal vermeldingen; of
 - de gevraagde einddatum valt buiten het toegestane boekingsvenster.
 

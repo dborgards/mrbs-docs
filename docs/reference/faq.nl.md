@@ -30,7 +30,7 @@ Houd `$db_database`, `$db_login` en `$db_password` consistent met de waarden op 
 
 ### Waarom heeft een configuratiewijziging geen effect?
 
-Controleer of u het bestand `config.inc.php` hebt bewerkt dat voor deze installatie en site daadwerkelijk wordt geladen. Later toegewezen waarden overschrijven eerdere waarden. Instellingen voor bestaande gebieden staan in de database; een wijziging in `areadefaults.inc.php` beïnvloedt alleen de standaardwaarden voor nieuwe gebieden. Controleer in multisite-modus ook de geselecteerde site en de bijbehorende configuratie. Leeg of herstart zo nodig de PHP-opcodecache.
+Controleer of u het bestand `config.inc.php` hebt bewerkt dat voor deze installatie en site daadwerkelijk wordt geladen. Later toegewezen waarden overschrijven eerdere waarden. Instellingen voor bestaande gebouwen staan in de database; een wijziging in `areadefaults.inc.php` beïnvloedt alleen de standaardwaarden voor nieuwe gebouwen. Controleer in multisite-modus ook de geselecteerde site en de bijbehorende configuratie. Leeg of herstart zo nodig de PHP-opcodecache.
 
 Zie [config.inc.php diepgaand](../admin-guide/config-file.md) en [Problemen oplossen](../operations/troubleshooting.md).
 
@@ -93,7 +93,7 @@ Ja. Veel LDAP-instellingen, waaronder `$ldap_host`, `$ldap_port`, `$ldap_base_dn
 
 Test het inloggen, het opzoeken van attributen, toegangsfilters en beheerderstoewijzing voor elke directory. Zie [issue #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) en de sectie LDAP in `systemdefaults.inc.php`.
 
-## Boekingen, kamers en machtigingen
+## Boekingen, ruimtes en machtigingen
 
 ### Waarom werkt een aangepast boekingsveld voor één boeking, maar niet voor een reeks?
 
@@ -101,27 +101,27 @@ Elke aangepaste boekingskolom moet voorkomen in de tabellen `entry` en `repeat` 
 
 Zie [issue #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) en [Aangepaste velden](../admin-guide/custom-fields.md).
 
-### Voorkomt de kamercapaciteit een boeking met te veel deelnemers?
+### Voorkomt de ruimtecapaciteit een boeking met te veel deelnemers?
 
-Nee. De waarde voor kamer `capacity` is metagegevens van de kamer, weergegeven door MRBS; het wordt niet automatisch vergeleken met het bezoekersaantal van een boeking. Als een site deze regel moet afdwingen, voegt u een identiek aangepast veld voor het aantal deelnemers toe aan `entry` en `repeat`, en implementeert en onderhoudt u vervolgens server-side validatie. Alleen validatie aan de clientzijde is onvoldoende.
+Nee. De waarde voor ruimte `capacity` is metagegevens van de ruimte, weergegeven door MRBS; het wordt niet automatisch vergeleken met het bezoekersaantal van een boeking. Als een site deze regel moet afdwingen, voegt u een identiek aangepast veld voor het aantal deelnemers toe aan `entry` en `repeat`, en implementeert en onderhoudt u vervolgens server-side validatie. Alleen validatie aan de clientzijde is onvoldoende.
 
-Als registratie is ingeschakeld, regelt de gebeurteniscapaciteit de registratie voor die gebeurtenis; er wordt niet automatisch een kamer met de juiste grootte geselecteerd. Zie [issue #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Gebieden en kamers](../admin-guide/areas-and-rooms.md) en [Aangepaste velden](../admin-guide/custom-fields.md).
+Als registratie is ingeschakeld, regelt de gebeurteniscapaciteit de registratie voor die gebeurtenis; er wordt niet automatisch een ruimte met de juiste grootte geselecteerd. Zie [issue #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Gebouwen en ruimtes](../admin-guide/areas-and-rooms.md) en [Aangepaste velden](../admin-guide/custom-fields.md).
 
-### Kan een gebied 's ochtends slots van 30 minuten en later slots van 15 minuten gebruiken?
+### Kan een gebouw 's ochtends slots van 30 minuten en later slots van 15 minuten gebruiken?
 
-Niet via de standaardconfiguratie van een gebied. Elk gebied heeft één tijdsresolutie. Gebruik de kleinste benodigde resolutie voor de hele dag of maak afzonderlijke gebieden als de middelen en werkwijze dat toelaten. Een tijdsafhankelijke resolutie vereist een eigen codeaanpassing die u moet blijven onderhouden.
+Niet via de standaardconfiguratie van een gebouw. Elk gebouw heeft één tijdsresolutie. Gebruik de kleinste benodigde resolutie voor de hele dag of maak afzonderlijke gebouwen als de middelen en werkwijze dat toelaten. Een tijdsafhankelijke resolutie vereist een eigen codeaanpassing die u moet blijven onderhouden.
 
 Zie [issue #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
 ### Waarom kan een boekingsmaker Bewerken of Verwijderen niet zien?
 
-Controleer het boekingsbeleid van het bestaande gebied via **Kamers**. Geavanceerde/toekomstige bewerkingslimieten en regels voor eerdere boekingen kunnen deze acties zelfs van de maker verwijderen. Bevestig ook de ingelogde identiteit, het eigendom, de beheerdersstatus en of het item één exemplaar of een reeks is.
+Controleer het boekingsbeleid van het bestaande gebouw via **Ruimtes**. Geavanceerde/toekomstige bewerkingslimieten en regels voor eerdere boekingen kunnen deze acties zelfs van de maker verwijderen. Bevestig ook de ingelogde identiteit, het eigendom, de beheerdersstatus en of het item één exemplaar of een reeks is.
 
-Als u `areadefaults.inc.php` wijzigt, wordt een bestaand gebied niet bijgewerkt. Zie [issue #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) en [Boekingsbeleid](../admin-guide/booking-policies.md).
+Als u `areadefaults.inc.php` wijzigt, wordt een bestaand gebouw niet bijgewerkt. Zie [issue #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) en [Boekingsbeleid](../admin-guide/booking-policies.md).
 
-### Zijn de kamers geselecteerd in een meerkamerboeking permanent gekoppeld?
+### Zijn de ruimtes geselecteerd in een meerruimteboeking permanent gekoppeld?
 
-Nee. MRBS creëert afzonderlijke boekingsitems. Als er één later wordt bewerkt of verwijderd, vormen de anderen geen duurzaam gekoppelde groep. Kopieer geen gegenereerde lijst van alle geselecteerde kamers naar elke beschrijving, tenzij de site die lijst ook bijhoudt tijdens het maken, bewerken en verwijderen.
+Nee. MRBS creëert afzonderlijke boekingsitems. Als er één later wordt bewerkt of verwijderd, vormen de anderen geen duurzaam gekoppelde groep. Kopieer geen gegenereerde lijst van alle geselecteerde ruimtes naar elke beschrijving, tenzij de site die lijst ook bijhoudt tijdens het maken, bewerken en verwijderen.
 
 Zie [issue #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
 
@@ -129,7 +129,7 @@ Zie [issue #2223](https://github.com/meeting-room-booking-system/mrbs-code/issue
 
 Standaard MRBS gebruikt toegangsniveaus 0, 1 en 2. Extra numerieke rollen en paginaspecifieke machtigingen vereisen een lokale autorisatieaanpassing, tests en beoordeling na elke upgrade. Een patch van een oud probleem is geen ondersteunde configuratieoptie.
 
-Geef de voorkeur aan standaard gebieds-/ruimtedelegatie en openbare rapporten met smalle toelatingslijsten waar deze aan de vereiste voldoen. Zie [issue #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) en [Gebruikers en machtigingen](../admin-guide/users-and-permissions.md).
+Geef de voorkeur aan standaard gebouw-/ruimtedelegatie en openbare rapporten met smalle toelatingslijsten waar deze aan de vereiste voldoen. Zie [issue #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) en [Gebruikers en machtigingen](../admin-guide/users-and-permissions.md).
 
 ## E-mail, taal en tijd
 
@@ -144,7 +144,7 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Stel voor de eerste optie `$mail_settings['recipients']` in. Houd de e-mailadressen van gebieds- en kamerbeheerders actueel in MRBS. Als de boeker een melding krijgt, moeten LDAP-gebruikers een leesbaar en correct gekoppeld e-mailattribuut hebben. Test daarna het maken, wijzigen en verwijderen afzonderlijk.
+Stel voor de eerste optie `$mail_settings['recipients']` in. Houd de e-mailadressen van gebouw- en ruimtebeheerders actueel in MRBS. Als de boeker een melding krijgt, moeten LDAP-gebruikers een leesbaar en correct gekoppeld e-mailattribuut hebben. Test daarna het maken, wijzigen en verwijderen afzonderlijk.
 
 Zie [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) en [E-mailmeldingen](../admin-guide/email.md).
 
@@ -158,7 +158,7 @@ Laat `$override_locale` leeg om de automatische selectie MRBS te gebruiken. Zie 
 
 Controleer in volgorde:
 
-1. de tijdzone van de kamer en het gebied;
+1. de tijdzone van de ruimte en het gebouw;
 2. de globale `$timezone`;
 3. PHP's tijdzone- en tijdzonegegevenspakket;
 4. de zomertijdovergang van de betreffende datum; en
@@ -188,7 +188,7 @@ $report_open_areas = [1];
 $report_open_rooms = [];
 ```
 
-Gebruik een moeilijk te raden sleutel, een beperkte toelatingslijst voor gebieden en kamers, HTTPS en een beveiligde planner. Controleer de werkelijke uitvoer terwijl u bent afgemeld. Een rapport-URL is feitelijk een toegangscode en kan via logboeken of browsergeschiedenis uitlekken.
+Gebruik een moeilijk te raden sleutel, een beperkte toelatingslijst voor gebouwen en ruimtes, HTTPS en een beveiligde planner. Controleer de werkelijke uitvoer terwijl u bent afgemeld. Een rapport-URL is feitelijk een toegangscode en kan via logboeken of browsergeschiedenis uitlekken.
 
 Zie [issue #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) en [Zoeken en rapporteren](../user-guide/search-and-reports.md).
 
@@ -200,7 +200,7 @@ Maak de tabellen van elke site met de schemascripts MRBS en pas het voorvoegsel 
 
 ### Is elke gevraagde weergave of thema beschikbaar via configuratie?
 
-Nee. Voor verzoeken zoals het invoegen van extra kamertekst in een bepaalde kalenderindeling, het koppelen van anderszins onafhankelijke boekingen, het toevoegen van toegangsniveaus of het vervangen van de thema-architectuur kunnen codewijzigingen nodig zijn. Voordat u een patch van een ondersteuningsprobleem toepast:
+Nee. Voor verzoeken zoals het invoegen van extra ruimtetekst in een bepaalde kalenderindeling, het koppelen van anderszins onafhankelijke boekingen, het toevoegen van toegangsniveaus of het vervangen van de thema-architectuur kunnen codewijzigingen nodig zijn. Voordat u een patch van een ondersteuningsprobleem toepast:
 
 - controleer of 1.12.2 al een instel- of uitbreidingspunt heeft;
 - bewaar de wijziging buiten gegenereerde bestanden en leveranciersbestanden;

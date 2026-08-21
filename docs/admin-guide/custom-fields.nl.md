@@ -1,6 +1,6 @@
 # Aangepaste velden
 
-MRBS 1.12.2 herkent extra databasekolommen en gebruikt die als velden voor boekingen, kamers en gebruikers. Aangepaste velden zijn dus uitbreidingen van het schema; de configuratie maakt de kolommen niet automatisch aan.
+MRBS 1.12.2 herkent extra databasekolommen en gebruikt die als velden voor boekingen, ruimtes en gebruikers. Aangepaste velden zijn dus uitbreidingen van het schema; de configuratie maakt de kolommen niet automatisch aan.
 
 !!! warning "Eerst een back-up maken"
 
@@ -12,7 +12,7 @@ MRBS 1.12.2 herkent extra databasekolommen en gebruikt die als velden voor boeki
 | --- | --- | --- |
 | `entry` | Extra gegevens voor een individuele boeking | Voeg de identieke kolom toe aan `repeat` |
 | `repeat` | Sjabloongegevens voor een terugkerende boeking | Houd naam, type, lengte, nullability en standaard identiek aan `entry` |
-| `room` | Extra kamer- of resource-eigenschappen | Weergegeven en bewerkt met kamergegevens |
+| `room` | Extra ruimte- of resource-eigenschappen | Weergegeven en bewerkt met ruimtegegevens |
 | `users` | Extra gebruikersprofielgegevens | Alleen gebruikt met databaseverificatie |
 
 Een kolom `entry` zonder een identieke kolom `repeat` zorgt ervoor dat terugkerende boekingsbewerkingen mislukken. Behandel het paar als één schemawijziging.
@@ -50,7 +50,7 @@ ALTER TABLE mrbs_repeat
 
 Beide uitspraken werken met MySQL en PostgreSQL. Controleer de resulterende definities in beide tabellen voordat u het boekingsformulier opent.
 
-### Kamer selectievakje
+### Ruimte selectievakje
 
 === "MySQL"
 
@@ -126,13 +126,13 @@ Maak een veld overal verplicht:
 $is_mandatory_field['entry.catering'] = true;
 ```
 
-Of alleen in gebieden met database-ID's 1 en 3:
+Of alleen in gebouwen met database-ID's 1 en 3:
 
 ```php
 $is_mandatory_field['entry.catering'] = array(1, 3);
 ```
 
-Gebiedsspecifieke verplichte regels zijn alleen van toepassing op velden `entry`. Voordat u de aanvraag indient, moet er een verplicht selectievakje zijn aangevinkt.
+Gebouwspecifieke verplichte regels zijn alleen van toepassing op velden `entry`. Voordat u de aanvraag indient, moet er een verplicht selectievakje zijn aangevinkt.
 
 Aangepaste privévelden worden ondersteund voor `entry` en `users`:
 
@@ -223,7 +223,7 @@ Registreer elke aangepaste kolom in de operationele documentatie van de site en 
 - Een boeking aanmaken, bewerken, bekijken, kopiëren en verwijderen werkt.
 - Een terugkerende reeks en één gebeurtenis kunnen correct worden bewerkt.
 - Databasestandaardwaarden worden toegepast op nieuwe records.
-- Vereist, privé-, select-, datalist- en validatiegedrag werkt per rol en gebied.
+- Vereist, privé-, select-, datalist- en validatiegedrag werkt per rol en gebouw.
 - Labels verschijnen in elke geconfigureerde taal.
 - Zoeken, rapporten, e-mail, agenda-export en import/export tonen veilige waarden.
 - Ruimte- en gebruikersbeheer tonen alleen de daarvoor bestemde velden.

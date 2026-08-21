@@ -9,7 +9,7 @@ MRBS laadt eerst de standaardwaarden van de applicatie en past daarna de afwijki
 | `config.inc.php` | Sitespecifieke instellingen en geheimen | Ja |
 | `config.inc.php-sample` | Startpunt voor een nieuwe configuratie | Kopieer het |
 | `systemdefaults.inc.php` | Gedocumenteerde standaardinstellingen voor applicaties | Nee |
-| `areadefaults.inc.php` | Standaardwaarden voor nieuw gemaakte gebieden | Nee |
+| `areadefaults.inc.php` | Standaardwaarden voor nieuw gemaakte gebouwen | Nee |
 
 Om een ​​instelling te wijzigen, kopieert u de relevante toewijzing uit een standaardbestand naar `config.inc.php` en wijzigt u vervolgens de gekopieerde waarde.
 
@@ -37,11 +37,11 @@ $db_password = "replace-this-password";
 $db_tbl_prefix = "mrbs_";
 ```
 
-## Standaardinstellingen voor systeem en gebied
+## Standaardinstellingen voor systeem en gebouw
 
-Systeemstandaarden zijn algemeen van toepassing, tenzij ze worden overschreven. Standaardwaarden voor gebieden initialiseren nieuwe gebiedsrecords.
+Systeemstandaarden zijn algemeen van toepassing, tenzij ze worden overschreven. Standaardwaarden voor gebouwen initialiseren nieuwe gebouwrecords.
 
-Voor bestaande gebieden gebruikt u de beheerinterface. Dit is een veel voorkomende bron van verwarring: het wijzigen van een gebiedsstandaard betekent niet dat bestaande databaserecords worden herschreven.
+Voor bestaande gebouwen gebruikt u de beheerinterface. Dit is een veel voorkomende bron van verwarring: het wijzigen van een gebouwstandaard betekent niet dat bestaande databaserecords worden herschreven.
 
 ## Organiseer lokale overschrijvingen
 

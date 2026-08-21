@@ -1,6 +1,6 @@
 # E-mailmeldingen
 
-MRBS kan beheerders, kamercontacten, makers van boekingen en andere ontvangers op de hoogte stellen wanneer boekingen veranderen.
+MRBS kan beheerders, ruimtecontacten, makers van boekingen en andere ontvangers op de hoogte stellen wanneer boekingen veranderen.
 
 ## Kies een verzendmethode
 
@@ -63,7 +63,7 @@ Een proefboeking maken, wijzigen en verwijderen. Rekening:
 
 - afzender- en antwoordadressen;
 - bedoeld aan en CC-ontvangers;
-- levering van gebieds- en kamerbeheerders;
+- levering van gebouw- en ruimtebeheerders;
 - HTML en weergave van platte tekst;
 - iCalendar-bijlagegedrag; En
 - mail-server logt wanneer een bericht niet aankomt.

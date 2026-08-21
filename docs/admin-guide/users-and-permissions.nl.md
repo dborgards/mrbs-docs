@@ -6,7 +6,7 @@ MRBS gebruikt drie toegangsniveaus:
 | --- | --- | --- |
 | 0 | Onbekende gebruiker | Bekijk informatie die voor het publiek is toegestaan |
 | 1 | Geauthenticeerde gebruiker | Boekingen maken en hun eigen boekingen beheren |
-| 2 | Beheerder | Beheer kamers, ruimtes, gebruikers en boekingen van andere gebruikers |
+| 2 | Beheerder | Beheer ruimtes, ruimtes, gebruikers en boekingen van andere gebruikers |
 
 De exacte machtigingen zijn afhankelijk van de instellingen voor authenticatie, sessie en boekingsbeleid.
 
@@ -22,9 +22,9 @@ Met LDAP, SAML, WordPress, Joomla of een andere externe provider worden de inlog
 
 Maak geen dubbele lokale inloggegevens aan als de externe provider de bron van de waarheid is.
 
-## Gebieds- en kamerbeheerders
+## Gebouw- en ruimtebeheerders
 
-Gebieds- en kamercontacten kunnen meldingen ontvangen en, afhankelijk van het beleid, boekingen voor hun middelen beheren. Gebruik deze rollen om het dagelijkse werk te delegeren zonder systeembreed beheer te verlenen.
+Gebouw- en ruimtecontacten kunnen meldingen ontvangen en, afhankelijk van het beleid, boekingen voor hun middelen beheren. Gebruik deze rollen om het dagelijkse werk te delegeren zonder systeembreed beheer te verlenen.
 
 ## Beperk mogelijkheden
 
@@ -32,7 +32,7 @@ MRBS 1.12.2 bevat instellingen voor het beperken van:
 
 - publieke toegang;
 - wie boekingen kan aanmaken;
-- herhaalde, meerdaagse of meerkamerboekingen;
+- herhaalde, meerdaagse of meerruimteboekingen;
 - het kopiëren van boekingen van andere gebruikers;
 - zichtbaarheid van andere gebruikers en registranten;
 - registratie namens een andere gebruiker;

@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Gebiedswaarden die al in de database zijn opgeslagen, worden bewerkt via **Kamers**. Het wijzigen van `areadefaults.inc.php` of het overschrijven van `config.inc.php` herschrijft bestaande gebieden niet.
+    Gebouwwaarden die al in de database zijn opgeslagen, worden bewerkt via **Ruimtes**. Het wijzigen van `areadefaults.inc.php` of het overschrijven van `config.inc.php` herschrijft bestaande gebouwen niet.
 
 ## PHP syntaxis
 
@@ -80,7 +80,7 @@ $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
 
-Gebruik de tijdzone waar de kamers zich bevinden. Deze kan verschillen van de tijdzone van de server.
+Gebruik de tijdzone waar de ruimtes zich bevinden. Deze kan verschillen van de tijdzone van de server.
 
 ## Databaseconfiguratie
 
@@ -180,7 +180,7 @@ De datum- en tijdnotatie is landafhankelijk. Kopieer de volledige relevante invo
 
 ## Boekingsregels
 
-Veel boekingsregels horen bij een gebied en worden beheerd in de database. Mondiale instellingen kunnen grenzen opleggen over gebieden heen of mogelijkheden beperken.
+Veel boekingsregels horen bij een gebouw en worden beheerd in de database. Mondiale instellingen kunnen grenzen opleggen over gebouwen heen of mogelijkheden beperken.
 
 Bewaar beleidsoverschrijvingen in één duidelijk gelabelde sectie en documenteer de zakelijke reden:
 
@@ -309,7 +309,7 @@ Controleer vervolgens:
 
 - applicatie- en databaseversies op **Help**;
 - databaseverbinding en tabelvoorvoegsel;
-- tijdzone van de kamer en zomertijdgedrag;
+- tijdzone van de ruimte en zomertijdgedrag;
 - inloggen, uitloggen, verlopen en beheerderstoewijzing;
 - publieke en private opvattingen;
 - beleidsgrenzen maken, bewerken, verwijderen, herhaling en beleid;

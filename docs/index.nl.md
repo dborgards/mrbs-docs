@@ -30,7 +30,7 @@ MRBS is een gratis webgebaseerde applicatie voor het boeken van vergaderruimtes 
 
     ---
 
-    Configureer gebieden, kamers, gebruikers, authenticatie, e-mail en boekingsbeleid.
+    Configureer gebouwen, ruimtes, gebruikers, authenticatie, e-mail en boekingsbeleid.
 
     [:octicons-arrow-right-24: Handleiding voor beheerders](admin-guide/areas-and-rooms.md)
 
@@ -50,7 +50,7 @@ MRBS is een gratis webgebaseerde applicatie voor het boeken van vergaderruimtes 
 
     1. Controleer de [vereisten](getting-started/requirements.md).
     2. Volg de [installatiehandleiding](getting-started/installation.md).
-    3. Vul [eerste opstelling](getting-started/first-setup.md) in.
+    3. Voltooi de [eerste configuratie](getting-started/first-setup.md).
 
 === "Bestaande installatie"
 
@@ -74,6 +74,6 @@ MRBS is een gratis webgebaseerde applicatie voor het boeken van vergaderruimtes 
 - MySQL en PostgreSQL ondersteuning
 - Meerdere authenticatiemethoden en toegangsniveaus
 - E-mailmeldingen, rapporten en agenda-export
-- Meerdere talen en configuratie per gebied
+- Meerdere talen en configuratie per gebouw
 
 MRBS wordt gedistribueerd onder de GNU General Public License. Broncode, downloads en probleemtracking zijn beschikbaar via [MRBS project op GitHub](https://github.com/meeting-room-booking-system/mrbs-code).

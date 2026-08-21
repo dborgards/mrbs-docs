@@ -1,10 +1,10 @@
 # Boekingsbeleid
 
-Het boekingsbeleid wordt voornamelijk per gebied ingesteld. Gebruik het om operationele regels af te dwingen, zodat gebruikers ze niet zelf hoeven te onthouden.
+Het boekingsbeleid wordt voornamelijk per gebouw ingesteld. Gebruik het om operationele regels af te dwingen, zodat gebruikers ze niet zelf hoeven te onthouden.
 
 ## Tijdsgrenzen
 
-Gebieden kunnen het volgende definiëren:
+Gebouwen kunnen het volgende definiëren:
 
 - minimale en maximale opzegtermijn voor het maken van een boeking;
 - minimale en maximale opzegtermijn voor het verwijderen van een boeking;
@@ -17,11 +17,11 @@ Gebieden kunnen het volgende definiëren:
 
 MRBS kan het aantal boekingen van een gebruiker of de totale geboekte tijd over een dag, week, maand, jaar of alle toekomstige boekingen beperken.
 
-Er bestaan ​​grenzen op gebieds- en mondiaal bereik. Documenteer het resulterende beleid voor gebruikers, vooral als er meerdere limieten tegelijk van toepassing zijn.
+Er bestaan ​​grenzen op gebouw- en mondiaal bereik. Documenteer het resulterende beleid voor gebruikers, vooral als er meerdere limieten tegelijk van toepassing zijn.
 
 ## Gelijktijdige boekingen
 
-Standaard kan een kamer geen overlappende boekingen bevatten. Aanvullend beleid kan voorkomen dat een gebruiker gelijktijdige boekingen voor kamers of gebieden heeft.
+Standaard kan een ruimte geen overlappende boekingen bevatten. Aanvullend beleid kan voorkomen dat een gebruiker gelijktijdige boekingen voor ruimtes of gebouwen heeft.
 
 ## Goedkeuring
 
@@ -47,4 +47,4 @@ Test voor elke belangrijke regel:
 - een meerdaagse boeking;
 - een normale gebruiker;
 - een beheerder; En
-- een boeking is verplaatst tussen gebieden.
+- een boeking is verplaatst tussen gebouwen.

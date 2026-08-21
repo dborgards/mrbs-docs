@@ -339,6 +339,23 @@ LANGUAGE_REFINEMENTS = {
         "## Maak een kamer": "## Maak een ruimte",
         "2. Voeg een kamer toe.": "2. Voeg een ruimte toe.",
         "5. Bewaar de kamer.": "5. Bewaar de ruimte.",
+        "Gebieden": "Gebouwen",
+        "gebieden": "gebouwen",
+        "Gebied": "Gebouw",
+        "gebied": "gebouw",
+        "Kamers": "Ruimtes",
+        "kamers": "ruimtes",
+        "Kamer": "Ruimte",
+        "kamer": "ruimte",
+        "Gebouws": "Gebouw",
+        "gebouws": "gebouw",
+        "**nieuw** gebouwen": "**nieuwe** gebouwen",
+        "grondstoffen": "andere middelen",
+        "Uw installatie onthoudt mogelijk de laatst geselecteerde ruimte, ruimte en weergave":
+            "Uw installatie onthoudt mogelijk het laatst geselecteerde gebouw, de ruimte en de weergave",
+        "het gebouwbeleid; En": "het gebouwbeleid; en",
+        "3. Vul [eerste opstelling](getting-started/first-setup.md) in.":
+            "3. Voltooi de [eerste configuratie](getting-started/first-setup.md).",
     },
     "pl": {
         "2. Otwórz **Pokoje**.": "2. Otwórz **Pokoje**.",

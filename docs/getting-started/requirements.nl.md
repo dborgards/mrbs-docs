@@ -55,7 +55,7 @@ Het upgradeaccount kan gescheiden zijn van het toepassingsaccount met lagere bev
 
 Je moet weten:
 
-- de tijdzone van de geboekte kamers;
+- de tijdzone van de geboekte ruimtes;
 - of u MySQL/MariaDB of PostgreSQL gaat gebruiken;
 - de databasehost, naam, gebruikersnaam en wachtwoord;
 - de openbare URL waarop MRBS wordt aangeboden; en

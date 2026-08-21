@@ -13,7 +13,7 @@ Privévelden en boekingsgegevens blijven onderworpen aan toegangscontrole.
 Rapporten kunnen worden gefilterd op:
 
 - datumbereik;
-- gebied of kamer;
+- gebouw of ruimte;
 - boekingstype;
 - maker;
 - beschrijving of andere boekingsvelden; en
@@ -33,4 +33,4 @@ Beheerders kunnen geselecteerde rapporten zonder normale authenticatie openbaar 
 
 !!! warning
 
-    Toegang tot openbare rapporten kan boekingsinformatie onthullen. Beperk de toegestane gebieden en kamers, gebruik moeilijk te raden sleutels en controleer het resultaat terwijl u bent uitgelogd voordat u een link publiceert.
+    Toegang tot openbare rapporten kan boekingsinformatie onthullen. Beperk de toegestane gebouwen en ruimtes, gebruik moeilijk te raden sleutels en controleer het resultaat terwijl u bent uitgelogd voordat u een link publiceert.

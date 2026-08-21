@@ -13,7 +13,7 @@ Deze handleiding reorganiseert de documentatie die wordt meegeleverd met MRBS 1.
 | `README.sqlapi` | Database-abstractie-informatie |
 | `web/config.inc.php-sample` | Minimale siteconfiguratie |
 | `web/systemdefaults.inc.php` | Gedocumenteerde wereldwijde standaardinstellingen |
-| `web/areadefaults.inc.php` | Gedocumenteerde standaardwaarden voor nieuwe gebieden |
+| `web/areadefaults.inc.php` | Gedocumenteerde standaardwaarden voor nieuwe gebouwen |
 
 Blader door de exacte bronbestanden voor de release op [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.12.2).
 
