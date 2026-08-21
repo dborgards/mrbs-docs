@@ -46,11 +46,11 @@ MRBS は、会議室やその他の共有リソースを予約するための無
 
 ## 自分の道を選択してください
 
-=== 「新規設置」
+=== 「新規インストール」
 
     1. [要件](getting-started/requirements.md)をご確認ください。
-    2. [インストールガイド](getting-started/installation.md) をフォローしてください。
-    3. [最初のセットアップ](getting-started/first-setup.md) を完了します。
+    2. [インストールガイド](getting-started/installation.md)に従ってください。
+    3. [初期設定](getting-started/first-setup.md)を完了してください。
 
 === 「既存のインストール」
 
