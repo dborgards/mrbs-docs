@@ -38,7 +38,21 @@ $kiosk_mode_enabled = false;
 $search['count'] = 30;
 ```
 
-Usar booleanos reales, terminar las instrucciones con `;` y no añadir `?>`.
+Use booleanos reales, no cadenas:
+
+```php
+$mail_settings['disabled'] = false;   // Correcto
+$mail_settings['disabled'] = "false"; // Incorrecto: cadena no vacía
+```
+
+Las matrices pueden usar cualquiera de las sintaxis admitidas por PHP:
+
+```php
+$auth['admin'] = array('alice', 'bob');
+$report_open_areas = [1, 3];
+```
+
+Termine las instrucciones con `;` y no añada `?>`.
 
 ## Configuración mínima
 
@@ -60,13 +74,42 @@ esquema. `127.0.0.1` fuerza TCP cuando MySQL interpreta `localhost` como socket.
 
 ### Elegir la base
 
-Use `$dbsys = 'mysql'` para MySQL/MariaDB y `'pgsql'` para PostgreSQL.
+Para MySQL o MariaDB:
+
+```php
+$dbsys = 'mysql';
+```
+
+Para PostgreSQL:
+
+```php
+$dbsys = 'pgsql';
+```
 
 ### Comportamiento de conexión
 
-Un puerto no estándar se indica con `$db_port`; PostgreSQL puede usar
-`$db_schema`. Active conexiones persistentes solo después de medir y revisar
-transacciones y bloqueos.
+En MySQL, `localhost` puede seleccionar un socket Unix. Use `127.0.0.1` para
+forzar TCP. Un puerto no estándar se indica por separado:
+
+```php
+$db_host = '127.0.0.1';
+$db_port = 3306;
+```
+
+PostgreSQL puede seleccionar un esquema:
+
+```php
+$db_schema = 'public';
+```
+
+El prefijo debe coincidir con el esquema instalado:
+
+```php
+$db_tbl_prefix = 'mrbs_';
+```
+
+Active conexiones persistentes solo después de medir y revisar transacciones
+y bloqueos.
 
 ## URL y proxy inverso
 
@@ -84,12 +127,25 @@ $auth['admin_must_obey_policies'] = true;
 ```
 
 No conservar usuarios de ejemplo. Probar usuario normal, administrador y
-visitante sin sesión.
+visitante sin sesión. Véase
+[Autenticación](../authentication/index.md).
+
+Un sistema externo requiere sus propios ajustes, por ejemplo:
+
+```php
+$auth['type'] = 'ldap';
+$auth['session'] = 'php';
+```
 
 ## Control de acceso
 
-Revise conjuntamente acceso público, informes, quiosco y privacidad.
-`$auth['only_admin_can_book']` puede limitar las reservas a administradores.
+Revise conjuntamente acceso público, informes, quiosco y privacidad:
+
+```php
+$auth['deny_public_access'] = true;
+$auth['only_admin_can_book'] = false;
+$auth['admin_must_obey_policies'] = true;
+```
 
 ## Calendario e interfaz
 
@@ -122,20 +178,19 @@ $smtp_settings['port'] = 587;
 $smtp_settings['secure'] = 'tls';
 ```
 
-Mantener la verificación de certificados y proteger las credenciales.
+Mantenga la verificación de certificados y proteja las credenciales. Véase
+[Notificaciones por correo](email.md).
 
 ## Idioma y textos locales
 
 ```php
 $default_language_tokens = 'es';
-$vocab_override['es']['mrbs'] = 'Reserva de recursos';
-$vocab_override['es']['room.coffee_machine'] = 'Cafetera';
+```
 
-$select_options['entry.catering'] = array(
-    'c' => 'Café',
-    's' => 'Bocadillos'
-);
-$is_mandatory_field['entry.catering'] = true;
+Personalice etiquetas sin modificar `web/lang/lang.*`:
+
+```php
+$vocab_override['es']['mrbs'] = 'Reserva de recursos';
 ```
 
 `$vocab_override` evita modificar archivos `lang.*`. Véase
@@ -143,7 +198,18 @@ $is_mandatory_field['entry.catering'] = true;
 
 ## Campos personalizados
 
-Crear primero las columnas. Una columna propia de `entry` requiere otra
+Los campos de base de datos propios pueden etiquetarse y configurarse:
+
+```php
+$vocab_override['es']['room.coffee_machine'] = 'Cafetera';
+$select_options['entry.catering'] = array(
+    'c' => 'Café',
+    's' => 'Bocadillos'
+);
+$is_mandatory_field['entry.catering'] = true;
+```
+
+Cree primero las columnas. Una columna propia de `entry` requiere otra
 idéntica en `repeat`.
 
 Véase [Campos personalizados](custom-fields.md) para tipos, esquema, validación
@@ -158,12 +224,24 @@ absoluta:
 require '/etc/mrbs/database-secrets.php';
 ```
 
-El archivo debe quedar fuera de la raíz web. Compruebe también que una variable
-de entorno obligatoria no esté vacía.
+El archivo debe quedar fuera de la raíz web. También se pueden leer variables
+de entorno de forma explícita:
+
+```php
+$db_password = getenv('MRBS_DB_PASSWORD');
+```
+
+Compruebe que una variable de entorno obligatoria no esté vacía.
 
 ## Multisitio
 
-En multisitio, cada sitio necesita como mínimo un prefijo de tablas distinto.
+En multisitio, cada sitio necesita como mínimo un prefijo de tablas distinto:
+
+```php
+$multisite = true;
+$db_tbl_prefix = 'madrid_';
+```
+
 Autenticación, correo y tema pueden variar. Véase
 [Multisitio](../operations/multisite.md).
 
@@ -192,5 +270,22 @@ contraseñas ni datos privados.
 
 ## Organización recomendada
 
-Mantenga el archivo corto, agrupe zona horaria, base, autenticación y
-modificaciones, y comente el motivo de valores no evidentes.
+Mantenga el archivo corto y agrupe sus ajustes:
+
+```php
+<?php
+declare(strict_types=1);
+namespace MRBS;
+
+// Zona horaria
+$timezone = 'Europe/Madrid';
+
+// Base de datos
+$dbsys = 'mysql';
+
+// Autenticación
+$auth['type'] = 'db';
+$auth['session'] = 'php';
+```
+
+Comente el motivo de los valores no evidentes.

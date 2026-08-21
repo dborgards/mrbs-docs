@@ -15,6 +15,7 @@ locales.
 Copiar a `config.inc.php` solo las asignaciones que haya que modificar:
 
 ```php
+// Copiado de systemdefaults.inc.php y modificado para este sitio.
 $default_view = "week";
 ```
 
@@ -44,8 +45,24 @@ configuran desde **Salas**.
 
 ## Organizar modificaciones
 
-Agrupe ajustes relacionados y explique decisiones no evidentes. No copie todo
-el archivo de valores, pues dificulta las actualizaciones.
+Agrupe ajustes relacionados:
+
+```php
+/******************
+ * Autenticación
+ ******************/
+$auth["type"] = "db";
+$auth["session"] = "php";
+
+/**********
+ * Correo
+ **********/
+$mail_settings['admin_backend'] = 'smtp';
+$smtp_settings['host'] = 'mail.example.org';
+```
+
+Explique las decisiones no evidentes. No copie todo el archivo de valores,
+pues dificulta las actualizaciones.
 
 ## Aplicar cambios con seguridad
 
