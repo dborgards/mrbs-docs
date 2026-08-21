@@ -597,7 +597,13 @@ LANGUAGE_REFINEMENTS = {
         "Problemlänkar tillhandahåller härkomst, inte en ersättning för den aktuella konfigurationsreferensen.":
             "Länkarna till ärendena dokumenterar ursprunget men ersätter inte den aktuella konfigurationsreferensen.",
     },
-    "th": {},
+    "th": {
+        "ติดตาม[คู่มือการติดตั้ง]": "ทำตาม[คู่มือการติดตั้ง]",
+        "กรอก [การตั้งค่าครั้งแรก]": "ดำเนิน[การตั้งค่าเริ่มต้น]",
+        " ให้สมบูรณ์": "ให้เสร็จสมบูรณ์",
+        "อ่าน [คู่มือการอัพเกรด]": "อ่าน[คู่มือการอัปเกรด]",
+        "**ห้อง**.": "**ห้อง**",
+    },
     "tr": {
         "2. **Odalar**'yi açın.": "2. **Salonlar** bölümünü açın.",
         "## Bir oda oluştur": "## Bir salon oluştur",

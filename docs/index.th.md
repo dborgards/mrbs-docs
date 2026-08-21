@@ -49,12 +49,12 @@ MRBS เป็นเว็บแอปพลิเคชันฟรีสำห
 === "การติดตั้งใหม่"
 
     1. ตรวจสอบ [ความต้องการ](getting-started/requirements.md)
-    2. ติดตาม[คู่มือการติดตั้ง](getting-started/installation.md).
-    3. กรอก [การตั้งค่าครั้งแรก](getting-started/first-setup.md) ให้สมบูรณ์
+    2. ทำตาม[คู่มือการติดตั้ง](getting-started/installation.md)
+    3. ดำเนิน[การตั้งค่าเริ่มต้น](getting-started/first-setup.md)ให้เสร็จสมบูรณ์
 
 === "การติดตั้งที่มีอยู่"
 
-    1. อ่าน [คู่มือการอัพเกรด](operations/upgrading.md).
+    1. อ่าน[คู่มือการอัปเกรด](operations/upgrading.md)
     2. สำรองทั้งฐานข้อมูลและการกำหนดค่า
     3. ตรวจสอบ [1.12.2 บันทึกประจำรุ่น](reference/release-notes.md)
 
