@@ -18,7 +18,7 @@ A **terület** olyan szobákat csoportosít, amelyeknek közös a helye, menetre
 2. Nyissa meg a **Tárgyalók** oldalt.
 3. Adjon hozzá egy területet.
 4. Állítsa be az időzónát, a nyitvatartási időt, az időfelbontást és a foglalási szabályzatot.
-5. Mentse a helyet.
+5. Mentse a területet.
 
 Az adatbázisban tárolt területbeállítások erre a területre vonatkoznak. A `areadefaults.inc.php` módosításai vagy az ezzel egyenértékű felülírások csak a később létrehozott területeket érintik.
 

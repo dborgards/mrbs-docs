@@ -273,8 +273,10 @@ LANGUAGE_REFINEMENTS = {
     },
     "hu": {
         "2. Nyitva **Szobák**.": "2. Nyissa meg a **Tárgyalók** oldalt.",
-        "5. Mentsd meg a területet.": "5. Mentse a helyet.",
+        "5. Mentsd meg a területet.": "5. Mentse a területet.",
         "5. Mentsd meg a szobát.": "5. Mentse a tárgyalót.",
+        "2026. július 26-án csak a `support request` címkéhez":
+            "A `support request` címkéhez 2026. július 26-án",
     },
     "id": {
         "5. Selamatkan area tersebut.": "5. Simpan area tersebut.",
