@@ -30,7 +30,7 @@ MRBS ialah aplikasi berasaskan web percuma untuk menempah bilik mesyuarat dan su
 
     ---
 
-    Konfigurasikan kawasan, bilik, pengguna, pengesahan, e-mel dan dasar tempahan.
+    Konfigurasikan lokasi, bilik, pengguna, pengesahan, e-mel dan dasar tempahan.
 
     [:octicons-arrow-right-24: Panduan pentadbir](admin-guide/areas-and-rooms.md)
 
@@ -56,7 +56,7 @@ MRBS ialah aplikasi berasaskan web percuma untuk menempah bilik mesyuarat dan su
 
     1. Baca [panduan naik taraf](operations/upgrading.md).
     2. Sandarkan pangkalan data dan konfigurasi.
-    3. Semak [1.12.2 nota keluaran](reference/release-notes.md).
+    3. Semak [nota keluaran 1.12.2](reference/release-notes.md).
 
 === "Perlu mengkonfigurasi sesuatu"
 
@@ -74,6 +74,6 @@ MRBS ialah aplikasi berasaskan web percuma untuk menempah bilik mesyuarat dan su
 - MySQL dan PostgreSQL sokongan
 - Berbilang kaedah pengesahan dan tahap akses
 - Pemberitahuan e-mel, laporan dan eksport kalendar
-- Berbilang bahasa dan konfigurasi setiap kawasan
+- Berbilang bahasa dan konfigurasi setiap lokasi
 
 MRBS diedarkan di bawah Lesen Awam Am GNU. Kod sumber, muat turun dan penjejakan isu tersedia daripada [MRBS projek pada GitHub](https://github.com/meeting-room-booking-system/mrbs-code).

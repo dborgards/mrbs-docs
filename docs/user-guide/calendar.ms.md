@@ -1,12 +1,12 @@
 # Kalendar dan navigasi
 
-MRBS mempersembahkan tempahan mengikut kawasan dan bilik. Gunakan paparan kalendar untuk beralih antara tarikh, membandingkan ketersediaan dan membuka butiran tempahan.
+MRBS mempersembahkan tempahan mengikut lokasi dan bilik. Gunakan paparan kalendar untuk beralih antara tarikh, membandingkan ketersediaan dan membuka butiran tempahan.
 
-## Pilih kawasan dan bilik
+## Pilih lokasi dan bilik
 
-Kawasan mengandungi satu atau lebih bilik atau sumber. Pilih kawasan dahulu, kemudian pilih bilik individu atau pilihan untuk melihat semua bilik jika tersedia.
+Lokasi mengandungi satu atau lebih bilik atau sumber. Pilih lokasi dahulu, kemudian pilih bilik individu atau pilihan untuk melihat semua bilik jika tersedia.
 
-Pemasangan anda mungkin mengingati kawasan, bilik dan paparan terakhir yang dipilih dalam penyemak imbas.
+Pemasangan anda mungkin mengingati lokasi, bilik dan paparan terakhir yang dipilih dalam penyemak imbas.
 
 ## Paparan kalendar
 
@@ -26,7 +26,7 @@ Pilih tempahan untuk melihat butirannya. Apa yang anda boleh lihat bergantung pa
 - sama ada anda telah log masuk;
 - sama ada tempahan adalah peribadi;
 - tahap akses anda;
-- dasar kawasan; dan
+- dasar lokasi; dan
 - medan tersuai khusus pemasangan.
 
 Warna tempahan biasanya mewakili jenis tempahan. MRBS mentakrifkan jenis dalaman dan luaran secara lalai, tetapi pentadbir boleh menukar kedua-dua label dan warna.

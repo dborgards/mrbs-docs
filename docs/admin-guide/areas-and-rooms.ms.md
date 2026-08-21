@@ -1,10 +1,10 @@
-# Kawasan dan bilik
+# Lokasi dan bilik
 
-Kawasan dan bilik merupakan unsur teras dalam pemasangan MRBS.
+Lokasi dan bilik merupakan unsur teras dalam pemasangan MRBS.
 
 ## Rancang hierarki
 
-Gunakan kawasan untuk sumber yang berkongsi tingkah laku penjadualan. Sempadan kawasan yang baik termasuk:
+Gunakan lokasi untuk sumber yang berkongsi tingkah laku penjadualan. Sempadan lokasi yang baik termasuk:
 
 - bangunan atau kampus;
 - zon waktu;
@@ -16,7 +16,7 @@ Gunakan bilik untuk sumber individu yang dikhaskan oleh orang ramai.
 
 ## Tetapan lokasi
 
-Pentadbiran kawasan mengawal tetapan seperti:
+Pentadbiran lokasi mengawal tetapan seperti:
 
 - zon waktu;
 - penjadualan berasaskan masa atau berdasarkan tempoh;
@@ -29,21 +29,21 @@ Pentadbiran kawasan mengawal tetapan seperti:
 - pendaftaran; dan
 - jenis tempahan lalai.
 
-Tetapan yang disimpan untuk kawasan sedia ada disimpan dalam pangkalan data.
+Tetapan yang disimpan untuk lokasi sedia ada disimpan dalam pangkalan data.
 
 !!! important
 
-    `areadefaults.inc.php` membekalkan lalai untuk kawasan **baharu**. Menukarnya tidak mengemas kini kawasan sedia ada. Edit kawasan sedia ada melalui **Bilik**.
+    `areadefaults.inc.php` membekalkan lalai untuk lokasi **baharu**. Menukarnya tidak mengemas kini lokasi sedia ada. Edit lokasi sedia ada melalui **Bilik**.
 
 ## Tetapan bilik
 
 Beri setiap bilik nama yang unik dan boleh dikenali. Perihalan boleh termasuk kapasiti, peralatan, kebolehaksesan atau arahan lokasi.
 
-Medan hubungan pentadbir boleh digunakan untuk pemberitahuan dan pengurusan yang diwakilkan. Pastikan alamat terkini, terutamanya apabila pentadbir kawasan atau bilik menerima mesej tempahan.
+Medan hubungan pentadbir boleh digunakan untuk pemberitahuan dan pengurusan yang diwakilkan. Pastikan alamat terkini, terutamanya apabila pentadbir lokasi atau bilik menerima mesej tempahan.
 
 ## Mod tempoh
 
-Mod tempoh menggantikan masa jam dengan slot yang dinamakan, seperti pelajaran atau syif. Tentukan tempoh dalam konfigurasi sebelum membuat atau menukar kawasan yang menggunakannya.
+Mod tempoh menggantikan masa jam dengan slot yang dinamakan, seperti pelajaran atau syif. Tentukan tempoh dalam konfigurasi sebelum membuat atau menukar lokasi yang menggunakannya.
 
 Perubahan kepada jadual waktu langsung boleh menjejaskan cara tempahan sedia ada dipaparkan. Rancang dan uji perubahan tempoh yang ketara sebelum menggunakannya dalam pengeluaran.
 

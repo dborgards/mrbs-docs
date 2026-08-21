@@ -63,7 +63,7 @@ Buat, tukar dan padamkan tempahan ujian. Semak:
 
 - pengirim dan alamat balas;
 - dimaksudkan Kepada dan penerima Sk;
-- penghantaran pentadbir kawasan dan bilik;
+- penghantaran pentadbir lokasi dan bilik;
 - HTML dan pemaparan teks biasa;
 - Tingkah laku lampiran iCalendar; dan
 - log pelayan mel apabila mesej tidak sampai.

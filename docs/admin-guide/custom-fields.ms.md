@@ -126,13 +126,13 @@ Jadikan medan wajib di mana-mana:
 $is_mandatory_field['entry.catering'] = true;
 ```
 
-Atau hanya di kawasan dengan ID pangkalan data 1 dan 3:
+Atau hanya di lokasi dengan ID pangkalan data 1 dan 3:
 
 ```php
 $is_mandatory_field['entry.catering'] = array(1, 3);
 ```
 
-Peraturan mandatori khusus kawasan hanya digunakan pada medan `entry`. Kotak semak wajib mesti ditanda sebelum penyerahan.
+Peraturan mandatori khusus lokasi hanya digunakan pada medan `entry`. Kotak semak wajib mesti ditanda sebelum penyerahan.
 
 Medan peribadi peribadi disokong untuk `entry` dan `users`:
 
@@ -223,7 +223,7 @@ Rekod setiap lajur tersuai dalam dokumentasi operasi tapak dan semak semula sele
 - Membuat, mengedit, melihat, menyalin dan memadam tempahan berfungsi.
 - Siri berulang dan satu kejadian boleh diedit dengan betul.
 - Lalai pangkalan data digunakan pada rekod baharu.
-- Tingkah laku yang diperlukan, peribadi, pilih, senarai data dan pengesahan berfungsi mengikut peranan dan kawasan.
+- Tingkah laku yang diperlukan, peribadi, pilih, senarai data dan pengesahan berfungsi mengikut peranan dan lokasi.
 - Label muncul dalam setiap bahasa yang ditetapkan.
 - Carian, laporan, e-mel, eksport kalendar dan import/eksport menunjukkan nilai selamat.
 - Pentadbiran bilik dan pengguna hanya memaparkan medan yang dimaksudkan.

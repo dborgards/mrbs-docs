@@ -35,7 +35,7 @@ Simpan prosedur pemulihan yang berasingan untuk akses pentadbir.
 
 ## Masa adalah salah
 
-Sahkan zon waktu bilik, zon waktu kawasan, global `$timezone`, PHP zon waktu dan peralihan penjimatan siang. Gunakan zon waktu bilik, tidak semestinya pelayan atau pentadbir.
+Sahkan zon waktu bilik, zon waktu lokasi, global `$timezone`, PHP zon waktu dan peralihan penjimatan siang. Gunakan zon waktu bilik, tidak semestinya pelayan atau pentadbir.
 
 ## E-mel tidak sampai
 
@@ -46,7 +46,7 @@ Sahkan acara dan jenis penerima yang didayakan, kemudian semak alamat pengirim, 
 Penyebab biasa termasuk:
 
 - mengedit fail lalai dan bukannya `config.inc.php`;
-- menukar lalai kawasan apabila kawasan sedia ada mempunyai tetapan pangkalan data;
+- menukar lalai lokasi apabila lokasi sedia ada mempunyai tetapan pangkalan data;
 - mengedit penempatan atau tapak yang berbeza dalam mod berbilang tapak;
 - cache opcode PHP; dan
 - tugasan konfigurasi kemudian mengatasi tugasan sebelumnya.

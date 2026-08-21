@@ -13,7 +13,7 @@ Medan peribadi dan butiran tempahan kekal tertakluk kepada kawalan akses.
 Laporan boleh ditapis oleh:
 
 - julat tarikh;
-- kawasan atau bilik;
+- lokasi atau bilik;
 - jenis tempahan;
 - pencipta;
 - penerangan atau medan tempahan lain; dan
@@ -33,4 +33,4 @@ Pentadbir boleh mendedahkan laporan yang dipilih tanpa pengesahan biasa mengguna
 
 !!! warning
 
-    Akses laporan awam boleh mendedahkan maklumat tempahan. Hadkan kawasan dan bilik yang dibenarkan, gunakan kunci yang tidak boleh diakses dan sahkan keputusan semasa log keluar sebelum menerbitkan pautan.
+    Akses laporan awam boleh mendedahkan maklumat tempahan. Hadkan lokasi dan bilik yang dibenarkan, gunakan kunci yang tidak boleh diakses dan sahkan keputusan semasa log keluar sebelum menerbitkan pautan.

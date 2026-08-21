@@ -6,7 +6,7 @@ MRBS menggunakan tiga tahap akses:
 | --- | --- | --- |
 | 0 | Pengguna tidak dikenali | Lihat maklumat yang dibenarkan kepada orang ramai |
 | 1 | Pengguna yang disahkan | Buat tempahan dan uruskan tempahan mereka sendiri |
-| 2 | Pentadbir | Urus bilik, kawasan, pengguna dan tempahan pengguna lain |
+| 2 | Pentadbir | Urus bilik, lokasi, pengguna dan tempahan pengguna lain |
 
 Kebenaran tepat bergantung pada pengesahan, sesi dan tetapan dasar tempahan.
 
@@ -22,9 +22,9 @@ Dengan LDAP, SAML, WordPress, Joomla atau penyedia luaran lain, bukti kelayakan 
 
 Jangan cipta bukti kelayakan tempatan yang pendua apabila penyedia luaran ialah sumber identiti yang berwibawa.
 
-## Pentadbir kawasan dan bilik
+## Pentadbir lokasi dan bilik
 
-Kenalan kawasan dan bilik boleh menerima pemberitahuan dan, bergantung pada dasar, uruskan tempahan untuk sumber mereka. Gunakan peranan ini untuk mewakilkan kerja harian tanpa memberikan pentadbiran seluruh sistem.
+Kenalan lokasi dan bilik boleh menerima pemberitahuan dan, bergantung pada dasar, uruskan tempahan untuk sumber mereka. Gunakan peranan ini untuk mewakilkan kerja harian tanpa memberikan pentadbiran seluruh sistem.
 
 ## Hadkan keupayaan
 

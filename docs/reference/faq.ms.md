@@ -30,7 +30,7 @@ Pastikan `$db_database`, `$db_login` dan `$db_password` konsisten dengan nilai p
 
 ### Mengapa perubahan konfigurasi tidak mempunyai kesan?
 
-Pastikan anda mengedit `config.inc.php` yang benar-benar dimuatkan oleh pemasangan dan tapak ini. Nilai yang ditetapkan kemudian menggantikan nilai sebelumnya. Tetapan kawasan sedia ada disimpan dalam pangkalan data; perubahan pada `areadefaults.inc.php` hanya menukar nilai lalai kawasan baharu. Dalam mod berbilang tapak, semak tapak yang dipilih serta konfigurasinya. Jika perlu, kosongkan atau mulakan semula cache opcode PHP.
+Pastikan anda mengedit `config.inc.php` yang benar-benar dimuatkan oleh pemasangan dan tapak ini. Nilai yang ditetapkan kemudian menggantikan nilai sebelumnya. Tetapan lokasi sedia ada disimpan dalam pangkalan data; perubahan pada `areadefaults.inc.php` hanya menukar nilai lalai lokasi baharu. Dalam mod berbilang tapak, semak tapak yang dipilih serta konfigurasinya. Jika perlu, kosongkan atau mulakan semula cache opcode PHP.
 
 Lihat [config.inc.php secara mendalam](../admin-guide/config-file.md) dan [Menyelesaikan masalah](../operations/troubleshooting.md).
 
@@ -105,19 +105,19 @@ Lihat [isu #3986](https://github.com/meeting-room-booking-system/mrbs-code/issue
 
 Tidak. Nilai bilik `capacity` ialah metadata bilik yang dipaparkan oleh MRBS; ia tidak dibandingkan secara automatik dengan kiraan peserta tempahan. Jika tapak mesti menguatkuasakan peraturan ini, tambahkan medan tersuai kiraan peserta yang sama pada `entry` dan `repeat`, kemudian laksanakan dan kekalkan pengesahan bahagian pelayan. Pengesahan pihak pelanggan sahaja tidak mencukupi.
 
-Jika pendaftaran didayakan, kapasiti acaranya mengawal pendaftaran untuk acara itu; ia tidak secara automatik memilih bilik bersaiz sesuai. Lihat [isu #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Kawasan dan bilik](../admin-guide/areas-and-rooms.md) dan [Medan tersuai](../admin-guide/custom-fields.md).
+Jika pendaftaran didayakan, kapasiti acaranya mengawal pendaftaran untuk acara itu; ia tidak secara automatik memilih bilik bersaiz sesuai. Lihat [isu #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Lokasi dan bilik](../admin-guide/areas-and-rooms.md) dan [Medan tersuai](../admin-guide/custom-fields.md).
 
-### Bolehkah satu kawasan menggunakan slot 30 minit pada waktu pagi dan slot 15 minit kemudian?
+### Bolehkah satu lokasi menggunakan slot 30 minit pada waktu pagi dan slot 15 minit kemudian?
 
-Bukan melalui konfigurasi kawasan standard. Setiap kawasan mempunyai satu resolusi masa. Gunakan resolusi terkecil yang diperlukan sepanjang hari, atau wujudkan kawasan berasingan jika sumber dan cara operasi mengizinkannya. Resolusi yang berubah mengikut waktu memerlukan penyesuaian kod yang perlu disenggara.
+Bukan melalui konfigurasi lokasi standard. Setiap lokasi mempunyai satu resolusi masa. Gunakan resolusi terkecil yang diperlukan sepanjang hari, atau wujudkan lokasi berasingan jika sumber dan cara operasi mengizinkannya. Resolusi yang berubah mengikut waktu memerlukan penyesuaian kod yang perlu disenggara.
 
 Lihat [isu #4011](https://github.com/meeting-room-booking-system/mrbs-code/issues/4011).
 
 ### Mengapakah pencipta tempahan tidak boleh melihat Edit atau Padam?
 
-Semak polisi tempahan kawasan sedia ada melalui **Bilik**. Had dan peraturan pengeditan awal/masa hadapan untuk tempahan yang lalu boleh mengalih keluar tindakan tersebut walaupun daripada pencipta. Sahkan juga identiti yang dilog masuk, pemilikan, status pentadbir dan sama ada item itu adalah satu kejadian atau satu siri.
+Semak polisi tempahan lokasi sedia ada melalui **Bilik**. Had dan peraturan pengeditan awal/masa hadapan untuk tempahan yang lalu boleh mengalih keluar tindakan tersebut walaupun daripada pencipta. Sahkan juga identiti yang dilog masuk, pemilikan, status pentadbir dan sama ada item itu adalah satu kejadian atau satu siri.
 
-Menukar `areadefaults.inc.php` tidak mengemas kini kawasan sedia ada. Lihat [isu #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) dan [Polisi tempahan](../admin-guide/booking-policies.md).
+Menukar `areadefaults.inc.php` tidak mengemas kini lokasi sedia ada. Lihat [isu #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) dan [Polisi tempahan](../admin-guide/booking-policies.md).
 
 ### Adakah bilik dipilih dalam tempahan berbilang bilik dipautkan secara kekal?
 
@@ -129,7 +129,7 @@ Lihat [isu #2223](https://github.com/meeting-room-booking-system/mrbs-code/issue
 
 Standard MRBS menggunakan tahap akses 0, 1 dan 2. Peranan angka tambahan dan kebenaran khusus halaman memerlukan penyesuaian keizinan tempatan, ujian dan semakan selepas setiap peningkatan. Tampalan daripada isu lama bukan pilihan konfigurasi yang disokong.
 
-Lebih suka delegasi kawasan/bilik standard dan laporan awam dengan senarai dibenarkan sempit yang memenuhi keperluan. Lihat [isu #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) dan [Pengguna dan kebenaran](../admin-guide/users-and-permissions.md).
+Lebih suka delegasi lokasi/bilik standard dan laporan awam dengan senarai dibenarkan sempit yang memenuhi keperluan. Lihat [isu #3999](https://github.com/meeting-room-booking-system/mrbs-code/issues/3999) dan [Pengguna dan kebenaran](../admin-guide/users-and-permissions.md).
 
 ## E-mel, bahasa dan masa
 
@@ -144,7 +144,7 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Untuk pilihan pertama, tetapkan `$mail_settings['recipients']`. Pastikan alamat e-mel pentadbir kawasan dan bilik sentiasa dikemas kini dalam MRBS. Apabila penempah perlu dimaklumkan, pengguna LDAP mesti mempunyai atribut e-mel yang boleh dibaca dan dipetakan dengan betul. Kemudian uji operasi cipta, ubah dan padam secara berasingan.
+Untuk pilihan pertama, tetapkan `$mail_settings['recipients']`. Pastikan alamat e-mel pentadbir lokasi dan bilik sentiasa dikemas kini dalam MRBS. Apabila penempah perlu dimaklumkan, pengguna LDAP mesti mempunyai atribut e-mel yang boleh dibaca dan dipetakan dengan betul. Kemudian uji operasi cipta, ubah dan padam secara berasingan.
 
 Lihat [isu #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) dan [Pemberitahuan e-mel](../admin-guide/email.md).
 
@@ -158,7 +158,7 @@ Biarkan `$override_locale` kosong untuk menggunakan MRBS pemilihan automatik. Li
 
 Semak, mengikut urutan:
 
-1. zon waktu bilik dan kawasan;
+1. zon waktu bilik dan lokasi;
 2. global `$timezone`;
 3. PHP zon waktu dan pakej data zon waktu;
 4. peralihan penjimatan siang tarikh yang terjejas; dan
@@ -188,7 +188,7 @@ $report_open_areas = [1];
 $report_open_rooms = [];
 ```
 
-Gunakan kunci yang sukar diteka, senarai sempit kawasan dan bilik yang dibenarkan, HTTPS serta penjadual yang dilindungi. Uji output sebenar semasa log keluar. URL laporan pada hakikatnya ialah bukti kelayakan dan boleh bocor melalui log atau sejarah pelayaran.
+Gunakan kunci yang sukar diteka, senarai sempit lokasi dan bilik yang dibenarkan, HTTPS serta penjadual yang dilindungi. Uji output sebenar semasa log keluar. URL laporan pada hakikatnya ialah bukti kelayakan dan boleh bocor melalui log atau sejarah pelayaran.
 
 Lihat [isu #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) dan [Carian dan laporan](../user-guide/search-and-reports.md).
 

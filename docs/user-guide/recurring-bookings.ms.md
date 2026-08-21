@@ -28,7 +28,7 @@ Perbezaan yang sama berlaku apabila mengira ke belakang dari akhir bulan.
 Setiap kejadian yang dijana disemak. Satu siri boleh gagal apabila:
 
 - satu atau lebih tarikh bercanggah dengan tempahan sedia ada;
-- kejadian melanggar dasar kawasan;
+- kejadian melanggar dasar lokasi;
 - siri tersebut melebihi bilangan entri maksimum yang ditetapkan; atau
 - tarikh tamat yang diminta adalah di luar tetingkap tempahan yang dibenarkan.
 

@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Nilai kawasan yang telah disimpan dalam pangkalan data diedit melalui **Bilik**. Menukar `areadefaults.inc.php` atau menimpa dalam `config.inc.php` tidak menulis semula kawasan sedia ada.
+    Nilai lokasi yang telah disimpan dalam pangkalan data diedit melalui **Bilik**. Menukar `areadefaults.inc.php` atau menimpa dalam `config.inc.php` tidak menulis semula lokasi sedia ada.
 
 ## PHP sintaks
 
@@ -180,7 +180,7 @@ Pemformatan tarikh dan masa adalah sedar setempat. Salin entri `$datetime_format
 
 ## Peraturan tempahan
 
-Banyak peraturan tempahan tergolong dalam kawasan dan ditadbir dalam pangkalan data. Tetapan global boleh mengenakan had merentas kawasan atau menyekat keupayaan.
+Banyak peraturan tempahan tergolong dalam lokasi dan ditadbir dalam pangkalan data. Tetapan global boleh mengenakan had merentas lokasi atau menyekat keupayaan.
 
 Simpan penggantian dasar dalam satu bahagian yang dilabel dengan jelas dan dokumenkan sebab perniagaan:
 

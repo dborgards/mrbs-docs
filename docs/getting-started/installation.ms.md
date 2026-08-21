@@ -90,5 +90,5 @@ Jangan edit `systemdefaults.inc.php` atau `areadefaults.inc.php`. Salin hanya te
 Pemisahan ini penting semasa naik taraf:
 
 - `systemdefaults.inc.php` mengandungi lalai aplikasi;
-- `areadefaults.inc.php` mengandungi lalai untuk kawasan yang baru dibuat;
+- `areadefaults.inc.php` mengandungi lalai untuk lokasi yang baru dibuat;
 - `config.inc.php` mengandungi penggantian khusus pemasangan anda.

@@ -52,7 +52,7 @@ $auth['log_credentials'] = false;
 Semak secara kerap:
 
 - akaun pentadbir;
-- kenalan pentadbir kawasan dan bilik;
+- kenalan pentadbir lokasi dan bilik;
 - kunci laporan awam;
 - rahsia pembekal identiti;
 - pemulihan sandaran;

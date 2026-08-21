@@ -10,23 +10,23 @@ Gunakan akaun unik dengan kata laluan yang kukuh. Buat akaun bukan pentadbir yan
 
 Jika anda memilih kaedah pengesahan yang lain, tentukan pemetaan pentadbirnya sebelum meneruskan. Lihat [Pengesahan](../authentication/index.md).
 
-## Buat kawasan
+## Buat lokasi
 
-**kawasan** mengumpulkan bilik yang berkongsi lokasi, jadual waktu atau dasar tempahan. Contohnya termasuk bangunan, pejabat, kampus atau koleksi peralatan.
+**lokasi** mengumpulkan bilik yang berkongsi lokasi, jadual waktu atau dasar tempahan. Contohnya termasuk bangunan, pejabat, kampus atau koleksi peralatan.
 
 1. Log masuk sebagai pentadbir.
 2. Buka **Bilik**.
-3. Tambah kawasan.
+3. Tambah lokasi.
 4. Tetapkan zon waktu, waktu buka, peleraian masa dan dasar tempahannya.
 5. Simpan lokasi tersebut.
 
-Tetapan kawasan yang disimpan dalam pangkalan data digunakan untuk kawasan itu. Perubahan kepada `areadefaults.inc.php` atau penggantian yang setara hanya mempengaruhi kawasan yang dibuat kemudian.
+Tetapan lokasi yang disimpan dalam pangkalan data digunakan untuk lokasi itu. Perubahan kepada `areadefaults.inc.php` atau penggantian yang setara hanya mempengaruhi lokasi yang dibuat kemudian.
 
 ## Buat bilik
 
 Setiap sumber yang boleh ditempah diwakili sebagai bilik.
 
-1. Buka kawasan dari **Bilik**.
+1. Buka lokasi dari **Bilik**.
 2. Tambah bilik.
 3. Beri nama dan penerangan yang jelas.
 4. Tambahkan butiran hubungan atau alamat pentadbir jika perlu.

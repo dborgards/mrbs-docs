@@ -9,7 +9,7 @@ MRBS memuatkan tetapan lalai aplikasi terlebih dahulu, kemudian menggunakan peng
 | `config.inc.php` | Tetapan dan rahsia khusus tapak | ya |
 | `config.inc.php-sample` | Titik permulaan untuk konfigurasi baharu | Salin la |
 | `systemdefaults.inc.php` | Aplikasi lalai yang didokumenkan | Tidak |
-| `areadefaults.inc.php` | Lalai untuk kawasan yang baru dibuat | Tidak |
+| `areadefaults.inc.php` | Lalai untuk lokasi yang baru dibuat | Tidak |
 
 Untuk menukar tetapan, salin tugasan yang berkaitan daripada fail lalai ke `config.inc.php`, kemudian tukar nilai yang disalin.
 
@@ -37,11 +37,11 @@ $db_password = "replace-this-password";
 $db_tbl_prefix = "mrbs_";
 ```
 
-## Sistem dan lalai kawasan
+## Sistem dan lalai lokasi
 
-Lalai sistem digunakan secara global melainkan ditindih. Lalai kawasan memulakan rekod kawasan baharu.
+Lalai sistem digunakan secara global melainkan ditindih. Lalai lokasi memulakan rekod lokasi baharu.
 
-Untuk kawasan sedia ada, gunakan antara muka pentadbiran. Ini adalah punca kekeliruan biasa: menukar lalai kawasan tidak menulis semula rekod pangkalan data sedia ada.
+Untuk lokasi sedia ada, gunakan antara muka pentadbiran. Ini adalah punca kekeliruan biasa: menukar lalai lokasi tidak menulis semula rekod pangkalan data sedia ada.
 
 ## Atur penggantian tempatan
 

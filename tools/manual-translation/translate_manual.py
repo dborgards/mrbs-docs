@@ -322,6 +322,9 @@ LANGUAGE_REFINEMENTS = {
     },
     "ms": {
         "5. Selamatkan kawasan itu.": "5. Simpan lokasi tersebut.",
+        "Kawasan": "Lokasi",
+        "kawasan": "lokasi",
+        "[1.12.2 nota keluaran]": "[nota keluaran 1.12.2]",
     },
     "nb": {
         "5. Redd rommet.": "5. Lagre rommet.",

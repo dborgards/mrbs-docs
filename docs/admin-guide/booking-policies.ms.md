@@ -1,10 +1,10 @@
 # Polisi tempahan
 
-Dasar tempahan ditetapkan terutamanya bagi setiap kawasan. Gunakannya untuk menyatakan peraturan operasi dan bukannya bergantung pada pengguna untuk mengingatinya.
+Dasar tempahan ditetapkan terutamanya bagi setiap lokasi. Gunakannya untuk menyatakan peraturan operasi dan bukannya bergantung pada pengguna untuk mengingatinya.
 
 ## Sempadan masa
 
-Kawasan boleh menentukan:
+Lokasi boleh menentukan:
 
 - notis minimum dan maksimum untuk membuat tempahan;
 - notis minimum dan maksimum untuk memadam tempahan;
@@ -17,11 +17,11 @@ Kawasan boleh menentukan:
 
 MRBS boleh mengehadkan bilangan tempahan pengguna atau jumlah masa tempahan sepanjang hari, minggu, bulan, tahun atau semua tempahan akan datang.
 
-Had wujud di kawasan dan skop global. Dokumentasikan dasar yang terhasil untuk pengguna, terutamanya apabila beberapa had dikenakan serentak.
+Had wujud di lokasi dan skop global. Dokumentasikan dasar yang terhasil untuk pengguna, terutamanya apabila beberapa had dikenakan serentak.
 
 ## Tempahan serentak
 
-Secara lalai, bilik tidak boleh mengandungi tempahan bertindih. Dasar tambahan boleh menghalang pengguna daripada mengadakan tempahan serentak merentas bilik atau kawasan.
+Secara lalai, bilik tidak boleh mengandungi tempahan bertindih. Dasar tambahan boleh menghalang pengguna daripada mengadakan tempahan serentak merentas bilik atau lokasi.
 
 ## Kelulusan
 
@@ -47,4 +47,4 @@ Untuk setiap peraturan penting, uji:
 - tempahan berbilang hari;
 - pengguna biasa;
 - seorang pentadbir; dan
-- tempahan dipindahkan antara kawasan.
+- tempahan dipindahkan antara lokasi.

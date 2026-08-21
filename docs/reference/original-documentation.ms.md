@@ -13,7 +13,7 @@ Manual ini menyusun semula dokumentasi yang dihantar dengan MRBS 1.12.2. Fail as
 | `README.sqlapi` | Maklumat abstraksi pangkalan data |
 | `web/config.inc.php-sample` | Konfigurasi tapak minimum |
 | `web/systemdefaults.inc.php` | Kelalaian global yang didokumenkan |
-| `web/areadefaults.inc.php` | Lalai yang didokumenkan untuk kawasan baharu |
+| `web/areadefaults.inc.php` | Lalai yang didokumenkan untuk lokasi baharu |
 
 Semak imbas fail sumber yang tepat untuk keluaran pada [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.12.2).
 

@@ -13,7 +13,7 @@ Lengkapkan borang tempahan:
 - penerangan dan sebarang medan tersuai; dan
 - pilihan privasi, pengesahan atau pendaftaran apabila didayakan.
 
-Simpan tempahan. MRBS menyemak permintaan terhadap tempahan sedia ada dan dasar tempahan kawasan sebelum menulisnya ke pangkalan data.
+Simpan tempahan. MRBS menyemak permintaan terhadap tempahan sedia ada dan dasar tempahan lokasi sebelum menulisnya ke pangkalan data.
 
 !!! tip
 
@@ -30,7 +30,7 @@ Menukar bilik, tarikh atau tempoh menyebabkan MRBS menyemak semula konflik dan d
 Buka tempahan dan pilih padam. Anda biasanya perlu:
 
 - pengguna yang membuat tempahan;
-- pentadbir tempahan untuk kawasan atau bilik; atau
+- pentadbir tempahan untuk lokasi atau bilik; atau
 - seorang pentadbir sistem.
 
 Memadamkan tempahan berulang mungkin menawarkan pilihan antara satu kejadian dan siri lengkap. Semak pengesahan dengan teliti.
@@ -39,11 +39,11 @@ Memadamkan tempahan berulang mungkin menawarkan pilihan antara satu kejadian dan
 
 Apabila tempahan peribadi didayakan, butiran boleh disembunyikan daripada pengguna yang bukan pencipta mahupun pentadbir. Kalendar masih boleh menunjukkan bahawa masa telah diisi.
 
-Tingkah laku privasi ditetapkan setiap kawasan dan boleh menjadi mandatori, pilihan atau ditindih untuk pengguna tertentu.
+Tingkah laku privasi ditetapkan setiap lokasi dan boleh menjadi mandatori, pilihan atau ditindih untuk pengguna tertentu.
 
 ## Kelulusan dan pengesahan
 
-Kawasan boleh memerlukan kelulusan tempahan. Tempahan yang belum selesai direkodkan tetapi masih tertakluk kepada kelulusan oleh pentadbir yang bertanggungjawab.
+Lokasi boleh memerlukan kelulusan tempahan. Tempahan yang belum selesai direkodkan tetapi masih tertakluk kepada kelulusan oleh pentadbir yang bertanggungjawab.
 
 Pengesahan adalah ciri yang berasingan. Bergantung pada konfigurasi, pengguna mungkin diminta untuk mengesahkan tempahan atau pentadbir boleh menghantar peringatan.
 

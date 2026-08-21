@@ -55,11 +55,11 @@ Halaman ini memetakan tugas biasa kepada kumpulan tetapan yang berkaitan dalam M
 | Julat laporan lalai | `$default_report_days` |
 | Pemisah dan pengekodan CSV | Tetapan `$csv_*` |
 | Kunci laporan awam | `$report_keys_enabled`, `$report_keys` |
-| Senarai dibenarkan kawasan/bilik awam | `$report_open_areas`, `$report_open_rooms` |
+| Senarai dibenarkan lokasi/bilik awam | `$report_open_areas`, `$report_open_rooms` |
 
-## Kawasan lalai
+## Lokasi lalai
 
-`web/areadefaults.inc.php` mengandungi lalai kawasan baharu untuk:
+`web/areadefaults.inc.php` mengandungi lalai lokasi baharu untuk:
 
 - mod masa atau tempoh;
 - resolusi dan waktu buka;
@@ -70,4 +70,4 @@ Halaman ini memetakan tugas biasa kepada kumpulan tetapan yang berkaitan dalam M
 - pendaftaran; dan
 - jenis tempahan.
 
-Konfigurasikan kawasan sedia ada melalui antara muka web.
+Konfigurasikan lokasi sedia ada melalui antara muka web.
