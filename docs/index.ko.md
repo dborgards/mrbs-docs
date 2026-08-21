@@ -48,9 +48,9 @@ MRBS는 회의실 및 기타 공유 리소스를 예약할 수 있는 무료 웹
 
 === "새로 설치"
 
-    1. [요구 사항](getting-started/requirements.md)를 확인하세요.
-    2. [설치 가이드](getting-started/installation.md)을 팔로우하세요.
-    3. [첫 번째 설정](getting-started/first-setup.md)를 완성하세요.
+    1. [요구 사항](getting-started/requirements.md)을 확인하세요.
+    2. [설치 가이드](getting-started/installation.md)를 따르세요.
+    3. [첫 번째 설정](getting-started/first-setup.md)을 완료하세요.
 
 === "기존 설치"
 

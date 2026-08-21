@@ -313,6 +313,12 @@ LANGUAGE_REFINEMENTS = {
         "## 방 만들기": "## 회의실 만들기",
         "2. 방을 추가하세요.": "2. 회의실을 추가하세요.",
         "5. 방을 저장하십시오.": "5. 회의실을 저장하십시오.",
+        "[요구 사항](getting-started/requirements.md)를 확인하세요.":
+            "[요구 사항](getting-started/requirements.md)을 확인하세요.",
+        "[설치 가이드](getting-started/installation.md)을 팔로우하세요.":
+            "[설치 가이드](getting-started/installation.md)를 따르세요.",
+        "[첫 번째 설정](getting-started/first-setup.md)를 완성하세요.":
+            "[첫 번째 설정](getting-started/first-setup.md)을 완료하세요.",
     },
     "ms": {
         "5. Selamatkan kawasan itu.": "5. Simpan lokasi tersebut.",
