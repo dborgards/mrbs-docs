@@ -49,18 +49,18 @@ MRBS to bezpłatna aplikacja internetowa służąca do rezerwacji sal konferency
 === „Nowa instalacja”
 
     1. Sprawdź [wymagania](getting-started/requirements.md).
-    2. Postępuj zgodnie z [instrukcja instalacji](getting-started/installation.md).
-    3. Wypełnij [pierwsza konfiguracja](getting-started/first-setup.md).
+    2. Postępuj zgodnie z [instrukcją instalacji](getting-started/installation.md).
+    3. Wykonaj [pierwszą konfigurację](getting-started/first-setup.md).
 
 === „Istniejąca instalacja”
 
     1. Przeczytaj [przewodnik aktualizacji](operations/upgrading.md).
     2. Utwórz kopię zapasową bazy danych i konfiguracji.
-    3. Przejrzyj [Informacje o wersji 1.12.2](reference/release-notes.md).
+    3. Przejrzyj [informacje o wersji 1.12.2](reference/release-notes.md).
 
 === „Muszę coś skonfigurować”
 
-    Zacznij od [przegląd konfiguracji](admin-guide/configuration.md), a następnie użyj [odniesienie do konfiguracji](reference/configuration.md), aby zlokalizować odpowiednie ustawienie.
+    Zacznij od [przeglądu konfiguracji](admin-guide/configuration.md), a następnie użyj [dokumentacji konfiguracji](reference/configuration.md), aby znaleźć odpowiednie ustawienie.
 
 !!! info „Dokumentacja specyficzna dla wydania”
 

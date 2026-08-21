@@ -359,6 +359,17 @@ LANGUAGE_REFINEMENTS = {
     },
     "pl": {
         "2. Otwórz **Pokoje**.": "2. Otwórz **Pokoje**.",
+        "[instrukcja instalacji]": "[instrukcją instalacji]",
+        "Wypełnij [pierwsza konfiguracja]":
+            "Wykonaj [pierwszą konfigurację]",
+        "[Informacje o wersji 1.12.2]":
+            "[informacje o wersji 1.12.2]",
+        "Zacznij od [przegląd konfiguracji]":
+            "Zacznij od [przeglądu konfiguracji]",
+        "użyj [odniesienie do konfiguracji]":
+            "użyj [dokumentacji konfiguracji]",
+        "aby zlokalizować odpowiednie ustawienie":
+            "aby znaleźć odpowiednie ustawienie",
     },
     "pt": {
         "## Crie uma sala": "## Crie uma sala",
