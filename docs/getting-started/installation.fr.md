@@ -36,7 +36,8 @@ cp -R mrbs-1.12.2/web /var/www/mrbs
 
     Examiner `grant.pg.sql` si le compte d’exécution exige des droits explicites.
 
-Les scripts utilisent par défaut le préfixe `mrbs_`.
+Les scripts utilisent par défaut le préfixe `mrbs_`. Si `$db_tbl_prefix` est
+modifié, appliquer le même préfixe de façon cohérente au schéma.
 
 ## 3. Créer la configuration
 
@@ -57,12 +58,24 @@ $db_password = "remplacer-ce-mot-de-passe";
 $db_tbl_prefix = "mrbs_";
 ```
 
-Utiliser `$dbsys = "pgsql";` pour PostgreSQL. Protéger `config.inc.php`, car ce
-fichier contient des secrets.
+Pour PostgreSQL, utiliser :
+
+```php
+$dbsys = "pgsql";
+```
+
+Protéger `config.inc.php`, car ce fichier contient des secrets et ne doit être
+lisible que par le compte du serveur web et les administrateurs de confiance.
 
 ## 4. Ouvrir MRBS
 
-Visiter l’URL configurée. Avec `db`, MRBS demande le premier administrateur.
+Visiter l’URL configurée, par exemple :
+
+```text
+https://salles.example.org/
+```
+
+Avec `db`, MRBS demande le premier administrateur.
 Continuer avec la [configuration initiale](first-setup.md).
 
 ## Responsabilité des fichiers

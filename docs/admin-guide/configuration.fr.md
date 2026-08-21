@@ -14,6 +14,7 @@ MRBS charge les valeurs par défaut puis applique les adaptations locales.
 Copier dans `config.inc.php` uniquement les affectations à modifier :
 
 ```php
+// Copié depuis systemdefaults.inc.php et adapté à ce site.
 $default_view = "week";
 ```
 
@@ -43,8 +44,24 @@ zones existantes se configurent via **Salles**.
 
 ## Organiser les adaptations
 
-Regrouper les réglages associés et expliquer les choix non évidents. Ne pas
-copier tout le fichier de valeurs, ce qui compliquerait les mises à niveau.
+Regrouper les réglages associés :
+
+```php
+/******************
+ * Authentification
+ ******************/
+$auth["type"] = "db";
+$auth["session"] = "php";
+
+/************
+ * Courrier
+ ************/
+$mail_settings['admin_backend'] = 'smtp';
+$smtp_settings['host'] = 'mail.example.org';
+```
+
+Expliquer les choix non évidents. Ne pas copier tout le fichier de valeurs,
+ce qui compliquerait les mises à niveau.
 
 ## Appliquer en sécurité
 
