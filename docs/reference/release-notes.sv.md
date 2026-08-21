@@ -1,4 +1,4 @@
-# MRBS 1.12.2 release notes
+# Versionsinformation för MRBS 1.12.2
 
 MRBS 1.12.2 släpptes den 26 maj 2026. Den här handboken beskriver just den versionen.
 

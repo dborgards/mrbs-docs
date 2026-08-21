@@ -48,15 +48,15 @@ MRBS är ett kostnadsfritt webbprogram för bokning av mötesrum och andra gemen
 
 === "Ny installation"
 
-    1. Kontrollera [krav](getting-started/requirements.md).
-    2. Följ [installationsguide](getting-started/installation.md).
-    3. Fyll i [första installationen](getting-started/first-setup.md).
+    1. Kontrollera [kraven](getting-started/requirements.md).
+    2. Följ [installationsguiden](getting-started/installation.md).
+    3. Slutför den [första konfigurationen](getting-started/first-setup.md).
 
 === "Befintlig installation"
 
-    1. Läs [uppgraderingsguide](operations/upgrading.md).
+    1. Läs [uppgraderingsguiden](operations/upgrading.md).
     2. Säkerhetskopiera både databasen och konfigurationen.
-    3. Granska [1.12.2 release notes](reference/release-notes.md).
+    3. Granska [versionsinformationen för 1.12.2](reference/release-notes.md).
 
 === "Behöver konfigurera något"
 

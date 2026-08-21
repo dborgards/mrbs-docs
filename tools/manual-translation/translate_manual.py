@@ -583,6 +583,19 @@ LANGUAGE_REFINEMENTS = {
         "Ett **område**": "Ett **område**",
         "2. Öppet **Rum**.": "2. Öppna **Rum**.",
         "5. Rädda rummet.": "5. Spara rummet.",
+        "[krav]": "[kraven]",
+        "[installationsguide]": "[installationsguiden]",
+        "Fyll i [första installationen]":
+            "Slutför den [första konfigurationen]",
+        "[uppgraderingsguide]": "[uppgraderingsguiden]",
+        "[1.12.2 release notes]": "[versionsinformationen för 1.12.2]",
+        "# MRBS 1.12.2 release notes": "# Versionsinformation för MRBS 1.12.2",
+        "support-issues": "supportärenden",
+        "förekom i ett issue": "förekom i ett ärende",
+        "innehöll etiketten `support request` enbart 3 076 nummer":
+            "omfattade enbart etiketten `support request` 3 076 ärenden",
+        "Problemlänkar tillhandahåller härkomst, inte en ersättning för den aktuella konfigurationsreferensen.":
+            "Länkarna till ärendena dokumenterar ursprunget men ersätter inte den aktuella konfigurationsreferensen.",
     },
     "th": {},
     "tr": {

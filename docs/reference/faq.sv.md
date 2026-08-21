@@ -1,12 +1,12 @@
 # Vanliga frågor
 
-Denna FAQ sammanfattar återkommande frågor från öppna och stängda support-issues för MRBS. Svaren har kontrollerats för MRBS 1.12.2; en gammal lösning tas inte med enbart för att den en gång förekom i ett issue.
+Denna FAQ sammanfattar återkommande frågor från öppna och stängda supportärenden för MRBS. Svaren har kontrollerats för MRBS 1.12.2; en gammal lösning tas inte med enbart för att den en gång förekom i ett ärende.
 
 ## Hur denna FAQ valdes
 
 Granskningen omfattade problem med minst en av dessa etiketter: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, och `custom view help`.
 
-Den 26 juli 2026 innehöll etiketten `support request` enbart 3 076 nummer: 1 590 öppna och 1 486 stängda. Många är importerade historiska fall, engångsanpassningar, funktionsförfrågningar eller frågor utan ett bekräftat svar. Endast återkommande frågor med ett svar som fortfarande är användbart för 1.12.2 ingår nedan. Problemlänkar tillhandahåller härkomst, inte en ersättning för den aktuella konfigurationsreferensen.
+Den 26 juli 2026 omfattade enbart etiketten `support request` 3 076 ärenden: 1 590 öppna och 1 486 stängda. Många är importerade historiska fall, engångsanpassningar, funktionsförfrågningar eller frågor utan ett bekräftat svar. Endast återkommande frågor med ett svar som fortfarande är användbart för 1.12.2 ingår nedan. Länkarna till ärendena dokumenterar ursprunget men ersätter inte den aktuella konfigurationsreferensen.
 
 ## Installation och diagnos
 
