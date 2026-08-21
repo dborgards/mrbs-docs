@@ -8,11 +8,11 @@ Predvolená metóda autentifikácie je `db`. Pri novej inštalácii vás MRBS po
 
 Použite jedinečný účet so silným heslom. Vytvorte samostatné účty bez správcu pre bežné rezervácie namiesto použitia účtu správcu na každodennú prácu.
 
-Ak ste vybrali iný overovací server, pred pokračovaním definujte jeho mapovanie administrátora. Pozri [Autentifikácia](../authentication/index.md).
+Ak ste vybrali inú metódu autentifikácie, pred pokračovaním definujte mapovanie správcov. Pozrite si [Autentifikáciu](../authentication/index.md).
 
 ## Vytvorte oblasť
 
-**oblasť** zoskupuje miestnosti, ktoré majú spoločnú polohu, časový rozvrh alebo politiku rezervácie. Medzi príklady patrí budova, kancelária, kampus alebo zbierka zariadení.
+**Oblasť** zoskupuje zdroje, ktoré majú spoločnú polohu, časový rozvrh alebo pravidlá rezervácie. Príkladom je budova, kancelária, kampus alebo zbierka zariadení.
 
 1. Prihláste sa ako správca.
 2. Otvorte **Zdroje**.
@@ -24,21 +24,21 @@ Nastavenia oblasti uložené v databáze sa vzťahujú na túto oblasť. Zmeny `
 
 ## Vytvorte zdroj
 
-Každý rezervovateľný zdroj je reprezentovaný ako miestnosť.
+Každý rezervovateľný prostriedok je reprezentovaný ako zdroj.
 
-1. Otvorte oblasť z **Izby**.
-2. Pridajte miestnosť.
+1. Otvorte oblasť v časti **Zdroje**.
+2. Pridajte zdroj.
 3. Dajte mu jasný názov a popis.
 4. V prípade potreby pridajte kontaktné údaje alebo adresu správcu.
-5. Uložte miestnosť.
+5. Uložte zdroj.
 
-Miestnosti môžu predstavovať viac než len fyzické zasadacie miestnosti – napríklad vozidlá, vybavenie, stoly alebo učebné priestory.
+Zdroje môžu predstavovať viac než len fyzické zasadacie miestnosti – napríklad vozidlá, vybavenie, stoly alebo učebné priestory.
 
 ## Urobte si skúšobnú rezerváciu
 
 Otvorte zobrazenie kalendára, vyberte dostupný časový úsek a vytvorte krátku testovaciu rezerváciu. Overte si, že:
 
-- rezervácia sa objaví v očakávanej miestnosti a časovom pásme;
+- rezervácia sa objaví pri očakávanom zdroji a v správnom časovom pásme;
 - ďalšia prekrývajúca sa rezervácia je zamietnutá;
 - tvorca môže upraviť alebo vymazať rezerváciu;
 - správca to môže spravovať; a
@@ -53,7 +53,7 @@ Ako správca otvorte **Pomocník** a potvrďte:
 - MRBS uvádza verziu 1.12.2;
 - očakávaný databázový systém je pripojený;
 - zamýšľané metódy autentifikácie a relácie sú aktívne;
-- čas servera a časové pásmo miestnosti sú správne; a
+- čas servera a časové pásmo zdroja sú správne; a
 - požadované rozšírenia PHP sú načítané.
 
 Potom skontrolujte:

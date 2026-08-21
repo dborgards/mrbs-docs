@@ -478,6 +478,39 @@ LANGUAGE_REFINEMENTS = {
     "sk": {
         "2. Otvorte **Izby**.": "2. Otvorte **Zdroje**.",
         "## Vytvorte si izbu": "## Vytvorte zdroj",
+        "Skontrolujte číslo [požiadavky]": "Skontrolujte [požiadavky]",
+        "Sledujte číslo [návod na inštaláciu]":
+            "Postupujte podľa [návodu na inštaláciu]",
+        "Vyplňte [prvé nastavenie]": "Dokončite [prvé nastavenie]",
+        "[sprievodca inováciou]": "[sprievodcu inováciou]",
+        "[1.12.2 poznámky k vydaniu]": "[poznámky k vydaniu 1.12.2]",
+        "[prehľad konfigurácie]": "[prehľadom konfigurácie]",
+        "[odkaz na konfiguráciu]": "[referenčnú príručku konfigurácie]",
+        "iný overovací server": "inú metódu autentifikácie",
+        "jeho mapovanie administrátora": "mapovanie správcov",
+        "Pozri [Autentifikácia]": "Pozrite si [Autentifikáciu]",
+        "**oblasť** zoskupuje miestnosti": "**Oblasť** zoskupuje zdroje",
+        "politiku rezervácie. Medzi príklady patrí":
+            "pravidlá rezervácie. Príkladom je",
+        "Každý rezervovateľný zdroj je reprezentovaný ako miestnosť.":
+            "Každý rezervovateľný prostriedok je reprezentovaný ako zdroj.",
+        "Otvorte oblasť z **Izby**": "Otvorte oblasť v časti **Zdroje**",
+        "Pridajte miestnosť.": "Pridajte zdroj.",
+        "Uložte miestnosť.": "Uložte zdroj.",
+        "Miestnosti môžu predstavovať": "Zdroje môžu predstavovať",
+        "v očakávanej miestnosti a časovom pásme":
+            "pri očakávanom zdroji a v správnom časovom pásme",
+        "časové pásmo miestnosti": "časové pásmo zdroja",
+        "otvorených aj uzavretých issues podpory MRBS":
+            "otvorených aj uzavretých hlásení podpory MRBS",
+        "objavilo v issue": "objavilo v hlásení",
+        "problémov nesúcich aspoň jedno z týchto označení":
+            "hlásení s aspoň jedným z týchto označení",
+        ", a `custom view help`": " a `custom view help`",
+        "26. júla 2026 obsahovalo len označenie `support request` 3 076 vydaní":
+            "K 26. júlu 2026 obsahovalo samotné označenie `support request` 3 076 hlásení",
+        "Odkazy na problémy poskytujú pôvod, nie náhradu za aktuálnu konfiguráciu.":
+            "Odkazy na hlásenia dokumentujú pôvod informácií, ale nenahrádzajú aktuálnu referenčnú príručku konfigurácie.",
     },
     "sl": {
         "2. Odprite **Sobe**.": "2. Odprite **Prostori**.",

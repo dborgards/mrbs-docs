@@ -48,19 +48,19 @@ MRBS je bezplatná webová aplikácia na rezerváciu zasadacích miestností a i
 
 === "Nová inštalácia"
 
-    1. Skontrolujte číslo [požiadavky](getting-started/requirements.md).
-    2. Sledujte číslo [návod na inštaláciu](getting-started/installation.md).
-    3. Vyplňte [prvé nastavenie](getting-started/first-setup.md).
+    1. Skontrolujte [požiadavky](getting-started/requirements.md).
+    2. Postupujte podľa [návodu na inštaláciu](getting-started/installation.md).
+    3. Dokončite [prvé nastavenie](getting-started/first-setup.md).
 
 === "Existujúca inštalácia"
 
-    1. Prečítajte si [sprievodca inováciou](operations/upgrading.md).
+    1. Prečítajte si [sprievodcu inováciou](operations/upgrading.md).
     2. Zálohujte databázu aj konfiguráciu.
-    3. Pozrite si [1.12.2 poznámky k vydaniu](reference/release-notes.md).
+    3. Pozrite si [poznámky k vydaniu 1.12.2](reference/release-notes.md).
 
 === "Potrebujem niečo nakonfigurovať"
 
-    Začnite s [prehľad konfigurácie](admin-guide/configuration.md), potom použite [odkaz na konfiguráciu](reference/configuration.md) na vyhľadanie príslušného nastavenia.
+    Začnite s [prehľadom konfigurácie](admin-guide/configuration.md), potom použite [referenčnú príručku konfigurácie](reference/configuration.md) na vyhľadanie príslušného nastavenia.
 
 !!! info "Dokumentácia špecifická pre vydanie"
 

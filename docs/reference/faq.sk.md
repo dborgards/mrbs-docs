@@ -1,12 +1,12 @@
 # Často kladené otázky
 
-Tento FAQ sumarizuje opakujúce sa otázky z otvorených aj uzavretých issues podpory MRBS. Odpovede boli overené pre MRBS 1.12.2; zastarané riešenie sa nezaraďuje iba preto, že sa kedysi objavilo v issue.
+Tento FAQ sumarizuje opakujúce sa otázky z otvorených aj uzavretých hlásení podpory MRBS. Odpovede boli overené pre MRBS 1.12.2; zastarané riešenie sa nezaraďuje iba preto, že sa kedysi objavilo v hlásení.
 
 ## Ako bol vybraný tento FAQ
 
-Preskúmanie sa týkalo problémov nesúcich aspoň jedno z týchto označení: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, a `custom view help`.
+Preskúmanie sa týkalo hlásení s aspoň jedným z týchto označení: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` a `custom view help`.
 
-26. júla 2026 obsahovalo len označenie `support request` 3 076 vydaní: 1 590 otvorených a 1 486 uzavretých. Mnohé z nich sú importované historické prípady, jednorazové prispôsobenia, požiadavky na funkcie alebo otázky bez potvrdenej odpovede. Nižšie sú zahrnuté iba opakujúce sa otázky s odpoveďou, ktorá je stále užitočná pre verziu 1.12.2. Odkazy na problémy poskytujú pôvod, nie náhradu za aktuálnu konfiguráciu.
+K 26. júlu 2026 obsahovalo samotné označenie `support request` 3 076 hlásení: 1 590 otvorených a 1 486 uzavretých. Mnohé z nich sú importované historické prípady, jednorazové prispôsobenia, požiadavky na funkcie alebo otázky bez potvrdenej odpovede. Nižšie sú zahrnuté iba opakujúce sa otázky s odpoveďou, ktorá je stále užitočná pre verziu 1.12.2. Odkazy na hlásenia dokumentujú pôvod informácií, ale nenahrádzajú aktuálnu referenčnú príručku konfigurácie.
 
 ## Inštalácia a diagnostika
 
