@@ -11,7 +11,7 @@ MRBS separă vocabularul aplicației, textele specifice site-ului, paginile de a
 
 ## Ignorați formularea pentru un site
 
-Nu editați un fișier de limbă livrat doar pentru a redenumi „Camera” sau pentru a schimba titlul site-ului. Găsiți jetonul în `web/lang/lang.en`, apoi înlocuiți-l:
+Nu editați un fișier de limbă livrat doar pentru a redenumi „Sala” sau pentru a schimba titlul site-ului. Găsiți jetonul în `web/lang/lang.en`, apoi înlocuiți-l:
 
 ```php
 $vocab_override['en']['mrbs'] = 'Resource Booking';

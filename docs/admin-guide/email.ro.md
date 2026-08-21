@@ -63,7 +63,7 @@ Creați, modificați și ștergeți o rezervare de testare. Verifica:
 
 - adresele expeditorului și de răspuns;
 - Destinatari destinati catre si Cc;
-- livrare administrator de zonă și cameră;
+- livrare administrator de zonă și sală;
 - Redare HTML și text simplu;
 - Comportamentul atașării iCalendar; şi
 - serverul de e-mail înregistrează atunci când nu sosește un mesaj.

@@ -22,7 +22,7 @@ MRBS este o aplicație web gratuită pentru rezervarea sălilor de ședință ș
 
     ---
 
-    Găsiți o cameră, creați rezervări și gestionați întâlnirile recurente.
+    Găsiți o sală, creați rezervări și gestionați întâlnirile recurente.
 
     [:octicons-arrow-right-24: Ghid de utilizare](user-guide/calendar.md)
 
@@ -30,7 +30,7 @@ MRBS este o aplicație web gratuită pentru rezervarea sălilor de ședință ș
 
     ---
 
-    Configurați zonele, camerele, utilizatorii, autentificarea, e-mailul și politica de rezervare.
+    Configurați zonele, sălile, utilizatorii, autentificarea, e-mailul și politica de rezervare.
 
     [:octicons-arrow-right-24: Ghid pentru administrator](admin-guide/areas-and-rooms.md)
 
@@ -46,21 +46,21 @@ MRBS este o aplicație web gratuită pentru rezervarea sălilor de ședință ș
 
 ## Alege-ți calea
 
-=== "Instalare noua"
+=== "Instalare nouă"
 
-    1. Verificați [cerințe](getting-started/requirements.md).
-    2. Urmați [ghid de instalare](getting-started/installation.md).
+    1. Verificați [cerințele](getting-started/requirements.md).
+    2. Urmați [ghidul de instalare](getting-started/installation.md).
     3. Completați [prima configurare](getting-started/first-setup.md).
 
 === "Instalație existentă"
 
-    1. Citiți [ghid de upgrade](operations/upgrading.md).
+    1. Citiți [ghidul de actualizare](operations/upgrading.md).
     2. Faceți copii de rezervă atât pentru baza de date, cât și pentru configurație.
-    3. Examinați [Note de lansare 1.12.2](reference/release-notes.md).
+    3. Examinați [notele versiunii 1.12.2](reference/release-notes.md).
 
 === „Trebuie să configurați ceva”
 
-    Începeți cu [prezentare generală a configurației](admin-guide/configuration.md), apoi utilizați [referință de configurare](reference/configuration.md) pentru a localiza setarea relevantă.
+    Începeți cu [prezentarea generală a configurației](admin-guide/configuration.md), apoi utilizați [referința de configurare](reference/configuration.md) pentru a găsi setarea relevantă.
 
 !!! info „Documentație specifică versiunii”
 

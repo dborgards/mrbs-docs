@@ -12,7 +12,7 @@ Utilizați o zonă pentru resurse care împărtășesc comportamentul de program
 - un orar sau o rezoluție de timp; sau
 - o politică comună de rezervare și confidențialitate.
 
-Folosiți camere pentru resursele individuale rezervate de oameni.
+Folosiți săli pentru resursele individuale rezervate de oameni.
 
 ## Setări zonă
 
@@ -33,13 +33,13 @@ Setările salvate pentru o zonă existentă sunt stocate în baza de date.
 
 !!! important
 
-    `areadefaults.inc.php` furnizează valori implicite pentru zonele **nou**. Schimbarea acesteia nu actualizează zonele existente. Editați zonele existente prin **Camere**.
+    `areadefaults.inc.php` furnizează valori implicite pentru zonele **nou**. Schimbarea acesteia nu actualizează zonele existente. Editați zonele existente prin **Săli**.
 
 ## Setări sală
 
-Dați fiecărei camere un nume unic, de recunoscut. Descrierile pot include instrucțiuni privind capacitatea, echipamentul, accesibilitatea sau locația.
+Dați fiecărei săli un nume unic, de recunoscut. Descrierile pot include instrucțiuni privind capacitatea, echipamentul, accesibilitatea sau locația.
 
-Câmpurile de contact ale administratorului pot fi utilizate pentru notificare și management delegat. Păstrați adresele la zi, mai ales când administratorii de zonă sau de cameră primesc mesaje de rezervare.
+Câmpurile de contact ale administratorului pot fi utilizate pentru notificare și management delegat. Păstrați adresele la zi, mai ales când administratorii de zonă sau de sală primesc mesaje de rezervare.
 
 ## Modul de perioadă
 
@@ -49,6 +49,6 @@ Modificările unui orar live pot afecta modul în care sunt afișate rezervăril
 
 ## Câmpuri personalizate pentru sală
 
-MRBS poate afișa coloane de baze de date suplimentare pe camere. Câmpurile personalizate necesită o modificare a schemei și o configurare pentru etichete sau opțiuni de selecție.
+MRBS poate afișa coloane de baze de date suplimentare pe săli. Câmpurile personalizate necesită o modificare a schemei și o configurare pentru etichete sau opțiuni de selecție.
 
 Mai întâi faceți o copie de rezervă a bazei de date și urmați regulile de câmp personalizat din documentul original `INSTALL` pentru MRBS 1.12.2.

@@ -55,7 +55,7 @@ Contul de upgrade poate fi separat de contul de rulare cu privilegii mai mici. F
 
 Ar trebui să știi:
 
-- fusul orar al camerelor rezervate;
+- fusul orar al sălilor rezervate;
 - dacă veți folosi MySQL/MariaDB sau PostgreSQL;
 - gazda bazei de date, numele, numele de utilizator și parola;
 - adresa URL publică la care va fi difuzat MRBS; şi

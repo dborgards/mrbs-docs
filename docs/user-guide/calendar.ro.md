@@ -2,18 +2,18 @@
 
 MRBS afișează rezervările pe zone și săli. Folosiți vizualizările calendarului pentru a naviga între date, a compara disponibilitatea și a deschide detaliile rezervărilor.
 
-## Alegeți o zonă și o cameră
+## Alegeți o zonă și o sală
 
-O zonă conține una sau mai multe încăperi sau resurse. Selectați mai întâi o zonă, apoi alegeți o cameră individuală sau opțiunea de a vizualiza toate camerele acolo unde sunt disponibile.
+O zonă conține una sau mai multe încăperi sau resurse. Selectați mai întâi o zonă, apoi alegeți o sală individuală sau opțiunea de a vizualiza toate sălile acolo unde sunt disponibile.
 
-Instalarea dvs. poate aminti ultima zonă, cameră și vizualizare selectate în browser.
+Instalarea dvs. poate aminti ultima zonă, sală și vizualizare selectate în browser.
 
 ## Vizualizări ale calendarului
 
 | Vedeți | Cel mai bun pentru |
 | --- | --- |
-| Ziua | Compararea camerelor și găsirea unui timp disponibil |
-| Săptămâna | Examinarea unei camere în mai multe zile |
+| Ziua | Compararea sălilor și găsirea unui timp disponibil |
+| Săptămâna | Examinarea unei săli în mai multe zile |
 | luna | Văzând distribuția rezervărilor și disponibilitatea pe termen lung |
 | Anul | Planificare la nivel înalt acolo unde este activată |
 
@@ -33,7 +33,7 @@ Culorile rezervării reprezintă de obicei tipuri de rezervări. MRBS definește
 
 ## Modul chioșc
 
-Administratorii pot activa un afișaj orientat către chioșc pentru ecrane partajate sau panouri de cameră. Modul chioșc se reîmprospătează automat și poate expune un cod QR pentru deschiderea interfeței obișnuite.
+Administratorii pot activa un afișaj orientat către chioșc pentru ecrane partajate sau panouri de sală. Modul chioșc se reîmprospătează automat și poate expune un cod QR pentru deschiderea interfeței obișnuite.
 
 Nu tratați modul chioșc ca pe o limită de autentificare. Informațiile publice și comportamentul de ieșire trebuie încă configurate corespunzător pentru mediu.
 

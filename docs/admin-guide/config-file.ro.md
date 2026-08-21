@@ -35,7 +35,7 @@ flowchart LR
 
 !!! important
 
-    Valorile zonei deja stocate în baza de date sunt editate prin **Camere**. Schimbarea `areadefaults.inc.php` sau o modificare în `config.inc.php` nu rescrie zonele existente.
+    Valorile zonei deja stocate în baza de date sunt editate prin **Săli**. Schimbarea `areadefaults.inc.php` sau o modificare în `config.inc.php` nu rescrie zonele existente.
 
 ## PHP sintaxă
 
@@ -66,7 +66,7 @@ Nu adăugați o etichetă de închidere `?>`. Poate introduce rezultate accident
 
 ## Setări minime
 
-Un site nou are nevoie în mod normal de un fus orar al camerei și o conexiune la baza de date:
+Un site nou are nevoie în mod normal de un fus orar al sălii și o conexiune la baza de date:
 
 ```php
 $timezone = 'Europe/Berlin';
@@ -80,7 +80,7 @@ $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
 
-Utilizați fusul orar în care sunt situate camerele. Poate diferi de fusul orar al serverului.
+Utilizați fusul orar în care sunt situate sălile. Poate diferi de fusul orar al serverului.
 
 ## Configurarea bazei de date
 
@@ -309,7 +309,7 @@ Apoi verificați:
 
 - versiunile aplicației și bazei de date pe **Ajutor**;
 - conexiune la baza de date și prefix de tabel;
-- fusul orar al camerei și comportamentul de vară;
+- fusul orar al sălii și comportamentul de vară;
 - autentificare, deconectare, expirare și mapare administrator;
 - vederi publice și private;
 - crearea, editarea, ștergerea, recurența și limitele politicii;

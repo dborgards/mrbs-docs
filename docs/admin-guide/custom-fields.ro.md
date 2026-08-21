@@ -12,7 +12,7 @@ MRBS 1.12.2 poate detecta coloane suplimentare în baza de date și le poate fol
 | --- | --- | --- |
 | `entry` | Date suplimentare pentru o rezervare individuală | Adăugați coloana identică la `repeat` |
 | `repeat` | Date șablon pentru o rezervare recurentă | Păstrați numele, tipul, lungimea, anulabilitatea și implicit identice cu `entry` |
-| `room` | Proprietăți suplimentare de cameră sau resurse | Afișat și editat cu datele camerei |
+| `room` | Proprietăți suplimentare de sală sau resurse | Afișat și editat cu datele sălii |
 | `users` | Date suplimentare despre profilul utilizatorului | Folosit numai cu autentificarea bazei de date |
 
 O coloană `entry` fără o coloană identică `repeat` duce la eșecul operațiunilor de rezervare recurente. Tratați perechea ca pe o singură schimbare de schemă.
@@ -50,7 +50,7 @@ ALTER TABLE mrbs_repeat
 
 Ambele declarații funcționează cu MySQL și PostgreSQL. Verificați definițiile rezultate din ambele tabele înainte de a deschide formularul de rezervare.
 
-### Caseta de selectare a camerei
+### Caseta de selectare a sălii
 
 === "MySQL"
 
@@ -79,7 +79,7 @@ $vocab_override['fr']['entry.catering'] = 'Restauration';
 $vocab_override['es']['entry.catering'] = 'Catering';
 ```
 
-Pentru o pereche `entry`/`repeat`, definiți numai `entry.catering`; nu este necesar un jeton `repeat.catering`. Câmpurile pentru cameră și utilizator folosesc jetoane precum `room.coffee_machine` și `users.phone`.
+Pentru o pereche `entry`/`repeat`, definiți numai `entry.catering`; nu este necesar un jeton `repeat.catering`. Câmpurile pentru sală și utilizator folosesc jetoane precum `room.coffee_machine` și `users.phone`.
 
 Consultați [Text și traduceri](text-and-translations.md) pentru înlocuiri de vocabular, fișiere de limbă și pagini de ajutor traduse.
 
@@ -226,5 +226,5 @@ Legendele opțiunilor din acest exemplu rămân aceleași în fiecare limbă a U
 - Comportamentul obligatoriu, privat, selectat, lista de date și validare funcționează în funcție de rol și zonă.
 - Etichetele apar în fiecare limbă configurată.
 - Căutarea, rapoartele, e-mailul, exportul calendarului și importul/exportul arată valori sigure.
-- Administrarea camerei și a utilizatorilor afișează numai câmpurile dorite.
+- Administrarea sălii și a utilizatorilor afișează numai câmpurile dorite.
 - Procedurile de backup și restaurare includ schema extinsă.

@@ -52,7 +52,7 @@ $auth['log_credentials'] = false;
 Examinați în mod regulat:
 
 - conturi de administrator;
-- contacte cu administratorul de zonă și cameră;
+- contacte cu administratorul de zonă și sală;
 - chei de raport public;
 - secretele furnizorului de identitate;
 - restaurare de rezervă;

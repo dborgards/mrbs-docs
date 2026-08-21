@@ -93,7 +93,7 @@ Da. Multe setări LDAP, inclusiv `$ldap_host`, `$ldap_port`, `$ldap_base_dn` și
 
 Testați autentificarea, căutarea atributelor, filtrele de acces și maparea administratorului pentru fiecare director. Consultați [issue-ul #3981](https://github.com/meeting-room-booking-system/mrbs-code/issues/3981) și secțiunea LDAP din `systemdefaults.inc.php`.
 
-## Rezervări, camere și permisiuni
+## Rezervări, săli și permisiuni
 
 ### De ce funcționează un câmp de rezervare personalizat pentru o rezervare, dar eșuează pentru o serie?
 
@@ -101,11 +101,11 @@ Fiecare coloană de rezervare personalizată trebuie să existe în ambele tabel
 
 Vezi [issue-ul #3986](https://github.com/meeting-room-booking-system/mrbs-code/issues/3986) și [Câmpuri personalizate](../admin-guide/custom-fields.md).
 
-### Capacitatea camerei împiedică o rezervare cu prea mulți participanți?
+### Capacitatea sălii împiedică o rezervare cu prea mulți participanți?
 
-Nu. Valoarea camerei `capacity` este metadatele camerei afișate de MRBS; nu este comparat automat cu numărul de participanți al unei rezervări. Dacă un site trebuie să aplice această regulă, adăugați un câmp personalizat identic pentru numărul de participanți la `entry` și `repeat`, apoi implementați și mențineți validarea pe server. Numai validarea din partea clientului este insuficientă.
+Nu. Valoarea `capacity` a sălii reprezintă metadate afișate de MRBS; aceasta nu este comparată automat cu numărul de participanți al unei rezervări. Dacă un site trebuie să aplice această regulă, adăugați un câmp personalizat identic pentru numărul de participanți la `entry` și `repeat`, apoi implementați și mențineți validarea pe server. Numai validarea din partea clientului este insuficientă.
 
-Dacă înregistrarea este activată, capacitatea sa de eveniment controlează înregistrarea pentru acel eveniment; nu selectează automat o cameră de dimensiuni adecvate. Consultați [issue-ul #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Zone si camere](../admin-guide/areas-and-rooms.md) și [Câmpuri personalizate](../admin-guide/custom-fields.md).
+Dacă înregistrarea este activată, capacitatea evenimentului controlează înregistrarea pentru acel eveniment; nu selectează automat o sală de dimensiuni adecvate. Consultați [issue-ul #1055](https://github.com/meeting-room-booking-system/mrbs-code/issues/1055), [Zone și săli](../admin-guide/areas-and-rooms.md) și [Câmpuri personalizate](../admin-guide/custom-fields.md).
 
 ### O zonă poate folosi sloturi de 30 de minute dimineața și sloturi de 15 minute mai târziu?
 
@@ -115,13 +115,13 @@ Vezi [issue-ul #4011](https://github.com/meeting-room-booking-system/mrbs-code/i
 
 ### De ce un creator de rezervări nu poate vedea Editare sau Ștergere?
 
-Verificați politica de rezervare a zonei existente prin **Camere**. Limitele și regulile de editare în avans/viitoare pentru rezervările anterioare pot elimina acele acțiuni chiar și de la creator. De asemenea, confirmați identitatea conectată, calitatea de proprietar, starea de administrator și dacă articolul este o apariție sau o serie.
+Verificați politica de rezervare a zonei existente prin **Săli**. Limitele și regulile de editare în avans/viitoare pentru rezervările anterioare pot elimina acele acțiuni chiar și de la creator. De asemenea, confirmați identitatea conectată, calitatea de proprietar, starea de administrator și dacă articolul este o apariție sau o serie.
 
 Schimbarea `areadefaults.inc.php` nu actualizează o zonă existentă. Vedeți [issue-ul #3994](https://github.com/meeting-room-booking-system/mrbs-code/issues/3994) și [Politici de rezervare](../admin-guide/booking-policies.md).
 
-### Camerele selectate într-o rezervare cu mai multe camere sunt conectate permanent?
+### Sălile selectate într-o rezervare cu mai multe săli sunt conectate permanent?
 
-Nu. MRBS creează intrări separate de rezervare. Dacă unul este ulterior editat sau șters, celelalte nu sunt un grup de legătură durabil. Nu copiați o listă generată a tuturor camerelor selectate în fiecare descriere decât dacă site-ul menține, de asemenea, acea listă pe parcursul operațiunilor de creare, editare și ștergere.
+Nu. MRBS creează intrări separate de rezervare. Dacă unul este ulterior editat sau șters, celelalte nu sunt un grup de legătură durabil. Nu copiați o listă generată a tuturor sălilor selectate în fiecare descriere decât dacă site-ul menține, de asemenea, acea listă pe parcursul operațiunilor de creare, editare și ștergere.
 
 Vezi [issue-ul #2223](https://github.com/meeting-room-booking-system/mrbs-code/issues/2223).
 
@@ -144,7 +144,7 @@ $mail_settings['room_admin_on_bookings'] = true;
 $mail_settings['booker'] = true;
 ```
 
-Pentru prima opțiune, setați `$mail_settings['recipients']`. Pentru administratorii de zone și camere, păstrați-le adresele de e-mail în MRBS. LDAP utilizatorii au nevoie de un atribut de e-mail care poate fi citit și mapat corect atunci când persoana care face rezervări este notificată. Apoi testați separat crearea, editarea și ștergerea evenimentelor.
+Pentru prima opțiune, setați `$mail_settings['recipients']`. Pentru administratorii de zone și săli, păstrați-le adresele de e-mail în MRBS. LDAP utilizatorii au nevoie de un atribut de e-mail care poate fi citit și mapat corect atunci când persoana care face rezervări este notificată. Apoi testați separat crearea, editarea și ștergerea evenimentelor.
 
 Vezi [issue-ul #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) și [Notificări prin e-mail](../admin-guide/email.md).
 
@@ -158,7 +158,7 @@ Lăsați `$override_locale` gol pentru a utiliza selecția automată MRBS. Vezi 
 
 Verifica, in ordine:
 
-1. fusul orar al camerei și al zonei;
+1. fusul orar al sălii și al zonei;
 2. global `$timezone`;
 3. Pachetul de date privind fusul orar și fusul orar al PHP;
 4. trecerea la ora de vară a datei afectate; şi
@@ -188,7 +188,7 @@ $report_open_areas = [1];
 $report_open_rooms = [];
 ```
 
-Folosiți o cheie de neghicit, o listă îngustă pentru zonă/camera, HTTPS și un programator protejat. Testați rezultatul exact când sunteți deconectat. O adresă URL a raportului este efectiv o acreditare și poate trece prin jurnalele sau istoricul.
+Folosiți o cheie de neghicit, o listă îngustă pentru zonă/sala, HTTPS și un programator protejat. Testați rezultatul exact când sunteți deconectat. O adresă URL a raportului este efectiv o acreditare și poate trece prin jurnalele sau istoricul.
 
 Vezi [issue-ul #3742](https://github.com/meeting-room-booking-system/mrbs-code/issues/3742) și [Căutare și rapoarte](../user-guide/search-and-reports.md).
 
@@ -200,7 +200,7 @@ Creați tabelele fiecărui site cu scripturile de schemă MRBS și aplicați-i p
 
 ### Fiecare vizualizare sau temă solicitată este disponibilă prin configurare?
 
-Nu. Solicitările, cum ar fi inserarea de text suplimentar pentru cameră într-un anumit aspect al calendarului, conectarea rezervărilor altfel independente, adăugarea de niveluri de acces sau înlocuirea arhitecturii temei pot necesita modificări de cod. Înainte de a aplica un patch dintr-o problemă de asistență:
+Nu. Solicitările, cum ar fi inserarea de text suplimentar pentru sală într-un anumit aspect al calendarului, conectarea rezervărilor altfel independente, adăugarea de niveluri de acces sau înlocuirea arhitecturii temei pot necesita modificări de cod. Înainte de a aplica un patch dintr-o problemă de asistență:
 
 - verificați dacă 1.12.2 are deja un punct de setare sau de extensie;
 - păstrați modificarea în afara fișierelor generate și ale furnizorului;

@@ -21,7 +21,7 @@ Există limite la nivel de zonă și la nivel global. Documentați politica rezu
 
 ## Rezervări simultane
 
-În mod implicit, o cameră nu poate conține rezervări suprapuse. Politica suplimentară poate împiedica un utilizator să rețină rezervări simultane în camere sau zone.
+În mod implicit, o sală nu poate conține rezervări suprapuse. Politica suplimentară poate împiedica un utilizator să rețină rezervări simultane în săli sau zone.
 
 ## Aprobare
 

@@ -22,9 +22,9 @@ Cu LDAP, SAML, WordPress, Joomla sau alt furnizor extern, acreditările sunt ges
 
 Nu creați acreditări locale duplicate atunci când furnizorul extern este sursa oficială.
 
-## Administratori de zonă și cameră
+## Administratori de zonă și sală
 
-Persoanele de contact din zonă și din cameră pot primi notificări și, în funcție de politică, pot gestiona rezervările pentru resursele lor. Utilizați aceste roluri pentru a delega munca de zi cu zi fără a acorda administrare la nivelul întregului sistem.
+Persoanele de contact din zonă și din sală pot primi notificări și, în funcție de politică, pot gestiona rezervările pentru resursele lor. Utilizați aceste roluri pentru a delega munca de zi cu zi fără a acorda administrare la nivelul întregului sistem.
 
 ## Restricționați capabilitățile
 
@@ -32,7 +32,7 @@ MRBS 1.12.2 include setări pentru restricționarea:
 
 - accesul publicului;
 - cine poate crea rezervări;
-- rezervări repetate, pe mai multe zile sau cu mai multe camere;
+- rezervări repetate, pe mai multe zile sau cu mai multe săli;
 - copierea rezervărilor altor utilizatori;
 - vizibilitatea altor utilizatori și înregistrați;
 - înregistrarea în numele altui utilizator;

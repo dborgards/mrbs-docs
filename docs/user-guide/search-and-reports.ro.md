@@ -13,7 +13,7 @@ Câmpurile private și detaliile rezervării rămân supuse controlului accesulu
 Rapoartele pot fi filtrate după:
 
 - interval de date;
-- zona sau camera;
+- zona sau sala;
 - tip de rezervare;
 - creator;
 - descriere sau alte câmpuri de rezervare; şi
@@ -33,4 +33,4 @@ Administratorii pot expune rapoartele selectate fără autentificare normală fo
 
 !!! warning
 
-    Accesul la raportul public poate dezvălui informații despre rezervare. Restricționați zonele și camerele permise, folosiți chei de neghicit și verificați rezultatul în timp ce sunteți deconectat înainte de a publica un link.
+    Accesul la raportul public poate dezvălui informații despre rezervare. Restricționați zonele și sălile permise, folosiți chei de neghicit și verificați rezultatul în timp ce sunteți deconectat înainte de a publica un link.

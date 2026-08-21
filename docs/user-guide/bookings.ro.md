@@ -8,7 +8,7 @@ Completați formularul de rezervare:
 
 - titlu sau scurtă descriere;
 - data și ora de începere și de sfârșit;
-- camera;
+- sala;
 - tip de rezervare;
 - descrierea și orice câmpuri personalizate; şi
 - opțiuni de confidențialitate, confirmare sau înregistrare atunci când sunt activate.
@@ -17,20 +17,20 @@ Salvați rezervarea. MRBS verifică cererea față de rezervările existente și
 
 !!! tip
 
-    Dacă mai mulți utilizatori încearcă să rezerve aceeași cameră și aceeași oră, prima rezervare validă salvată câștigă. Cererile conflictuale ulterioare sunt respinse.
+    Dacă mai mulți utilizatori încearcă să rezerve aceeași sală și aceeași oră, prima rezervare validă salvată câștigă. Cererile conflictuale ulterioare sunt respinse.
 
 ## Editați o rezervare
 
 Deschideți rezervarea și alegeți acțiunea de editare. Un utilizator normal își poate edita în general propriile rezervări; administratorii pot gestiona rezervările altor utilizatori, cu excepția cazului în care politica site-ului le restricționează.
 
-Schimbarea camerei, a datei sau a duratei face ca MRBS să verifice din nou conflictele și politica.
+Schimbarea sălii, a datei sau a duratei face ca MRBS să verifice din nou conflictele și politica.
 
 ## Ștergeți o rezervare
 
 Deschideți rezervarea și alegeți ștergeți. În mod normal, trebuie să fii:
 
 - utilizatorul care a creat rezervarea;
-- un administrator de rezervări pentru zonă sau cameră; sau
+- un administrator de rezervări pentru zonă sau sală; sau
 - un administrator de sistem.
 
 Ștergerea unei rezervări recurente poate oferi posibilitatea de a alege între o apariție și seria completă. Examinați cu atenție confirmarea.

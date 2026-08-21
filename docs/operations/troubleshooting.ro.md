@@ -35,7 +35,7 @@ Păstrați o procedură de recuperare separată pentru accesul administratorului
 
 ## Vremurile sunt greșite
 
-Verificați fusul orar al camerei, fusul orar al zonei, fusul orar global `$timezone`, PHP și tranziția la ora de vară. Utilizați fusul orar al camerelor, nu neapărat serverul sau administratorul.
+Verificați fusul orar al sălii, fusul orar al zonei, fusul orar global `$timezone`, PHP și tranziția la ora de vară. Utilizați fusul orar al sălilor, nu neapărat serverul sau administratorul.
 
 ## E-mailul nu ajunge
 

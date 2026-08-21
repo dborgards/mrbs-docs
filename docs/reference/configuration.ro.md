@@ -55,7 +55,7 @@ Această pagină asociază sarcinile uzuale cu grupurile de setări relevante di
 | Interval de raport implicit | `$default_report_days` |
 | Separatoare CSV și codificare | `$csv_*` setări |
 | Chei de raport public | `$report_keys_enabled`, `$report_keys` |
-| Lista permisă pentru zonă publică/camera | `$report_open_areas`, `$report_open_rooms` |
+| Lista permisă pentru zonă publică/sala | `$report_open_areas`, `$report_open_rooms` |
 
 ## Setarea implicită a zonei
 
