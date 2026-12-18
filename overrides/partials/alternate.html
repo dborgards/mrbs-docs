@@ -23,8 +23,13 @@
           {% else %}
             {% set alternate_url = alt.link | url %}
           {% endif %}
+          {# English shares the entry URL. Keep an explicit choice even without storage. #}
+          {% if localized_homepage and alt.lang == "en" %}
+            {% set alternate_url = alternate_url ~ "?lang=en" %}
+          {% endif %}
           <li class="md-select__item">
-            <a href="{{ alternate_url }}" hreflang="{{ alt.lang }}" class="md-select__link">
+            {# These links already point to translated pages. Skip Material's sitemap rewrite. #}
+            <a href="{{ alternate_url }}" hreflang="{{ alt.lang }}" target="_self" class="md-select__link">
               {{ alt.name }}
             </a>
           </li>

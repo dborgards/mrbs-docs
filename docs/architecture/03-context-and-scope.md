@@ -30,7 +30,7 @@ flowchart LR
   Core -->|PDO| SQL[(MySQL/MariaDB or PostgreSQL)]
   Core -->|LDAP/CAS/SAML/CMS/API| Identity[External identity system]
   Core -->|SMTP/sendmail/mail| Mail[Mail transport]
-  Core -->|HTTP(S)| Remote[Remote import or integration endpoint]
+  Core -->|"HTTP(S)"| Remote[Remote import or integration endpoint]
 ```
 
 ## Inbound interfaces
