@@ -148,6 +148,16 @@ Stel voor de eerste optie `$mail_settings['recipients']` in. Houd de e-mailadres
 
 Zie [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) en [E-mailmeldingen](../admin-guide/email.md).
 
+### Kan MRBS vijf minuten voor aanvang een e-mail sturen naar degene die de reservering heeft gemaakt?
+
+Nee. MRBS 1.13.3 kan [een e-mail sturen](../admin-guide/email.md) wanneer een reservering wordt aangemaakt, gewijzigd of verwijderd. `$mail_settings['booker']` bepaalt of de aanvrager een melding ontvangt. Deze instelling plant geen herinnering voor aanvang. `$reminders_enabled` en `$reminder_interval` bepalen of en hoe vaak gebruikers beheerders kunnen herinneren aan reserveringen die nog op goedkeuring wachten.
+
+Voor reserveringen met een begintijd kan een eigen cronjob elke minuut controleren welke reserveringen binnenkort beginnen. Verwerk elke reservering in een reeks afzonderlijk. Sla de ID van de reservering en de begintijd op zodra de mailserver het bericht accepteert. Houd deze gegevens gescheiden van het veld `reminded`, dat MRBS gebruikt voor goedkeuringen.
+
+Om ongebruikte ruimtes vrij te maken, neemt u een link naar de afzonderlijke reservering op en laat u voldoende tijd om te annuleren volgens de [reserveringsregels van het gebied](../admin-guide/booking-policies.md).
+
+Zie [issue #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) en [issue #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). Zie [issue #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434) voor het opzoeken van e-mailadressen via LDAP.
+
 ### Welke waarde moet ik gebruiken voor `$override_locale`?
 
 Gebruik een BCP 47-taaltag zoals `en`, `en-GB`, `de`, `fr` of `es`, en niet een landinstelling van het besturingssysteem. De server moet nog steeds over geschikte landinstellingen beschikken. Op Unix-achtige systemen toont `locale -a` de geïnstalleerde landinstellingen.

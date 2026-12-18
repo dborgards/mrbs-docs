@@ -148,6 +148,16 @@ Määritä ensimmäistä vaihtoehtoa varten `$mail_settings['recipients']`. Pid�
 
 Katso [tukipyyntö #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) ja [Sähköposti-ilmoitukset](../admin-guide/email.md).
 
+### Voiko MRBS lähettää varaajalle sähköpostia viisi minuuttia ennen varauksen alkua?
+
+Ei. MRBS 1.13.3 voi [lähettää sähköposti-ilmoituksen](../admin-guide/email.md), kun varaus luodaan, sitä muutetaan tai se poistetaan. Asetus `$mail_settings['booker']` määrittää, saako varaaja ilmoituksen. Se ei ajasta muistutusta ennen varauksen alkua. Asetukset `$reminders_enabled` ja `$reminder_interval` määräävät, voivatko käyttäjät muistuttaa ylläpitäjiä hyväksyntää odottavista varauksista ja kuinka usein.
+
+Kun varauksilla on alkamiskellonaika, oma cron-tehtävä voi tarkistaa tulevat varaukset minuutin välein. Käsittele varaussarjan jokainen kerta erikseen. Kun sähköpostipalvelu on hyväksynyt viestin, tallenna varauksen tunniste ja alkamisaika erilleen kentästä `reminded`, jota MRBS käyttää hyväksynnöissä.
+
+Jos tavoitteena on vapauttaa käyttämättä jäävät tilat, lisää viestiin linkki yksittäiseen varaukseen ja jätä riittävästi aikaa perumiseen [alueen varaussääntöjen](../admin-guide/booking-policies.md) mukaisesti.
+
+Katso [tukipyyntö #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) ja [tukipyyntö #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). Jos haluat hakea sähköpostiosoitteita LDAP-hakemistosta, katso [tukipyyntö #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Mitä arvoa `$override_locale`-asetuksessa pitäisi käyttää?
 
 Käytä BCP 47 -kielitunnusta, kuten `en`, `en-GB`, `de`, `fr` tai `es`, älä käyttöjärjestelmän maa-asetusmerkkijonoa. Palvelimella on silti oltava asianmukaiset maa-asetustiedot. Unixin kaltaisissa järjestelmissä `locale -a` näyttää asennetut maa-asetukset.

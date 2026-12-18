@@ -148,6 +148,16 @@ Untuk opsi pertama, atur `$mail_settings['recipients']`. Untuk administrator are
 
 Lihat [isu #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) dan [Pemberitahuan email](../admin-guide/email.md).
 
+### Bisakah MRBS mengirim email kepada pemesan lima menit sebelum waktu pemesanan dimulai?
+
+Tidak. MRBS 1.13.3 dapat [mengirim pemberitahuan email](../admin-guide/email.md) saat pemesanan dibuat, diubah, atau dihapus. Pengaturan `$mail_settings['booker']` menentukan apakah pemesan menerima pemberitahuan, tetapi tidak menjadwalkan pengingat sebelum waktu mulai. `$reminders_enabled` dan `$reminder_interval` menentukan apakah dan seberapa sering pengguna dapat mengingatkan administrator tentang pemesanan yang menunggu persetujuan.
+
+Untuk pemesanan berdasarkan jam, jalankan tugas cron khusus setiap menit untuk memeriksa pemesanan yang akan segera dimulai. Proses setiap pemesanan dalam satu rangkaian secara terpisah. Setelah layanan email menerima pesan, simpan ID entri dan waktu mulai secara terpisah dari kolom `reminded` yang digunakan MRBS untuk persetujuan.
+
+Agar ruangan yang tidak terpakai bisa dipesan kembali, sertakan tautan ke pemesanan yang bersangkutan dan berikan waktu yang cukup untuk membatalkannya sesuai [kebijakan pemesanan area](../admin-guide/booking-policies.md).
+
+Lihat [isu #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) dan [isu #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). Untuk mencari alamat email melalui LDAP, lihat [isu #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Nilai mana yang harus saya gunakan untuk `$override_locale`?
 
 Gunakan tag bahasa BCP 47 seperti `en`, `en-GB`, `de`, `fr`, atau `es`, bukan string lokal sistem operasi. Server harus tetap memiliki data lokal yang sesuai. Pada sistem mirip Unix, `locale -a` menampilkan lokal yang diinstal.

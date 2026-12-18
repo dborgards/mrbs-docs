@@ -148,6 +148,16 @@ Pentru prima opțiune, setați `$mail_settings['recipients']`. Pentru administra
 
 Vezi [issue-ul #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) și [Notificări prin e-mail](../admin-guide/email.md).
 
+### Poate MRBS să trimită un e-mail persoanei care a făcut rezervarea cu cinci minute înainte de începerea acesteia?
+
+Nu. MRBS 1.13.3 poate [trimite notificări prin e-mail](../admin-guide/email.md) la crearea, modificarea sau ștergerea unei rezervări. Opțiunea `$mail_settings['booker']` stabilește dacă persoana care a făcut rezervarea primește notificarea, dar nu programează un memento înainte de începere. `$reminders_enabled` și `$reminder_interval` stabilesc dacă și cât de des utilizatorii le pot reaminti administratorilor că există rezervări în așteptarea aprobării.
+
+Pentru rezervările cu oră de începere, o sarcină cron personalizată poate verifica în fiecare minut ce rezervări urmează să înceapă. Tratați separat fiecare rezervare dintr-o serie. După ce serviciul de e-mail acceptă mesajul, salvați identificatorul înregistrării și ora de începere separat de câmpul `reminded`, pe care MRBS îl folosește pentru aprobări.
+
+Pentru a elibera sălile neutilizate, includeți un link către rezervarea individuală și lăsați suficient timp pentru anulare conform [politicii de rezervare a zonei](../admin-guide/booking-policies.md).
+
+Consultați [discuția #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) și [discuția #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). Pentru căutarea adreselor de e-mail prin LDAP, consultați [discuția #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Ce valoare ar trebui să folosesc pentru `$override_locale`?
 
 Folosiți o etichetă de limbă BCP 47, cum ar fi `en`, `en-GB`, `de`, `fr` sau `es`, nu un șir local al sistemului de operare. Serverul trebuie să aibă în continuare date locale adecvate. Pe sisteme asemănătoare Unix, `locale -a` arată localurile instalate.

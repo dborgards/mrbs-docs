@@ -148,6 +148,16 @@ $mail_settings['booker'] = true;
 
 Bkz. [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) ve [E-posta bildirimleri](../admin-guide/email.md).
 
+### MRBS, rezervasyonun başlamasına beş dakika kala rezervasyonu yapan kişiye e-posta gönderebilir mi?
+
+Hayır. MRBS 1.13.3, rezervasyon oluşturulduğunda, değiştirildiğinde veya silindiğinde [e-posta bildirimi gönderebilir](../admin-guide/email.md). `$mail_settings['booker']` ayarı, rezervasyonu yapan kişinin bildirim alıp almayacağını belirler ancak başlangıçtan önce bir hatırlatma planlamaz. `$reminders_enabled` ve `$reminder_interval` ayarları, kullanıcıların onay bekleyen rezervasyonlar için yöneticilere hatırlatma gönderip gönderemeyeceğini ve gönderme sıklığını belirler.
+
+Başlangıç saati belirtilen rezervasyonlarda, yaklaşan rezervasyonları her dakika denetleyen özel bir cron görevi oluşturabilirsiniz. Yinelenen bir rezervasyonun her örneğini ayrı ayrı işleyin. E-posta hizmeti iletiyi kabul ettiğinde kayıt kimliğini ve başlangıç zamanını MRBS’nin onay işlemlerinde kullandığı `reminded` alanından ayrı bir yerde saklayın.
+
+Kullanılmayacak odaları başkalarının rezervasyonuna açmak için iletiye yalnızca ilgili kaydın bağlantısını ekleyin ve [bölgenin rezervasyon kurallarına](../admin-guide/booking-policies.md) göre iptal için yeterli süre bırakın.
+
+[#4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) ve [#2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463) numaralı konulara bakın. LDAP üzerinden e-posta adresi aramak için [#3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434) numaralı konuya bakın.
+
 ### `$override_locale` için hangi değeri kullanmalıyım?
 
 İşletim sistemi yerel ayar dizesi değil, `en`, `en-GB`, `de`, `fr` veya `es` gibi bir BCP 47 dil etiketi kullanın. Sunucunun hâlâ uygun yerel ayar verilerine sahip olması gerekir. Unix benzeri sistemlerde `locale -a` yüklü yerel ayarları gösterir.

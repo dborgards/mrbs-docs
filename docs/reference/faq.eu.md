@@ -148,6 +148,16 @@ Lehen aukerarako, ezarri `$mail_settings['recipients']`. Eremu- eta gela-adminis
 
 Ikusi [alea #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) eta [Posta elektroniko bidezko jakinarazpenak](../admin-guide/email.md).
 
+### Bidali al diezaioke MRBSk mezu elektroniko bat erreserba egin duenari hasi baino bost minutu lehenago?
+
+Ez. MRBS 1.13.3k [jakinarazpenak posta elektronikoz bidal ditzake](../admin-guide/email.md) erreserba bat sortu, aldatu edo ezabatzean. `$mail_settings['booker']` aukerak zehazten du erreserba egin duenak jakinarazpena jasoko duen, baina ez du abisurik programatzen erreserba hasi aurretik. `$reminders_enabled` eta `$reminder_interval` ezarpenek zehazten dute erabiltzaileek administratzaileei onartzeko dauden erreserbak gogoraraz diezazkieketen eta zenbatean behin.
+
+Hasiera-ordua duten erreserbetarako, cron ataza pertsonalizatu batek minuturo egiazta dezake zein erreserba hasiko diren laster. Prozesatu banaka serieko erreserba bakoitza. Posta-zerbitzuak mezua onartutakoan, gorde sarreraren IDa eta hasiera-ordua `reminded` eremutik bereizita. MRBSk eremu hori onarpenetarako erabiltzen du.
+
+Erabiliko ez diren gelak libre uzteko, sartu dagokion erreserbaren esteka mezuan eta utzi nahikoa denbora erreserba bertan behera uzteko, [eremuko erreserba-arauak](../admin-guide/booking-policies.md) kontuan hartuta.
+
+Ikusi [#4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) eta [#2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). LDAP bidez helbide elektronikoak bilatzeko, ikusi [#3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Zein balio erabili behar dut `$override_locale`?
 
 Erabili `en`, `en-GB`, `de`, `fr` edo `es` bezalako BCP 47 hizkuntza-etiketa, ez sistema eragilearen lokalizazio kate bat. Zerbitzariak tokiko datu egokiak izan behar ditu oraindik. Unix antzeko sistemetan, `locale -a` instalatutako lokalak erakusten ditu.

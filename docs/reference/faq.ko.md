@@ -148,6 +148,16 @@ $mail_settings['booker'] = true;
 
 [문제 #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) 및 [이메일 알림](../admin-guide/email.md)를 참조하세요.
 
+### 예약 시작 5분 전에 MRBS에서 예약자에게 이메일을 보낼 수 있나요?
+
+아니요. MRBS 1.13.3에서는 예약을 생성, 변경 또는 삭제할 때 [예약자에게 이메일로 알릴 수 있습니다](../admin-guide/email.md). `$mail_settings['booker']` 설정은 예약자를 수신자에 포함할지 결정하며, 시작 전에 알림을 보내도록 시간을 설정할 수는 없습니다. `$reminders_enabled` 및 `$reminder_interval` 설정은 승인 대기 중인 예약에 대해 사용자가 관리자에게 알림을 보낼 수 있는지와 발송 간격을 정합니다.
+
+시작 시각이 정해진 예약의 경우 별도의 cron 작업으로 매분 시작이 임박한 예약을 확인할 수 있습니다. 반복 예약은 각 회차를 개별적으로 처리하세요. 메일 서버가 메시지를 수락하면 해당 항목의 ID와 시작 시각을 기록하세요. MRBS가 승인 처리에 사용하는 `reminded` 필드와 별도로 저장해야 합니다.
+
+사용하지 않을 회의실을 다른 사람이 예약할 수 있도록 해당 회차의 링크를 이메일에 넣고 [구역의 예약 정책](../admin-guide/booking-policies.md)에 따라 취소할 시간이 충분하도록 미리 보내세요.
+
+[이슈 #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) 및 [이슈 #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463)을 참고하세요. LDAP으로 이메일 주소를 조회하는 방법은 [이슈 #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434)를 참고하세요.
+
 ### `$override_locale`에는 어떤 값을 사용해야 합니까?
 
 운영 체제 로캘 문자열이 아닌 `en`, `en-GB`, `de`, `fr` 또는 `es`와 같은 BCP 47 언어 태그를 사용하세요. 서버에는 여전히 적합한 로케일 데이터가 있어야 합니다. Unix 계열 시스템에서 `locale -a`는 설치된 로케일을 표시합니다.

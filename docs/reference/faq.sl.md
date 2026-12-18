@@ -148,6 +148,16 @@ Za prvo možnost nastavite `$mail_settings['recipients']`. Skrbniki področij in
 
 Glej [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) in [E-poštna obvestila](../admin-guide/email.md).
 
+### Ali lahko MRBS pet minut pred začetkom rezervacije pošlje e-pošto osebi, ki je opravila rezervacijo?
+
+Ne. MRBS 1.13.3 lahko [pošlje e-poštno obvestilo](../admin-guide/email.md) ob ustvarjanju, spremembi ali izbrisu rezervacije. Nastavitev `$mail_settings['booker']` določa, ali obvestilo prejme oseba, ki je opravila rezervacijo, vendar ne načrtuje opomnika pred začetkom. Nastavitvi `$reminders_enabled` in `$reminder_interval` določata, ali in kako pogosto lahko uporabniki skrbnike opomnijo na rezervacije, ki čakajo na odobritev.
+
+Pri rezervacijah z določeno uro začetka lahko lastno opravilo cron vsako minuto preveri prihajajoče rezervacije. Vsak termin v nizu obravnavajte posebej. Ko poštni strežnik sprejme sporočilo, shranite ID vnosa in čas začetka ločeno od polja `reminded`, ki ga MRBS uporablja pri odobritvah.
+
+Če želite sprostiti neuporabljene prostore, dodajte povezavo do posameznega termina in pustite dovolj časa za preklic v skladu s [pravili rezervacij za območje](../admin-guide/booking-policies.md).
+
+Glejte [#4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) in [#2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). Za iskanje e-poštnih naslovov prek LDAP glejte [#3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Katero vrednost naj uporabim za `$override_locale`?
 
 Uporabite jezikovno oznako BCP 47, kot je `en`, `en-GB`, `de`, `fr` ali `es`, ne pa področnega niza operacijskega sistema. Strežnik mora še vedno imeti ustrezne področne podatke. V sistemih, podobnih Unixu, `locale -a` prikazuje nameščene lokalne nastavitve.

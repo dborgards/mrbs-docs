@@ -148,6 +148,16 @@ $mail_settings['booker'] = true;
 
 [問題 #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) および [電子メール通知](../admin-guide/email.md) を参照してください。
 
+### 予約開始の5分前に、MRBS から予約者にメールを送信できますか？
+
+いいえ。MRBS 1.13.3 では、予約の作成、変更、削除時に[予約者にメールで通知](../admin-guide/email.md)できます。`$mail_settings['booker']` は予約者を通知先に含めるかどうかを指定する設定で、開始前のリマインダーを予約する機能はありません。`$reminders_enabled` と `$reminder_interval` では、承認待ちの予約について利用者が管理者に承認を促せるかどうかと、その間隔を設定します。
+
+開始時刻を指定する予約では、独自の cron ジョブで毎分、開始が近い予約を確認できます。繰り返し予約は各回を個別に処理します。メールサーバーがメッセージを受け付けたら、その回の予約 ID と開始時刻を記録します。承認処理で使う `reminded` フィールドとは別に保存してください。
+
+使わない部屋をほかの人が予約できるようにするには、該当する回へのリンクをメールに含め、[エリアの予約ルール](../admin-guide/booking-policies.md)に従ってキャンセルできるように時間に余裕を持たせてください。
+
+[課題 #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) と [課題 #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463) を参照してください。LDAP でのメールアドレスの検索については [課題 #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434) を参照してください。
+
 ### `$override_locale` にはどの値を使用すればよいですか?
 
 オペレーティング システムのロケール文字列ではなく、`en`、`en-GB`、`de`、`fr`、`es` などの BCP 47 言語タグを使用します。サーバーには適切なロケール データがまだ必要です。 Unix 系システムでは、`locale -a` はインストールされているロケールを示します。

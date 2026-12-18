@@ -148,6 +148,16 @@ Untuk pilihan pertama, tetapkan `$mail_settings['recipients']`. Pastikan alamat 
 
 Lihat [isu #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) dan [Pemberitahuan e-mel](../admin-guide/email.md).
 
+### Bolehkah MRBS menghantar e-mel kepada penempah lima minit sebelum tempahan bermula?
+
+Tidak. MRBS 1.13.3 boleh [menghantar pemberitahuan e-mel](../admin-guide/email.md) apabila tempahan dibuat, diubah atau dipadamkan. Tetapan `$mail_settings['booker']` menentukan sama ada penempah menerima pemberitahuan, tetapi tidak menjadualkan peringatan sebelum waktu mula. `$reminders_enabled` dan `$reminder_interval` menentukan sama ada pengguna boleh mengingatkan pentadbir tentang tempahan yang menunggu kelulusan dan kekerapan peringatan tersebut.
+
+Bagi tempahan yang mempunyai waktu mula tertentu, jalankan tugas cron tersuai setiap minit untuk menyemak tempahan yang bakal bermula. Proses setiap tempahan dalam satu siri secara berasingan. Setelah perkhidmatan e-mel menerima mesej, simpan ID entri dan waktu mula secara berasingan daripada medan `reminded` yang digunakan oleh MRBS untuk kelulusan.
+
+Supaya bilik yang tidak digunakan boleh ditempah semula, sertakan pautan ke tempahan berkenaan dan berikan masa yang mencukupi untuk pembatalan mengikut [dasar tempahan kawasan](../admin-guide/booking-policies.md).
+
+Lihat [isu #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) dan [isu #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). Untuk mencari alamat e-mel melalui LDAP, lihat [isu #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Nilai manakah yang harus saya gunakan untuk `$override_locale`?
 
 Gunakan teg bahasa BCP 47 seperti `en`, `en-GB`, `de`, `fr` atau `es`, bukan rentetan tempat sistem pengendalian. Pelayan mesti masih mempunyai data tempat yang sesuai. Pada sistem seperti Unix, `locale -a` menunjukkan tempat yang dipasang.

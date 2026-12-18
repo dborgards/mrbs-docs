@@ -148,6 +148,16 @@ Az első beállításhoz adja meg a `$mail_settings['recipients']` értékét. A
 
 Lásd: [#3795 hibajegy](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) és [E-mail értesítések](../admin-guide/email.md).
 
+### Küldhet az MRBS e-mailt a foglalás létrehozójának öt perccel a kezdés előtt?
+
+Nem. Az MRBS 1.13.3 a foglalás létrehozásakor, módosításakor vagy törlésekor [küldhet e-mailes értesítést](../admin-guide/email.md). A `$mail_settings['booker']` beállítás azt szabályozza, hogy a foglaló kapjon-e értesítést, de nem időzít emlékeztetőt a kezdés elé. A két beállítás (`$reminders_enabled` és `$reminder_interval`) határozza meg, hogy a felhasználók emlékeztethetik-e a rendszergazdákat a jóváhagyásra váró foglalásokra, és ha igen, milyen gyakran.
+
+Órában és percben megadott kezdés esetén egy egyedi cron-feladat percenként ellenőrizheti a közelgő foglalásokat. A sorozat minden alkalmát külön kezelje. Amikor a levelezőszolgáltatás elfogadja az üzenetet, mentse a bejegyzés azonosítóját és a kezdési időpontot a jóváhagyásokhoz használt `reminded` mezőtől elkülönítve.
+
+A kihasználatlan termek felszabadításához az üzenetben az adott alkalomra mutató hivatkozást adjon meg, és hagyjon elegendő időt a lemondásra a [terület foglalási szabályai](../admin-guide/booking-policies.md) szerint.
+
+Lásd a [#4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) és a [#2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463) számú hibajegyet. Az e-mail-címek LDAP-alapú kereséséről a [#3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434) számú hibajegyben olvashat.
+
 ### Melyik értéket használjam a `$override_locale` esetén?
 
 Használjon BCP 47 nyelvi címkét, például `en`, `en-GB`, `de`, `fr` vagy `es`, ne pedig operációs rendszer területi beállításait. A szervernek továbbra is rendelkeznie kell megfelelő területi adatokkal. Unix-szerű rendszereken a `locale -a` mutatja a telepített területi beállításokat.

@@ -148,6 +148,16 @@ Per a la primera opció, definiu `$mail_settings['recipients']`. Mantingueu a MR
 
 Vegeu [incidència #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) i [Notificacions per correu electrònic](../admin-guide/email.md).
 
+### Pot MRBS enviar un correu a qui ha fet la reserva cinc minuts abans que comenci?
+
+No. MRBS 1.13.3 pot [enviar notificacions per correu](../admin-guide/email.md) quan es crea, es modifica o se suprimeix una reserva. L’opció `$mail_settings['booker']` permet incloure-hi la persona que ha fet la reserva, però no programa cap recordatori abans de l’inici. `$reminders_enabled` i `$reminder_interval` determinen si els usuaris poden recordar als administradors que hi ha reserves pendents d’aprovació i amb quina freqüència.
+
+Per a les reserves amb hora d’inici, una tasca cron pròpia pot comprovar cada minut les reserves imminents. Tracteu cada sessió d’una sèrie per separat. Quan el servei de correu accepti el missatge, deseu l’identificador de l’entrada i l’hora d’inici fora del camp `reminded`, que MRBS utilitza per a les aprovacions.
+
+Per alliberar les sales que no es faran servir, incloeu un enllaç a la sessió concreta i deixeu prou temps per cancel·lar-la d’acord amb la [política de reserves de l’àrea](../admin-guide/booking-policies.md).
+
+Vegeu la [incidència #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) i la [incidència #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). Per consultar adreces electròniques amb LDAP, vegeu la [incidència #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Per a quin valor he d'utilitzar `$override_locale`?
 
 Utilitzeu una etiqueta d'idioma BCP 47 com ara `en`, `en-GB`, `de`, `fr`, o `es`, no una cadena de configuració regional del sistema operatiu. El servidor encara ha de tenir les dades locals adequades. En sistemes semblants a Unix, `locale -a` mostra les configuracions locals instal·lades.

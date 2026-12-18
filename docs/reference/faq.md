@@ -240,6 +240,26 @@ Then test create, edit, and delete events separately.
 See [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795)
 and [Email notifications](../admin-guide/email.md).
 
+### Can MRBS email the booker five minutes before a booking starts?
+
+No. MRBS 1.13.3 can [notify the booker](../admin-guide/email.md) when a
+booking is created, changed or deleted. Setting `$mail_settings['booker']`
+does not schedule a reminder before the start.
+`$reminders_enabled` and `$reminder_interval` control how users can remind
+administrators about bookings awaiting approval.
+
+For time-based bookings, a custom cron job can check upcoming entries every
+minute. Treat each occurrence of a series separately. Record the entry ID and
+start time after the mail transport accepts the message. Keep this record
+separate from `reminded`, which MRBS uses for approvals.
+
+If the goal is to free unused rooms, link to the individual entry and allow
+enough time to cancel under the area's [booking policy](../admin-guide/booking-policies.md).
+
+See [issue #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) and
+[issue #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463).
+For email lookup with LDAP, see [issue #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Which value should I use for `$override_locale`?
 
 Use a BCP 47 language tag such as `en`, `en-GB`, `de`, `fr`, or `es`, not an

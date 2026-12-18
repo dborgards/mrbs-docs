@@ -148,6 +148,16 @@ For det første alternativet angir du `$mail_settings['recipients']`. Hold e-pos
 
 Se [sak #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) og [E-postvarsler](../admin-guide/email.md).
 
+### Kan MRBS sende e-post til den som har bestilt rommet, fem minutter før bestillingen starter?
+
+Nei. MRBS 1.13.3 kan [sende e-postvarsler](../admin-guide/email.md) når en bestilling opprettes, endres eller slettes. `$mail_settings['booker']` angir om den som har bestilt, skal få varsel. Innstillingen planlegger ingen påminnelse før start. `$reminders_enabled` og `$reminder_interval` styrer om og hvor ofte brukere kan minne administratorer på bestillinger som venter på godkjenning.
+
+For bestillinger med klokkeslett kan en egen cron-jobb sjekke kommende bestillinger hvert minutt. Behandle hver forekomst i en serie for seg. Når e-posttjenesten har godtatt meldingen, lagrer du oppføringens ID og starttidspunkt atskilt fra feltet `reminded`, som MRBS bruker ved godkjenning.
+
+For å frigjøre ubrukte rom kan du legge inn en lenke til den enkelte bestillingen og gi brukeren nok tid til å avbestille i tråd med [bestillingsreglene for området](../admin-guide/booking-policies.md).
+
+Se [sak #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) og [sak #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). Se [sak #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434) om oppslag av e-postadresser med LDAP.
+
 ### Hvilken verdi skal jeg bruke for `$override_locale`?
 
 Bruk en BCP 47-språkkode som `en`, `en-GB`, `de`, `fr` eller `es`, ikke en språkstreng for operativsystemet. Serveren må fortsatt ha passende lokalitetsdata. På Unix-lignende systemer viser `locale -a` installerte lokaler.

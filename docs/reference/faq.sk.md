@@ -148,6 +148,16 @@ Pre prvú možnosť nastavte `$mail_settings['recipients']`. Pre správcov oblas
 
 Pozri [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) a [E-mailové upozornenia](../admin-guide/email.md).
 
+### Môže MRBS päť minút pred začiatkom rezervácie poslať e-mail tomu, kto ju vytvoril?
+
+Nie. MRBS 1.13.3 môže pri vytvorení, zmene alebo odstránení rezervácie [odoslať e-mailové upozornenie](../admin-guide/email.md). Voľba `$mail_settings['booker']` určuje, či ho dostane aj autor rezervácie, ale nenaplánuje pripomienku pred začiatkom. Nastavenia `$reminders_enabled` a `$reminder_interval` určujú, či a ako často môžu používatelia správcom pripomínať rezervácie čakajúce na schválenie.
+
+Pri rezerváciách so stanovenou hodinou začiatku môže vlastná úloha cron každú minútu kontrolovať nadchádzajúce rezervácie. Každý termín v sérii spracujte samostatne. Keď poštový server prijme správu, uložte ID záznamu a čas začiatku oddelene od poľa `reminded`, ktoré MRBS používa pri schvaľovaní.
+
+Ak chcete uvoľniť nevyužité miestnosti, vložte do správy odkaz na konkrétny termín a nechajte dostatok času na zrušenie podľa [pravidiel rezervácií v danej oblasti](../admin-guide/booking-policies.md).
+
+Pozrite si [príspevok #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) a [príspevok #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). Vyhľadávanie e-mailových adries cez LDAP opisuje [príspevok #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Akú hodnotu mám použiť pre `$override_locale`?
 
 Použite značku jazyka BCP 47, ako napríklad `en`, `en-GB`, `de`, `fr` alebo `es`, nie reťazec miestneho nastavenia operačného systému. Server musí mať stále vhodné miestne údaje. Na systémoch podobných Unixu `locale -a` zobrazuje nainštalované miestne nastavenia.

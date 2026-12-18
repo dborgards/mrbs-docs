@@ -148,6 +148,16 @@ Para a primeira opção, defina `$mail_settings['recipients']`. Mantenha atualiz
 
 Consulte [questão #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795) e [Notificações por e-mail](../admin-guide/email.md).
 
+### O MRBS pode enviar um e-mail a quem fez a reserva cinco minutos antes do início?
+
+Não. O MRBS 1.13.3 pode [enviar notificações por e-mail](../admin-guide/email.md) quando se cria, altera ou elimina uma reserva. A opção `$mail_settings['booker']` determina se quem fez a reserva recebe a notificação, mas não agenda um lembrete antes do início. `$reminders_enabled` e `$reminder_interval` definem se os utilizadores podem lembrar aos administradores que há reservas a aguardar aprovação e com que frequência.
+
+Para reservas com hora de início, uma tarefa cron personalizada pode verificar a cada minuto quais as reservas prestes a começar. Trate cada ocorrência de uma série separadamente. Quando o serviço de correio aceitar a mensagem, guarde o ID da entrada e a hora de início em separado do campo `reminded`, que o MRBS utiliza nas aprovações.
+
+Para libertar as salas que não vão ser utilizadas, inclua uma ligação para a ocorrência em causa e deixe tempo suficiente para o cancelamento de acordo com a [política de reservas da área](../admin-guide/booking-policies.md).
+
+Consulte a [questão #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) e a [questão #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463). Para pesquisar endereços de e-mail através de LDAP, consulte a [questão #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Qual o valor que devo utilizar para `$override_locale`?
 
 Utilize uma etiqueta de idioma BCP 47, como `en`, `en-GB`, `de`, `fr` ou `es`, e não uma string de localidade do sistema operativo. O servidor deve ainda ter dados de localidade adequados. Nos sistemas do tipo Unix, `locale -a` mostra as localizações instaladas.

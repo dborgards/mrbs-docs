@@ -258,6 +258,30 @@ zugeordnetes E-Mail-Attribut. Erstellen, Bearbeiten und Löschen getrennt testen
 Siehe [Issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795)
 und [E-Mail-Benachrichtigungen](../admin-guide/email.md).
 
+### Kann MRBS Buchende fünf Minuten vor Beginn per E-Mail erinnern?
+
+MRBS 1.13.3 kann solche E-Mails nicht automatisch zu einem festgelegten
+Zeitpunkt versenden. `$mail_settings['booker']` legt fest, ob Buchende
+[Buchungsbenachrichtigungen](../admin-guide/email.md) erhalten.
+`$reminders_enabled` und `$reminder_interval` regeln, ob und wie oft Nutzer
+die Administratoren an ausstehende Genehmigungen erinnern können.
+
+Bei Buchungen mit Uhrzeiten kann ein eigener Cronjob jede Minute die
+anstehenden Termine prüfen. Jeden Serientermin einzeln behandeln. Sobald der
+Mailserver die Nachricht angenommen hat, die ID des Eintrags und die Startzeit
+separat speichern. MRBS verwendet das Feld `reminded` bereits für Erinnerungen
+an ausstehende Genehmigungen.
+
+Sollen ungenutzte Räume wieder frei werden, in der E-Mail den einzelnen
+Termin verlinken. Den Vorlauf so wählen, dass nach den
+[Buchungsregeln des Bereichs](../admin-guide/booking-policies.md) noch genug
+Zeit zum Stornieren bleibt.
+
+Siehe [Issue #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101),
+[Issue #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463)
+und zur Adresssuche mit LDAP
+[Issue #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434).
+
 ### Welcher Wert gehört in `$override_locale`?
 
 Ein BCP-47-Sprachtag wie `en`, `en-GB`, `de`, `fr` oder `es`, keine

@@ -148,6 +148,16 @@ $mail_settings['booker'] = true;
 
 请参阅[问题#3795](https://github.com/meeting-room-booking-system/mrbs-code/issues/3795)和[电子邮件通知](../admin-guide/email.md)。
 
+### MRBS 能否在预订开始前五分钟向预订人发送提醒邮件？
+
+不能。MRBS 1.13.3 可以在创建、更改或删除预订时[发送邮件通知](../admin-guide/email.md)。`$mail_settings['booker']` 用于指定预订人是否接收通知，无法设置开始前的定时提醒。`$reminders_enabled` 和 `$reminder_interval` 用于控制用户能否提醒管理员处理待审批的预订，以及多久可以提醒一次。
+
+对于按具体时间预订的房间，可以自定义一个 cron 任务，每分钟检查即将开始的预订。请单独处理重复预订中的每一次预订。邮件服务器接受邮件后，记录该条目的 ID 和开始时间。请将这些信息与 MRBS 用于审批的 `reminded` 字段分开存储。
+
+为了让其他人能预订闲置的房间，请在邮件中加入指向本次预订的链接，并根据[所在区域的预订规则](../admin-guide/booking-policies.md)预留足够的取消时间。
+
+请参阅 [问题 #4101](https://github.com/meeting-room-booking-system/mrbs-code/issues/4101) 和 [问题 #2463](https://github.com/meeting-room-booking-system/mrbs-code/issues/2463)。有关通过 LDAP 查找邮件地址的方法，请参阅 [问题 #3434](https://github.com/meeting-room-booking-system/mrbs-code/issues/3434)。
+
 ### 我应该为 `$override_locale` 使用哪个值？
 
 使用 BCP 47 语言标记，例如 `en`、`en-GB`、`de`、`fr` 或 `es`，而不是操作系统区域设置字符串。服务器仍必须具有合适的区域设置数据。在类 Unix 系统上，`locale -a` 显示已安装的区域设置。
