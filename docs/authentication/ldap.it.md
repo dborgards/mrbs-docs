@@ -30,6 +30,9 @@ Il nome di accesso viene individuato utilizzando l'attributo utente e il filtro 
 - un account disabilitato; e
 - un nome utente contenente caratteri non ASCII validi, se applicabile.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Gruppi e amministratori
 
 MRBS può utilizzare gli attributi della directory e l'appartenenza ai gruppi per identificare o descrivere gli utenti. Assicurati che il comportamento dei gruppi nidificati corrisponda alla directory e al documento a cui i gruppi concedono l'amministrazione MRBS.

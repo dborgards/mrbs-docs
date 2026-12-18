@@ -19,13 +19,20 @@ Přehledy lze filtrovat podle:
 - popis nebo jiná rezervační pole; a
 - vlastní pole přidaná do databáze.
 
-Výchozí období sestavy je v MRBS 1.12.2 nastaveno na 60 dní.
+Výchozí období sestavy je v MRBS 1.13.3 nastaveno na 60 dní.
 
 ## Export
 
 V závislosti na sestavě a konfiguraci instalace lze výsledky stáhnout ve formátu CSV, ve formátu tabulkového procesoru nebo v jiném podporovaném formátu.
 
 Záznamy kalendáře lze také exportovat jako data iCalendar. Toto je určeno pro výměnu s kalendářovými klienty a jinými plánovacími systémy.
+
+Export CSV přidává před text začínající znakem `=`, `+`, `-`, `@`, `TAB`, `CR` apostrof. Čísla se nemění.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Veřejné sestavy
 

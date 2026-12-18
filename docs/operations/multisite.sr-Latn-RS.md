@@ -43,4 +43,7 @@ Konfiguracija sajta takođe može da zameni temu, autentifikaciju, poštu i drug
 - Proverite režim kioska i javne izveštaje u kontekstu svake lokacije.
 - Prefikse tabela dokumenata da biste izbegli slučajno održavanje na različitim lokacijama.
 
-Integracija MRBS 1.12.2 ne podržava VordPress autentifikaciju na više lokacija.
+Integracija MRBS 1.13.3 ne podržava VordPress autentifikaciju na više lokacija.
+
+[Resetovanje lozinke](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

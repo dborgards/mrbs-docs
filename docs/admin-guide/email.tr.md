@@ -4,7 +4,7 @@ Bir rezervasyon değiştiğinde MRBS yöneticilere, oda sorumlularına, rezervas
 
 ## Gönderim yöntemini seçin
 
-MRBS 1.12.2 e-postayı PHP mail, Sendmail, qmail veya SMTP üzerinden gönderebilir. SMTP genellikle sorun gidermesi ve güvenli yapılandırması en kolay seçenektir.
+MRBS 1.13.3 e-postayı PHP mail, Sendmail, qmail veya SMTP üzerinden gönderebilir. SMTP genellikle sorun gidermesi ve güvenli yapılandırması en kolay seçenektir.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Test rezervasyonunu oluşturun, değiştirin ve silin. Kontrol etmek:
 - posta sunucusu bir mesaj gelmediğinde günlüğe kaydeder.
 
 `$mail_settings['debug']` seçeneğini yalnızca geçici olarak etkinleştirin ve hata ayıklama çıktısının kimlik bilgilerini kullanıcılara gösteremeyeceğinden emin olun.
+
+[Şifre sıfırlama](../authentication/database.md) · `$url_base`

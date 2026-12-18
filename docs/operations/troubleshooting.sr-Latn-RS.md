@@ -33,6 +33,14 @@ Odredite da li je greška u rukovanju sesijom ili verifikaciji akreditiva. Zatim
 
 Zadržite posebnu proceduru oporavka za administratorski pristup.
 
+### [Resetovanje lozinke](../authentication/database.md)
+
+Za resetovanje lozinke uz `db` unesite u `$url_base` punu javnu URL adresu sa protokolom, imenom servera i putanjom. U suprotnom se veza skriva, a zahtevi vraćaju na prijavu.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Vremena su pogrešna
 
 Proverite vremensku zonu sobe, vremensku zonu područja, globalnu `$timezone`, PHP vremensku zonu i prelaz na letnje računanje vremena. Koristite vremensku zonu prostorija, ne nužno server ili administratora.

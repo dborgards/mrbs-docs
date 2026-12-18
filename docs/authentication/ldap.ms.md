@@ -30,6 +30,9 @@ Nama log masuk terletak menggunakan atribut dan penapis pengguna yang ditetapkan
 - akaun yang dilumpuhkan; dan
 - nama pengguna yang mengandungi aksara bukan ASCII yang sah, jika berkenaan.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Kumpulan dan pentadbir
 
 MRBS boleh menggunakan atribut direktori dan keahlian kumpulan untuk mengenal pasti atau menerangkan pengguna. Pastikan tingkah laku kumpulan bersarang sepadan dengan direktori dan dokumen anda yang kumpulan memberikan pentadbiran MRBS.

@@ -4,7 +4,9 @@ Varnost sistema je odvisna od spletnega strežnika, PHP, podatkovne zbirke, konf
 
 ## Naj bo programska oprema posodobljena
 
-MRBS 1.12.2 vsebuje varnostne popravke, vključno z zaščito pred odprtimi preusmeritvami in ponarejanjem zahtev na strani strežnika. Spremljajte poznejše izdaje in varnostne nasvete, namesto da bi 1.12.2 obravnavali kot stalno aktualno.
+Pri uvozu koledarja MRBS pred prikazom kodira imena datotek za zaščito pred XSS.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS Opombe ob izdaji 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Ohranite PHP, bazo podatkov, spletni strežnik in operacijski sistem znotraj podprtih življenjskih ciklov prodajalca.
 

@@ -44,6 +44,15 @@ Jezikovni nizi lahko vsebujejo oznake `printf`, kot je `%s`, `%d`, ali pozicijsk
 
 Ohranite tudi namerno umetne fragmente HTML, semantiko ločil in okoliške presledke. Preizkusite nize s štetjem nič, ena in mnogo, kjer je primerno.
 
+Za številske oblike uporabite MessageFormatter z možnostjo `other`. Brez `intl` sta na voljo le `one` za 1 in `other`. Stare prilagoditve s `sprintf` še delujejo.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Izberite jezik izvajalnega okolja
 
 MRBS privzeto izbere jezik v brskalniku:
@@ -89,7 +98,7 @@ Nato:
 php -l web/lang/lang.xx
 ```
 
-MRBS najprej naloži angleško referenco in nato izbrani jezik, tako da se manjkajoči žetoni vrnejo v angleščino.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Preverite popolnost
 

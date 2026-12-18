@@ -1,6 +1,6 @@
 # Référence de configuration
 
-Cette page associe les tâches courantes aux réglages de MRBS 1.12.2. Les
+Cette page associe les tâches courantes aux réglages de MRBS 1.13.3. Les
 valeurs et commentaires de référence restent dans
 `web/systemdefaults.inc.php` et `web/areadefaults.inc.php` de cette version.
 
@@ -14,6 +14,13 @@ valeurs et commentaires de référence restent dans
 | Préfixe des tables | `$db_tbl_prefix` |
 | Comportement de l’URL de base | `$url_base` et réglages URL associés |
 | Activer multisite | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Réinitialisation du mot de passe](../authentication/database.md)
+
+Avec `db`, la réinitialisation du mot de passe exige une URL publique complète
+dans `$url_base`, avec protocole, hôte et chemin d’installation. Sinon le lien
+disparaît et toute demande renvoie à la page de connexion.
 
 ## Calendrier et affichage
 
@@ -26,6 +33,9 @@ valeurs et commentaires de référence restent dans
 | Ligne temporelle | `$show_timeline` |
 | Formats date et heure | `$datetime_formats` |
 | Mode kiosque | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Supprimer `$clipped`. La vue mensuelle utilise toujours `$clipped_month`.
 
 ## Authentification et accès
 
@@ -38,6 +48,16 @@ valeurs et commentaires de référence restent dans
 | Imposer les règles aux admins | `$auth['admin_must_obey_policies']` |
 | Configurer LDAP | `$ldap_*` |
 | Configurer SAML | `$auth['saml']` |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Réinitialisation du mot de passe | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+Par défaut, la première requête après 24 heures actualise le profil. Un intervalle
+de 0 désactive ce contrôle. Avec le gestionnaire interne de PHP, MRBS ne chiffre
+pas les sessions.
 
 ## E-mail
 
@@ -58,6 +78,7 @@ valeurs et commentaires de référence restent dans
 | Séparateurs et encodage CSV | `$csv_*` |
 | Clés de rapports publics | `$report_keys_enabled`, `$report_keys` |
 | Zones/salles publiques autorisées | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Valeurs des nouvelles zones
 
@@ -73,3 +94,5 @@ valeurs et commentaires de référence restent dans
 - types de réservation.
 
 Configurer les zones existantes dans l’interface web.
+
+[Règles de réservation](../admin-guide/booking-policies.md) · `$exempt_types`

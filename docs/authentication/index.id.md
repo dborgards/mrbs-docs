@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS membedakan pengguna yang belum diautentikasi, pengguna yang telah diautentikasi, dan administrator. Autentikasi memverifikasi identitas; konfigurasi atau metode yang dipilih menentukan tingkat akses.
 
-## Metode yang tersedia di 1.12.2
+## Metode yang tersedia di 1.13.3
 
 | Metode | Gunakan kapan |
 | --- | --- |
 | `db` | MRBS harus mengelola pengguna dan kata sandinya sendiri |
 | `db_ext` | Pengguna disimpan di database SQL lain |
 | `ldap` | Organisasi ini memiliki LDAP atau Direktori Aktif |
-| `imap`, `imap_php`, `pop3`, `smtp` | Server email memverifikasi kredensial |
+| `imap`, `imap_php`, `pop3` | Server email memverifikasi kredensial |
 | `cas` | Organisasi menggunakan layanan sistem masuk tunggal CAS |
 | `saml` | Penyedia identitas SAML tersedia melalui SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS harus menggunakan identitas situs yang sudah ada |
 | `config` | Daftar pengguna kecil yang dikonfigurasi secara lokal sudah cukup |
 | `ext` | Program eksternal tepercaya melakukan verifikasi |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Tidak diperlukan verifikasi kredensial |
 
 !!! warning

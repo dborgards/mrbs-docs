@@ -16,6 +16,9 @@ Az alapértelmezett `db` hitelesítési módszerrel a felhasználók és a hozz�
 
 A rendszergazdák felhasználókat hozhatnak létre, módosíthatják a hozzáférési szinteket, visszaállíthatják a jelszavakat és kezelhetik a védett profilmezőket.
 
+[Adatbázis hitelesítés](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Külső felhasználók
 
 Az LDAP, SAML, WordPress, Joomla vagy más külső szolgáltató esetén a hitelesítési adatok kezelése az MRBS címen kívül történik. Az MRBS-nek továbbra is szüksége van egy módra a rendszergazdák azonosítására, általában konfiguráció, külső csoportok, szerepkörök vagy attribútumok segítségével.
@@ -28,7 +31,7 @@ A terület és a szoba kapcsolattartói értesítéseket kaphatnak, és a szabá
 
 ## Korlátozza a képességeket
 
-MRBS 1.12.2 tartalmazza a korlátozási beállításokat:
+MRBS 1.13.3 tartalmazza a korlátozási beállításokat:
 
 - nyilvános hozzáférés;
 - ki tud foglalásokat létrehozni;

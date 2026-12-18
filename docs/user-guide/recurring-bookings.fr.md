@@ -34,7 +34,7 @@ Chaque occurrence est contrôlée. La série peut échouer si :
 - la série dépasse le nombre maximal d’entrées ;
 - la date de fin sort de la période de réservation autorisée.
 
-MRBS 1.12.2 limite par défaut la génération à 366 entrées. Les administrateurs
+MRBS 1.13.3 limite par défaut la génération à 366 entrées. Les administrateurs
 peuvent modifier `$max_rep_entrys`, mais doivent conserver une limite pratique
 contre les séries accidentellement trop longues.
 

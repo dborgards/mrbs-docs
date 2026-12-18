@@ -1,6 +1,6 @@
 # Fournisseurs d’identité externes
 
-MRBS 1.12.2 s’intègre à plusieurs systèmes d’identité. Préférer celui que
+MRBS 1.13.3 s’intègre à plusieurs systèmes d’identité. Préférer celui que
 l’organisation exploite et prend déjà en charge.
 
 ## CAS
@@ -9,6 +9,7 @@ Configurer hôte, port, contexte et chemin d’un certificat CA fiable :
 
 ```php
 $auth["type"] = "cas";
+$auth["session"] = "cas";
 $auth['cas']['host'] = 'cas.example.org';
 $auth['cas']['port'] = 443;
 $auth['cas']['context'] = '/cas';
@@ -24,6 +25,7 @@ absolu, source d’authentification et attributs :
 
 ```php
 $auth["type"] = "saml";
+$auth["session"] = "saml";
 $auth['saml']['ssp_path'] = '/opt/simplesamlphp';
 $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
@@ -41,6 +43,8 @@ administrateur.
 Une mise à niveau du CMS peut affecter l’intégration. Tester ensuite la
 connexion MRBS.
 
+`$auth["session"] = $auth["type"];` (`wordpress`, `joomla`)
+
 ## Wix
 
 L’intégration Wix utilise une clé API de site et des informations de badge ou
@@ -56,6 +60,32 @@ lecture seule et sélectionner le bon format de mot de passe.
 La méthode `ext` délègue à un exécutable. Considérer programme et arguments
 comme sensibles, éviter l’interpolation shell, restreindre les droits et ne
 jamais journaliser les mots de passe.
+
+Avec `ext` et `nw`, passer les arguments contenant des espaces sous forme de
+tableau. Les chaînes sont découpées aux espaces blancs, même entre guillemets.
+
+Les chemins sont des exemples. Indiquer le chemin absolu et les arguments du
+programme utilisé. Un code de sortie nul indique un succès. Pour NetWare,
+l’application ajoute le nom d’utilisateur et transmet le mot de passe sur l’entrée
+standard.
+
+**`ext`**
+
+```php
+$auth['type'] = 'ext';
+$auth['prog'] = '/usr/local/bin/check-user';
+$auth['params'] = ['/etc/room service/users', '#USERNAME#', '#PASSWORD#'];
+```
+
+**`nw`** · `-S … -U username` · STDIN (`password`)
+
+```php
+$auth['type'] = 'nw';
+$auth['prog'] = '/usr/local/bin/check-netware';
+$auth['params'] = ['Server A'];
+```
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## Liste de déploiement
 

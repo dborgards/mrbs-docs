@@ -30,6 +30,9 @@ Oturum açma adı, yapılandırılmış kullanıcı özelliği ve filtre kullan�
 - devre dışı bırakılmış bir hesap; ve
 - Varsa geçerli ASCII olmayan karakterler içeren bir kullanıcı adı.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Gruplar ve yöneticiler
 
 MRBS kullanıcıları tanımlamak veya tanımlamak için dizin özelliklerini ve grup üyeliğini kullanabilir. İç içe grup davranışının dizininizle eşleştiğinden emin olun ve hangi grupların MRBS yönetim yetkisi verdiğini belgeleyin.

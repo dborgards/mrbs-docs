@@ -59,6 +59,7 @@ Terminer chaque instruction par `;` et ne pas ajouter de balise finale `?>`.
 
 ```php
 $timezone = 'Europe/Paris';
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -115,9 +116,15 @@ transactions et verrous.
 
 ## URL et proxy inverse
 
+Avec `db`, la réinitialisation du mot de passe exige une URL publique complète
+dans `$url_base`, avec protocole, hôte et chemin d’installation. Sinon le lien
+disparaît et toute demande renvoie à la page de connexion.
+
 MRBS déduit normalement son URL. Derrière un proxy ou un préfixe, reprendre les
 réglages URL appropriés de `systemdefaults.inc.php`. Tester ensuite les
 redirections, les liens d’e-mail, iCalendar, le kiosque, le multisite et HTTPS.
+
+[Réinitialisation du mot de passe](../authentication/database.md)
 
 ## Authentification et sessions
 
@@ -138,6 +145,15 @@ Un système externe exige ses propres réglages, par exemple :
 $auth['type'] = 'ldap';
 $auth['session'] = 'php';
 ```
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Par défaut, la première requête après 24 heures actualise le profil. Un intervalle
+de 0 désactive ce contrôle. Avec le gestionnaire interne de PHP, MRBS ne chiffre
+pas les sessions.
 
 ## Contrôle d’accès
 
@@ -282,6 +298,7 @@ namespace MRBS;
 
 // Fuseau horaire
 $timezone = 'Europe/Paris';
+$url_base = "https://example.org/mrbs";
 
 // Base de données
 $dbsys = 'mysql';

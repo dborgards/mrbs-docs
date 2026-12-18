@@ -47,6 +47,8 @@ A területek foglalási jóváhagyást igényelhetnek. A függőben lévő fogla
 
 A megerősítés külön funkció. A konfigurációtól függően előfordulhat, hogy a felhasználóknak meg kell erősíteniük a foglalást, vagy a rendszergazdák emlékeztetőket küldhetnek.
 
+Csak a foglalási adminisztrátorok kérhetnek további adatokat. A felhasználók csak saját foglalásaikról küldhetnek emlékeztetőt.
+
 ## Regisztráció
 
 Ha a regisztráció engedélyezve van, a foglalás egy beállított korlátig és egy opcionális regisztrációs ablakon belül fogadhat résztvevőket. A foglalás készítője és adminisztrátora szabályozza, hogy a regisztrációk láthatóak-e, és ki regisztrálhat más felhasználókat.

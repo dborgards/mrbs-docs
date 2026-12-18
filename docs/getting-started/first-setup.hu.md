@@ -50,7 +50,7 @@ Az ellenőrzés befejezése után törölje a tesztfoglalást.
 
 Rendszergazdaként nyissa meg a **Súgót**, és erősítse meg:
 
-- MRBS 1.12.2-es verziót jelent;
+- MRBS 1.13.3-es verziót jelent;
 - a várt adatbázisrendszer csatlakoztatva van;
 - a tervezett hitelesítési és munkameneti módszerek aktívak;
 - a szerveridő és a szoba időzóna helyes; és

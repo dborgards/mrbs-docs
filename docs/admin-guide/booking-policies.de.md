@@ -37,7 +37,7 @@ prüfen, dass die richtigen Personen ausstehende Buchungen sehen.
 
 ## Verhalten von Administratoren
 
-Administratoren umgehen traditionell einige Regeln. MRBS 1.12.2 kann sie
+Administratoren umgehen traditionell einige Regeln. MRBS 1.13.3 kann sie
 ebenfalls zur Einhaltung der Buchungsregeln verpflichten.
 
 Nutzen Sie dies, wenn die Regel eine echte Betriebs- oder Sicherheitsvorgabe
@@ -47,6 +47,14 @@ und keine bloße Komfortregel ist.
 
 Bestimmte Buchungstypen können von einzelnen Grenzen ausgenommen werden.
 Ausnahmen eng halten und begründen.
+
+Beim Wechsel des Buchungstyps prüft das Formular die Höchstdauer erneut. Ausnahmen
+für Uhrzeiten und Perioden getrennt festlegen.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Grenzfälle testen
 

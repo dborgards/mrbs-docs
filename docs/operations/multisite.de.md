@@ -47,4 +47,7 @@ Einstellungen überschreiben.
 - Kioskmodus und öffentliche Berichte in jedem Kontext prüfen.
 - Tabellenpräfixe gegen versehentliche siteübergreifende Wartung dokumentieren.
 
-Die WordPress-Multisite-Authentifizierung wird von MRBS 1.12.2 nicht unterstützt.
+Die WordPress-Multisite-Authentifizierung wird von MRBS 1.13.3 nicht unterstützt.
+
+[Passwort zurücksetzen](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

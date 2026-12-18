@@ -1,12 +1,12 @@
 # Maiz egiten diren galderak
 
-Orri honek MRBSren laguntza-eskaera ireki eta itxietan errepikatzen diren galderak biltzen ditu. Erantzunak MRBS 1.12.2 bertsioarekin egiaztatu dira; irtenbide zahar bat ez da sartzen eskaera batean noizbait agertu zelako soilik.
+Orri honek MRBSren laguntza-eskaera ireki eta itxietan errepikatzen diren galderak biltzen ditu. Erantzunak MRBS 1.13.3 bertsioarekin egiaztatu dira; irtenbide zahar bat ez da sartzen eskaera batean noizbait agertu zelako soilik.
 
 ## FAQ hau nola hautatu den
 
 Berrikuspenean, gutxienez etiketa hauetako bat duten eskaerak aztertu ziren: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` eta `custom view help`.
 
-2026ko uztailaren 26an, `support request` etiketak bakarrik 3.076 eskaera zituen: 1.590 irekita eta 1.486 itxita. Horietako asko inportatutako kasu historikoak, pertsonalizazio puntualak, eginbide-eskaerak edo erantzun baieztaturik gabeko galderak dira. Jarraian, 1.12.2 bertsiorako oraindik erabilgarriak diren erantzunak dituzten galdera errepikariak baino ez dira jaso. Eskaeren estekek jatorria erakusten dute; ez dute egungo konfigurazio-erreferentzia ordezkatzen.
+2026ko uztailaren 26an, `support request` etiketak bakarrik 3.076 eskaera zituen: 1.590 irekita eta 1.486 itxita. Horietako asko inportatutako kasu historikoak, pertsonalizazio puntualak, eginbide-eskaerak edo erantzun baieztaturik gabeko galderak dira. Jarraian, 1.13.3 bertsiorako oraindik erabilgarriak diren erantzunak dituzten galdera errepikariak baino ez dira jaso. Eskaeren estekek jatorria erakusten dute; ez dute egungo konfigurazio-erreferentzia ordezkatzen.
 
 ## Instalazioa eta diagnostikoa
 
@@ -164,7 +164,9 @@ Egiaztatu, ordenan:
 4. kaltetutako dataren udako trantsizioa; eta
 5. gordetako denbora-zigilua edo soilik bere bistaratzea oker dagoen.
 
-Erabili IANA ordu-zona, esate baterako, `Europe/Berlin`, ez UTC desplazamendu finko bat. Arazo zaharrek bertsioaren formatearen konponbide espezifikoak aipatzen dituzte; `$force_strftime` ez da MRBS 1.12.2-ko ezarpen bat eta ezin da [alea #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967)-tik kopiatu. Ikusi [Arazoak konpontzea](../operations/troubleshooting.md).
+Erabili IANA ordu-eremu bat, adibidez `Europe/Berlin`. `$force_strftime` aukerak data-formatua soilik aldatzen du.
+
+[Arazoak konpontzea](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Nola pertsonalizatu edo itzultzen ditut Laguntza orria eta interfazearen testua?
 
@@ -202,7 +204,7 @@ Sortu gune bakoitzeko taulak MRBSren eskema-scriptekin, eta aplikatu gunearen au
 
 Ez. Egutegi-diseinu jakin batean gela-testu gehigarria txertatzea, bestela independenteak diren erreserbak lotzea, sarbide-mailak gehitzea edo gaiaren arkitektura ordezkatzea, adibidez, kode aldaketak eska ditzakete. Laguntza-arazo baten adabaki bat aplikatu aurretik:
 
-- egiaztatu 1.12.2-k ezarpen edo luzapen punturik baduen;
+- egiaztatu 1.13.3-k ezarpen edo luzapen punturik baduen;
 - mantendu aldaketa sortutako fitxategietatik eta kanpoko mendekotasunen fitxategietatik kanpo;
 - gehitu probak sortzeko, editatzeko, ezabatzeko, pribatutasunerako eta baimenetarako; eta
 - dokumentatu pertsonalizazioa hurrengo bertsio-berritzerako.

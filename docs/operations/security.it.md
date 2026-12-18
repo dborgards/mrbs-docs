@@ -4,7 +4,9 @@ La sicurezza dipende dal server web, dalla configurazione di PHP, dal database, 
 
 ## Mantieni il software aggiornato
 
-MRBS 1.12.2 contiene correzioni di sicurezza, comprese le protezioni contro i reindirizzamenti aperti e la falsificazione delle richieste lato server. Monitorare le versioni successive e gli avvisi di sicurezza anziché considerare la versione 1.12.2 come costantemente aggiornata.
+Durante l’importazione di calendari, MRBS codifica i nomi dei file prima di visualizzarli per prevenire attacchi XSS.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Note di rilascio di MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Mantieni PHP, il database, il server web e il sistema operativo entro i cicli di vita dei fornitori supportati.
 

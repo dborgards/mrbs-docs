@@ -47,6 +47,8 @@ Alueet voivat vaatia varauksen hyväksynnän. Odottava varaus tallennetaan, mutt
 
 Vahvistus on erillinen ominaisuus. Kokoonpanosta riippuen käyttäjiä voidaan pyytää vahvistamaan varaus tai ylläpitäjät voivat lähettää muistutuksia.
 
+Vain varausten ylläpitäjät voivat pyytää lisätietoja. Käyttäjät voivat lähettää muistutuksia vain omista varauksistaan.
+
 ## Rekisteröityminen
 
 Kun rekisteröinti on käytössä, varaukseen voidaan ilmoittautua määritettyyn osallistujamäärään asti ja mahdollisesti vain määrätyn ilmoittautumisajan kuluessa. Varauksen tekijä ja järjestelmänvalvojat määrittävät, näkyvätkö ilmoittautumiset ja kuka voi ilmoittaa muita käyttäjiä.

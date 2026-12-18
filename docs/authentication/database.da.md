@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Aktivér dette for at kræve unikke e-mailadresser. Tjek først for dubletter.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Nulstilling af adgangskode
+
+Ved `db` kræver nulstilling af adgangskoder en fuld offentlig URL i `$url_base` med protokol, vært og sti. Ellers skjules linket, og anmodninger sendes tilbage til login.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Nulstilling af adgangskoden kræver en gyldig e-mailadresse for brugeren og korrekt konfigureret udgående post. Nulstillingsnøglen har en begrænset gyldighed:
 

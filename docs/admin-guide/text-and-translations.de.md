@@ -54,6 +54,17 @@ Argumente dürfen nur mit positionalen Platzhaltern umsortiert werden.
 Auch beabsichtigte HTML-Fragmente, bedeutungstragende Zeichensetzung und
 Leerzeichen erhalten. Texte mit null, einem und mehreren Elementen prüfen.
 
+Für Pluralformen MessageFormatter verwenden. Jedes Muster braucht `other`. Ohne
+`intl` stehen nur `one` für 1 und `other` zur Verfügung. Ältere Anpassungen mit
+`sprintf` funktionieren weiterhin.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Laufzeitsprache auswählen
 
 Standardmäßig ermittelt MRBS die Sprache aus dem Browser:
@@ -69,8 +80,9 @@ $disable_automatic_language_changing = true;
 $default_language_tokens = 'de';
 ```
 
-Der Wert muss zu einer vorhandenen Datei `web/lang/lang.*` passen. Die
-Gebietseinstellung für Datum und Uhrzeit kann separat gesetzt werden:
+Der Wert muss zu einer vorhandenen Datei `web/lang/lang.*`.
+Bei automatischer Sprachwahl hat die konfigurierte Gebietseinstellung Vorrang vor
+den Browserpräferenzen. Eine fest vorgegebene Sprache geht beiden vor.
 
 ```php
 $override_locale = 'de-DE';
@@ -103,8 +115,10 @@ Danach:
 php -l web/lang/lang.xx
 ```
 
-MRBS lädt zuerst die englische Referenz und danach die gewählte Sprache.
-Fehlende Schlüssel fallen deshalb auf Englisch zurück.
+Fehlt ein Text, prüft MRBS zuerst die konfigurierte Standardsprache und dann
+Englisch. Eine lokale Überschreibung hat Vorrang.
+
+`$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Vollständigkeit prüfen
 

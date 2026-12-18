@@ -19,13 +19,20 @@ Raporlar şu şekilde filtrelenebilir:
 - açıklama veya diğer rezervasyon alanları; ve
 - Veritabanına özel alanlar eklendi.
 
-MRBS 1.12.2'de varsayılan rapor süresi 60 gündür.
+MRBS 1.13.3'de varsayılan rapor süresi 60 gündür.
 
 ## İhracat
 
 Rapora ve kurulum yapılandırmasına bağlı olarak sonuçlar CSV, elektronik tablo veya desteklenen diğer formatlarda indirilebilir.
 
 Takvim girişleri aynı zamanda iCalendar verileri olarak da dışa aktarılabilir. Bu, takvim istemcileri ve diğer planlama sistemleriyle alışveriş için tasarlanmıştır.
+
+CSV dışa aktarımı `=`, `+`, `-`, `@`, `TAB`, `CR` ile başlayan metinlerin başına tek tırnak ekler. Sayılar değişmez.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Kamu raporları
 

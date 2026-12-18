@@ -16,6 +16,9 @@ Při výchozí metodě ověřování `db` jsou uživatelé a úrovně přístupu
 
 Správci mohou vytvářet uživatele, měnit úrovně přístupu, resetovat hesla a spravovat chráněná pole profilu.
 
+[Ověřování pomocí databáze](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Externí uživatelé
 
 Při použití LDAP, SAML, WordPressu, Joomly nebo jiného externího poskytovatele se přihlašovací údaje spravují mimo MRBS. MRBS však stále potřebuje určit, kdo je správce — obvykle pomocí konfigurace, externích skupin, rolí nebo atributů.
@@ -28,7 +31,7 @@ Kontaktní osoby oblastí a místností mohou přijímat oznámení a podle nast
 
 ## Omezení oprávnění
 
-MRBS 1.12.2 obsahuje nastavení pro omezení:
+MRBS 1.13.3 obsahuje nastavení pro omezení:
 
 - veřejný přístup;
 - kdo může vytvářet rezervace;

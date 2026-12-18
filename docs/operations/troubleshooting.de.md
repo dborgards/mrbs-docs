@@ -27,6 +27,17 @@ Datenbank vom Anwendungsserver erreichbar ist.
 Rollen, Attribute und benötigte PHP-Erweiterungen prüfen. Für
 Administratoren einen dokumentierten Wiederherstellungsweg vorsehen.
 
+### [Passwort zurücksetzen](../authentication/database.md)
+
+Bei `db` setzt die Passwortwiederherstellung die vollständige öffentliche URL in
+`$url_base` voraus, einschließlich Protokoll, Host und Installationspfad. Sonst
+fehlt der Link im Anmeldeformular und der direkte Aufruf führt zurück zur
+Anmeldung.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Falsche Uhrzeiten
 
 Raum-, Bereichs- und globale Zeitzone sowie Sommerzeitwechsel kontrollieren.

@@ -43,4 +43,7 @@ Konfigurasi tapak juga boleh mengatasi tema, pengesahan, mel dan tetapan lain.
 - Sahkan mod kiosk dan laporan awam dalam setiap konteks tapak.
 - Awalan jadual dokumen untuk mengelakkan penyelenggaraan merentas tapak secara tidak sengaja.
 
-Pengesahan berbilang tapak WordPress tidak disokong oleh penyepaduan MRBS 1.12.2.
+Pengesahan berbilang tapak WordPress tidak disokong oleh penyepaduan MRBS 1.13.3.
+
+[Tetapan semula kata laluan](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

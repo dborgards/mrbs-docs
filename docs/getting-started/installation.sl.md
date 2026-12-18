@@ -4,13 +4,15 @@ Namestitev MRBS sestavljajo trije deli: datoteke aplikacije, tabele podatkovne z
 
 ## 1. Namestite datoteke aplikacije
 
-Prenesite izdajo MRBS 1.12.2 in jo razpakirajte zunaj spletnega korena. Objavite vsebino njegovega imenika `web/` na naslovu URL, kjer bi moral biti na voljo MRBS.
+Prenesite izdajo MRBS 1.13.3 in jo razpakirajte zunaj spletnega korena. Objavite vsebino njegovega imenika `web/` na naslovu URL, kjer bi moral biti na voljo MRBS.
 
 Na primer:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Konfigurirajte spletni strežnik tako, da je `/var/www/mrbs` koren dokumenta aplikacije ali pa je izpostavljen kot namenska pot.
@@ -57,6 +59,7 @@ Uredite `config.inc.php` in nastavite vsaj časovni pas in povezavo z bazo podat
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 `config.inc.php` naj bo berljiv le za račun spletnega strežnika in zaupanja vredne skrbnike, ker vsebuje poverilnice.
+
+Za ponastavitev gesla pri `db` v `$url_base` vnesite celoten javni URL s protokolom, gostiteljem in potjo. Sicer se povezava skrije, zahteve pa se preusmerijo na prijavo.
 
 ## 4. Odprite MRBS
 

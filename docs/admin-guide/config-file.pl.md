@@ -71,6 +71,7 @@ Nowa witryna zwykle wymaga strefy czasowej pokoju i połączenia z bazą danych:
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Połączenia trwałe są domyślnie wyłączone. Włącz je dopiero po zmierzeni
 
 ## Ustawienia adresu URL i odwrotnego proxy
 
+Przy `db` resetowanie hasła wymaga pełnego publicznego adresu URL w `$url_base` z protokołem, hostem i ścieżką. W przeciwnym razie łącze znika, a żądania wracają do strony logowania.
+
 MRBS zwykle wyprowadza swój adres URL z żądania. Jeśli odwrotne proxy, prefiks ścieżki lub nietypowa konfiguracja hosta wirtualnego sprawiają, że jest to niewiarygodne, skopiuj odpowiednie ustawienia adresu URL z `systemdefaults.inc.php` i ustaw jawną bazę publiczną.
 
 Zewnętrzny adres URL musi korzystać ze schematu i hosta widocznego dla użytkowników. Skonfiguruj serwer proxy tak, aby przekazywał informacje o zaufanym schemacie i hoście oraz odrzucał nagłówki niezaufanych hostów.
@@ -133,6 +136,8 @@ Po zmianie zachowania adresu URL przetestuj:
 - linki wyjściowe z kiosku;
 - linki do wielu witryn; i
 - Przekierowania HTTP-do-HTTPS.
+
+[Resetowanie hasła](../authentication/database.md)
 
 ## Uwierzytelnianie i sesje
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Nie kopiuj przykładowych użytkowników ani haseł do środowiska produkcyjnego. Mapuj dostęp administratora jawnie i testuj zwykłego użytkownika oraz administratora. Zobacz [Uwierzytelnianie](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Pierwsze żądanie po 24 godzinach odświeża profil. Interwał 0 wyłącza odświeżanie. Przy wewnętrznej obsłudze sesji przez PHP system MRBS nie szyfruje danych sesji.
 
 ## Kontrola dostępu
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

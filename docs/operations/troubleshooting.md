@@ -37,6 +37,16 @@ verification. Then check:
 
 Keep a separate recovery procedure for administrator access.
 
+### [Password reset](../authentication/database.md)
+
+With `db`, password reset requires the full public URL in `$url_base`, including
+scheme, host and installation path. Otherwise the login form hides the link and
+reset requests return to login.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Times are wrong
 
 Verify the room's timezone, area timezone, global `$timezone`, PHP timezone,

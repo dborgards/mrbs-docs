@@ -4,7 +4,7 @@
 
 ## 選擇傳送方式
 
-MRBS 1.12.2 可透過 PHP mail、Sendmail、qmail 或 SMTP 傳送郵件。SMTP 通常最容易排除問題並進行安全設定。
+MRBS 1.13.3 可透過 PHP mail、Sendmail、qmail 或 SMTP 傳送郵件。SMTP 通常最容易排除問題並進行安全設定。
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ $smtp_settings['ssl_allow_self_signed'] = false;
 - 郵件伺服器在訊息未到達時記錄日誌。
 
 僅暫時啟用 `$mail_settings['debug']` 並確保偵錯輸出不會向使用者公開憑證。
+
+[密碼重設](../authentication/database.md) · `$url_base`

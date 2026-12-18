@@ -33,7 +33,29 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Diese Option erzwingt eindeutige E-Mail-Adressen. Vor dem Aktivieren die
+vorhandenen Konten auf doppelte Adressen prüfen.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
+Die Option ist standardmäßig aus. Der Vergleich ignoriert Groß- und
+Kleinschreibung. Bei Gmail zählen Punkte vor dem @ nicht, gmail.com und
+googlemail.com gelten als gleichwertig. Bei gemeinsam genutzten Adressen lässt
+sich das Passwort eines Kontos beim Zurücksetzen nicht für ein weiteres Konto
+übernehmen.
+
 ## Passwort zurücksetzen
+
+Bei `db` setzt die Passwortwiederherstellung die vollständige öffentliche URL in
+`$url_base` voraus, einschließlich Protokoll, Host und Installationspfad. Sonst
+fehlt der Link im Anmeldeformular und der direkte Aufruf führt zurück zur
+Anmeldung.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Dafür sind eine gültige E-Mail-Adresse und korrekt konfigurierter Mailversand
 nötig. Der Schlüssel ist zeitlich begrenzt:
@@ -44,6 +66,10 @@ $auth['db']['reset_key_expiry'] = 60 * 60 * 24;
 
 Den vollständigen Ablauf testen, bevor er zur Kontowiederherstellung benötigt
 wird.
+
+Auch hinter einem Reverse Proxy muss der Link aus der E-Mail zur öffentlichen
+Installation führen. Keinen Wert aus einem Anfrage-Header in die Konfiguration
+übernehmen. Den Link abgemeldet testen.
 
 ## Benutzer löschen
 

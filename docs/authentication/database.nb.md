@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Aktiver dette for å kreve unike e-postadresser. Se etter duplikater først.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Tilbakestill passord
+
+Med `db` krever tilbakestilling av passord en fullstendig offentlig URL i `$url_base` med protokoll, vert og sti. Ellers skjules lenken og forespørsler sendes tilbake til innlogging.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Tilbakestilling av passord avhenger av en gyldig bruker-e-postadresse og riktig konfigurert utgående e-post. Tilbakestillingsnøkkelen har en begrenset levetid:
 

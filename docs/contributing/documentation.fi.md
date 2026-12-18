@@ -49,4 +49,4 @@ Kun käännös puuttuu, sivusto palaa englanniksi. Käännöksen tulee säilytt�
 
 ## Laajuus
 
-Tämän dokumentaatiopuun kohteena on MRBS 1.12.2. Myöhempää versiota kuvaavien muutosten on päivitettävä näkyvä version laajuus tai ne on kehitettävä kyseisen julkaisun dokumentaatiosarjassa.
+Tämän dokumentaatiopuun kohteena on MRBS 1.13.3. Myöhempää versiota kuvaavien muutosten on päivitettävä näkyvä version laajuus tai ne on kehitettävä kyseisen julkaisun dokumentaatiosarjassa.

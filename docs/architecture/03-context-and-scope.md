@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TB
-  Visitor[Visitor] -->|views availability| MRBS[MRBS 1.12.2]
+  Visitor[Visitor] -->|views availability| MRBS[MRBS 1.13.3]
   User[Authenticated user] -->|manages own bookings| MRBS
   Admin[Administrator] -->|configures and governs| MRBS
   MRBS -->|notifications| Recipient[Mail recipient]

@@ -47,6 +47,8 @@ Områder kan kreve bestillingsgodkjenning. En ventende bestilling registreres, m
 
 Bekreftelse er en egen funksjon. Avhengig av konfigurasjonen kan brukere bli bedt om å bekrefte en bestilling, eller administratorer kan sende påminnelser.
 
+Bare bestillingsadministratorer kan be om mer informasjon. Vanlige brukere kan bare sende påminnelser om egne bestillinger.
+
 ## Registrering
 
 Når registrering er aktivert, kan en bestilling akseptere deltakere opp til en konfigurert grense og innenfor et valgfritt registreringsvindu. Bookingskaper og administratorer kontrollerer om registreringer er synlige og hvem som kan registrere andre brukere.

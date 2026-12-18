@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Aktifkan opsi ini untuk mewajibkan alamat email unik. Periksa duplikat terlebih dahulu.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Penyetelan ulang kata sandi
+
+Untuk `db`, atur `$url_base` ke URL publik lengkap dengan protokol, host, dan jalur agar pengguna dapat mengatur ulang kata sandi. Jika tidak, tautan disembunyikan dan permintaan kembali ke halaman masuk.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Penyetelan ulang kata sandi bergantung pada alamat email pengguna yang valid dan email keluar yang dikonfigurasi dengan benar. Kunci reset memiliki masa pakai terbatas:
 

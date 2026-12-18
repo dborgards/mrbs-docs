@@ -71,6 +71,7 @@ Een nieuwe site heeft normaal gesproken een ruimtetijdzone en databaseverbinding
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Persistente verbindingen zijn standaard uitgeschakeld. Schakel ze alleen in nada
 
 ## URL- en reverse proxy-instellingen
 
+Bij `db` vereist wachtwoordherstel de volledige openbare URL in `$url_base`, inclusief protocol, host en pad. Anders verdwijnt de link en gaan aanvragen terug naar de aanmeldpagina.
+
 MRBS ontleent zijn URL doorgaans aan het verzoek. Wanneer een omgekeerde proxy, padvoorvoegsel of ongebruikelijke configuratie van de virtuele host dit onbetrouwbaar maakt, kopieert u de relevante URL-instellingen van `systemdefaults.inc.php` en stelt u een expliciete openbare basis in.
 
 De externe URL moet het schema en de host gebruiken die gebruikers zien. Configureer de proxy om vertrouwde schema- en hostinformatie door te geven en niet-vertrouwde hostheaders af te wijzen.
@@ -133,6 +136,8 @@ Test na het wijzigen van het URL-gedrag het volgende:
 - links naar kioskuitgangen;
 - links naar meerdere sites; en
 - HTTP-naar-HTTPS omleidingen.
+
+[Wachtwoord opnieuw instellen](../authentication/database.md)
 
 ## Authenticatie en sessies
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Kopieer geen voorbeeldgebruikers of wachtwoorden naar productie. Wijs beheerderstoegang expliciet toe en test zowel een normale gebruiker als een beheerder. Zie [Authenticatie](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Het eerste verzoek na 24 uur vernieuwt het profiel. Interval 0 schakelt dit uit. Met de interne PHP-handler versleutelt MRBS de sessiegegevens niet.
 
 ## Toegangscontrole
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

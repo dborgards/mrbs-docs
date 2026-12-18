@@ -19,13 +19,16 @@ Session and authentication are separate strategies. Page-level authorization
 establishes a minimum access level, while booking and resource workflows apply
 ownership, administrator, privacy, and policy rules.
 
-Security checks must remain server-side even where the UI hides an action.
+The approval handler checks the booking's room and creator on the server.
+Booking administrators may request more information. A non-administrator
+can send an approval reminder only for a booking they created.
 
 ## Persistence and transactions
 
-MySQL and PostgreSQL adapters normalize database differences. Booking workflows
-must treat conflict checks and writes as one integrity-sensitive operation.
-Table names include an installation-defined prefix.
+The MySQL adapter sets the isolation level before starting the transaction.
+PostgreSQL sets it inside the new transaction. Both use `READ COMMITTED`
+and lock the affected room rows with `SELECT … FOR UPDATE` before checking
+availability. Table names include an installation-defined prefix.
 
 The central entities are:
 
@@ -53,6 +56,9 @@ make timezone selection an integrity concern, not only presentation.
 Language catalogues supply user-facing vocabulary. `MRBS\Language` and
 `MRBS\Intl` encapsulate locale selection, formatting, collation, and fallbacks
 when optional PHP extensions are unavailable.
+Duration and pending-booking messages use MessageFormatter patterns.
+The fallback distinguishes only one from other. Test overrides in each
+deployed locale, especially where ICU supports more plural forms.
 
 ## Error handling and logging
 
@@ -73,8 +79,13 @@ Input must be validated for its target context:
 - SQL through parameters and database abstractions;
 - HTML and JavaScript through context-specific escaping;
 - redirect targets through allowlisting and normalization;
-- uploaded and remote imports through type and destination restrictions; and
-- commands through strict argument construction.
+- uploaded files through server-side MIME detection and HTML escaping of
+  displayed names;
+- CSV text through a leading apostrophe for formula-like prefixes;
+- remote imports through destination restrictions;
+- password reset links through a configured absolute base URL;
+- LDAP filter values and distinguished names through context-specific escaping;
+- external authentication through separate program arguments.
 
 ## Backward compatibility
 

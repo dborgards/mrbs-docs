@@ -59,6 +59,10 @@ pero debe aprobarla el administrador responsable.
 La confirmación es una función distinta. Según la configuración, se puede pedir
 al usuario que confirme o los administradores pueden enviar recordatorios.
 
+Solo los administradores de reservas pueden pedir más información. Los usuarios
+normales solo pueden enviar recordatorios a los administradores sobre sus propias
+reservas.
+
 ## Inscripción
 
 Si está activada, una reserva acepta asistentes hasta un límite y dentro de una

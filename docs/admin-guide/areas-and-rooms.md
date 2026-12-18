@@ -61,4 +61,4 @@ MRBS can display additional database columns on rooms. Custom fields require a
 schema change and configuration for labels or selection options.
 
 Back up the database first and follow the custom-field rules in the original
-`INSTALL` document for MRBS 1.12.2.
+[`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) document for MRBS 1.13.3.

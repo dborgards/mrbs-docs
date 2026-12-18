@@ -44,6 +44,15 @@ As strings de idioma podem conter marcadores `printf`, como `%s`, `%d`, ou forma
 
 Preserve também os fragmentos HTML deliberados, a semântica de pontuação e os espaços circundantes. Teste strings com contagens de zero, um e muitos, quando aplicável.
 
+Use MessageFormatter com `other` para os plurais. Sem `intl`, só estão disponíveis `one` para 1 e `other`. As personalizações antigas com `sprintf` continuam a funcionar.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Selecione o idioma do tempo de execução
 
 Por predefinição, MRBS escolhe um idioma no browser:
@@ -89,7 +98,7 @@ Então:
 php -l web/lang/lang.xx
 ```
 
-MRBS primeiro carrega a referência em inglês e depois o idioma selecionado, de modo a que os tokens em falta voltem para o inglês.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Verifique a integridade
 

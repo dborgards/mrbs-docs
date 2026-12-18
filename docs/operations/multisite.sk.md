@@ -43,4 +43,7 @@ Konfigurácia lokality môže tiež prepísať tému, overenie, poštu a ďalši
 - Overte režim kiosku a verejné hlásenia v každom kontexte lokality.
 - Predpony tabuľky dokumentov, aby sa zabránilo náhodnej údržbe medzi lokalitami.
 
-Overenie viacerých lokalít WordPress nie je podporované integráciou MRBS 1.12.2.
+Overenie viacerých lokalít WordPress nie je podporované integráciou MRBS 1.13.3.
+
+[Obnovenie hesla](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

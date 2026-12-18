@@ -1,22 +1,23 @@
 # Původní dokumentace
 
-Tato příručka nově uspořádává dokumentaci dodávanou s MRBS 1.12.2. Původní soubory jsou nadále cenným podrobným historickým a technickým zdrojem.
+Tato příručka nově uspořádává dokumentaci dodávanou s MRBS 1.13.3. Původní soubory jsou nadále cenným podrobným historickým a technickým zdrojem.
 
 | Soubor | Obsah |
 | --- | --- |
-| `README` | Přehled projektu a základní požadavky |
-| `INSTALL` | Instalace, konfigurace, vlastní pole, jazyk, období a více míst |
-| `UPGRADE` | Historické pokyny k upgradu |
-| `AUTHENTICATION` | Principy ověřování a nastavení jednotlivých metod |
-| `LANGUAGE` | Údržba překladového souboru |
-| `NEWS` | Kompletní historie vydání |
-| `README.sqlapi` | Informace o abstrakci databáze |
-| `web/config.inc.php-sample` | Minimální konfigurace webu |
-| `web/systemdefaults.inc.php` | Zdokumentované globální výchozí hodnoty |
-| `web/areadefaults.inc.php` | Zdokumentované výchozí hodnoty pro nové oblasti |
+| [`README.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/README.md) | Přehled projektu a základní požadavky |
+| [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) | Instalace, konfigurace, vlastní pole, jazyk, období a více míst |
+| [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md) | Historické pokyny k upgradu |
+| [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md) | Principy ověřování a nastavení jednotlivých metod |
+| [`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) | Údržba překladového souboru |
+| [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md) | Bezpečnost |
+| [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/NEWS.md) | Kompletní historie vydání |
+| [`README.sqlapi.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/README.sqlapi.md) | Informace o abstrakci databáze |
+| [`web/config.inc.php-sample`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/config.inc.php-sample) | Minimální konfigurace webu |
+| [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php) | Zdokumentované globální výchozí hodnoty |
+| [`web/areadefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/areadefaults.inc.php) | Zdokumentované výchozí hodnoty pro nové oblasti |
 
-Přesné zdrojové soubory dané verze si můžete prohlédnout [na GitHubu](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.12.2).
+Přesné zdrojové soubory dané verze si můžete prohlédnout [na GitHubu](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.13.3).
 
 ## Autoritativní zdroj
 
-Když se tato příručka a kód 1.12.2 neshodují, kód a komentáře dodané s vydáním definují skutečné chování. Nahlaste prosím nesrovnalosti v dokumentaci, aby bylo možné obojí sladit.
+Když se tato příručka a kód 1.13.3 neshodují, kód a komentáře dodané s vydáním definují skutečné chování. Nahlaste prosím nesrovnalosti v dokumentaci, aby bylo možné obojí sladit.

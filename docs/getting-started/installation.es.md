@@ -5,12 +5,14 @@ datos y configuración local.
 
 ## 1. Instalar los archivos
 
-Descomprimir MRBS 1.12.2 fuera de la raíz web y publicar únicamente el
+Descomprimir MRBS 1.13.3 fuera de la raíz web y publicar únicamente el
 contenido de `web/`:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 !!! warning "Publicar solo la aplicación"
@@ -50,6 +52,7 @@ Configurar como mínimo la zona horaria y la base:
 
 ```php
 $timezone = "Europe/Madrid";
+$url_base = "https://salas.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -66,6 +69,10 @@ $dbsys = "pgsql";
 
 Proteja `config.inc.php`, ya que contiene secretos y solo debe ser legible por
 la cuenta del servidor web y administradores de confianza.
+
+Con `db`, para restablecer la contraseña se necesita la URL pública completa en
+`$url_base`, incluidos el protocolo, el servidor y la ruta de instalación. De lo
+contrario, se oculta el enlace y la solicitud vuelve al inicio de sesión.
 
 ## 4. Abrir MRBS
 

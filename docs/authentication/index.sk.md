@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS rozlišuje neznámych používateľov, autentifikovaných používateľov a správcov. Autentifikácia určí identitu; konfigurácia a zvolená metóda určia úroveň prístupu.
 
-## Dostupné metódy v 1.12.2
+## Dostupné metódy v 1.13.3
 
 | Metóda | Použite, keď |
 | --- | --- |
 | `db` | MRBS by mal spravovať svojich vlastných používateľov a heslá |
 | `db_ext` | Používatelia sú uložení v inej SQL databáze |
 | `ldap` | Organizácia má LDAP alebo Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Poštový server overuje poverenia |
+| `imap`, `imap_php`, `pop3` | Poštový server overuje poverenia |
 | `cas` | Organizácia používa službu jednotného prihlásenia CAS |
 | `saml` | Poskytovateľ identity SAML je dostupný prostredníctvom SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS by mal používať existujúcu identitu lokality |
 | `config` | Stačí malý, lokálne nakonfigurovaný zoznam používateľov |
 | `ext` | Overenie vykoná dôveryhodný externý program |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Nevyžaduje sa overenie poverení |
 
 !!! warning

@@ -1,12 +1,12 @@
 # Sık sorulan sorular
 
-Bu SSS, açık ve kapalı MRBS destek issue'larında tekrarlanan soruları özetler. Yanıtlar MRBS 1.12.2 için doğrulanmıştır; eski bir geçici çözüm yalnızca bir issue'da geçmiş olması nedeniyle eklenmez.
+Bu SSS, açık ve kapalı MRBS destek issue'larında tekrarlanan soruları özetler. Yanıtlar MRBS 1.13.3 için doğrulanmıştır; eski bir geçici çözüm yalnızca bir issue'da geçmiş olması nedeniyle eklenmez.
 
 ## Bu SSS nasıl seçildi?
 
 İnceleme şu etiketlerden en az birini taşıyan sorunları kapsıyordu: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, ve `custom view help`.
 
-26 Temmuz 2026'da yalnızca `support request` etiketi 3.076 issue içeriyordu: 1.590'ı açık ve 1.486'sı kapalı. Birçoğu içe aktarılmış geçmiş vakalar, tek seferlik özelleştirmeler, özellik istekleri veya onaylanmış yanıtı olmayan sorulardır. Aşağıda yalnızca yanıtı 1.12.2 için hala yararlı olan yinelenen sorular yer almaktadır. Sorun bağlantıları, geçerli yapılandırma referansının yerine geçmez, kaynak sağlar.
+26 Temmuz 2026'da yalnızca `support request` etiketi 3.076 issue içeriyordu: 1.590'ı açık ve 1.486'sı kapalı. Birçoğu içe aktarılmış geçmiş vakalar, tek seferlik özelleştirmeler, özellik istekleri veya onaylanmış yanıtı olmayan sorulardır. Aşağıda yalnızca yanıtı 1.13.3 için hala yararlı olan yinelenen sorular yer almaktadır. Sorun bağlantıları, geçerli yapılandırma referansının yerine geçmez, kaynak sağlar.
 
 ## Kurulum ve teşhis
 
@@ -164,7 +164,9 @@ Sırayla kontrol edin:
 4. etkilenen tarihin yaz saati uygulamasına geçişi; ve
 5. saklanan zaman damgasının mı yoksa yalnızca gösteriminin mi yanlış olduğu.
 
-Sabit bir UTC farkı değil, `Europe/Berlin` gibi bir IANA saat dilimi kullanın. Eski sayılarda sürüme özel biçimlendirme geçici çözümlerinden bahsediliyor; `$force_strftime`, MRBS 1.12.2'deki bir ayar değildir ve [issue #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967)'den kopyalanmamalıdır. Bakınız [Sorun giderme](../operations/troubleshooting.md).
+`Europe/Berlin` gibi bir IANA saat dilimi kullanın. `$force_strftime` yalnızca tarih biçimini değiştirir.
+
+[Sorun giderme](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Yardım sayfasını ve arayüz metnini nasıl kişiselleştirebilirim veya çevirebilirim?
 
@@ -202,7 +204,7 @@ MRBS şema komut dosyalarıyla her sitenin tablolarını oluşturun ve önekini 
 
 Hayır. Belirli bir takvim düzenine ek oda metni eklenmesi, bağımsız rezervasyonların bağlanması, erişim düzeylerinin eklenmesi veya tema mimarisinin değiştirilmesi gibi talepler kod değişiklikleri gerektirebilir. Bir destek sorunundan yamayı uygulamadan önce:
 
-- 1.12.2'nin zaten bir ayar veya uzatma noktasına sahip olup olmadığını kontrol edin;
+- 1.13.3'nin zaten bir ayar veya uzatma noktasına sahip olup olmadığını kontrol edin;
 - değişikliği oluşturulan ve satıcı dosyalarının dışında tutun;
 - oluşturma, düzenleme, silme, gizlilik ve izinler için testler ekleyin; Ve
 - Bir sonraki yükseltme için özelleştirmeyi kaydedin.

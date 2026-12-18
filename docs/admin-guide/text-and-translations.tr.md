@@ -44,6 +44,15 @@ Dil dizeleri `%s`, `%d` gibi `printf` işaretlerini veya `%1$d` gibi konumsal fo
 
 Ayrıca kasıtlı HTML parçalarını, noktalama işaretlerinin anlamlarını ve çevresindeki boşlukları da koruyun. Uygun olduğu yerde sıfır, bir ve çok sayımlarıyla dizeleri test edin.
 
+Çoğul biçimler için `other` içeren MessageFormatter kalıpları kullanın. `intl` olmadan yalnızca 1 için `one` ve diğerleri için `other` kullanılabilir. Eski `sprintf` özelleştirmeleri çalışmaya devam eder.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Arayüz dilini seçin
 
 Varsayılan olarak MRBS tarayıcıdan bir dil seçer:
@@ -89,7 +98,7 @@ Sonra:
 php -l web/lang/lang.xx
 ```
 
-MRBS önce İngilizce referansı ve ardından seçilen dili yükler, böylece eksik belirteçler İngilizceye geri döner.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Eksiksizliğini kontrol edin
 

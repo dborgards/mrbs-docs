@@ -4,7 +4,7 @@ MRBS boleh memberitahu pentadbir, kenalan bilik, pencipta tempahan dan penerima 
 
 ## Pilih kaedah penghantaran
 
-MRBS 1.12.2 menyokong PHP mel, Sendmail, qmail dan SMTP kaedah penghantaran. SMTP biasanya merupakan pilihan paling mudah untuk didiagnosis dan selamat.
+MRBS 1.13.3 menyokong PHP mel, Sendmail, qmail dan SMTP kaedah penghantaran. SMTP biasanya merupakan pilihan paling mudah untuk didiagnosis dan selamat.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Buat, tukar dan padamkan tempahan ujian. Semak:
 - log pelayan mel apabila mesej tidak sampai.
 
 Dayakan `$mail_settings['debug']` hanya buat sementara waktu dan pastikan output nyahpepijat tidak dapat mendedahkan bukti kelayakan kepada pengguna.
+
+[Tetapan semula kata laluan](../authentication/database.md) · `$url_base`

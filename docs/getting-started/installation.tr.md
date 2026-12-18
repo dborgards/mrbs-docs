@@ -4,13 +4,15 @@ Bir MRBS kurulumu üç bölümden oluşur: uygulama dosyaları, veritabanı tabl
 
 ## 1. Uygulama dosyalarını yükleyin
 
-MRBS 1.12.2 sürümünü indirin ve arşivi web sunucusunun herkese açık belge kökünün dışında açın. `web/` dizininin içeriğini MRBS'nin erişilebilir olacağı adreste yayımlayın.
+MRBS 1.13.3 sürümünü indirin ve arşivi web sunucusunun herkese açık belge kökünün dışında açın. `web/` dizininin içeriğini MRBS'nin erişilebilir olacağı adreste yayımlayın.
 
 Örneğin:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Web sunucusunu, `/var/www/mrbs` uygulama belgesi kökü olacak veya özel bir yol olarak görünecek şekilde yapılandırın.
@@ -57,6 +59,7 @@ cp config.inc.php-sample config.inc.php
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 `config.inc.php` kimlik bilgilerini içerdiğinden yalnızca web sunucusu hesabı ve güvenilir yöneticiler tarafından okunabilir durumda tutun.
+
+`db` ile parola sıfırlamak için `$url_base` değerine protokol, sunucu adı ve yolu içeren tam genel URL’yi girin. Aksi halde bağlantı gizlenir ve istekler giriş sayfasına yönlendirilir.
 
 ## 4. MRBS'yi açın
 

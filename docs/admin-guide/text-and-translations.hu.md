@@ -44,6 +44,15 @@ A nyelvi karakterláncok tartalmazhatnak `printf` jelölőket, például `%s`, `
 
 Őrizze meg a szándékos HTML-részleteket, az írásjelek jelentését és a környező szóközöket is. A mennyiséget tartalmazó szövegeket szükség esetén nulla, egy és több értékkel is tesztelje.
 
+A többes számhoz használjon MessageFormatter-mintát `other` ággal. Az `intl` nélkül csak az 1-hez tartozó `one` és az `other` érhető el. A régi `sprintf` felülírások továbbra is működnek.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Válassza ki a felület nyelvét
 
 Alapértelmezés szerint az MRBS kiválaszt egy nyelvet a böngészőből:
@@ -89,7 +98,7 @@ Aztán:
 php -l web/lang/lang.xx
 ```
 
-Az MRBS először az angol hivatkozást, majd a kiválasztott nyelvet tölti be, így a hiányzó tokenek visszakerülnek angolra.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Ellenőrizze a teljességet
 

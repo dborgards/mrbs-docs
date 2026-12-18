@@ -59,6 +59,9 @@ subject to approval by the responsible administrator.
 Confirmation is a separate feature. Depending on configuration, users may be
 asked to confirm a booking or administrators may send reminders.
 
+Only booking administrators can request more information. Ordinary users can
+remind administrators about their own bookings only.
+
 ## Registration
 
 When registration is enabled, a booking can accept attendees up to a configured

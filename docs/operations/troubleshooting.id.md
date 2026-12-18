@@ -33,6 +33,14 @@ Tentukan apakah kegagalannya terjadi pada penanganan sesi atau verifikasi kreden
 
 Simpan prosedur pemulihan terpisah untuk akses administrator.
 
+### [Penyetelan ulang kata sandi](../authentication/database.md)
+
+Untuk `db`, atur `$url_base` ke URL publik lengkap dengan protokol, host, dan jalur agar pengguna dapat mengatur ulang kata sandi. Jika tidak, tautan disembunyikan dan permintaan kembali ke halaman masuk.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Waktunya salah
 
 Verifikasi zona waktu ruangan, zona waktu area, `$timezone` global, PHP zona waktu, dan transisi musim panas. Gunakan zona waktu ruangan, tidak harus server atau administrator.

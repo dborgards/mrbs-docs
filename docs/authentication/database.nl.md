@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Schakel dit in om unieke e-mailadressen te vereisen. Controleer eerst op dubbele adressen.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Wachtwoord opnieuw instellen
+
+Bij `db` vereist wachtwoordherstel de volledige openbare URL in `$url_base`, inclusief protocol, host en pad. Anders verdwijnt de link en gaan aanvragen terug naar de aanmeldpagina.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Het opnieuw instellen van het wachtwoord is afhankelijk van een geldig e-mailadres van de gebruiker en correct geconfigureerde uitgaande e-mail. De resetsleutel heeft een beperkte levensduur:
 

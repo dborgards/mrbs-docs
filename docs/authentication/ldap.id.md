@@ -30,6 +30,9 @@ Nama login ditemukan menggunakan atribut dan filter pengguna yang dikonfigurasi.
 - akun yang dinonaktifkan; dan
 - nama pengguna yang berisi karakter non-ASCII yang valid, jika berlaku.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Grup dan administrator
 
 MRBS dapat menggunakan atribut direktori dan keanggotaan grup untuk mengidentifikasi atau mendeskripsikan pengguna. Pastikan perilaku grup bersarang cocok dengan direktori Anda dan dokumentasikan grup mana yang memberikan administrasi MRBS.

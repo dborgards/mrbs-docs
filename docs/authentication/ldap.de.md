@@ -35,6 +35,14 @@ Verzeichnisstrukturen unterscheiden sich, daher testen mit:
 - deaktiviertem Konto; sowie
 - gültigen Nicht-ASCII-Zeichen im Benutzernamen, falls relevant.
 
+Nach dem Upgrade das Suchkonto am eigenen Verzeichnis testen, auch bei Servern
+ohne Active Directory. Benutzerfilter und Gruppenzugehörigkeit getrennt prüfen.
+Die Anwendung maskiert Benutzernamen passend zum Suchfilter und zum Distinguished
+Name.
+
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Gruppen und Administratoren
 
 MRBS kann Attribute und Gruppenmitgliedschaften zur Identifikation oder

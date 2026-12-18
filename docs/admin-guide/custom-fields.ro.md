@@ -1,6 +1,6 @@
 # Câmpuri personalizate
 
-MRBS 1.12.2 poate detecta coloane suplimentare în baza de date și le poate folosi drept câmpuri pentru rezervări, săli și utilizatori. Prin urmare, câmpurile personalizate sunt extensii ale schemei, nu setări care creează automat coloane.
+MRBS 1.13.3 poate detecta coloane suplimentare în baza de date și le poate folosi drept câmpuri pentru rezervări, săli și utilizatori. Prin urmare, câmpurile personalizate sunt extensii ale schemei, nu setări care creează automat coloane.
 
 !!! warning "Creați mai întâi o copie de rezervă"
 
@@ -66,7 +66,7 @@ Ambele declarații funcționează cu MySQL și PostgreSQL. Verificați definiți
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-În MRBS 1.12.2, baza de date implicită este utilizată atunci când este creat un nou rând. Alegeți în mod deliberat valorile implicite, în special pentru câmpurile și casetele obligatorii.
+În MRBS 1.13.3, baza de date implicită este utilizată atunci când este creat un nou rând. Alegeți în mod deliberat valorile implicite, în special pentru câmpurile și casetele obligatorii.
 
 ## Dați câmpului o etichetă tradusă
 

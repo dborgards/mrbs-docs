@@ -71,6 +71,7 @@ Un nuovo sito normalmente necessita di un fuso orario della sala e di una connes
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Le connessioni permanenti sono disabilitate per impostazione predefinita. Abilit
 
 ## Impostazioni URL e proxy inverso
 
+Con `db`, per reimpostare la password occorre indicare in `$url_base` l’URL pubblico completo di protocollo, host e percorso. Altrimenti il collegamento è nascosto e le richieste tornano alla pagina di accesso.
+
 MRBS di solito deriva il suo URL dalla richiesta. Quando un proxy inverso, un prefisso del percorso o una configurazione insolita di un host virtuale lo rendono inaffidabile, copia le impostazioni URL pertinenti da `systemdefaults.inc.php` e imposta una base pubblica esplicita.
 
 L'URL esterno deve utilizzare lo schema e l'host visualizzati dagli utenti. Configura il proxy per trasmettere informazioni su host e schemi attendibili e rifiutare intestazioni host non attendibili.
@@ -133,6 +136,8 @@ Dopo aver modificato il comportamento dell'URL, prova:
 - collegamenti di uscita dai chioschi;
 - collegamenti multisito; e
 - HTTP-to-HTTPS reindirizza.
+
+[Reimpostazione della password](../authentication/database.md)
 
 ## Autenticazione e sessioni
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Non copiare utenti o password di esempio nella produzione. Mappare esplicitamente l'accesso dell'amministratore e testare un utente normale e un amministratore. Vedi [Autenticazione](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+La prima richiesta dopo 24 ore aggiorna il profilo. L’intervallo 0 disattiva il controllo. Con il gestore interno di PHP, MRBS non cifra le sessioni.
 
 ## Controllo degli accessi
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

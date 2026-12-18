@@ -32,7 +32,7 @@ Každý vygenerovaný výskyt se kontroluje samostatně. Vytvoření série mů�
 - série překračuje nakonfigurovaný maximální počet záznamů; nebo
 - požadované datum ukončení je mimo povolené okno rezervace.
 
-MRBS 1.12.2 ve výchozím nastavení vytváří nejvýše 366 záznamů. Správci mohou hodnotu `$max_rep_entrys` změnit, měli by však zachovat rozumný limit, aby uživatelé omylem nevytvářeli příliš rozsáhlé série.
+MRBS 1.13.3 ve výchozím nastavení vytváří nejvýše 366 záznamů. Správci mohou hodnotu `$max_rep_entrys` změnit, měli by však zachovat rozumný limit, aby uživatelé omylem nevytvářeli příliš rozsáhlé série.
 
 ## Změňte nebo odstraňte sérii
 

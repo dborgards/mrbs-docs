@@ -71,6 +71,7 @@ Um novo site normalmente precisa de um fuso horário da sala e de uma conexão c
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ As conexões persistentes estão desabilitadas por padrão. Habilite-os somente 
 
 ## Configurações de URL e proxy reverso
 
+Com `db`, para redefinir a senha, informe em `$url_base` a URL pública completa com protocolo, host e caminho. Caso contrário, o link fica oculto e as solicitações voltam à página de login.
+
 MRBS geralmente deriva seu URL da solicitação. Quando um proxy reverso, prefixo de caminho ou configuração incomum de host virtual tornar isso não confiável, copie as configurações de URL relevantes de `systemdefaults.inc.php` e defina uma base pública explícita.
 
 A URL externa deve usar o esquema e o host vistos pelos usuários. Configure o proxy para passar informações de esquema e host confiáveis ​​e rejeitar cabeçalhos de host não confiáveis.
@@ -133,6 +136,8 @@ Após alterar o comportamento do URL, teste:
 - links de saída do quiosque;
 - links multisite; e
 - Redirecionamentos HTTP para HTTPS.
+
+[Redefinição de senha](../authentication/database.md)
 
 ## Autenticação e sessões
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Não copie usuários ou senhas de amostra na produção. Mapeie explicitamente o acesso do administrador e teste um usuário normal e também um administrador. Consulte [Autenticação](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+A primeira solicitação após 24 horas atualiza o perfil. O intervalo 0 desativa essa verificação. Com o manipulador interno do PHP, o MRBS não criptografa as sessões.
 
 ## Controle de acesso
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

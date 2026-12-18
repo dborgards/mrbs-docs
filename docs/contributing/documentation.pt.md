@@ -49,4 +49,4 @@ Quando falta uma tradução, o site volta para inglês. Uma tradução deve pres
 
 ## Âmbito
 
-Esta árvore de documentação tem como alvo MRBS 1.12.2. As alterações que descrevem uma versão posterior devem atualizar o âmbito da versão visível ou ser desenvolvidas na documentação definida para essa versão.
+Esta árvore de documentação tem como alvo MRBS 1.13.3. As alterações que descrevem uma versão posterior devem atualizar o âmbito da versão visível ou ser desenvolvidas na documentação definida para essa versão.

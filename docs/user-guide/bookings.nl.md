@@ -47,6 +47,8 @@ Voor gebouwen kan goedkeuring van de boeking vereist zijn. Een openstaande boeki
 
 Bevestiging is een aparte functie. Afhankelijk van de configuratie kunnen gebruikers worden gevraagd een boeking te bevestigen of kunnen beheerders herinneringen sturen.
 
+Alleen reserveringsbeheerders kunnen om meer informatie vragen. Gewone gebruikers kunnen alleen herinneringen voor eigen reserveringen sturen.
+
 ## Registratie
 
 Wanneer registratie is ingeschakeld, kan een boeking deelnemers accepteren tot een geconfigureerde limiet en binnen een optioneel registratievenster. De boekingsmaker en beheerders bepalen of registraties zichtbaar zijn en wie andere gebruikers kan registreren.

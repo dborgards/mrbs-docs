@@ -51,4 +51,4 @@
 
 MRBS는 방에 추가 데이터베이스 열을 표시할 수 있습니다. 사용자 정의 필드에는 레이블 또는 선택 옵션에 대한 스키마 변경 및 설정이 필요합니다.
 
-먼저 데이터베이스를 백업하고 MRBS 1.12.2에 대한 원본 `INSTALL` 문서의 사용자 정의 필드 규칙을 따르세요.
+먼저 데이터베이스를 백업하고 MRBS 1.13.3에 대한 원본 [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) 문서의 사용자 정의 필드 규칙을 따르세요.

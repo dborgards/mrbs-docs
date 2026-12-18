@@ -50,7 +50,7 @@ Hapus pemesanan tes ketika verifikasi selesai.
 
 Sebagai administrator, buka **Help** dan konfirmasi:
 
-- MRBS melaporkan versi 1.12.2;
+- MRBS melaporkan versi 1.13.3;
 - sistem database yang diharapkan terhubung;
 - metode autentikasi dan sesi yang dimaksud aktif;
 - waktu server dan zona waktu ruangan sudah benar; dan

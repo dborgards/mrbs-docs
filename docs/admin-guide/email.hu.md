@@ -4,7 +4,7 @@ Az MRBS értesítheti az adminisztrátorokat, a szobák kapcsolattartóit, a fog
 
 ## Válasszon levélküldési módot
 
-Az MRBS 1.12.2 a PHP mail funkcióját, a Sendmailt, a qmailt és az SMTP-t támogatja. Az SMTP általában a legkönnyebben diagnosztizálható és biztonságossá tehető megoldás.
+Az MRBS 1.13.3 a PHP mail funkcióját, a Sendmailt, a qmailt és az SMTP-t támogatja. Az SMTP általában a legkönnyebben diagnosztizálható és biztonságossá tehető megoldás.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Tesztfoglalás létrehozása, módosítása és törlése. Ellenőrizze:
 - mail-server naplózza, ha egy üzenet nem érkezik meg.
 
 Csak ideiglenesen engedélyezze a `$mail_settings['debug']`-t, és biztosítsa, hogy a hibakeresési kimenet ne fedje fel a hitelesítő adatokat a felhasználók számára.
+
+[Jelszó visszaállítása](../authentication/database.md) · `$url_base`

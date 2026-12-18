@@ -6,7 +6,7 @@ hide:
 
 # Toplantı odalarını kâğıtsız rezerve edin
 
-MRBS, toplantı odalarını ve diğer ortak kaynakları rezerve etmek için kullanılan ücretsiz bir web uygulamasıdır. Bu kılavuz **MRBS 1.12.2** sürümünü açıklar.
+MRBS, toplantı odalarını ve diğer ortak kaynakları rezerve etmek için kullanılan ücretsiz bir web uygulamasıdır. Bu kılavuz **MRBS 1.13.3** sürümünü açıklar.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS, toplantı odalarını ve diğer ortak kaynakları rezerve etmek için kull
 
     1. [Yükseltme kılavuzunu](operations/upgrading.md) okuyun.
     2. Hem veritabanını hem de yapılandırmayı yedekleyin.
-    3. [1.12.2 sürüm notlarını](reference/release-notes.md) inceleyin.
+    3. [1.13.3 sürüm notlarını](reference/release-notes.md) inceleyin.
 
 === "Bir şeyi yapılandırmanız gerekiyor"
 
@@ -64,7 +64,7 @@ MRBS, toplantı odalarını ve diğer ortak kaynakları rezerve etmek için kull
 
 !!! info "Sürüme özel belgeler"
 
-    Bu kılavuzda MRBS 1.12.2 açıklanmaktadır. Geliştirme dalındaki veya eski sürümlerdeki ayarlar ve davranışlar farklılık gösterebilir.
+    Bu kılavuzda MRBS 1.13.3 açıklanmaktadır. Geliştirme dalındaki veya eski sürümlerdeki ayarlar ve davranışlar farklılık gösterebilir.
 
 ## MRBS neler sağlar?
 

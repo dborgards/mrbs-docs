@@ -62,4 +62,4 @@ MRBS kann zusätzliche Datenbankspalten eines Raums anzeigen. Dafür sind eine
 Schemaänderung und Konfiguration von Beschriftungen oder Auswahllisten nötig.
 
 Sichern Sie zuerst die Datenbank und folgen Sie
-[Eigene Felder](custom-fields.md) für MRBS 1.12.2.
+[Eigene Felder](custom-fields.md) für MRBS 1.13.3.

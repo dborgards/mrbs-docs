@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Ota asetus käyttöön, jos sähköpostiosoitteiden on oltava yksilöllisiä. Tarkista ensin kaksoiskappaleet.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Salasanan palautus
+
+Kun käytössä on `db`, salasanan palautus edellyttää, että `$url_base` sisältää koko julkisen URL-osoitteen protokollasta palvelinnimeen ja polkuun. Muuten linkki piilotetaan ja pyynnöt ohjataan kirjautumissivulle.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Salasanan nollaus riippuu voimassa olevasta käyttäjän sähköpostiosoitteesta ja oikein määritetystä lähtevästä postista. Nollausavaimella on rajoitettu käyttöikä:
 

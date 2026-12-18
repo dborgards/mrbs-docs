@@ -43,4 +43,7 @@ Configurarea site-ului poate suprascrie, de asemenea, tema, autentificarea, e-ma
 - Verificați modul chioșc și rapoartele publice în contextul fiecărui site.
 - Prefixele tabelului de documente pentru a evita întreținerea accidentală între site-uri.
 
-Autentificarea multisite WordPress nu este acceptată de integrarea MRBS 1.12.2.
+Autentificarea multisite WordPress nu este acceptată de integrarea MRBS 1.13.3.
+
+[Resetarea parolei](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

@@ -30,6 +30,9 @@ Inloggningsnamnet finns med det konfigurerade användarattributet och filtret. K
 - ett inaktiverat konto; och
 - ett användarnamn som innehåller giltiga icke-ASCII-tecken, om tillämpligt.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Grupper och administratörer
 
 MRBS kan använda katalogattribut och gruppmedlemskap för att identifiera eller beskriva användare. Se till att beteende hos kapslade grupper matchar din katalog och ditt dokument vilka grupper ger MRBS administration.

@@ -30,6 +30,9 @@ Numele de autentificare este localizat folosind atributul utilizatorului configu
 - un cont dezactivat; şi
 - un nume de utilizator care conține caractere valide non-ASCII, dacă este cazul.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Grupuri și administratori
 
 MRBS poate folosi atributele de director și apartenența la grup pentru a identifica sau descrie utilizatori. Asigurați-vă că comportamentul grupurilor imbricate se potrivește cu directorul dvs. și documentați grupurile care acordă administrare MRBS.

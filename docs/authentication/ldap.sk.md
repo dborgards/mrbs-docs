@@ -30,6 +30,9 @@ Prihlasovacie meno sa nachádza pomocou nakonfigurovaného používateľského a
 - deaktivovaný účet; a
 - používateľské meno obsahujúce platné iné znaky ako ASCII, ak je to vhodné.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Skupiny a správcovia
 
 MRBS môže používať atribúty adresára a členstvo v skupine na identifikáciu alebo popis používateľov. Zabezpečte, aby sa správanie vnorených skupín zhodovalo s vaším adresárom a dokumentom, ktorému skupiny poskytujú MRBS správu.

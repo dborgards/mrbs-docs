@@ -1,6 +1,6 @@
 # Referință de configurare
 
-Această pagină asociază sarcinile uzuale cu grupurile de setări relevante din MRBS 1.12.2. Valorile implicite oficiale și explicațiile detaliate se află în `web/systemdefaults.inc.php` și `web/areadefaults.inc.php` din versiunea 1.12.2.
+Această pagină asociază sarcinile uzuale cu grupurile de setări relevante din MRBS 1.13.3. Valorile implicite oficiale și explicațiile detaliate se află în `web/systemdefaults.inc.php` și `web/areadefaults.inc.php` din versiunea 1.13.3.
 
 ## Setări de bază
 
@@ -12,6 +12,11 @@ Această pagină asociază sarcinile uzuale cu grupurile de setări relevante di
 | Schimbați prefixul tabelului | `$db_tbl_prefix` |
 | Setați comportamentul URL de bază | `$url_base` și setările URL aferente |
 | Activați mai multe site-uri | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Resetarea parolei](../authentication/database.md)
+
+Pentru `db`, resetarea parolei necesită în `$url_base` adresa URL publică completă, cu protocol, gazdă și cale. Altfel, linkul este ascuns, iar cererile revin la autentificare.
 
 ## Calendar și afișaj
 
@@ -24,6 +29,9 @@ Această pagină asociază sarcinile uzuale cu grupurile de setări relevante di
 | Cronologie | `$show_timeline` |
 | Formate de dată și oră | `$datetime_formats` |
 | Modul chioșc | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Eliminați `$clipped`. Vizualizarea lunară folosește în continuare `$clipped_month`.
 
 ## Autentificare și acces
 
@@ -36,6 +44,14 @@ Această pagină asociază sarcinile uzuale cu grupurile de setări relevante di
 | Solicitați administratorilor să respecte politica | `$auth['admin_must_obey_policies']` |
 | Configurați LDAP | `$ldap_*` setări |
 | Configurați SAML | `$auth['saml']` setări |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Resetarea parolei | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+Prima cerere după 24 de ore actualizează profilul. Intervalul 0 dezactivează verificarea. Cu gestionarul intern PHP, MRBS nu criptează sesiunile.
 
 ## E-mail
 
@@ -56,6 +72,7 @@ Această pagină asociază sarcinile uzuale cu grupurile de setări relevante di
 | Separatoare CSV și codificare | `$csv_*` setări |
 | Chei de raport public | `$report_keys_enabled`, `$report_keys` |
 | Lista permisă pentru zonă publică/sala | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Setarea implicită a zonei
 
@@ -71,3 +88,5 @@ Această pagină asociază sarcinile uzuale cu grupurile de setări relevante di
 - tipuri de rezervare.
 
 Configurați zonele existente prin interfața web.
+
+[Politici de rezervare](../admin-guide/booking-policies.md) · `$exempt_types`

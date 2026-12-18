@@ -47,6 +47,8 @@ Oblasti mogu zahtevati odobrenje za rezervaciju. Rezervacija na čekanju se snim
 
 Potvrda je posebna funkcija. U zavisnosti od konfiguracije, od korisnika će se možda tražiti da potvrde rezervaciju ili administratori mogu poslati podsetnike.
 
+Samo administratori rezervacija mogu tražiti dodatne informacije. Korisnici mogu slati podsetnike samo za svoje rezervacije.
+
 ## Registracija
 
 Kada je registracija omogućena, rezervacija može da prihvati učesnike do konfigurisanog ograničenja iu okviru opcionog prozora za registraciju. Kreator rezervacije i administratori kontrolišu da li su registracije vidljive i ko može da registruje druge korisnike.

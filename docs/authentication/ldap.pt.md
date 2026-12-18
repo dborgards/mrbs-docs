@@ -30,6 +30,9 @@ O nome de início de sessão é localizado utilizando o atributo e o filtro do u
 - uma conta desativada; e
 - um nome de utilizador contendo caracteres não ASCII válidos, se aplicável.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Grupos e administradores
 
 MRBS pode utilizar atributos de diretório e associação de grupo para identificar ou descrever utilizadores. Certifique-se de que o comportamento do grupo aninhado corresponde ao seu diretório e documente quais os grupos que concedem administração MRBS.

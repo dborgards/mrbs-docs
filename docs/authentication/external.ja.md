@@ -1,6 +1,6 @@
 # 外部アイデンティティプロバイダー
 
-MRBS 1.12.2 は、いくつかの既存の ID システムと統合できます。組織によってすでに運用およびサポートされている方法を優先します。
+MRBS 1.13.3 は、いくつかの既存の ID システムと統合できます。組織によってすでに運用およびサポートされている方法を優先します。
 
 ## CAS
 
@@ -8,6 +8,7 @@ CAS ホスト、ポート、コンテキストを設定し、信頼できる CA 
 
 ```php
 $auth["type"] = "cas";
+$auth["session"] = "cas";
 $auth['cas']['host'] = 'cas.example.org';
 $auth['cas']['port'] = 443;
 $auth['cas']['context'] = '/cas';
@@ -22,6 +23,7 @@ SAML サポートでは、既存の SimpleSAMLphp インストールを使用し
 
 ```php
 $auth["type"] = "saml";
+$auth["session"] = "saml";
 $auth['saml']['ssp_path'] = '/opt/simplesamlphp';
 $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
@@ -35,6 +37,8 @@ $auth['saml']['attr']['username'] = 'sAMAccountName';
 
 CMS へのアップグレードは、統合動作に影響を与える可能性があります。 CMS をアップグレードするたびに、MRBS ログインをテストします。
 
+`$auth["session"] = $auth["type"];` (`wordpress`, `joomla`)
+
 ## ウィックス
 
 Wix 統合では、サイト API キーとバッジまたはプロフィール情報を使用します。 API 認証情報をリポジトリから外し、利用可能な最も狭い権限を使用します。
@@ -46,6 +50,26 @@ Wix 統合では、サイト API キーとバッジまたはプロフィール�
 ## 外部プログラム
 
 `ext` メソッドは、認証作業を設定された実行可能ファイルに渡します。プログラムとすべての引数をセキュリティが重要なものとして扱います。シェルの補間を避け、ファイルシステムのアクセス許可を制限し、パスワードをログに記録しないでください。
+
+`ext` と `nw` で空白を含む引数を渡すには配列を使います。文字列は引用符内でも空白で分割されます。
+
+**`ext`**
+
+```php
+$auth['type'] = 'ext';
+$auth['prog'] = '/usr/local/bin/check-user';
+$auth['params'] = ['/etc/room service/users', '#USERNAME#', '#PASSWORD#'];
+```
+
+**`nw`** · `-S … -U username` · STDIN (`password`)
+
+```php
+$auth['type'] = 'nw';
+$auth['prog'] = '/usr/local/bin/check-netware';
+$auth['params'] = ['Server A'];
+```
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## 展開チェックリスト
 

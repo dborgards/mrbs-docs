@@ -35,6 +35,13 @@ Directory layouts differ, so test with:
 - a disabled account; and
 - a username containing valid non-ASCII characters, if applicable.
 
+After upgrading, test a search account against your actual directory, including
+non-AD servers. Check the user filter and group membership separately. The
+application escapes usernames for the filter and distinguished name contexts.
+
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Groups and administrators
 
 MRBS can use directory attributes and group membership to identify or describe

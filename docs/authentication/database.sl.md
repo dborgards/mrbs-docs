@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Vklopite to možnost, če zahtevate enolične e-poštne naslove. Najprej preverite dvojnike.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Ponastavitev gesla
+
+Za ponastavitev gesla pri `db` v `$url_base` vnesite celoten javni URL s protokolom, gostiteljem in potjo. Sicer se povezava skrije, zahteve pa se preusmerijo na prijavo.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Ponastavitev gesla je odvisna od veljavnega uporabniškega e-poštnega naslova in pravilno konfigurirane odhodne pošte. Ključ za ponastavitev ima omejeno življenjsko dobo:
 

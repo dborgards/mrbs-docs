@@ -19,13 +19,20 @@ Rapporten kunnen worden gefilterd op:
 - beschrijving of andere boekingsvelden; en
 - aangepaste velden toegevoegd aan de database.
 
-De standaardrapportperiode is 60 dagen in MRBS 1.12.2.
+De standaardrapportperiode is 60 dagen in MRBS 1.13.3.
 
 ## Exporteren
 
 Afhankelijk van het rapport en de installatieconfiguratie kunnen de resultaten worden gedownload als CSV, spreadsheet of andere ondersteunde formaten.
 
 Agenda-items kunnen ook worden geëxporteerd als iCalendar-gegevens. Dit is bedoeld voor uitwisseling met agendaclients en andere planningssystemen.
+
+Bij CSV-export komt er een apostrof voor tekst die begint met `=`, `+`, `-`, `@`, `TAB`, `CR`. Getallen blijven ongewijzigd.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Openbare rapporten
 

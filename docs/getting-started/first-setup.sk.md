@@ -50,7 +50,7 @@ Po dokončení overenia vymažte testovaciu rezerváciu.
 
 Ako správca otvorte **Pomocník** a potvrďte:
 
-- MRBS uvádza verziu 1.12.2;
+- MRBS uvádza verziu 1.13.3;
 - očakávaný databázový systém je pripojený;
 - zamýšľané metódy autentifikácie a relácie sú aktívne;
 - čas servera a časové pásmo zdroja sú správne; a

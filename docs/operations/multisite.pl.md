@@ -43,4 +43,7 @@ Konfiguracja witryny może również zastąpić ustawienia motywu, uwierzytelnia
 - Sprawdź tryb kiosku i raporty publiczne w każdym kontekście witryny.
 - Prefiksy tabel dokumentów, aby uniknąć przypadkowej konserwacji między lokalizacjami.
 
-Uwierzytelnianie na wielu serwerach WordPress nie jest obsługiwane przez integrację MRBS 1.12.2.
+Uwierzytelnianie na wielu serwerach WordPress nie jest obsługiwane przez integrację MRBS 1.13.3.
+
+[Resetowanie hasła](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

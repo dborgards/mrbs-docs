@@ -4,7 +4,7 @@ MRBS può avvisare gli amministratori, i contatti delle sale, i creatori delle p
 
 ## Scegli un metodo di invio
 
-MRBS 1.12.2 supporta la funzione mail di PHP, Sendmail, qmail e SMTP. SMTP è in genere l'opzione più semplice da diagnosticare e proteggere.
+MRBS 1.13.3 supporta la funzione mail di PHP, Sendmail, qmail e SMTP. SMTP è in genere l'opzione più semplice da diagnosticare e proteggere.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Crea, modifica ed elimina una prenotazione di prova. Controllo:
 - il server di posta registra quando un messaggio non arriva.
 
 Abilita `$mail_settings['debug']` solo temporaneamente e assicurati che l'output di debug non possa esporre le credenziali agli utenti.
+
+[Reimpostazione della password](../authentication/database.md) · `$url_base`

@@ -29,13 +29,20 @@ Wanneer goedkeuring is ingeschakeld, beoordelen verantwoordelijke beheerders boe
 
 ## Beheerdergedrag
 
-Beheerders omzeilen traditioneel bepaalde beleidsregels. MRBS 1.12.2 bevat een configuratie om van beheerders te eisen dat ze zich ook aan het boekingsbeleid houden.
+Beheerders omzeilen traditioneel bepaalde beleidsregels. MRBS 1.13.3 bevat een configuratie om van beheerders te eisen dat ze zich ook aan het boekingsbeleid houden.
 
 Gebruik dit wanneer beleid een echte operationele of veiligheidsbeperking vertegenwoordigt in plaats van een gemaksregel.
 
 ## Beleidsvrijstellingen
 
 Specifieke boekingstypen kunnen worden vrijgesteld van geselecteerde limieten. Houd de uitzonderingen beperkt en documenteer waarom ze bestaan.
+
+Het formulier controleert de maximale duur opnieuw als het reserveringstype verandert. Stel uitzonderingen voor tijden en perioden apart in.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Test de grensgevallen
 

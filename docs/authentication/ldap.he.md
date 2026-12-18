@@ -30,6 +30,9 @@ $auth["session"] = "php";
 - חשבון מושבת; ו
 - שם משתמש המכיל תווים חוקיים שאינם ASCII, אם רלוונטי.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## קבוצות ומנהלים
 
 MRBS יכול להשתמש במאפייני ספרייה ובחברות בקבוצה כדי לזהות או לתאר משתמשים. ודא שהתנהגות קבוצות מקוננות תואמת את הספרייה והמסמך שלך, אילו קבוצות מעניקות MRBS ניהול.

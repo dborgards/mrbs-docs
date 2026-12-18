@@ -71,6 +71,7 @@ Tapak baharu biasanya memerlukan zon waktu bilik dan sambungan pangkalan data:
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Sambungan berterusan dilumpuhkan secara lalai. Dayakan mereka hanya selepas meng
 
 ## URL dan tetapan proksi terbalik
 
+Bagi `db`, tetapkan `$url_base` kepada URL awam lengkap dengan protokol, hos dan laluan untuk menetapkan semula kata laluan. Jika tidak, pautan disembunyikan dan permintaan kembali ke halaman log masuk.
+
 MRBS biasanya memperoleh URLnya daripada permintaan. Apabila proksi terbalik, awalan laluan atau persediaan hos maya yang luar biasa menjadikan ini tidak boleh dipercayai, salin tetapan URL yang berkaitan daripada `systemdefaults.inc.php` dan tetapkan pangkalan awam yang jelas.
 
 URL luaran mesti menggunakan skema dan hos yang dilihat oleh pengguna. Konfigurasikan proksi untuk menghantar maklumat skim dan hos yang dipercayai, dan tolak pengepala hos yang tidak dipercayai.
@@ -133,6 +136,8 @@ Selepas menukar tingkah laku URL, uji:
 - pautan keluar kiosk;
 - pautan berbilang tapak; dan
 - HTTP-ke-HTTPS ubah hala.
+
+[Tetapan semula kata laluan](../authentication/database.md)
 
 ## Pengesahan dan sesi
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Jangan salin contoh pengguna atau kata laluan ke dalam pengeluaran. Akses pentadbir peta secara eksplisit dan uji pengguna biasa serta pentadbir. Lihat [Pengesahan](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Permintaan pertama selepas 24 jam mengemas kini profil. Selang 0 melumpuhkan semakan ini. Dengan pengendali dalaman PHP, MRBS tidak menyulitkan sesi.
 
 ## Kawalan capaian
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

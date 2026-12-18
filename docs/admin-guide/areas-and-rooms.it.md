@@ -51,4 +51,4 @@ Le modifiche all'orario in tempo reale possono influenzare il modo in cui vengon
 
 MRBS può visualizzare colonne di database aggiuntive sulle sale. I campi personalizzati richiedono una modifica dello schema e una configurazione per le etichette o le opzioni di selezione.
 
-Esegui prima il backup del database e segui le regole per i campi personalizzati riportate nel documento originale `INSTALL` di MRBS 1.12.2.
+Esegui prima il backup del database e segui le regole per i campi personalizzati riportate nel documento originale [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) di MRBS 1.13.3.

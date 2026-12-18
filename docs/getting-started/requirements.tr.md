@@ -1,6 +1,6 @@
 # Gereksinimler
 
-MRBS 1.12.2, MySQL, MariaDB veya PostgreSQL kullanan bir PHP uygulamasıdır. Kurulumdan önce web sunucusunu ve veritabanını hazırlayın.
+MRBS 1.13.3, MySQL, MariaDB veya PostgreSQL kullanan bir PHP uygulamasıdır. Kurulumdan önce web sunucusunu ve veritabanını hazırlayın.
 
 ## Desteklenen platform
 
@@ -16,7 +16,9 @@ MRBS, PHP tarafından desteklenen herhangi bir web sunucusu altında çalışabi
 
 !!! note "Sürüm kapsamı"
 
-    Bunlar MRBS 1.12.2 ile yayınlanan gereksinimlerdir. İşletim sisteminiz ve veritabanı satıcınız daha yeni desteklenen sürümleri zorunlu kılabilir.
+    Bunlar MRBS 1.13.3 ile yayınlanan gereksinimlerdir. İşletim sisteminiz ve veritabanı satıcınız daha yeni desteklenen sürümleri zorunlu kılabilir.
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## PHP uzantıları
 

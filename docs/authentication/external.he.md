@@ -1,6 +1,6 @@
 # ספקי זהות חיצוניים
 
-MRBS 1.12.2 יכול להשתלב עם מספר מערכות זהות קיימות. העדיפו את השיטה שכבר מופעלת ונתמכת על ידי הארגון שלכם.
+MRBS 1.13.3 יכול להשתלב עם מספר מערכות זהות קיימות. העדיפו את השיטה שכבר מופעלת ונתמכת על ידי הארגון שלכם.
 
 ## CAS
 
@@ -8,6 +8,7 @@ MRBS 1.12.2 יכול להשתלב עם מספר מערכות זהות קיימו
 
 ```php
 $auth["type"] = "cas";
+$auth["session"] = "cas";
 $auth['cas']['host'] = 'cas.example.org';
 $auth['cas']['port'] = 443;
 $auth['cas']['context'] = '/cas';
@@ -22,6 +23,7 @@ SAML תמיכה משתמשת בהתקנה קיימת של SimpleSAMLphp. הגד�
 
 ```php
 $auth["type"] = "saml";
+$auth["session"] = "saml";
 $auth['saml']['ssp_path'] = '/opt/simplesamlphp';
 $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
@@ -35,6 +37,8 @@ $auth['saml']['attr']['username'] = 'sAMAccountName';
 
 שדרוגים ל-CMS יכולים להשפיע על התנהגות האינטגרציה. בדוק את התחברות MRBS לאחר כל שדרוג CMS.
 
+`$auth["session"] = $auth["type"];` (`wordpress`, `joomla`)
+
 ## Wix
 
 שילוב Wix משתמש במפתח API של אתר ובמידע על תג או פרופיל. שמור את אישורי ה-API מחוץ למאגר והשתמש בהרשאות המצומצמות ביותר הזמינות.
@@ -46,6 +50,26 @@ $auth['saml']['attr']['username'] = 'sAMAccountName';
 ## תוכנית חיצונית
 
 שיטת `ext` מעבירה עבודת אימות לקובץ הפעלה מוגדר. התייחס לתוכנית ולכל טיעון כרגישים לאבטחה. הימנע מאינטרפולציה של מעטפת, הגבל הרשאות למערכת הקבצים ולעולם אל תירשם סיסמאות.
+
+בשיטות `ext` ו־`nw` יש להעביר ארגומנטים עם רווחים במערך. מחרוזות מפוצלות לפי רווחים גם בתוך מירכאות.
+
+**`ext`**
+
+```php
+$auth['type'] = 'ext';
+$auth['prog'] = '/usr/local/bin/check-user';
+$auth['params'] = ['/etc/room service/users', '#USERNAME#', '#PASSWORD#'];
+```
+
+**`nw`** · `-S … -U username` · STDIN (`password`)
+
+```php
+$auth['type'] = 'nw';
+$auth['prog'] = '/usr/local/bin/check-netware';
+$auth['params'] = ['Server A'];
+```
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## רשימת בדיקה לפריסה
 

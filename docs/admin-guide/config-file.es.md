@@ -58,6 +58,7 @@ Termine las instrucciones con `;` y no añada `?>`.
 
 ```php
 $timezone = 'Europe/Madrid';
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -113,9 +114,15 @@ y bloqueos.
 
 ## URL y proxy inverso
 
+Con `db`, para restablecer la contraseña se necesita la URL pública completa en
+`$url_base`, incluidos el protocolo, el servidor y la ruta de instalación. De lo
+contrario, se oculta el enlace y la solicitud vuelve al inicio de sesión.
+
 MRBS suele deducir su URL. Detrás de un proxy o prefijo, copiar desde
 `systemdefaults.inc.php` los ajustes de URL necesarios. Probar redirecciones,
 enlaces de correo, iCalendar, quiosco, multisitio y HTTPS.
+
+[Restablecer contraseña](../authentication/database.md)
 
 ## Autenticación y sesiones
 
@@ -136,6 +143,15 @@ Un sistema externo requiere sus propios ajustes, por ejemplo:
 $auth['type'] = 'ldap';
 $auth['session'] = 'php';
 ```
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+De forma predeterminada, la primera solicitud después de 24 horas actualiza el
+perfil. El intervalo 0 desactiva la comprobación. Con el gestor interno de PHP,
+MRBS no cifra las sesiones.
 
 ## Control de acceso
 
@@ -279,6 +295,7 @@ namespace MRBS;
 
 // Zona horaria
 $timezone = 'Europe/Madrid';
+$url_base = "https://example.org/mrbs";
 
 // Base de datos
 $dbsys = 'mysql';

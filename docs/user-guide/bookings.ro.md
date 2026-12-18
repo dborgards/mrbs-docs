@@ -47,6 +47,8 @@ Zonele pot necesita aprobarea rezervării. O rezervare în așteptare este înre
 
 Confirmarea este o caracteristică separată. În funcție de configurație, utilizatorilor li se poate cere să confirme o rezervare sau administratorii pot trimite mementouri.
 
+Doar administratorii rezervărilor pot cere informații suplimentare. Utilizatorii obișnuiți pot trimite mementouri doar pentru rezervările proprii.
+
 ## Înregistrare
 
 Când înregistrarea este activată, o rezervare poate accepta participanți până la o limită configurată și într-o fereastră de înregistrare opțională. Creatorul și administratorii rezervării controlează dacă înregistrările sunt vizibile și cine poate înregistra alți utilizatori.

@@ -4,13 +4,15 @@
 
 ## 1. התקן את קבצי היישום
 
-הורד את מהדורת MRBS 1.12.2 וחלץ אותה מחוץ לתיקייה הציבורית של שרת האינטרנט. פרסם את תוכן הספרייה `web/` בכתובת שבה MRBS אמור להיות זמין.
+הורד את מהדורת MRBS 1.13.3 וחלץ אותה מחוץ לתיקייה הציבורית של שרת האינטרנט. פרסם את תוכן הספרייה `web/` בכתובת שבה MRBS אמור להיות זמין.
 
 לדוגמה:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 הגדר את שרת האינטרנט כך ש-`/var/www/mrbs` הוא שורש מסמך היישום או שנחשף כנתיב ייעודי.
@@ -57,6 +59,7 @@ cp config.inc.php-sample config.inc.php
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 שמור על `config.inc.php` קריא רק על ידי חשבון שרת האינטרנט ומנהלי מערכת מהימנים מכיוון שהוא מכיל אישורים.
+
+בשיטת `db` יש להגדיר ב־`$url_base` כתובת ציבורית מלאה עם פרוטוקול, שם שרת ונתיב לאיפוס הסיסמה. אחרת הקישור מוסתר ובקשות איפוס חוזרות לדף הכניסה.
 
 ## 4. פתח את MRBS
 

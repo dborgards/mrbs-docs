@@ -4,13 +4,15 @@ MRBS 설치는 애플리케이션 파일, 데이터베이스 테이블, 사이�
 
 ## 1. 애플리케이션 파일 설치
 
-MRBS 1.12.2를 다운로드하여 웹 서버의 공개 디렉터리 밖에 압축을 풉니다. MRBS를 제공할 URL에 `web/` 디렉터리의 내용을 게시하세요.
+MRBS 1.13.3를 다운로드하여 웹 서버의 공개 디렉터리 밖에 압축을 풉니다. MRBS를 제공할 URL에 `web/` 디렉터리의 내용을 게시하세요.
 
 예를 들면:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 `/var/www/mrbs`가 응용프로그램 문서 루트이거나 전용 경로로 노출되도록 웹 서버를 설정합니다.
@@ -57,6 +59,7 @@ cp config.inc.php-sample config.inc.php
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 `config.inc.php`에는 자격 증명이 포함되어 있으므로 웹 서버 계정과 신뢰할 수 있는 관리자만 읽을 수 있도록 유지하세요.
+
+`db`에서 비밀번호를 재설정하려면 `$url_base`에 프로토콜, 호스트, 경로를 포함한 전체 공개 URL을 설정하세요. 그렇지 않으면 링크가 숨겨지고 요청 시 로그인 화면으로 돌아갑니다.
 
 ## 4. 열기 MRBS
 

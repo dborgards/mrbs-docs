@@ -6,7 +6,7 @@ hide:
 
 # Boka mötesrum utan papper
 
-MRBS är ett kostnadsfritt webbprogram för bokning av mötesrum och andra gemensamma resurser. Den här handboken beskriver **MRBS 1.12.2**.
+MRBS är ett kostnadsfritt webbprogram för bokning av mötesrum och andra gemensamma resurser. Den här handboken beskriver **MRBS 1.13.3**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS är ett kostnadsfritt webbprogram för bokning av mötesrum och andra gemen
 
     1. Läs [uppgraderingsguiden](operations/upgrading.md).
     2. Säkerhetskopiera både databasen och konfigurationen.
-    3. Granska [versionsinformationen för 1.12.2](reference/release-notes.md).
+    3. Granska [versionsinformationen för 1.13.3](reference/release-notes.md).
 
 === "Behöver konfigurera något"
 
@@ -64,7 +64,7 @@ MRBS är ett kostnadsfritt webbprogram för bokning av mötesrum och andra gemen
 
 !!! info "Releasespecifik dokumentation"
 
-    Den här handboken beskriver MRBS 1.12.2. Inställningar och beteende på utvecklingsgrenen eller i äldre versioner kan skilja sig åt.
+    Den här handboken beskriver MRBS 1.13.3. Inställningar och beteende på utvecklingsgrenen eller i äldre versioner kan skilja sig åt.
 
 ## Vad MRBS ger
 

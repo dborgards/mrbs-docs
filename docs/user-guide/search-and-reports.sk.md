@@ -19,13 +19,20 @@ Prehľady je možné filtrovať podľa:
 - popis alebo iné rezervačné polia; a
 - vlastné polia pridané do databázy.
 
-Predvolené obdobie prehľadu je 60 dní v MRBS 1.12.2.
+Predvolené obdobie prehľadu je 60 dní v MRBS 1.13.3.
 
 ## Exportovať
 
 V závislosti od zostavy a konfigurácie inštalácie je možné výsledky stiahnuť ako CSV, tabuľkový procesor alebo iné podporované formáty.
 
 Záznamy kalendára je možné exportovať aj ako údaje iCalendar. Toto je určené na výmenu s kalendárovými klientmi a inými plánovacími systémami.
+
+Export CSV pridá pred text začínajúci znakom `=`, `+`, `-`, `@`, `TAB`, `CR` apostrof. Čísla zostanú nezmenené.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Verejné správy
 

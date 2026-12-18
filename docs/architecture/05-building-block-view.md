@@ -38,11 +38,14 @@ flowchart LR
   Forms[MRBS\\Form]
   Auth[MRBS\\Auth and MRBS\\Session]
   DB[MRBS\\DB]
+  Locks[BookingLocks]
   Intl[Language and MRBS\\Intl]
   CalendarIO[MRBS\\ICalendar]
   Mail[Mailer and MailQueue]
 
   Controller --> Shared
+  Controller --> Locks
+  Locks --> DB
   Controller --> Calendar
   Controller --> Forms
   Shared --> Auth
@@ -73,6 +76,8 @@ identity. The two concepts are connected but independently selectable.
 
 `MRBS\DB` wraps PDO behavior and database differences. `mrbs_sql.inc` contains
 application-specific queries and booking persistence workflows.
+`MRBS\BookingLocks` coordinates the room rows used by the booking editor,
+calendar import and deletion handlers. See the [runtime sequence](06-runtime-view.md).
 
 ### Integration
 

@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS razlikuje neznane uporabnike, prijavljene uporabnike in skrbnike. Preverjanje pristnosti določi identiteto, konfiguracija in izbrana metoda pa raven dostopa.
 
-## Metode, ki so na voljo v 1.12.2
+## Metode, ki so na voljo v 1.13.3
 
 | Metoda | Uporabite kdaj |
 | --- | --- |
 | `db` | MRBS naj upravlja svoje uporabnike in gesla |
 | `db_ext` | Uporabniki so shranjeni v drugi bazi podatkov SQL |
 | `ldap` | Organizacija ima LDAP ali Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Poštni strežnik preveri poverilnice |
+| `imap`, `imap_php`, `pop3` | Poštni strežnik preveri poverilnice |
 | `cas` | Organizacija uporablja storitev enotne prijave CAS |
 | `saml` | Ponudnik identitete SAML je na voljo prek SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS naj uporablja obstoječo identiteto mesta |
 | `config` | Zadostuje majhen, lokalno konfiguriran seznam uporabnikov |
 | `ext` | Zaupanja vreden zunanji program izvaja preverjanje |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Preverjanje poverilnice ni potrebno |
 
 !!! warning

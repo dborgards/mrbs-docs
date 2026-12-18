@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS rozlišuje nepřihlášené uživatele, ověřené uživatele a správce. Ověřování určí identitu, zatímco konfigurace nebo zvolený systém určuje úroveň přístupu.
 
-## Dostupné metody v 1.12.2
+## Dostupné metody v 1.13.3
 
 | Metoda | Použijte, když |
 | --- | --- |
 | `db` | MRBS by měl spravovat své vlastní uživatele a hesla |
 | `db_ext` | Uživatelé jsou uloženi v jiné SQL databázi |
 | `ldap` | Organizace má LDAP nebo Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Poštovní server ověřuje přihlašovací údaje |
+| `imap`, `imap_php`, `pop3` | Poštovní server ověřuje přihlašovací údaje |
 | `cas` | Organizace používá službu jednotného přihlášení CAS |
 | `saml` | Poskytovatel identity SAML je dostupný prostřednictvím SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS by měl používat existující identitu webu |
 | `config` | Stačí malý, místně nakonfigurovaný seznam uživatelů |
 | `ext` | Důvěryhodný externí program provádí ověření |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Nevyžaduje se žádné ověření přihlašovacích údajů |
 
 !!! warning

@@ -4,13 +4,15 @@ En MRBS-installasjon har tre deler: applikasjonsfiler, databasetabeller og steds
 
 ## 1. Installer programfilene
 
-Last ned MRBS 1.12.2-utgivelsen og pakk den ut utenfor webroten. Publiser innholdet i katalogen `web/` på URL-en der MRBS skal være tilgjengelig.
+Last ned MRBS 1.13.3-utgivelsen og pakk den ut utenfor webroten. Publiser innholdet i katalogen `web/` på URL-en der MRBS skal være tilgjengelig.
 
 For eksempel:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Konfigurer webserveren slik at `/var/www/mrbs` er applikasjonsdokumentroten eller er eksponert som en dedikert bane.
@@ -57,6 +59,7 @@ Rediger `config.inc.php` og still inn minst tidssonen og databasetilkoblingen:
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 Hold `config.inc.php` lesbar kun for nettserverkontoen og pålitelige administratorer fordi den inneholder legitimasjon.
+
+Med `db` krever tilbakestilling av passord en fullstendig offentlig URL i `$url_base` med protokoll, vert og sti. Ellers skjules lenken og forespørsler sendes tilbake til innlogging.
 
 ## 4. Åpne MRBS
 

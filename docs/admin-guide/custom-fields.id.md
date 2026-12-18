@@ -1,6 +1,6 @@
 # Bidang khusus
 
-MRBS 1.12.2 dapat mengenali kolom basis data tambahan dan menggunakannya sebagai bidang untuk pemesanan, ruangan, dan pengguna. Karena itu, bidang khusus merupakan perluasan skema, bukan pengaturan yang membuat kolom secara otomatis.
+MRBS 1.13.3 dapat mengenali kolom basis data tambahan dan menggunakannya sebagai bidang untuk pemesanan, ruangan, dan pengguna. Karena itu, bidang khusus merupakan perluasan skema, bukan pengaturan yang membuat kolom secara otomatis.
 
 !!! warning "Cadangkan dulu"
 
@@ -66,7 +66,7 @@ Kedua pernyataan tersebut dapat digunakan dengan MySQL dan PostgreSQL. Verifikas
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-Di MRBS 1.12.2, default database digunakan saat baris baru dibuat. Pilih default dengan sengaja, terutama untuk bidang wajib dan kotak centang.
+Di MRBS 1.13.3, default database digunakan saat baris baru dibuat. Pilih default dengan sengaja, terutama untuk bidang wajib dan kotak centang.
 
 ## Berikan label terjemahan pada bidang tersebut
 

@@ -29,13 +29,20 @@ Ketika persetujuan diaktifkan, administrator yang bertanggung jawab meninjau pem
 
 ## Perilaku administrator
 
-Administrator biasanya mengabaikan beberapa kebijakan. MRBS 1.12.2 mencakup konfigurasi yang mengharuskan administrator mematuhi kebijakan pemesanan juga.
+Administrator biasanya mengabaikan beberapa kebijakan. MRBS 1.13.3 mencakup konfigurasi yang mengharuskan administrator mematuhi kebijakan pemesanan juga.
 
 Gunakan ini ketika kebijakan mewakili kendala operasional atau keselamatan yang nyata dan bukan aturan kenyamanan.
 
 ## Pengecualian kebijakan
 
 Jenis pemesanan tertentu dapat dikecualikan dari batasan yang dipilih. Jaga agar pengecualian tetap sempit dan dokumentasikan alasan pengecualian tersebut ada.
+
+Formulir memeriksa kembali durasi maksimum saat jenis pemesanan berubah. Atur pengecualian untuk jam dan periode secara terpisah.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Uji kasus batas
 

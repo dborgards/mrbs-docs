@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Aktibatu aukera hau helbide elektroniko bakarrak eskatzeko. Egiaztatu lehenik bikoiztuak.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Pasahitza berrezarri
+
+`db` erabiltzean, pasahitza berrezartzeko, ezarri URL publiko osoa `$url_base` aldagaian, protokoloa, ostalaria eta bidea barne. Bestela, esteka ezkutatu eta eskaerak saioa hasteko orrira bideratzen dira.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Pasahitza berrezartzea erabiltzailearen baliozko helbide elektronikoaren eta zuzen konfiguratutako irteerako posta baten araberakoa da. Berrezarri gakoak bizitza mugatua du:
 

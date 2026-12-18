@@ -32,7 +32,7 @@ Varje genererad händelse kontrolleras. En serie kan misslyckas när:
 - serien överskrider det konfigurerade maximala antalet poster; eller
 - det begärda slutdatumet ligger utanför det tillåtna bokningsfönstret.
 
-MRBS 1.12.2 har som standard maximalt 366 genererade poster. Administratörer kan ändra `$max_rep_entrys`, men bör hålla en praktisk gräns för att förhindra oavsiktliga stora serier.
+MRBS 1.13.3 har som standard maximalt 366 genererade poster. Administratörer kan ändra `$max_rep_entrys`, men bör hålla en praktisk gräns för att förhindra oavsiktliga stora serier.
 
 ## Ändra eller ta bort en serie
 

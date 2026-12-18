@@ -4,7 +4,9 @@ Sistemin güvenliği web sunucusuna, PHP'ye, veritabanına, MRBS yapılandırmas
 
 ## Yazılımı güncel tutun
 
-MRBS 1.12.2, açık yönlendirmelere ve sunucu tarafı istek sahteciliğine karşı korumalar da dahil olmak üzere güvenlik düzeltmeleri içerir. 1.12.2'yi kalıcı olarak güncel olarak ele almak yerine daha sonraki sürümleri ve güvenlik önerilerini izleyin.
+Takvim içe aktarılırken MRBS, XSS saldırılarını önlemek için dosya adlarını görüntülemeden önce kodlar.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 sürüm notları](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 PHP veritabanını, web sunucusunu ve işletim sistemini desteklenen satıcı yaşam döngüleri dahilinde tutun.
 

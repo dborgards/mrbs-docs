@@ -29,13 +29,20 @@ Apabila kelulusan didayakan, pentadbir yang bertanggungjawab menyemak tempahan s
 
 ## Tingkah laku pentadbir
 
-Pentadbir biasanya memintas beberapa dasar. MRBS 1.12.2 termasuk konfigurasi untuk menghendaki pentadbir mematuhi dasar tempahan juga.
+Pentadbir biasanya memintas beberapa dasar. MRBS 1.13.3 termasuk konfigurasi untuk menghendaki pentadbir mematuhi dasar tempahan juga.
 
 Gunakan ini apabila dasar mewakili kekangan operasi atau keselamatan sebenar dan bukannya peraturan kemudahan.
 
 ## Pengecualian dasar
 
 Jenis tempahan tertentu boleh dikecualikan daripada had terpilih. Pastikan pengecualian sempit dan dokumen sebab ia wujud.
+
+Borang menyemak semula tempoh maksimum apabila jenis tempahan berubah. Tetapkan pengecualian secara berasingan bagi waktu dan tempoh.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Uji kes sempadan
 

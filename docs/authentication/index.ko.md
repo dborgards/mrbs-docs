@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS는 익명 사용자, 인증된 사용자, 관리자를 구분합니다. 인증은 사용자의 신원을 확인하고, 설정과 선택한 인증 방식이 접근 수준을 결정합니다.
 
-## 1.12.2에서 사용 가능한 방법
+## 1.13.3에서 사용 가능한 방법
 
 | 방법 | 다음과 같은 경우에 사용하세요. |
 | --- | --- |
 | `db` | MRBS는 자체 사용자 및 비밀번호를 관리해야 합니다. |
 | `db_ext` | 사용자는 다른 SQL 데이터베이스에 저장됩니다. |
 | `ldap` | 조직에 LDAP 또는 Active Directory가 있습니다. |
-| `imap`, `imap_php`, `pop3`, `smtp` | 메일 서버가 자격 증명을 확인합니다. |
+| `imap`, `imap_php`, `pop3` | 메일 서버가 자격 증명을 확인합니다. |
 | `cas` | 조직은 CAS Single Sign-On 서비스를 사용합니다. |
 | `saml` | SimpleSAMLphp를 통해 SAML ID 공급자를 사용할 수 있습니다. |
 | `joomla`, `wordpress`, `wix` | MRBS 기존 사이트 ID를 사용해야 합니다. |
 | `config` | 소규모의 로컬로 설정된 사용자 목록이면 충분합니다. |
 | `ext` | 신뢰할 수 있는 외부 프로그램이 확인을 수행합니다. |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | 자격 증명이 필요하지 않습니다 |
 
 !!! warning

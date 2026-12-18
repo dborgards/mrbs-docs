@@ -1,12 +1,12 @@
 # Preguntes freqüents
 
-Aquest document de preguntes freqüents resumeix temes recurrents de les incidències de suport d'MRBS, tant obertes com tancades. Les respostes s'han contrastat amb MRBS 1.12.2; una solució provisional antiga no s'hi inclou només perquè aparegués una vegada en una incidència.
+Aquest document de preguntes freqüents resumeix temes recurrents de les incidències de suport d'MRBS, tant obertes com tancades. Les respostes s'han contrastat amb MRBS 1.13.3; una solució provisional antiga no s'hi inclou només perquè aparegués una vegada en una incidència.
 
 ## Com es va seleccionar aquesta PMF
 
 La revisió va incloure les incidències que tenien com a mínim una d'aquestes etiquetes: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` o `custom view help`.
 
-El 26 de juliol de 2026, només l'etiqueta `support request` contenia 3.076 incidències: 1.590 d'obertes i 1.486 de tancades. Moltes corresponen a casos històrics importats, personalitzacions puntuals, sol·licituds de funcions o preguntes sense una resposta confirmada. A continuació només s'inclouen les preguntes recurrents amb una resposta que encara és útil per a la versió 1.12.2. Els enllaços a les incidències indiquen la procedència, però no substitueixen la referència de configuració actual.
+El 26 de juliol de 2026, només l'etiqueta `support request` contenia 3.076 incidències: 1.590 d'obertes i 1.486 de tancades. Moltes corresponen a casos històrics importats, personalitzacions puntuals, sol·licituds de funcions o preguntes sense una resposta confirmada. A continuació només s'inclouen les preguntes recurrents amb una resposta que encara és útil per a la versió 1.13.3. Els enllaços a les incidències indiquen la procedència, però no substitueixen la referència de configuració actual.
 
 ## Instal·lació i diagnosi
 
@@ -164,7 +164,9 @@ Comproveu, per ordre:
 4. la transició a l'horari d'estiu de la data afectada; i
 5. si la marca de temps emmagatzemada o només la seva visualització és incorrecta.
 
-Utilitzeu una zona horària IANA com ara `Europe/Berlin`, no un desplaçament UTC fix. Els problemes antics mencionen solucions alternatives de format específic de la versió; `$force_strftime` no és una configuració a MRBS 1.12.2 i no s'ha de copiar [incidència #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Vegeu [Resolució de problemes](../operations/troubleshooting.md).
+Utilitzeu una zona IANA com `Europe/Berlin`. El paràmetre `$force_strftime` només canvia el format de la data.
+
+[Resolució de problemes](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Com personalitzo o tradueixo la pàgina d'ajuda i el text de la interfície?
 
@@ -202,7 +204,7 @@ Creeu les taules de cada lloc amb els scripts d'esquema MRBS i apliqueu-ne el pr
 
 No. Peticions com inserir text addicional d'una aula en una vista concreta del calendari, vincular reserves que altrament serien independents, afegir nivells d'accés o substituir l'arquitectura del tema poden requerir canvis al codi. Abans d'aplicar un pedaç procedent d'una incidència de suport:
 
-- comproveu si 1.12.2 ja té un punt de configuració o d'extensió;
+- comproveu si 1.13.3 ja té un punt de configuració o d'extensió;
 - mantingueu el canvi fora dels fitxers generats i dels fitxers de tercers;
 - afegiu proves de creació, edició, supressió, privadesa i permisos; i
 - documenteu la personalització per a l'actualització següent.

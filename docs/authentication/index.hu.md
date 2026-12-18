@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 Az MRBS megkülönbözteti a nem hitelesített felhasználókat, a hitelesített felhasználókat és a rendszergazdákat. A hitelesítés igazolja a személyazonosságot; a konfiguráció vagy a kiválasztott hitelesítési mód határozza meg a hozzáférési szintet.
 
-## Elérhető módszerek az 1.12.2
+## Elérhető módszerek az 1.13.3
 
 | Módszer | Használja mikor |
 | --- | --- |
 | `db` | Az MRBS kezelje a saját felhasználóit és jelszavait |
 | `db_ext` | A felhasználók egy másik SQL adatbázisban vannak tárolva |
 | `ldap` | A szervezet rendelkezik LDAP vagy Active Directory-val |
-| `imap`, `imap_php`, `pop3`, `smtp` | A levelezőszerver ellenőrzi a hitelesítő adatokat |
+| `imap`, `imap_php`, `pop3` | A levelezőszerver ellenőrzi a hitelesítő adatokat |
 | `cas` | A szervezet CAS egyszeri bejelentkezési szolgáltatást használ |
 | `saml` | A SAML identitásszolgáltató elérhető a SimpleSAMLphp-n keresztül |
 | `joomla`, `wordpress`, `wix` | MRBS meglévő webhely-identitást kell használnia |
 | `config` | Egy kicsi, helyileg konfigurált felhasználói lista elegendő |
 | `ext` | Egy megbízható külső program végez ellenőrzést |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Nincs szükség hitelesítő adatok ellenőrzésére |
 
 !!! warning

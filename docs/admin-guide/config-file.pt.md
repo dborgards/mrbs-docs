@@ -71,6 +71,7 @@ Um novo site necessita normalmente de um fuso horário da sala e de uma ligaçã
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ As ligações persistentes estão desativadas por defeito. Ative-os apenas após
 
 ## Definições de URL e proxy reverso
 
+Com `db`, a reposição da palavra-passe exige o URL público completo em `$url_base`, incluindo protocolo, servidor e caminho. Caso contrário, a ligação fica oculta e os pedidos regressam ao início de sessão.
+
 MRBS geralmente deriva o seu URL do pedido. Quando um proxy reverso, um prefixo de caminho ou uma configuração invulgar de host virtual tornar isto não fiável, copie as definições de URL relevantes de `systemdefaults.inc.php` e defina uma base pública explícita.
 
 O URL externo deve utilizar o esquema e o host vistos pelos utilizadores. Configure o proxy para passar informações de esquema e host fiáveis ​​e rejeitar cabeçalhos de host não fiáveis.
@@ -133,6 +136,8 @@ Após alterar o comportamento do URL, teste:
 - ligações de saída do quiosque;
 - ligações multisite; e
 - Reencaminhamentos HTTP para HTTPS.
+
+[Redefinição de palavra-passe](../authentication/database.md)
 
 ## Autenticação e sessões
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Não copie utilizadores ou palavras-passe de amostras na produção. Mapeie explicitamente o acesso do administrador e teste um utilizador normal e também um administrador. Consulte [Autenticação](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+O primeiro pedido após 24 horas atualiza o perfil. O intervalo 0 desativa a verificação. Com o gestor interno do PHP, o MRBS não cifra os dados das sessões.
 
 ## Controlo de acesso
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

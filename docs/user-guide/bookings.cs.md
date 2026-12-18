@@ -47,6 +47,8 @@ V některých oblastech může být vyžadováno schválení rezervace. Čekají
 
 Potvrzení je samostatná funkce. V závislosti na konfiguraci mohou být uživatelé požádáni o potvrzení rezervace nebo mohou administrátoři zasílat upomínky.
 
+Další informace mohou vyžádat jen správci rezervací. Běžní uživatelé mohou připomenout jen vlastní rezervace.
+
 ## Registrace
 
 Je-li povoleno přihlašování účastníků, lze se k rezervaci přihlásit až do stanoveného počtu míst a případně jen během určeného období. Autor rezervace a správci určují viditelnost přihlášek i to, kdo smí přihlašovat další uživatele.

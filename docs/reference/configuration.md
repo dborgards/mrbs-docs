@@ -1,8 +1,8 @@
 # Configuration reference
 
-This page maps common tasks to the relevant setting group in MRBS 1.12.2.
+This page maps common tasks to the relevant setting group in MRBS 1.13.3.
 The authoritative defaults and detailed comments remain in
-`web/systemdefaults.inc.php` and `web/areadefaults.inc.php` from the 1.12.2
+`web/systemdefaults.inc.php` and `web/areadefaults.inc.php` from the 1.13.3
 release.
 
 ## Core settings
@@ -15,6 +15,13 @@ release.
 | Change table prefix | `$db_tbl_prefix` |
 | Set base URL behavior | `$url_base` and related URL settings |
 | Enable multisite | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Password reset](../authentication/database.md)
+
+With `db`, password reset requires the full public URL in `$url_base`, including
+scheme, host and installation path. Otherwise the login form hides the link and
+reset requests return to login.
 
 ## Calendar and display
 
@@ -27,6 +34,9 @@ release.
 | Timeline | `$show_timeline` |
 | Date and time formats | `$datetime_formats` |
 | Kiosk mode | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Remove `$clipped`. The monthly view still uses `$clipped_month`.
 
 ## Authentication and access
 
@@ -39,6 +49,16 @@ release.
 | Require admins to obey policy | `$auth['admin_must_obey_policies']` |
 | Configure LDAP | `$ldap_*` settings |
 | Configure SAML | `$auth['saml']` settings |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Password reset | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+By default, the next request after 24 hours refreshes the user profile. Set the
+interval to 0 to disable this check. The internal PHP handler stores sessions
+without MRBS encryption.
 
 ## Email
 
@@ -59,6 +79,7 @@ release.
 | CSV separators and encoding | `$csv_*` settings |
 | Public report keys | `$report_keys_enabled`, `$report_keys` |
 | Public area/room allowlist | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Area defaults
 
@@ -74,3 +95,5 @@ release.
 - booking types.
 
 Configure existing areas through the web interface.
+
+[Booking policies](../admin-guide/booking-policies.md) · `$exempt_types`

@@ -47,6 +47,8 @@ Area mungkin memerlukan persetujuan pemesanan. Pemesanan yang tertunda dicatat t
 
 Konfirmasi adalah fitur terpisah. Tergantung pada konfigurasi, pengguna mungkin diminta untuk mengonfirmasi pemesanan atau administrator mungkin mengirimkan pengingat.
 
+Hanya administrator pemesanan yang dapat meminta informasi tambahan. Pengguna biasa hanya dapat mengirim pengingat untuk pemesanan sendiri.
+
 ## Pendaftaran
 
 Ketika pendaftaran diaktifkan, pemesanan dapat menerima peserta hingga batas yang dikonfigurasi dan dalam jendela pendaftaran opsional. Pembuat pemesanan dan administrator mengontrol apakah pendaftaran terlihat dan siapa yang dapat mendaftarkan pengguna lain.

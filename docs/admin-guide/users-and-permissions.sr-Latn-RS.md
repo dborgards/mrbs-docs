@@ -16,6 +16,9 @@ Sa podrazumevanom metodom autentifikacije `db`, korisnici i nivoi pristupa se č
 
 Administratori mogu da kreiraju korisnike, menjaju nivoe pristupa, resetuju lozinke i upravljaju zaštićenim poljima profila.
 
+[Provera autentičnosti baze podataka](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Eksterni korisnici
 
 Sa LDAP, SAML, VordPress, Joomla ili drugim spoljnim provajderom, akreditivima se upravlja izvan MRBS. MRBS i dalje treba način da identifikuje administratore, obično kroz konfiguraciju, spoljne grupe, uloge ili atribute.
@@ -28,7 +31,7 @@ Kontakti u oblasti i prostoriji mogu da primaju obaveštenja i, u zavisnosti od 
 
 ## Ograničite mogućnosti
 
-MRBS 1.12.2 uključuje podešavanja za ograničavanje:
+MRBS 1.13.3 uključuje podešavanja za ograničavanje:
 
 - javni pristup;
 - ko može da kreira rezervacije;

@@ -5,7 +5,7 @@ recipients when bookings change.
 
 ## Choose a backend
 
-MRBS 1.12.2 supports PHP mail, Sendmail, qmail, and SMTP backends. SMTP is
+MRBS 1.13.3 supports PHP mail, Sendmail, qmail, and SMTP backends. SMTP is
 usually the easiest option to diagnose and secure.
 
 ```php
@@ -73,3 +73,5 @@ Create, change, and delete a test booking. Check:
 
 Enable `$mail_settings['debug']` only temporarily and ensure debug output cannot
 expose credentials to users.
+
+[Password reset](../authentication/database.md) · `$url_base`

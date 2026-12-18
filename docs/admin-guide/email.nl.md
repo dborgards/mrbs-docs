@@ -4,7 +4,7 @@ MRBS kan beheerders, ruimtecontacten, makers van boekingen en andere ontvangers 
 
 ## Kies een verzendmethode
 
-MRBS 1.12.2 ondersteunt PHP mail, Sendmail, qmail en SMTP. SMTP is doorgaans de eenvoudigste optie om problemen mee vast te stellen en de verbinding te beveiligen.
+MRBS 1.13.3 ondersteunt PHP mail, Sendmail, qmail en SMTP. SMTP is doorgaans de eenvoudigste optie om problemen mee vast te stellen en de verbinding te beveiligen.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Een proefboeking maken, wijzigen en verwijderen. Rekening:
 - mail-server logt wanneer een bericht niet aankomt.
 
 Schakel `$mail_settings['debug']` alleen tijdelijk in en zorg ervoor dat de foutopsporingsuitvoer de inloggegevens niet aan gebruikers kan onthullen.
+
+[Wachtwoord opnieuw instellen](../authentication/database.md) · `$url_base`

@@ -4,13 +4,15 @@ Pemasangan MRBS mempunyai tiga bahagian: fail aplikasi, jadual pangkalan data da
 
 ## 1. Pasang fail aplikasi
 
-Muat turun keluaran MRBS 1.12.2 dan buka bungkusannya di luar direktori awam pelayan web. Terbitkan kandungan direktori `web/`nya di URL di mana MRBS sepatutnya tersedia.
+Muat turun keluaran MRBS 1.13.3 dan buka bungkusannya di luar direktori awam pelayan web. Terbitkan kandungan direktori `web/`nya di URL di mana MRBS sepatutnya tersedia.
 
 Contohnya:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Konfigurasikan pelayan web supaya `/var/www/mrbs` ialah akar dokumen aplikasi atau didedahkan sebagai laluan khusus.
@@ -57,6 +59,7 @@ Edit `config.inc.php` dan tetapkan sekurang-kurangnya zon waktu dan sambungan pa
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 Pastikan `config.inc.php` hanya boleh dibaca oleh akaun pelayan web dan pentadbir yang dipercayai kerana ia mengandungi bukti kelayakan.
+
+Bagi `db`, tetapkan `$url_base` kepada URL awam lengkap dengan protokol, hos dan laluan untuk menetapkan semula kata laluan. Jika tidak, pautan disembunyikan dan permintaan kembali ke halaman log masuk.
 
 ## 4. Buka MRBS
 

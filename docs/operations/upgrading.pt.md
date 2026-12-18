@@ -14,6 +14,22 @@ Planeie uma atualização MRBS como uma alteração na aplicação e na base de 
 
     Não substitua a instalação e presuma que as alterações locais sobreviverão. Compare a sua configuração com a nova amostra e volte a aplicar substituições intencionais.
 
+## 1.12.x → 1.13.3
+
+[MRBS Notas de versão 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+Com `db`, a reposição da palavra-passe exige o URL público completo em `$url_base`, incluindo protocolo, servidor e caminho. Caso contrário, a ligação fica oculta e os pedidos regressam ao início de sessão.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- Com `ext` e `nw`, passe os argumentos com espaços num array. As cadeias são divididas nos espaços em branco, mesmo entre aspas.
+- A exportação CSV antepõe um apóstrofo aos textos que começam por `=`, `+`, `-`, `@`, `TAB`, `CR`. Os números não mudam.
+- Remova `$clipped`. A vista mensal continua a usar `$clipped_month`.
+
+[Programa externo](../authentication/external.md) · [Pesquisa e relatórios](../user-guide/search-and-reports.md)
+
 ## Substitua os ficheiros da aplicação
 
 Instale uma cópia limpa da nova versão. Transporte ficheiros específicos do site, não ficheiros de aplicações antigas.
@@ -27,11 +43,15 @@ Em particular:
 
 ## Atualização de base de dados
 
+O esquema padrão mantém a versão 82. Não volte a executar os scripts de instalação.
+
 MRBS atualiza os esquemas históricos suportados automaticamente quando a aplicação é executada pela primeira vez. Pode solicitar credenciais de base de dados com direitos para alterar tabelas.
 
 Utilize uma conta de atualização dedicada se a conta da aplicação normal não puder alterar o esquema.
 
 ## Verificação
+
+Confirme o servidor e o caminho da ligação de reposição recebida por correio. Reserve a mesma sala à mesma hora em duas sessões simultâneas. Só uma reserva deve ser aceite.
 
 Após a atualização, teste:
 

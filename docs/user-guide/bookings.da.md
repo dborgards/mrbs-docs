@@ -47,6 +47,8 @@ Et område kan kræve godkendelse af bookinger. En afventende booking registrere
 
 Bekræftelse er en separat funktion. Afhængigt af konfigurationen kan brugere blive bedt om at bekræfte en reservation, eller administratorer kan sende påmindelser.
 
+Kun bookingadministratorer kan bede om flere oplysninger. Almindelige brugere kan kun sende påmindelser om egne bookinger.
+
 ## Registrering
 
 Når tilmelding er aktiveret, kan en booking modtage deltagere op til en konfigureret grænse og eventuelt kun inden for en bestemt tilmeldingsperiode. Den, der har oprettet bookingen, og administratorerne bestemmer, om tilmeldinger er synlige, og hvem der må tilmelde andre brugere.

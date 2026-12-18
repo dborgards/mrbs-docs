@@ -29,13 +29,20 @@ Quando l'approvazione è abilitata, gli amministratori responsabili esaminano le
 
 ## Comportamento dell'amministratore
 
-Gli amministratori tradizionalmente ignorano alcune policy. MRBS 1.12.2 include la configurazione per richiedere agli amministratori di rispettare anche la politica di prenotazione.
+Gli amministratori tradizionalmente ignorano alcune policy. MRBS 1.13.3 include la configurazione per richiedere agli amministratori di rispettare anche la politica di prenotazione.
 
 Utilizzare questa opzione quando la politica rappresenta un reale vincolo operativo o di sicurezza piuttosto che una regola di convenienza.
 
 ## Eccezioni alle regole
 
 Determinati tipi di prenotazione possono essere esclusi da alcuni limiti. Riduci le eccezioni al minimo e documentane il motivo.
+
+Quando cambia il tipo di prenotazione, il modulo ricontrolla la durata massima. Impostare separatamente le eccezioni per orari e periodi.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Testare i casi limite
 

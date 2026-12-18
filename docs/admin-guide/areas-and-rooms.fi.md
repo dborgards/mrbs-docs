@@ -51,4 +51,4 @@ Jaksotilan aikataulun muutokset voivat vaikuttaa olemassa olevien varausten näy
 
 MRBS voi näyttää huoneiden tietokantataulun lisäsarakkeita. Mukautetut kentät edellyttävät tietokantaskeeman muutosta sekä kentän nimen tai valintavaihtoehtojen määrittämistä.
 
-Varmuuskopioi tietokanta ensin ja noudata MRBS 1.12.2:n alkuperäisen `INSTALL`-asiakirjan mukautettuja kenttiä koskevia ohjeita.
+Varmuuskopioi tietokanta ensin ja noudata MRBS 1.13.3:n alkuperäisen [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md)-asiakirjan mukautettuja kenttiä koskevia ohjeita.

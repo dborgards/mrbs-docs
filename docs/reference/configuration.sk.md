@@ -1,6 +1,6 @@
 # Odkaz na konfiguráciu
 
-Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MRBS 1.12.2. Oficiálne predvolené hodnoty a podrobné komentáre nájdete v súboroch `web/systemdefaults.inc.php` a `web/areadefaults.inc.php` verzie 1.12.2.
+Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MRBS 1.13.3. Oficiálne predvolené hodnoty a podrobné komentáre nájdete v súboroch `web/systemdefaults.inc.php` a `web/areadefaults.inc.php` verzie 1.13.3.
 
 ## Nastavenia jadra
 
@@ -12,6 +12,11 @@ Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MR
 | Zmeniť predponu tabuľky | `$db_tbl_prefix` |
 | Nastavte správanie základnej adresy URL | `$url_base` a súvisiace nastavenia adresy URL |
 | Povoliť viacero lokalít | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Obnovenie hesla](../authentication/database.md)
+
+Na obnovenie hesla pri `db` nastavte v `$url_base` úplnú verejnú adresu URL s protokolom, hostiteľom a cestou. Inak sa odkaz skryje a požiadavky sa presmerujú na prihlásenie.
 
 ## Kalendár a displej
 
@@ -24,6 +29,9 @@ Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MR
 | Časová os | `$show_timeline` |
 | Formáty dátumu a času | `$datetime_formats` |
 | Kiosk režim | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Odstráňte `$clipped`. Mesačné zobrazenie stále používa `$clipped_month`.
 
 ## Autentifikácia a prístup
 
@@ -36,6 +44,14 @@ Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MR
 | Vyžadovať od správcov, aby dodržiavali pravidlá | `$auth['admin_must_obey_policies']` |
 | Konfigurovať LDAP | `$ldap_*` nastavenia |
 | Konfigurovať SAML | `$auth['saml']` nastavenia |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Obnovenie hesla | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+Prvá požiadavka po 24 hodinách obnoví profil. Interval 0 obnovenie vypne. Pri použití interného správcu PHP systém MRBS nešifruje údaje relácie.
 
 ## Email
 
@@ -56,6 +72,7 @@ Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MR
 | CSV oddeľovače a kódovanie | `$csv_*` nastavenia |
 | Kľúče verejnej správy | `$report_keys_enabled`, `$report_keys` |
 | Zoznam povolených verejných priestorov/miestností | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Predvolené hodnoty oblasti
 
@@ -71,3 +88,5 @@ Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MR
 - typy rezervácií.
 
 Nakonfigurujte existujúce oblasti cez webové rozhranie.
+
+[Zásady rezervácie](../admin-guide/booking-policies.md) · `$exempt_types`

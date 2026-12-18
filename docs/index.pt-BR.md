@@ -6,7 +6,7 @@ hide:
 
 # Salas de reunião, sem rastro de papel
 
-MRBS é um aplicativo gratuito baseado na web para reserva de salas de reunião e outros recursos compartilhados. Este manual cobre **MRBS 1.12.2**.
+MRBS é um aplicativo gratuito baseado na web para reserva de salas de reunião e outros recursos compartilhados. Este manual cobre **MRBS 1.13.3**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS é um aplicativo gratuito baseado na web para reserva de salas de reunião 
 
     1. Leia o [guia de atualização](operations/upgrading.md).
     2. Faça backup do banco de dados e da configuração.
-    3. Revise as [notas de versão 1.12.2](reference/release-notes.md).
+    3. Revise as [notas de versão 1.13.3](reference/release-notes.md).
 
 === "Preciso configurar algo"
 
@@ -64,7 +64,7 @@ MRBS é um aplicativo gratuito baseado na web para reserva de salas de reunião 
 
 !!! info "Documentação específica da versão"
 
-    Este manual descreve MRBS 1.12.2. As configurações e o comportamento no branch de desenvolvimento ou em versões mais antigas podem ser diferentes.
+    Este manual descreve MRBS 1.13.3. As configurações e o comportamento no branch de desenvolvimento ou em versões mais antigas podem ser diferentes.
 
 ## O que MRBS fornece
 

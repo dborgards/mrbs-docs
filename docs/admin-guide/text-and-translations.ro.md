@@ -44,6 +44,15 @@ Supraviețuirile supraviețuiesc unei actualizări deoarece trăiesc în configu
 
 De asemenea, păstrați fragmentele HTML deliberate, semantica punctuației și spațiile din jur. Testați șiruri cu numărătoare de zero, unu și multe, acolo unde este cazul.
 
+Folosiți MessageFormatter cu `other` pentru plural. Fără `intl` sunt disponibile doar `one` pentru 1 și `other`. Modificările vechi cu `sprintf` funcționează în continuare.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Selectați limba de rulare
 
 În mod implicit, MRBS alege o limbă din browser:
@@ -89,7 +98,7 @@ Apoi:
 php -l web/lang/lang.xx
 ```
 
-MRBS încarcă mai întâi referința în engleză și apoi limba selectată, așa că jetoanele lipsă revin la engleză.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Verificați caracterul complet
 

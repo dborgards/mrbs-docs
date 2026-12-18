@@ -6,7 +6,7 @@ hide:
 
 # Bilera-gelen erreserbak, paperik gabe
 
-MRBS web-aplikazio librea da, bilera-gelak eta partekatutako beste baliabide batzuk erreserbatzeko. Eskuliburu hau **MRBS 1.12.2** bertsioari dagokio.
+MRBS web-aplikazio librea da, bilera-gelak eta partekatutako beste baliabide batzuk erreserbatzeko. Eskuliburu hau **MRBS 1.13.3** bertsioari dagokio.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS web-aplikazio librea da, bilera-gelak eta partekatutako beste baliabide bat
 
     1. Irakurri [bertsio berritzeko gida](operations/upgrading.md).
     2. Egin datu-basearen eta konfigurazioaren babeskopiak.
-    3. Berrikusi [1.12.2 bertsioaren oharrak](reference/release-notes.md).
+    3. Berrikusi [1.13.3 bertsioaren oharrak](reference/release-notes.md).
 
 === "Konfigurazio-zeregin bat"
 
@@ -64,7 +64,7 @@ MRBS web-aplikazio librea da, bilera-gelak eta partekatutako beste baliabide bat
 
 !!! info "Bertsioari dagokion dokumentazioa"
 
-    Eskuliburu honek MRBS 1.12.2 deskribatzen du. Garapen adarrean edo bertsio zaharretan ezarpenak eta portaera desberdinak izan daitezke.
+    Eskuliburu honek MRBS 1.13.3 deskribatzen du. Garapen adarrean edo bertsio zaharretan ezarpenak eta portaera desberdinak izan daitezke.
 
 ## MRBSk eskaintzen duena
 

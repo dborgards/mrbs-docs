@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS bilinmeyen kullanıcıları, kimliği doğrulanmış kullanıcıları ve yöneticileri ayırır. Kimlik doğrulama kullanıcının kimliğini belirler; yapılandırma ve seçilen yöntem ise erişim düzeyini belirler.
 
-## 1.12.2'deki mevcut yöntemler
+## 1.13.3'deki mevcut yöntemler
 
 | Yöntem | Ne zaman kullan |
 | --- | --- |
 | `db` | MRBS kendi kullanıcılarını ve şifrelerini yönetmeli |
 | `db_ext` | Kullanıcılar başka bir SQL veritabanında saklanır |
 | `ldap` | Kuruluşun LDAP veya Active Directory'si var |
-| `imap`, `imap_php`, `pop3`, `smtp` | Bir posta sunucusu kimlik bilgilerini doğrular |
+| `imap`, `imap_php`, `pop3` | Bir posta sunucusu kimlik bilgilerini doğrular |
 | `cas` | Kuruluş, CAS çoklu oturum açma hizmetini kullanıyor |
 | `saml` | SimpleSAMLphp aracılığıyla SAML kimlik sağlayıcısı mevcuttur |
 | `joomla`, `wordpress`, `wix` | MRBS mevcut bir site kimliğini kullanmalıdır |
 | `config` | Küçük, yerel olarak yapılandırılmış bir kullanıcı listesi yeterlidir |
 | `ext` | Doğrulamayı güvenilir bir harici program gerçekleştirir |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Kimlik bilgisi doğrulaması gerekmez |
 
 !!! warning

@@ -49,4 +49,4 @@ Jika terjemahannya hilang, situs akan kembali ke bahasa Inggris. Terjemahan haru
 
 ## Cakupan
 
-Pohon dokumentasi ini menargetkan MRBS 1.12.2. Perubahan yang menjelaskan rilis selanjutnya harus memperbarui cakupan versi yang terlihat atau dikembangkan dalam kumpulan dokumentasi untuk rilis tersebut.
+Pohon dokumentasi ini menargetkan MRBS 1.13.3. Perubahan yang menjelaskan rilis selanjutnya harus memperbarui cakupan versi yang terlihat atau dikembangkan dalam kumpulan dokumentasi untuk rilis tersebut.

@@ -47,6 +47,8 @@ Področja lahko zahtevajo odobritev rezervacije. Rezervacija v teku je zabeleže
 
 Potrditev je ločena funkcija. Odvisno od konfiguracije bodo uporabniki morda pozvani, da potrdijo rezervacijo, ali pa lahko skrbniki pošljejo opomnike.
 
+Dodatne informacije lahko zahtevajo le skrbniki rezervacij. Uporabniki lahko pošiljajo opomnike samo za lastne rezervacije.
+
 ## Registracija
 
 Ko je registracija omogočena, lahko rezervacija sprejme udeležence do konfigurirane omejitve in znotraj izbirnega registracijskega okna. Ustvarjalec rezervacije in skrbniki nadzirajo, ali so registracije vidne in kdo lahko registrira druge uporabnike.

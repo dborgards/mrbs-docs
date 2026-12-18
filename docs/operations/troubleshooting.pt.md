@@ -33,6 +33,14 @@ Determine se a falha está no tratamento da sessão ou na verificação de crede
 
 Mantenha um procedimento de recuperação separado para o acesso de administrador.
 
+### [Redefinição de palavra-passe](../authentication/database.md)
+
+Com `db`, a reposição da palavra-passe exige o URL público completo em `$url_base`, incluindo protocolo, servidor e caminho. Caso contrário, a ligação fica oculta e os pedidos regressam ao início de sessão.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Os tempos estão errados
 
 Verifique o fuso horário da sala, o fuso horário da área, o fuso horário global `$timezone`, PHP e a transição para o horário de verão. Utilize o fuso horário das salas, não necessariamente o servidor ou administrador.

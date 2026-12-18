@@ -14,6 +14,22 @@ Aktualizáciu MRBS považujte za zmenu aplikácie aj databázy.
 
     Neprepisujte inštaláciu a predpokladajte, že lokálne zmeny prežijú. Porovnajte svoju konfiguráciu s novou vzorkou a znova použite úmyselné prepísania.
 
+## 1.12.x → 1.13.3
+
+[Poznámky k vydaniu MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+Na obnovenie hesla pri `db` nastavte v `$url_base` úplnú verejnú adresu URL s protokolom, hostiteľom a cestou. Inak sa odkaz skryje a požiadavky sa presmerujú na prihlásenie.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- Pre `ext` a `nw` zadajte argumenty s medzerami v poli. Reťazce sa delia podľa bielych znakov aj v úvodzovkách.
+- Export CSV pridá pred text začínajúci znakom `=`, `+`, `-`, `@`, `TAB`, `CR` apostrof. Čísla zostanú nezmenené.
+- Odstráňte `$clipped`. Mesačné zobrazenie stále používa `$clipped_month`.
+
+[Externý program](../authentication/external.md) · [Vyhľadávanie a prehľady](../user-guide/search-and-reports.md)
+
 ## Nahraďte súbory aplikácie
 
 Nainštalujte čistú kópiu nového vydania. Prenášajte ďalej súbory špecifické pre lokalitu, nie staré súbory aplikácií.
@@ -27,11 +43,15 @@ Konkrétne:
 
 ## Aktualizácia databázy
 
+Štandardná schéma zostáva vo verzii 82. Nespúšťajte znova inštalačné skripty.
+
 MRBS aktualizuje podporované historické schémy automaticky pri prvom spustení aplikácie. Môže požadovať poverenia databázy s právami na zmenu tabuliek.
 
 Ak bežný účet aplikácie nemôže meniť schému, použite vyhradený účet na aktualizáciu.
 
 ## Overenie
+
+Overte hostiteľa a cestu v odkaze na obnovenie hesla. Rezervujte rovnakú miestnosť na rovnaký čas súčasne v dvoch reláciách. Uspeje iba jedna rezervácia.
 
 Po inovácii otestujte:
 

@@ -33,6 +33,14 @@ Határozza meg, hogy a hiba a munkamenet kezelésében vagy a hitelesítő adato
 
 Tartson külön helyreállítási eljárást a rendszergazdai hozzáféréshez.
 
+### [Jelszó visszaállítása](../authentication/database.md)
+
+A `db` használatakor a jelszó visszaállításához az `$url_base` értéke a teljes nyilvános URL legyen protokollal, gépnévvel és útvonallal. Máskülönben a hivatkozás eltűnik, és a kérés a bejelentkezéshez irányít.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Hibás időpontok jelennek meg
 
 Ellenőrizze a szoba időzónáját, a terület időzónáját, a globális `$timezone`, PHP időzónát és a nyári időszámításra való átállást. Használja a szobák időzónáját, nem feltétlenül a szervert vagy a rendszergazdát.

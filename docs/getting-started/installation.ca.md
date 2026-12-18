@@ -4,13 +4,15 @@ Una instal·lació d'MRBS consta de tres parts: els fitxers de l'aplicació, les
 
 ## 1. Instal·leu els fitxers de l'aplicació
 
-Baixeu MRBS 1.12.2 i descomprimiu-lo fora de l'arrel web. Publiqueu el contingut del directori `web/` a l'URL on vulgueu oferir MRBS.
+Baixeu MRBS 1.13.3 i descomprimiu-lo fora de l'arrel web. Publiqueu el contingut del directori `web/` a l'URL on vulgueu oferir MRBS.
 
 Per exemple:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Configureu el servidor web perquè `/var/www/mrbs` sigui l'arrel de documents de l'aplicació o quedi exposat mitjançant una ruta específica.
@@ -57,6 +59,7 @@ Editeu `config.inc.php` i definiu com a mínim la zona horària i la connexió a
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 Com que conté credencials, limiteu la lectura de `config.inc.php` al compte del servidor web i als administradors de confiança.
+
+Amb `db`, restablir la contrasenya requereix l’URL públic complet a `$url_base`, amb protocol, servidor i camí. Si falta, s’amaga l’enllaç i les sol·licituds tornen a l’inici de sessió.
 
 ## 4. Obriu MRBS
 

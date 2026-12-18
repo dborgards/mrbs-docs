@@ -71,6 +71,7 @@ $report_open_areas = [1, 3];
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ $db_tbl_prefix = 'mrbs_';
 
 ## URLとリバースプロキシの設定
 
+`db` でパスワードを再設定するには、`$url_base` にプロトコル、ホスト名、パスを含む完全な公開 URL を設定します。未設定の場合はリンクが非表示になり、再設定を開くとログイン画面に戻ります。
+
 MRBS は通常、リクエストから URL を取得します。リバース プロキシ、パス プレフィックス、または異常な仮想ホスト設定により信頼性が低下する場合は、関連する URL 設定を `systemdefaults.inc.php` からコピーし、明示的なパブリック ベースを設定します。
 
 外部 URL は、ユーザーに表示されるスキームとホストを使用する必要があります。信頼できるスキームとホスト情報を渡し、信頼できないホスト ヘッダーを拒否するようにプロキシを設定します。
@@ -133,6 +136,8 @@ URL の動作を変更した後、以下をテストします。
 - キオスクの出口リンク。
 - マルチサイトリンク。
 - HTTP-to-HTTPS リダイレクト。
+
+[パスワードのリセット](../authentication/database.md)
 
 ## 認証とセッション
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 サンプルのユーザーやパスワードを運用環境にコピーしないでください。マップ管理者は明示的にアクセスし、管理者だけでなく一般ユーザーもテストします。 [認証](../authentication/index.md) を参照してください。
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+24 時間経過後の最初のリクエストでプロファイルを更新します。間隔を 0 にすると無効になります。PHP 内蔵ハンドラーでは MRBS によるセッション暗号化は行われません。
 
 ## アクセス制御
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

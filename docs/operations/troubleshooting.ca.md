@@ -33,6 +33,14 @@ Determineu si l'error es troba en la gestió de sessions o en la verificació de
 
 Mantingueu un procediment de recuperació independent per a l'accés de l'administrador.
 
+### [Restableix la contrasenya](../authentication/database.md)
+
+Amb `db`, restablir la contrasenya requereix l’URL públic complet a `$url_base`, amb protocol, servidor i camí. Si falta, s’amaga l’enllaç i les sol·licituds tornen a l’inici de sessió.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Els temps estan equivocats
 
 Verifiqueu la zona horària de l'aula, el valor global `$timezone`, la zona horària de PHP i els canvis d'horari d'estiu. Utilitzeu la zona horària de les aules, que no ha de coincidir necessàriament amb la del servidor o la de l'administrador.

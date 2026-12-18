@@ -19,13 +19,20 @@ Poročila je mogoče filtrirati po:
 - opis ali druga polja za rezervacijo; in
 - polja po meri dodana v bazo podatkov.
 
-Privzeto obdobje poročila je 60 dni v MRBS 1.12.2.
+Privzeto obdobje poročila je 60 dni v MRBS 1.13.3.
 
 ## Izvozi
 
 Odvisno od poročila in konfiguracije namestitve je mogoče rezultate prenesti kot CSV, preglednico ali druge podprte oblike zapisa.
 
 Koledarske vnose je mogoče izvoziti tudi kot podatke iCalendar. To je namenjeno izmenjavi z odjemalci koledarja in drugimi sistemi za načrtovanje.
+
+Izvoz CSV pred besedilo, ki se začne z znakom `=`, `+`, `-`, `@`, `TAB`, `CR`, doda opuščaj. Števila se ne spremenijo.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Javna poročila
 

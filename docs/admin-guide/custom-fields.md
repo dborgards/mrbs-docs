@@ -1,6 +1,6 @@
 # Custom fields
 
-MRBS 1.12.2 can discover additional database columns and use them as fields
+MRBS 1.13.3 can discover additional database columns and use them as fields
 for bookings, rooms, and users. Custom fields are therefore schema extensions,
 not settings that create columns automatically.
 
@@ -76,7 +76,7 @@ in both tables before opening the booking form.
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-In MRBS 1.12.2, the database default is used when a new row is created. Choose
+In MRBS 1.13.3, the database default is used when a new row is created. Choose
 defaults deliberately, especially for mandatory fields and checkboxes.
 
 ## Give the field a translated label

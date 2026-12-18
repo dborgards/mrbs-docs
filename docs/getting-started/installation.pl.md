@@ -4,13 +4,15 @@ Instalacja MRBS składa się z trzech elementów: plików aplikacji, tabel bazy 
 
 ## 1. Zainstaluj pliki aplikacji
 
-Pobierz wersję MRBS 1.12.2 i rozpakuj ją poza katalogiem głównym. Opublikuj zawartość katalogu `web/` pod adresem URL, pod którym powinien być dostępny katalog MRBS.
+Pobierz wersję MRBS 1.13.3 i rozpakuj ją poza katalogiem głównym. Opublikuj zawartość katalogu `web/` pod adresem URL, pod którym powinien być dostępny katalog MRBS.
 
 Na przykład:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Skonfiguruj serwer WWW tak, aby `/var/www/mrbs` był katalogiem głównym dokumentu aplikacji lub był widoczny jako dedykowana ścieżka.
@@ -57,6 +59,7 @@ Edytuj `config.inc.php` i ustaw przynajmniej strefę czasową i połączenie z b
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 `config.inc.php` powinien być czytelny tylko dla konta serwera internetowego i zaufanych administratorów, ponieważ zawiera dane uwierzytelniające.
+
+Przy `db` resetowanie hasła wymaga pełnego publicznego adresu URL w `$url_base` z protokołem, hostem i ścieżką. W przeciwnym razie łącze znika, a żądania wracają do strony logowania.
 
 ## 4. Otwórz MRBS
 

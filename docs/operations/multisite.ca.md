@@ -43,4 +43,7 @@ La configuració del lloc també pot substituir el tema, l'autenticació, el cor
 - Verifiqueu el mode de quiosc i els informes públics en cada context del lloc.
 - Documenteu els prefixos de les taules per evitar operacions de manteniment accidentals entre llocs.
 
-La integració d'MRBS 1.12.2 no admet l'autenticació multilloc de WordPress.
+La integració d'MRBS 1.13.3 no admet l'autenticació multilloc de WordPress.
+
+[Restableix la contrasenya](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

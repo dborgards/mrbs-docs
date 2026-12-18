@@ -33,6 +33,14 @@ Find ud af, om fejlen opstår i sessionshåndteringen eller ved kontrollen af le
 
 Hold en separat gendannelsesprocedure for administratoradgang.
 
+### [Nulstilling af adgangskode](../authentication/database.md)
+
+Ved `db` kræver nulstilling af adgangskoder en fuld offentlig URL i `$url_base` med protokol, vært og sti. Ellers skjules linket, og anmodninger sendes tilbage til login.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Tiderne er forkerte
 
 Kontrollér lokalets og områdets tidszone, den globale `$timezone`, PHP's tidszone og overgangen til sommertid. Brug lokalets tidszone, som ikke nødvendigvis er den samme som serverens eller administratorens.

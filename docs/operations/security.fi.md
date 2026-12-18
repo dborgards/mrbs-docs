@@ -4,7 +4,9 @@ Tietoturva muodostuu verkkopalvelimen, PHP:n, tietokannan, MRBS-määritysten ja
 
 ## Pidä ohjelmisto ajan tasalla
 
-MRBS 1.12.2 sisältää tietoturvakorjauksia, kuten suojauksia avoimia uudelleenohjauksia ja palvelinpuolen pyyntöväärennöksiä vastaan. Seuraa uusia julkaisuja ja tietoturvatiedotteita; versio 1.12.2 ei pysy ajan tasalla loputtomasti.
+Kalenterin tuonnissa MRBS koodaa tiedostonimet ennen näyttämistä XSS-hyökkäysten torjumiseksi.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3:n julkaisutiedot](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Pidä PHP, tietokanta, verkkopalvelin ja käyttöjärjestelmä valmistajiensa tuetun elinkaaren piirissä.
 

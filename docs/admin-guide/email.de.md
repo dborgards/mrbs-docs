@@ -5,7 +5,7 @@ MRBS kann Administratoren, Raumkontakte, Ersteller und weitere Empfänger über
 
 ## Backend wählen
 
-MRBS 1.12.2 unterstützt PHP-Mail, Sendmail, qmail und SMTP. SMTP ist meist am
+MRBS 1.13.3 unterstützt PHP-Mail, Sendmail, qmail und SMTP. SMTP ist meist am
 einfachsten zu diagnostizieren und abzusichern.
 
 ```php
@@ -74,3 +74,5 @@ Eine Testbuchung erstellen, ändern und löschen. Prüfen:
 
 `$mail_settings['debug']` nur vorübergehend aktivieren und verhindern, dass
 Debugausgaben Benutzern Zugangsdaten zeigen.
+
+[Passwort zurücksetzen](../authentication/database.md) · `$url_base`

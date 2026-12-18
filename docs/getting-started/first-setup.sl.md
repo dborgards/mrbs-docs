@@ -50,7 +50,7 @@ Izbrišite testno rezervacijo, ko je preverjanje končano.
 
 Kot skrbnik odprite **Help** in potrdite:
 
-- MRBS poroča o različici 1.12.2;
+- MRBS poroča o različici 1.13.3;
 - pričakovan sistem podatkovne baze je povezan;
 - so predvidene metode avtentikacije in seje aktivne;
 - čas strežnika in časovni pas sobe sta pravilna; in

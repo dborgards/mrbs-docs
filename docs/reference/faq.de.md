@@ -1,7 +1,7 @@
 # Häufige Fragen
 
 Diese FAQ fasst wiederkehrende Fragen aus offenen und geschlossenen
-MRBS-Support-Issues zusammen. Die Antworten wurden gegen MRBS 1.12.2 geprüft;
+MRBS-Support-Issues zusammen. Die Antworten wurden gegen MRBS 1.13.3 geprüft;
 ein alter Workaround wird nicht allein deshalb übernommen, weil er einmal in
 einem Issue genannt wurde.
 
@@ -16,7 +16,7 @@ Allein das Label `support request` umfasste am 26. Juli 2026 3.076 Issues:
 1.590 offene und 1.486 geschlossene. Viele davon sind importierte historische
 Fälle, einmalige Anpassungswünsche, Feature Requests oder Fragen ohne
 bestätigte Lösung. Aufgenommen wurden nur wiederkehrende Fragen mit einer für
-1.12.2 weiterhin brauchbaren Antwort. Die Issue-Links belegen die Herkunft,
+1.13.3 weiterhin brauchbaren Antwort. Die Issue-Links belegen die Herkunft,
 ersetzen aber nicht die aktuelle Konfigurationsreferenz.
 
 ## Installation und Diagnose
@@ -279,11 +279,11 @@ In dieser Reihenfolge prüfen:
 4. Sommer-/Winterzeitwechsel am betroffenen Datum; und
 5. ob der gespeicherte Zeitstempel oder nur seine Anzeige falsch ist.
 
-Eine IANA-Zeitzone wie `Europe/Berlin` statt eines festen UTC-Offsets verwenden.
-Alte Issues nennen versionsabhängige Formatierungs-Workarounds;
-`$force_strftime` ist keine Einstellung in MRBS 1.12.2 und darf nicht aus
-[Issue #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967)
-übernommen werden. Siehe [Fehlerbehebung](../operations/troubleshooting.md).
+Eine IANA-Zeitzone wie `Europe/Berlin` verwenden. Die Einstellung
+`$force_strftime` ändert nur die Datumsformatierung und korrigiert keinen
+Zeitversatz.
+
+[Fehlerbehebung](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Wie passe ich die Hilfe und Oberflächentexte an oder übersetze sie?
 
@@ -344,7 +344,7 @@ Verknüpfung sonst unabhängiger Buchungen, neue Zugriffsstufen oder ein Austaus
 der Theme-Architektur können Codeänderungen erfordern. Vor Übernahme eines
 Patches aus einem Support-Issue:
 
-- prüfen, ob 1.12.2 bereits eine Einstellung oder Erweiterungsstelle besitzt;
+- prüfen, ob 1.13.3 bereits eine Einstellung oder Erweiterungsstelle besitzt;
 - die Änderung außerhalb generierter Dateien und Fremdbibliotheken halten;
 - Erstellen, Bearbeiten, Löschen, Privatsphäre und Rechte testen; und
 - die Anpassung für das nächste Upgrade dokumentieren.

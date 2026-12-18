@@ -5,12 +5,14 @@ lokalen Konfiguration.
 
 ## 1. Anwendungsdateien installieren
 
-Das Release MRBS 1.12.2 außerhalb des Webroots entpacken und nur den Inhalt des
+Das Release MRBS 1.13.3 außerhalb des Webroots entpacken und nur den Inhalt des
 Verzeichnisses `web/` veröffentlichen:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 !!! warning
@@ -52,6 +54,7 @@ Mindestens Zeitzone und Datenbankzugang konfigurieren:
 
 ```php
 $timezone = "Europe/Berlin";
+$url_base = "https://raeume.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -68,6 +71,11 @@ $dbsys = "pgsql";
 
 `config.inc.php` enthält Zugangsdaten und darf nur für das Webserverkonto und
 vertrauenswürdige Administratoren lesbar sein.
+
+Bei `db` setzt die Passwortwiederherstellung die vollständige öffentliche URL in
+`$url_base` voraus, einschließlich Protokoll, Host und Installationspfad. Sonst
+fehlt der Link im Anmeldeformular und der direkte Aufruf führt zurück zur
+Anmeldung.
 
 ## 4. MRBS öffnen
 

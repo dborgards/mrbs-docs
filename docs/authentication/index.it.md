@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS distingue tra utenti anonimi, utenti autenticati e amministratori. L'autenticazione stabilisce l'identità; la configurazione e il metodo scelto determinano il livello di accesso.
 
-## Metodi disponibili in 1.12.2
+## Metodi disponibili in 1.13.3
 
 | Metodo | Utilizzare quando |
 | --- | --- |
 | `db` | MRBS dovrebbe gestire i propri utenti e password |
 | `db_ext` | Gli utenti vengono archiviati in un altro database SQL |
 | `ldap` | L'organizzazione dispone di LDAP o Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Un server di posta verifica le credenziali |
+| `imap`, `imap_php`, `pop3` | Un server di posta verifica le credenziali |
 | `cas` | L'organizzazione utilizza un servizio Single Sign-On CAS |
 | `saml` | Un provider di identità SAML è disponibile tramite SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS dovrebbe utilizzare un'identità del sito esistente |
 | `config` | È sufficiente un piccolo elenco di utenti configurato localmente |
 | `ext` | Un programma esterno attendibile esegue la verifica |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Non è richiesta alcuna verifica delle credenziali |
 
 !!! warning

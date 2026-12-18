@@ -52,6 +52,17 @@ reorder arguments only with the positional form.
 Also preserve deliberate HTML fragments, punctuation semantics, and surrounding
 spaces. Test strings with counts of zero, one, and many where applicable.
 
+Use MessageFormatter for plurals. Include `other` in every pattern. Without
+`intl`, only `one` for 1 and `other` are available. Older `sprintf` overrides
+still work.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Select the runtime language
 
 By default, MRBS chooses a language from the browser:
@@ -67,8 +78,9 @@ $disable_automatic_language_changing = true;
 $default_language_tokens = 'de';
 ```
 
-The token must match an available `web/lang/lang.*` file. Locale selection for
-dates and times can be overridden separately:
+The token must match an available `web/lang/lang.*` file.
+With automatic selection enabled, the locale override takes precedence over
+browser preferences. A forced language takes priority over both.
 
 ```php
 $override_locale = 'de-DE';
@@ -102,8 +114,10 @@ Then:
 php -l web/lang/lang.xx
 ```
 
-MRBS first loads the English reference and then the selected language, so
-missing tokens fall back to English.
+For a missing label, MRBS tries the configured default language before English. A
+site override takes precedence.
+
+`$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Check completeness
 

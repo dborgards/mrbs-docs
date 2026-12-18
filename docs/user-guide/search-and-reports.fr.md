@@ -22,7 +22,7 @@ Un rapport peut être filtré par :
 - description ou autre champ ;
 - champ personnalisé ajouté à la base.
 
-Dans MRBS 1.12.2, la période par défaut est de 60 jours.
+Dans MRBS 1.13.3, la période par défaut est de 60 jours.
 
 ## Export
 
@@ -31,6 +31,15 @@ en CSV, feuille de calcul ou autre format pris en charge.
 
 Les entrées du calendrier peuvent aussi être exportées au format iCalendar pour
 les clients de calendrier et autres systèmes de planification.
+
+Dans les fichiers CSV, une apostrophe précède les textes commençant par `=`, `+`,
+`-`, `@`, `TAB`, `CR`. Les nombres restent inchangés. Vérifier les imports en
+aval.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Rapports publics
 

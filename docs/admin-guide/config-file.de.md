@@ -74,6 +74,7 @@ Cookies beschädigen.
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -127,12 +128,19 @@ aktivieren.
 
 ## URL und Reverse Proxy
 
+Bei `db` setzt die Passwortwiederherstellung die vollständige öffentliche URL in
+`$url_base` voraus, einschließlich Protokoll, Host und Installationspfad. Sonst
+fehlt der Link im Anmeldeformular und der direkte Aufruf führt zurück zur
+Anmeldung.
+
 MRBS ermittelt seine URL normalerweise aus der Anfrage. Hinter Reverse Proxy,
 Pfadpräfix oder besonderem Virtual Host können die passenden URL-Einstellungen
 aus `systemdefaults.inc.php` nach `config.inc.php` kopiert werden.
 
 Die externe URL muss Schema und Host der Benutzer enthalten. Danach Anmeldung,
 E-Mail-Links, iCalendar, Kiosk, Multisite und HTTPS-Weiterleitungen testen.
+
+[Passwort zurücksetzen](../authentication/database.md)
 
 ## Authentifizierung und Sitzung
 
@@ -151,6 +159,15 @@ $auth["session"] = "php";
 Beispielbenutzer und -passwörter nicht übernehmen. Administratoren explizit
 zuordnen und normale Benutzer separat testen. Siehe
 [Authentifizierung](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Standardmäßig aktualisiert die erste Anfrage nach 24 Stunden das Benutzerprofil.
+Das Intervall 0 deaktiviert die Prüfung. Beim internen PHP-Handler entfällt die
+Verschlüsselung der Sitzungsdaten durch MRBS.
 
 ## Zugriffsregeln
 
@@ -315,6 +332,7 @@ namespace MRBS;
 
 // Zeitzone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Datenbank
 $dbsys = 'mysql';

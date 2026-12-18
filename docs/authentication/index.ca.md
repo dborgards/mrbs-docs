@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS reconeix usuaris desconeguts, usuaris autenticats i administradors. L'autenticació estableix la identitat; la configuració o el sistema seleccionat determina el nivell d'accés.
 
-## Mètodes disponibles a la versió 1.12.2
+## Mètodes disponibles a la versió 1.13.3
 
 | Mètode | Quan convé utilitzar-lo |
 | --- | --- |
 | `db` | MRBS hauria de gestionar els seus propis usuaris i contrasenyes |
 | `db_ext` | Els usuaris s'emmagatzemen en una altra base de dades SQL |
 | `ldap` | L'organització té LDAP o Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Un servidor de correu verifica les credencials |
+| `imap`, `imap_php`, `pop3` | Un servidor de correu verifica les credencials |
 | `cas` | L'organització utilitza un servei d'inici de sessió únic CAS |
 | `saml` | Un proveïdor d'identitat SAML està disponible a través de SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS hauria d'utilitzar una identitat de lloc existent |
 | `config` | Una petita llista d'usuaris configurada localment és suficient |
 | `ext` | Un programa extern de confiança realitza la verificació |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | No es requereix cap verificació de credencials |
 
 !!! warning

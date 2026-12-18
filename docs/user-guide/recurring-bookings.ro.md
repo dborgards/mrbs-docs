@@ -32,7 +32,7 @@ Fiecare apariție generată este verificată. O serie poate eșua atunci când:
 - seria depășește numărul maxim configurat de intrări; sau
 - data de încheiere solicitată este în afara ferestrei permise de rezervare.
 
-MRBS 1.12.2 este implicit la maximum 366 de intrări generate. Administratorii pot schimba `$max_rep_entrys`, dar ar trebui să păstreze o limită practică pentru a preveni seria mari accidentale.
+MRBS 1.13.3 este implicit la maximum 366 de intrări generate. Administratorii pot schimba `$max_rep_entrys`, dar ar trebui să păstreze o limită practică pentru a preveni seria mari accidentale.
 
 ## Schimbați sau ștergeți o serie
 

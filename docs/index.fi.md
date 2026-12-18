@@ -6,7 +6,7 @@ hide:
 
 # Kokoustilavaraukset ilman paperityötä
 
-MRBS on vapaa verkkosovellus kokoushuoneiden ja muiden jaettujen resurssien varaamiseen. Tämä opas kattaa version **MRBS 1.12.2**.
+MRBS on vapaa verkkosovellus kokoushuoneiden ja muiden jaettujen resurssien varaamiseen. Tämä opas kattaa version **MRBS 1.13.3**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS on vapaa verkkosovellus kokoushuoneiden ja muiden jaettujen resurssien vara
 
     1. Lue [päivitysopas](operations/upgrading.md).
     2. Varmuuskopioi sekä tietokanta että kokoonpano.
-    3. Tarkista [version 1.12.2 julkaisutiedot](reference/release-notes.md).
+    3. Tarkista [version 1.13.3 julkaisutiedot](reference/release-notes.md).
 
 === "Määritystehtävä"
 
@@ -64,7 +64,7 @@ MRBS on vapaa verkkosovellus kokoushuoneiden ja muiden jaettujen resurssien vara
 
 !!! info "Julkaisukohtainen dokumentaatio"
 
-    Tässä oppaassa kuvataan MRBS 1.12.2. Asetukset ja käyttäytyminen kehityshaaralla tai vanhemmissa julkaisuissa voivat vaihdella.
+    Tässä oppaassa kuvataan MRBS 1.13.3. Asetukset ja käyttäytyminen kehityshaaralla tai vanhemmissa julkaisuissa voivat vaihdella.
 
 ## Mitä MRBS tarjoaa
 

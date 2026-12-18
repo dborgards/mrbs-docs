@@ -47,6 +47,8 @@ Områden kan kräva bokningsgodkännande. En väntande bokning registreras men f
 
 Bekräftelse är en separat funktion. Beroende på konfiguration kan användare bli ombedd att bekräfta en bokning eller så kan administratörer skicka påminnelser.
 
+Endast bokningsadministratörer kan begära mer information. Vanliga användare kan bara skicka påminnelser om egna bokningar.
+
 ## Registrering
 
 När registrering är aktiverad kan en bokning acceptera deltagare upp till en konfigurerad gräns och inom ett valfritt registreringsfönster. Bokningsskaparen och administratörer kontrollerar om registreringar är synliga och vem som kan registrera andra användare.

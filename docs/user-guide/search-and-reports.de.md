@@ -23,7 +23,7 @@ Berichte können gefiltert werden nach:
 - Beschreibung oder anderen Buchungsfeldern; sowie
 - eigenen Datenbankfeldern.
 
-Der Standardzeitraum beträgt in MRBS 1.12.2 60 Tage.
+Der Standardzeitraum beträgt in MRBS 1.13.3 60 Tage.
 
 ## Export
 
@@ -32,6 +32,15 @@ Tabellendatei oder in weiteren unterstützten Formaten herunterladen.
 
 Kalendereinträge können außerdem als iCalendar-Daten exportiert und mit
 Kalenderprogrammen oder anderen Planungssystemen ausgetauscht werden.
+
+Beim CSV-Export erhalten Textwerte mit `=`, `+`, `-`, `@`, `TAB`, `CR` am Anfang
+einen vorangestellten Apostroph. Zahlen bleiben unverändert. Nachgelagerte Importe
+prüfen.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Öffentliche Berichte
 

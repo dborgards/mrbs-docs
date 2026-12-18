@@ -29,6 +29,7 @@ Une nouvelle installation exige normalement :
 
 ```php
 $timezone = "Europe/Paris";
+$url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -36,6 +37,8 @@ $db_login = "mrbs";
 $db_password = "remplacer-ce-mot-de-passe";
 $db_tbl_prefix = "mrbs_";
 ```
+
+[Réinitialisation du mot de passe](../authentication/database.md) · `db` / `$url_base`
 
 ## Valeurs système et de zone
 

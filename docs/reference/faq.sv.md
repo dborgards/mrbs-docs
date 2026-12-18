@@ -1,12 +1,12 @@
 # Vanliga frågor
 
-Denna FAQ sammanfattar återkommande frågor från öppna och stängda supportärenden för MRBS. Svaren har kontrollerats för MRBS 1.12.2; en gammal lösning tas inte med enbart för att den en gång förekom i ett ärende.
+Denna FAQ sammanfattar återkommande frågor från öppna och stängda supportärenden för MRBS. Svaren har kontrollerats för MRBS 1.13.3; en gammal lösning tas inte med enbart för att den en gång förekom i ett ärende.
 
 ## Hur denna FAQ valdes
 
 Granskningen omfattade problem med minst en av dessa etiketter: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, och `custom view help`.
 
-Den 26 juli 2026 omfattade enbart etiketten `support request` 3 076 ärenden: 1 590 öppna och 1 486 stängda. Många är importerade historiska fall, engångsanpassningar, funktionsförfrågningar eller frågor utan ett bekräftat svar. Endast återkommande frågor med ett svar som fortfarande är användbart för 1.12.2 ingår nedan. Länkarna till ärendena dokumenterar ursprunget men ersätter inte den aktuella konfigurationsreferensen.
+Den 26 juli 2026 omfattade enbart etiketten `support request` 3 076 ärenden: 1 590 öppna och 1 486 stängda. Många är importerade historiska fall, engångsanpassningar, funktionsförfrågningar eller frågor utan ett bekräftat svar. Endast återkommande frågor med ett svar som fortfarande är användbart för 1.13.3 ingår nedan. Länkarna till ärendena dokumenterar ursprunget men ersätter inte den aktuella konfigurationsreferensen.
 
 ## Installation och diagnos
 
@@ -164,7 +164,9 @@ Kontrollera, i ordning:
 4. det berörda datumets sommartidsövergång; och
 5. om den lagrade tidsstämpeln eller bara dess visning är fel.
 
-Använd en IANA tidszon som `Europe/Berlin`, inte en fast UTC-offset. Gamla problem nämner versionsspecifika formateringslösningar; `$force_strftime` är inte en inställning i MRBS 1.12.2 och får inte kopieras från [issue #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Se [Felsökning](../operations/troubleshooting.md).
+Använd en IANA-tidszon som `Europe/Berlin`. Inställningen `$force_strftime` ändrar bara datumformatet.
+
+[Felsökning](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Hur anpassar eller översätter jag hjälpsidan och gränssnittstexten?
 
@@ -202,7 +204,7 @@ Skapa varje webbplatss tabeller med MRBS schemaskripten och använd dess prefix 
 
 Nej. Förfrågningar som att infoga ytterligare rumstext i en viss kalenderlayout, länka i övrigt oberoende bokningar, lägga till åtkomstnivåer eller byta ut temaarkitekturen kan kräva kodändringar. Innan du applicerar en patch från ett supportproblem:
 
-- kontrollera om 1.12.2 redan har en inställnings- eller förlängningspunkt;
+- kontrollera om 1.13.3 redan har en inställnings- eller förlängningspunkt;
 - hålla ändringen utanför genererade och leverantörsfiler;
 - lägga till tester för att skapa, redigera, ta bort, sekretess och behörigheter; och
 - spela in anpassningen för nästa uppgradering.

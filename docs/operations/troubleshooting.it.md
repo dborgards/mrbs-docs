@@ -33,6 +33,14 @@ Determinare se l'errore riguarda la gestione della sessione o la verifica delle 
 
 Mantenere una procedura di ripristino separata per l'accesso come amministratore.
 
+### [Reimpostazione della password](../authentication/database.md)
+
+Con `db`, per reimpostare la password occorre indicare in `$url_base` l’URL pubblico completo di protocollo, host e percorso. Altrimenti il collegamento è nascosto e le richieste tornano alla pagina di accesso.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Gli orari visualizzati sono errati
 
 Verifica il fuso orario della sala, il fuso orario dell'area, il fuso orario globale `$timezone`, PHP e la transizione all'ora legale. Utilizza il fuso orario delle sale, non necessariamente quello del server o dell'amministratore.

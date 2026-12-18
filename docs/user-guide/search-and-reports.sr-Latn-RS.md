@@ -19,13 +19,20 @@ Izveštaji se mogu filtrirati prema:
 - opis ili druga polja za rezervaciju; i
 - prilagođena polja dodata u bazu podataka.
 
-Podrazumevani period izveštaja je 60 dana u MRBS 1.12.2.
+Podrazumevani period izveštaja je 60 dana u MRBS 1.13.3.
 
 ## Izvoz
 
 U zavisnosti od izveštaja i konfiguracije instalacije, rezultati se mogu preuzeti kao CSV, tabela ili drugi podržani formati.
 
 Unosi kalendara se takođe mogu izvesti kao iCalendar podaci. Ovo je namenjeno za razmenu sa klijentima kalendara i drugim sistemima za zakazivanje.
+
+CSV izvoz dodaje apostrof ispred teksta koji počinje znakom `=`, `+`, `-`, `@`, `TAB`, `CR`. Brojevi se ne menjaju.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Javni izveštaji
 

@@ -16,6 +16,9 @@ Dengan kaedah pengesahan `db` lalai, pengguna dan tahap akses disimpan dalam pan
 
 Pentadbir boleh membuat pengguna, menukar tahap akses, menetapkan semula kata laluan dan mengurus medan profil yang dilindungi.
 
+[Pengesahan pangkalan data](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Pengguna luar
 
 Dengan LDAP, SAML, WordPress, Joomla atau penyedia luaran lain, bukti kelayakan diurus di luar MRBS. MRBS masih memerlukan cara untuk mengenal pasti pentadbir, biasanya melalui konfigurasi, kumpulan luaran, peranan atau atribut.
@@ -28,7 +31,7 @@ Kenalan lokasi dan bilik boleh menerima pemberitahuan dan, bergantung pada dasar
 
 ## Hadkan keupayaan
 
-MRBS 1.12.2 termasuk tetapan untuk menyekat:
+MRBS 1.13.3 termasuk tetapan untuk menyekat:
 
 - akses awam;
 - yang boleh membuat tempahan;

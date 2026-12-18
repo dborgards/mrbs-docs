@@ -44,6 +44,15 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 また、意図的な HTML フラグメント、句読点のセマンティクス、周囲のスペースも保持します。該当する場合は、カウントが 0、1、および多数の文字列をテストします。
 
+複数形には MessageFormatter を使い、必ず `other` を含めます。`intl` がない場合は 1 に対する `one` と `other` のみ使用できます。従来の `sprintf` による上書きも有効です。
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## インターフェイスの言語を選択する
 
 デフォルトでは、MRBS はブラウザから言語を選択します。
@@ -89,7 +98,7 @@ cp web/lang/lang.en web/lang/lang.xx
 php -l web/lang/lang.xx
 ```
 
-MRBS は最初に英語のリファレンスをロードし、次に選択した言語をロードするため、欠落しているトークンは英語にフォールバックします。
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### 完全性をチェックする
 

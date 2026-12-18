@@ -50,7 +50,7 @@ Usuń rezerwację testową po zakończeniu weryfikacji.
 
 Jako administrator otwórz **Help** i potwierdź:
 
-- MRBS raportuje wersję 1.12.2;
+- MRBS raportuje wersję 1.13.3;
 - oczekiwany system baz danych jest podłączony;
 - zamierzone metody uwierzytelniania i sesji są aktywne;
 - czas serwera i strefa czasowa pokoju są prawidłowe; i

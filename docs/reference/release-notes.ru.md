@@ -1,40 +1,37 @@
-# Примечания к выпуску MRBS 1.12.2
+# Примечания к выпуску MRBS 1.13.3
 
-MRBS 1.12.2 выпущен 26 мая 2026 года. Это руководство относится именно к данной версии.
+[Обновление](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
 
-## Безопасность
+## [1.13.3](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.13.3) · 2026-12-12
 
-В релиз вошли:
+- При импорте календаря MRBS экранирует имена файлов перед выводом для защиты от XSS. [GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp)
+- Транзакция в базе данных предотвращает двойное бронирование одного помещения на одно время при одновременных запросах.
+- При смене типа бронирования форма заново проверяет максимальную длительность. Задайте исключения отдельно для времени и периодов.
+- В PostgreSQL снова можно переименовывать помещения. В сообщениях об ошибках области правильно отображаются спецсимволы. [#4097](https://github.com/meeting-room-booking-system/mrbs-code/issues/4097)
+- PHPMailer 7.5.0 · DataTables 3.1.6 · Buttons 4.1.4
 
-- предотвращение открытых редиректов;
-- исправления для потенциальных открытых редиректов на нескольких путях;
-- исправление открытого перенаправления в режиме киоска, отслеживаемое как CVE-2026-46688; и
-- исправление подделки запросов на стороне сервера, связанное с импортом, отслеживаемое как CVE-2026-46382.
+## [1.13.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.13.2) · 2026-11-28
 
-## Совместимость и обслуживание
+- NetWare (`nw`) · [GHSA-r36v-wm3p-29q6](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-r36v-wm3p-29q6)
+- POP3 · [GHSA-r4hh-fv49-vh6c](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-r4hh-fv49-vh6c)
+- Для `ext` и `nw` передавайте аргументы с пробелами в массиве. Строки разделяются по пробельным символам даже внутри кавычек.
+- Удалите `$clipped`. Для просмотра по месяцам по-прежнему используется `$clipped_month`.
 
-Заметные изменения включают в себя:
+## [1.13.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.13.1) · 2026-11-21
 
-- PHP исправления совместимости с версией 8.5;
-- улучшено обнаружение отсутствующих драйверов PDO;
-- рекомендации по расширениям `intl` и `mbstring`;
-- Обновления PHPMailer;
-- улучшения локали и языка; и
-- обновленные данные URL-адреса часового пояса.
+- MessageFormatter · [Сохранять маркеры замещения](../admin-guide/text-and-translations.md)
+- [`$auth['session_php']['use_internal_php_handler']`](../admin-guide/config-file.md)
 
-## Функциональные улучшения
+## [1.13.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.13.0) · 2026-11-12
 
-В релизе добавлены или улучшены:
+- Для сброса пароля при использовании `db` укажите в `$url_base` полный публичный URL с протоколом, именем сервера и путём. Иначе ссылка скрыта, а запросы перенаправляются на страницу входа. [GHSA-73cv-hx7f-9v27](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-73cv-hx7f-9v27)
+- При экспорте в CSV перед текстом, начинающимся с `=`, `+`, `-`, `@`, `TAB`, `CR`, добавляется апостроф. Числа не меняются. [GHSA-9rvp-v4ff-wpwr](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-9rvp-v4ff-wpwr)
+- Только администраторы бронирований могут запрашивать дополнительные сведения. Обычные пользователи могут отправлять напоминания только о своих бронированиях. [GHSA-rgxh-mqpj-353h](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rgxh-mqpj-353h)
+- LDAP · `ldap_escape()` · [GHSA-r543-f38c-cq6v](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-r543-f38c-cq6v)
 
-- компоненты iCalendar;
-- импорт и экспорт пользовательских полей;
-- значения по умолчанию для настраиваемых полей новых записей;
-- сортировка пользователей без учета регистра;
-- обработка политики бронирования для администраторов; и
-- поведение киоска в многосайтовых установках.
+## [1.12.3](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.12.3) · 2026-11-07
 
-Полную историю изменений можно найти в файле `NEWS`, поставляемом с MRBS 1.12.2.
-
-!!! note
-
-    Примечания к выпуску суммируют изменения; они не заменяют [процедура обновления](../operations/upgrading.md) или проверку локальной конфигурации.
+- `ext` · [GHSA-m25x-gcj8-36f9](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-m25x-gcj8-36f9)
+- XSS · [GHSA-5wqw-q7gh-j65v](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-5wqw-q7gh-j65v)
+- [`$auth['db']['unique_email']`](../authentication/database.md)
+- [`$auth['session_php']['user_refresh_interval']`](../admin-guide/config-file.md)

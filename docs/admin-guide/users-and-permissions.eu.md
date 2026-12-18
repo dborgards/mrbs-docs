@@ -16,6 +16,9 @@ Baimen zehatzak autentifikazioaren, saioaren eta erreserba-politikaren ezarpenen
 
 Administratzaileek erabiltzaileak sor ditzakete, sarbide-mailak alda ditzakete, pasahitzak berrezarri eta babestutako profil-eremuak kudea ditzakete.
 
+[Datu-basearen autentifikazioa](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Kanpoko erabiltzaileak
 
 LDAP, SAML, WordPress, Joomla edo kanpoko beste hornitzaile bat erabiltzen denean, kredentzialak MRBStik kanpo kudeatzen dira. MRBSk, hala ere, administratzaileak identifikatzeko modu bat behar du, normalean konfigurazioaren, kanpoko talde baten, rol baten edo atributuen bidez.
@@ -28,7 +31,7 @@ Eremuko eta gelako kontaktuek jakinarazpenak jaso ditzakete eta, politikaren ara
 
 ## Gaitasunak mugatu
 
-MRBS 1.12.2-k mugatzeko ezarpenak biltzen ditu:
+MRBS 1.13.3-k mugatzeko ezarpenak biltzen ditu:
 
 - sarbide publikoa;
 - nork sor ditzakeen erreserbak;

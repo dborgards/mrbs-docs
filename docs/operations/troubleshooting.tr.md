@@ -33,6 +33,14 @@ Hatanın oturum işlemede mi, yoksa kimlik bilgisi doğrulamada mı olduğunu be
 
 Yönetici erişimi için ayrı bir kurtarma prosedürü bulundurun.
 
+### [Şifre sıfırlama](../authentication/database.md)
+
+`db` ile parola sıfırlamak için `$url_base` değerine protokol, sunucu adı ve yolu içeren tam genel URL’yi girin. Aksi halde bağlantı gizlenir ve istekler giriş sayfasına yönlendirilir.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Zamanlar yanlış
 
 Odanın saat dilimini, bölge saat dilimini, genel `$timezone`, PHP saat dilimini ve yaz saati geçişini doğrulayın. Sunucunun veya yöneticinin değil, odaların saat dilimini kullanın.

@@ -32,7 +32,7 @@ Svaka generisana pojava se proverava. Serija može propasti kada:
 - serija premašuje konfigurisani maksimalni broj unosa; ili
 - traženi krajnji datum je izvan dozvoljenog okvira za rezervaciju.
 
-MRBS 1.12.2 podrazumevano je maksimalno 366 generisanih unosa. Administratori mogu da promene `$max_rep_entrys`, ali bi trebalo da zadrže praktična ograničenja kako bi sprečili slučajne velike serije.
+MRBS 1.13.3 podrazumevano je maksimalno 366 generisanih unosa. Administratori mogu da promene `$max_rep_entrys`, ali bi trebalo da zadrže praktična ograničenja kako bi sprečili slučajne velike serije.
 
 ## Promenite ili izbrišite seriju
 

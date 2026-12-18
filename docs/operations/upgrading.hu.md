@@ -14,6 +14,22 @@ Tervezze meg az MRBS frissítést alkalmazás- és adatbázismódosításként.
 
     Ne írja felül a telepítést, és feltételezze, hogy a helyi változtatások fennmaradnak. Hasonlítsa össze konfigurációját az új mintával, és alkalmazza újra a szándékos felülbírálásokat.
 
+## 1.12.x → 1.13.3
+
+[MRBS 1.13.3 kiadási megjegyzések](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+A `db` használatakor a jelszó visszaállításához az `$url_base` értéke a teljes nyilvános URL legyen protokollal, gépnévvel és útvonallal. Máskülönben a hivatkozás eltűnik, és a kérés a bejelentkezéshez irányít.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- Az `ext` és `nw` esetén a szóközt tartalmazó argumentumokat tömbben adja meg. A szöveg idézőjelek között is a térközöknél válik szét.
+- A CSV-export aposztrófot tesz a következő karakterekkel kezdődő szövegek elé: `=`, `+`, `-`, `@`, `TAB`, `CR`. A számok változatlanok.
+- Távolítsa el a `$clipped` beállítást. A havi nézet továbbra is a `$clipped_month` beállítást használja.
+
+[Külső program](../authentication/external.md) · [Keresés és jelentések](../user-guide/search-and-reports.md)
+
 ## Cserélje ki az alkalmazásfájlokat
 
 Telepítse az új kiadás tiszta példányát. Helyspecifikus fájlokat vigyen tovább, ne régi alkalmazásfájlokat.
@@ -27,11 +43,15 @@ Különösen:
 
 ## Adatbázis frissítés
 
+A szabványos séma verziója továbbra is 82. Ne futtassa újra a telepítőszkripteket.
+
 Az MRBS automatikusan frissíti a támogatott előzménysémákat az alkalmazás első futtatásakor. Kérhet adatbázis hitelesítő adatokat a táblák módosításának jogával.
 
 Használjon dedikált frissítési fiókot, ha a normál futásidejű fiók nem tudja megváltoztatni a sémát.
 
 ## Ellenőrzés
+
+Ellenőrizze a visszaállító hivatkozás gépnevét és útvonalát. Foglalja le ugyanazt a termet azonos időpontra két munkamenetben egyszerre. Csak az egyik foglalás sikerülhet.
 
 Frissítés után tesztelje:
 

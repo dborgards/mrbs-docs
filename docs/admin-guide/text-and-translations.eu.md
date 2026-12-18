@@ -44,6 +44,15 @@ Hizkuntza-kateek `printf` markatzaileak izan ditzakete, hala nola `%s`, `%d`, ed
 
 Era berean, gorde nahita HTML zatiak, puntuazio-semantika eta inguruko espazioak. Probatu kateak zero, bat eta askoren zenbaketarekin, hala badagokio.
 
+Pluraletarako erabili MessageFormatter eta sartu `other`. `intl` gabe `one` (1) eta `other` bakarrik daude. `sprintf` bidezko egokitzapen zaharrek ere funtzionatzen dute.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Hautatu exekuzio-denborako hizkuntza
 
 Lehenespenez, MRBSk arakatzailearen ezarpenen arabera aukeratzen du hizkuntza:
@@ -89,7 +98,7 @@ Orduan:
 php -l web/lang/lang.xx
 ```
 
-MRBSk lehenik ingelesezko erreferentzia eta gero hautatutako hizkuntza kargatzen ditu; beraz, falta diren tokenen ordez ingelesezko testua agertzen da.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Egiaztatu osotasuna
 

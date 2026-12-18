@@ -18,6 +18,9 @@ gérés par l’interface d’administration des utilisateurs.
 Les administrateurs peuvent créer des comptes, changer leur niveau,
 réinitialiser les mots de passe et gérer les champs de profil protégés.
 
+[Authentification par base de données](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Utilisateurs externes
 
 Avec LDAP, SAML, WordPress, Joomla ou un autre fournisseur, les identifiants
@@ -35,7 +38,7 @@ sans accorder l’administration de tout le système.
 
 ## Restreindre les capacités
 
-MRBS 1.12.2 permet de limiter :
+MRBS 1.13.3 permet de limiter :
 
 - l’accès public ;
 - les personnes autorisées à réserver ;

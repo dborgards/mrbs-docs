@@ -4,13 +4,15 @@ Instalace MRBS se skládá ze tří částí: souborů aplikace, databázových 
 
 ## 1. Nainstalujte soubory aplikace
 
-Stáhněte MRBS 1.12.2 a rozbalte jej mimo kořenový adresář webu. Obsah adresáře `web/` zpřístupněte na adrese URL, na které má být MRBS dostupné.
+Stáhněte MRBS 1.13.3 a rozbalte jej mimo kořenový adresář webu. Obsah adresáře `web/` zpřístupněte na adrese URL, na které má být MRBS dostupné.
 
 Například:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Nakonfigurujte webový server tak, aby adresář `/var/www/mrbs` sloužil jako kořenový adresář aplikace nebo byl dostupný pod samostatnou cestou.
@@ -57,6 +59,7 @@ Upravte `config.inc.php` a nastavte alespoň časové pásmo a připojení k dat
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 Soubor `config.inc.php` obsahuje přihlašovací údaje, a proto jej smí číst pouze účet webového serveru a důvěryhodní správci.
+
+Pro obnovu hesla u `db` zadejte do `$url_base` úplnou veřejnou adresu URL včetně protokolu, hostitele a cesty. Jinak odkaz zmizí a žádosti se přesměrují na přihlášení.
 
 ## 4. Otevřete MRBS
 

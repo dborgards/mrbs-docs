@@ -16,6 +16,9 @@ Cu metoda implicită de autentificare `db`, utilizatorii și nivelurile de acces
 
 Administratorii pot crea utilizatori, pot modifica nivelurile de acces, pot reseta parolele și pot gestiona câmpurile de profil protejate.
 
+[Autentificare prin baza de date](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Utilizatori externi
 
 Cu LDAP, SAML, WordPress, Joomla sau alt furnizor extern, acreditările sunt gestionate în afara MRBS. MRBS mai are nevoie de o modalitate de a identifica administratorii, de obicei prin configurație, grupuri externe, roluri sau atribute.
@@ -28,7 +31,7 @@ Persoanele de contact din zonă și din sală pot primi notificări și, în fun
 
 ## Restricționați capabilitățile
 
-MRBS 1.12.2 include setări pentru restricționarea:
+MRBS 1.13.3 include setări pentru restricționarea:
 
 - accesul publicului;
 - cine poate crea rezervări;

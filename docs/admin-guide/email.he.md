@@ -4,7 +4,7 @@ MRBS יכול להודיע למנהלי מערכת, אנשי קשר בחדר, י
 
 ## בחירת מנגנון השליחה
 
-MRBS 1.12.2 תומך בפונקציית הדואר של PHP, ב-Sendmail, ב-qmail וב-SMTP. בדרך כלל SMTP הוא המנגנון הקל ביותר לאבחון ולאבטחה.
+MRBS 1.13.3 תומך בפונקציית הדואר של PHP, ב-Sendmail, ב-qmail וב-SMTP. בדרך כלל SMTP הוא המנגנון הקל ביותר לאבחון ולאבטחה.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ $smtp_settings['ssl_allow_self_signed'] = false;
 - דואר-שרת יומן כאשר הודעה לא מגיעה.
 
 הפעל את `$mail_settings['debug']` באופן זמני בלבד והבטח שפלט ניפוי באגים לא יכול לחשוף אישורים למשתמשים.
+
+[איפוס סיסמה](../authentication/database.md) · `$url_base`

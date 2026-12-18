@@ -4,13 +4,15 @@ Un'installazione MRBS è composta da tre parti: file dell'applicazione, tabelle 
 
 ## 1. Installare i file dell'applicazione
 
-Scarica MRBS 1.12.2 e decomprimilo al di fuori della directory pubblica del server web. Pubblica il contenuto della directory `web/` all'URL dal quale MRBS dovrà essere raggiungibile.
+Scarica MRBS 1.13.3 e decomprimilo al di fuori della directory pubblica del server web. Pubblica il contenuto della directory `web/` all'URL dal quale MRBS dovrà essere raggiungibile.
 
 Ad esempio:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Configurare il server Web in modo che `/var/www/mrbs` sia la radice del documento dell'applicazione o sia esposto come percorso dedicato.
@@ -57,6 +59,7 @@ Modifica `config.inc.php` e imposta almeno il fuso orario e la connessione al da
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 Mantieni `config.inc.php` leggibile solo dall'account del server Web e dagli amministratori fidati perché contiene credenziali.
+
+Con `db`, per reimpostare la password occorre indicare in `$url_base` l’URL pubblico completo di protocollo, host e percorso. Altrimenti il collegamento è nascosto e le richieste tornano alla pagina di accesso.
 
 ## 4. Apri MRBS
 

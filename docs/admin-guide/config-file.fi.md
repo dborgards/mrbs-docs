@@ -71,6 +71,7 @@ Uusi sivusto tarvitsee yleensä huoneen aikavyöhykkeen ja tietokantayhteyden:
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Pysyvät yhteydet ovat oletusarvoisesti poissa käytöstä. Ota ne käyttöön v
 
 ## URL-osoitteen ja käänteisen välityspalvelimen asetukset
 
+Kun käytössä on `db`, salasanan palautus edellyttää, että `$url_base` sisältää koko julkisen URL-osoitteen protokollasta palvelinnimeen ja polkuun. Muuten linkki piilotetaan ja pyynnöt ohjataan kirjautumissivulle.
+
 MRBS muodostaa URL-osoitteensa yleensä pyynnön tiedoista. Jos käänteinen välityspalvelin, polun etuliite tai epätavallinen virtuaalipalvelinmääritys tekee tästä epäluotettavaa, kopioi tarvittavat URL-asetukset tiedostosta `systemdefaults.inc.php` ja määritä julkinen perusosoite nimenomaisesti.
 
 Ulkoisen URL-osoitteen on käytettävä käyttäjille näkyvää protokollaa ja palvelinnimeä. Määritä välityspalvelin välittämään luotetut protokolla- ja palvelintiedot ja hylkää epäluotetut Host-otsakkeet.
@@ -133,6 +136,8 @@ Kun olet muuttanut URL-osoitteen toimintaa, testaa:
 - kioskien poistumislinkit;
 - usean sivuston linkit; ja
 - HTTP-to-HTTPS uudelleenohjaukset.
+
+[Salasanan palautus](../authentication/database.md)
 
 ## Todennus ja istunnot
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Älä kopioi mallikäyttäjiä tai salasanoja tuotantoon. Määritä järjestelmänvalvojan käyttöoikeudet nimenomaisesti ja testaa sekä tavallisen käyttäjän että järjestelmänvalvojan kirjautuminen. Katso [Todennus](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Ensimmäinen pyyntö 24 tunnin jälkeen päivittää profiilin. Arvo 0 poistaa päivityksen käytöstä. Kun käytössä on PHP:n sisäinen käsittelijä, MRBS ei salaa istuntotietoja.
 
 ## Kulunvalvonta
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

@@ -44,6 +44,15 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 Διατηρήστε επίσης τα σκόπιμα αποσπάσματα HTML, τη σημασία της στίξης και τα κενά στην αρχή ή στο τέλος. Όπου χρειάζεται, δοκιμάστε τις συμβολοσειρές για μηδενικό, ένα και περισσότερα στοιχεία.
 
+Για πληθυντικούς χρησιμοποιήστε MessageFormatter με `other`. Χωρίς `intl` υπάρχουν μόνο `one` για 1 και `other`. Οι παλιές προσαρμογές με `sprintf` λειτουργούν ακόμη.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Επιλέξτε τη γλώσσα χρόνου εκτέλεσης
 
 Από προεπιλογή, το MRBS επιλέγει μια γλώσσα από το πρόγραμμα περιήγησης:
@@ -89,7 +98,7 @@ cp web/lang/lang.en web/lang/lang.xx
 php -l web/lang/lang.xx
 ```
 
-Το MRBS φορτώνει πρώτα το αγγλικό αρχείο αναφοράς και έπειτα την επιλεγμένη γλώσσα. Επομένως, για όσα διακριτικά λείπουν εμφανίζεται το αγγλικό κείμενο.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Ελέγξτε την πληρότητα
 

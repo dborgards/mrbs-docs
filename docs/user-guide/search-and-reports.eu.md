@@ -19,13 +19,20 @@ Txostenak honela iragazi daitezke:
 - deskribapena edo beste erreserba eremuak; eta
 - datu-baseari gehitutako eremu pertsonalizatuak.
 
-MRBS 1.12.2 bertsioan, txostenaren aldi lehenetsia 60 egunekoa da.
+MRBS 1.13.3 bertsioan, txostenaren aldi lehenetsia 60 egunekoa da.
 
 ## Esportatu
 
 Txostenaren eta instalazioaren konfigurazioaren arabera, emaitzak CSV, kalkulu-orri edo onartzen diren beste formatu batzuetan deskarga daitezke.
 
 Egutegiko sarrerak iCalendar datu gisa ere esporta daitezke. Formatu hori egutegi-aplikazioekin eta beste antolaketa-sistema batzuekin datuak trukatzeko da.
+
+CSV esportazioak apostrofoa gehitzen die `=`, `+`, `-`, `@`, `TAB`, `CR` karaktereekin hasten diren testuei. Zenbakiak ez dira aldatzen.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Txosten publikoak
 

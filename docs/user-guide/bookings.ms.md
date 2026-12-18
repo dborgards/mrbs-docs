@@ -47,6 +47,8 @@ Lokasi boleh memerlukan kelulusan tempahan. Tempahan yang belum selesai direkodk
 
 Pengesahan adalah ciri yang berasingan. Bergantung pada konfigurasi, pengguna mungkin diminta untuk mengesahkan tempahan atau pentadbir boleh menghantar peringatan.
 
+Hanya pentadbir tempahan boleh meminta maklumat lanjut. Pengguna biasa hanya boleh menghantar peringatan untuk tempahan sendiri.
+
 ## Pendaftaran
 
 Apabila pendaftaran didayakan, tempahan boleh menerima peserta sehingga had yang ditetapkan dan dalam tetingkap pendaftaran pilihan. Pencipta tempahan dan pentadbir mengawal sama ada pendaftaran kelihatan dan siapa yang boleh mendaftarkan pengguna lain.

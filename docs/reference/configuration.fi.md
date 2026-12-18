@@ -1,6 +1,6 @@
 # Määritysviite
 
-Tämä sivu yhdistää yleiset tehtävät MRBS 1.12.2:n asiaankuuluviin asetusryhmiin. Viralliset oletusarvot ja yksityiskohtaiset kommentit ovat version 1.12.2 tiedostoissa `web/systemdefaults.inc.php` ja `web/areadefaults.inc.php`.
+Tämä sivu yhdistää yleiset tehtävät MRBS 1.13.3:n asiaankuuluviin asetusryhmiin. Viralliset oletusarvot ja yksityiskohtaiset kommentit ovat version 1.13.3 tiedostoissa `web/systemdefaults.inc.php` ja `web/areadefaults.inc.php`.
 
 ## Perusasetukset
 
@@ -12,6 +12,11 @@ Tämä sivu yhdistää yleiset tehtävät MRBS 1.12.2:n asiaankuuluviin asetusry
 | Vaihda taulukon etuliite | `$db_tbl_prefix` |
 | Määritä URL-osoitteen peruskäyttäytyminen | `$url_base` ja niihin liittyvät URL-asetukset |
 | Ota monisivusto käyttöön | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Salasanan palautus](../authentication/database.md)
+
+Kun käytössä on `db`, salasanan palautus edellyttää, että `$url_base` sisältää koko julkisen URL-osoitteen protokollasta palvelinnimeen ja polkuun. Muuten linkki piilotetaan ja pyynnöt ohjataan kirjautumissivulle.
 
 ## Kalenteri ja näyttö
 
@@ -24,6 +29,9 @@ Tämä sivu yhdistää yleiset tehtävät MRBS 1.12.2:n asiaankuuluviin asetusry
 | Aikajana | `$show_timeline` |
 | Päivämäärä- ja aikamuodot | `$datetime_formats` |
 | Kioskitila | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Poista `$clipped`. Kuukausinäkymä käyttää edelleen asetusta `$clipped_month`.
 
 ## Todennus ja pääsy
 
@@ -36,6 +44,14 @@ Tämä sivu yhdistää yleiset tehtävät MRBS 1.12.2:n asiaankuuluviin asetusry
 | Vaadi järjestelmänvalvojia noudattamaan käytäntöjä | `$auth['admin_must_obey_policies']` |
 | Määritä LDAP | `$ldap_*` asetukset |
 | Määritä SAML | `$auth['saml']` asetukset |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Salasanan palautus | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+Ensimmäinen pyyntö 24 tunnin jälkeen päivittää profiilin. Arvo 0 poistaa päivityksen käytöstä. Kun käytössä on PHP:n sisäinen käsittelijä, MRBS ei salaa istuntotietoja.
 
 ## Sähköposti
 
@@ -56,6 +72,7 @@ Tämä sivu yhdistää yleiset tehtävät MRBS 1.12.2:n asiaankuuluviin asetusry
 | CSV-erottimet ja koodaus | `$csv_*` asetukset |
 | Julkiset raporttiavaimet | `$report_keys_enabled`, `$report_keys` |
 | Julkisten alueiden ja huoneiden sallittujen kohteiden luettelot | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Alueen oletusasetukset
 
@@ -71,3 +88,5 @@ Tämä sivu yhdistää yleiset tehtävät MRBS 1.12.2:n asiaankuuluviin asetusry
 - varaustyypit.
 
 Määritä olemassa olevat alueet verkkokäyttöliittymän kautta.
+
+[Varauskäytännöt](../admin-guide/booking-policies.md) · `$exempt_types`

@@ -22,7 +22,7 @@
 - Release artifacts include dependencies in the repository rather than
   requiring a production Composer installation.
 
-## Conventions visible in 1.12.2
+## Conventions visible in 1.13.3
 
 - The `MRBS` namespace is used for application code.
 - Namespaced classes are loaded from `web/lib/` by a small PSR-0-like
@@ -42,5 +42,5 @@
 
 ## Documentation constraint
 
-This architecture baseline is fixed to `v1.12.2`. Later main-branch changes are
+This architecture baseline is fixed to `v1.13.3`. Later main-branch changes are
 not part of the baseline until the documented version is advanced.

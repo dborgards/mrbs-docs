@@ -47,6 +47,8 @@ Les àrees poden requerir l'aprovació de la reserva. Es registra una reserva pe
 
 La confirmació és una característica independent. Depenent de la configuració, es pot demanar als usuaris que confirmin una reserva o els administradors poden enviar recordatoris.
 
+Només els administradors de reserves poden demanar més informació. Els usuaris només poden enviar recordatoris de les seves pròpies reserves.
+
 ## Inscripció
 
 Quan la inscripció està habilitada, una reserva pot acceptar assistents fins al límit configurat i dins d'un període d'inscripció opcional. El creador de la reserva i els administradors controlen si les inscripcions són visibles i qui pot inscriure altres usuaris.

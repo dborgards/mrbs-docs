@@ -33,6 +33,14 @@ Bepaal of de fout te maken heeft met de sessieafhandeling of de verificatie van 
 
 Houd een aparte herstelprocedure aan voor beheerderstoegang.
 
+### [Wachtwoord opnieuw instellen](../authentication/database.md)
+
+Bij `db` vereist wachtwoordherstel de volledige openbare URL in `$url_base`, inclusief protocol, host en pad. Anders verdwijnt de link en gaan aanvragen terug naar de aanmeldpagina.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## De tijden zijn verkeerd
 
 Controleer de tijdzone van de ruimte, de tijdzone van het gebouw, de globale tijdzone `$timezone`, PHP en de overgang naar zomertijd. Gebruik de tijdzone van de ruimtes, niet noodzakelijkerwijs de server of beheerder.

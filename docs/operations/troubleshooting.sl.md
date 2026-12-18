@@ -33,6 +33,14 @@ Ugotovite, ali je napaka pri obravnavanju seje ali preverjanju poverilnic. Nato 
 
 Ohranite ločen postopek obnovitve za skrbniški dostop.
 
+### [Ponastavitev gesla](../authentication/database.md)
+
+Za ponastavitev gesla pri `db` v `$url_base` vnesite celoten javni URL s protokolom, gostiteljem in potjo. Sicer se povezava skrije, zahteve pa se preusmerijo na prijavo.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Časi so napačni
 
 Preverite časovni pas sobe, časovni pas področja, globalni časovni pas `$timezone`, PHP in prehod na poletni čas. Uporabite časovni pas sob, ne nujno strežnika ali skrbnika.

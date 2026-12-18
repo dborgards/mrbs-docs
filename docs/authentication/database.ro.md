@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Activați opțiunea pentru a impune adrese de e-mail unice. Verificați întâi duplicatele.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Resetarea parolei
+
+Pentru `db`, resetarea parolei necesită în `$url_base` adresa URL publică completă, cu protocol, gazdă și cale. Altfel, linkul este ascuns, iar cererile revin la autentificare.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Resetarea parolei depinde de o adresă de e-mail validă a utilizatorului și de e-mailul de ieșire configurat corect. Tasta de resetare are o durată de viață limitată:
 

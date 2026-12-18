@@ -81,6 +81,7 @@ A new site normally needs a room timezone and database connection:
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -135,6 +136,10 @@ and locks.
 
 ## URL and reverse proxy settings
 
+With `db`, password reset requires the full public URL in `$url_base`, including
+scheme, host and installation path. Otherwise the login form hides the link and
+reset requests return to login.
+
 MRBS usually derives its URL from the request. When a reverse proxy, path
 prefix, or unusual virtual-host setup makes this unreliable, copy the relevant
 URL settings from `systemdefaults.inc.php` and set an explicit public base.
@@ -151,6 +156,8 @@ After changing URL behavior, test:
 - kiosk exit links;
 - multisite links; and
 - HTTP-to-HTTPS redirects.
+
+[Password reset](../authentication/database.md)
 
 ## Authentication and sessions
 
@@ -171,6 +178,15 @@ $auth["session"] = "php";
 Do not copy sample users or passwords into production. Map administrator access
 explicitly and test a normal user as well as an administrator. See
 [Authentication](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+By default, the next request after 24 hours refreshes the user profile. Set the
+interval to 0 to disable this check. The internal PHP handler stores sessions
+without MRBS encryption.
 
 ## Access control
 
@@ -366,6 +382,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

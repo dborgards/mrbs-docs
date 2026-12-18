@@ -14,6 +14,22 @@ Nadogradnju MRBS tretirajte kao promenu i aplikacije i baze podataka.
 
     Nemojte zameniti instalaciju i pretpostaviti da će lokalne promene preživeti. Uporedite svoju konfiguraciju sa novim uzorkom i ponovo primenite namerne zamene.
 
+## 1.12.x → 1.13.3
+
+[MRBS 1.13.3 beleške o izdanju](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+Za resetovanje lozinke uz `db` unesite u `$url_base` punu javnu URL adresu sa protokolom, imenom servera i putanjom. U suprotnom se veza skriva, a zahtevi vraćaju na prijavu.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- Za `ext` i `nw` prosledite argumente sa razmacima u nizu. Tekst se deli na belinama čak i unutar navodnika.
+- CSV izvoz dodaje apostrof ispred teksta koji počinje znakom `=`, `+`, `-`, `@`, `TAB`, `CR`. Brojevi se ne menjaju.
+- Uklonite `$clipped`. Mesečni prikaz i dalje koristi `$clipped_month`.
+
+[Eksterni program](../authentication/external.md) · [Pretraga i izveštaji](../user-guide/search-and-reports.md)
+
 ## Zamenite datoteke aplikacije
 
 Instalirajte čistu kopiju novog izdanja. Prenesite datoteke specifične za lokaciju, a ne stare datoteke aplikacija.
@@ -27,11 +43,15 @@ posebno:
 
 ## Nadogradnja baze podataka
 
+Standardna šema ostaje na verziji 82. Ne pokrećite ponovo instalacione skripte.
+
 MRBS automatski nadograđuje podržane istorijske šeme kada se aplikacija prvi put pokrene. Može da zahteva akreditive baze podataka sa pravima da menja tabele.
 
 Koristite namenski nalog za nadogradnju ako uobičajeni nalog za vreme izvršavanja ne može da promeni šemu.
 
 ## Verifikacija
+
+Proverite server i putanju u vezi za resetovanje lozinke. Istovremeno rezervišite istu salu u istom terminu iz dve sesije. Samo jedna rezervacija treba da uspe.
 
 Nakon nadogradnje, testirajte:
 

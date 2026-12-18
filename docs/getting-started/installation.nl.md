@@ -4,13 +4,15 @@ Een MRBS-installatie bestaat uit drie onderdelen: applicatiebestanden, databaset
 
 ## 1. Installeer de applicatiebestanden
 
-Download de release MRBS 1.12.2 en pak deze uit buiten de webroot. Publiceer de inhoud van de map `web/` op de URL waar MRBS beschikbaar zou moeten zijn.
+Download de release MRBS 1.13.3 en pak deze uit buiten de webroot. Publiceer de inhoud van de map `web/` op de URL waar MRBS beschikbaar zou moeten zijn.
 
 Bijvoorbeeld:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Configureer de webserver zo dat `/var/www/mrbs` de hoofdmap van het toepassingsdocument is of wordt weergegeven als een speciaal pad.
@@ -57,6 +59,7 @@ Bewerk `config.inc.php` en stel minimaal de tijdzone en databaseverbinding in:
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 Houd `config.inc.php` alleen leesbaar voor het webserveraccount en vertrouwde beheerders, omdat het inloggegevens bevat.
+
+Bij `db` vereist wachtwoordherstel de volledige openbare URL in `$url_base`, inclusief protocol, host en pad. Anders verdwijnt de link en gaan aanvragen terug naar de aanmeldpagina.
 
 ## 4. Open MRBS
 

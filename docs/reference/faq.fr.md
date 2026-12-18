@@ -1,7 +1,7 @@
 # Questions fréquentes
 
 Cette FAQ synthétise les questions récurrentes des tickets d’assistance MRBS,
-ouverts comme fermés. Les réponses ont été vérifiées avec MRBS 1.12.2 ; une
+ouverts comme fermés. Les réponses ont été vérifiées avec MRBS 1.13.3 ; une
 ancienne solution de contournement n’est pas reprise simplement parce qu’elle
 figurait autrefois dans un ticket.
 
@@ -16,7 +16,7 @@ Au 26 juillet 2026, la seule étiquette `support request` regroupait
 3 076 tickets : 1 590 ouverts et 1 486 fermés. Beaucoup sont des cas
 historiques importés, des personnalisations ponctuelles, des demandes de
 fonctionnalité ou des questions sans réponse confirmée. Seules les questions
-récurrentes dont la réponse reste utile pour la version 1.12.2 figurent ici.
+récurrentes dont la réponse reste utile pour la version 1.13.3 figurent ici.
 Les liens vers les tickets indiquent la provenance ; ils ne remplacent pas la
 référence de configuration actuelle.
 
@@ -280,12 +280,10 @@ Vérifier, dans cet ordre :
 4. le changement heure d’été/hiver à la date concernée ; et
 5. si l’horodatage enregistré ou seulement son affichage est incorrect.
 
-Utiliser un fuseau IANA comme `Europe/Paris`, pas un décalage UTC fixe. Les
-anciens tickets mentionnent des contournements propres à certaines versions ;
-`$force_strftime` n’est pas un paramètre de MRBS 1.12.2 et ne doit pas être
-recopié depuis le
-[ticket nº 3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967).
-Voir [Dépannage](../operations/troubleshooting.md).
+Utiliser un fuseau IANA comme `Europe/Paris`. Le réglage `$force_strftime` modifie
+le format des dates sans corriger le décalage horaire.
+
+[Dépannage](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Comment personnaliser ou traduire la page d’aide et les textes de l’interface ?
 
@@ -345,7 +343,7 @@ réservations autrement indépendantes, ajouter des niveaux d’accès ou rempla
 l’architecture des thèmes peut nécessiter de modifier le code. Avant
 d’appliquer un correctif provenant d’un ticket d’assistance :
 
-- vérifier si la version 1.12.2 offre déjà un paramètre ou un point d’extension ;
+- vérifier si la version 1.13.3 offre déjà un paramètre ou un point d’extension ;
 - garder la modification hors des fichiers générés et des bibliothèques tierces ;
 - tester création, modification, suppression, confidentialité et droits ; et
 - documenter la personnalisation pour la prochaine mise à niveau.

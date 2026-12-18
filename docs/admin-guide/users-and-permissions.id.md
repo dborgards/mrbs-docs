@@ -16,6 +16,9 @@ Dengan metode autentikasi `db` default, pengguna dan tingkat akses disimpan dala
 
 Administrator dapat membuat pengguna, mengubah tingkat akses, mengatur ulang kata sandi, dan mengelola bidang profil yang dilindungi.
 
+[Autentikasi basis data](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Pengguna eksternal
 
 Dengan LDAP, SAML, WordPress, Joomla, atau penyedia eksternal lainnya, kredensial dikelola di luar MRBS. MRBS masih memerlukan cara untuk mengidentifikasi administrator, biasanya melalui konfigurasi, grup eksternal, peran, atau atribut.
@@ -28,7 +31,7 @@ Kontak area dan ruangan dapat menerima pemberitahuan dan, bergantung pada kebija
 
 ## Batasi kemampuan
 
-MRBS 1.12.2 mencakup pengaturan untuk membatasi:
+MRBS 1.13.3 mencakup pengaturan untuk membatasi:
 
 - akses publik;
 - siapa yang dapat membuat pemesanan;

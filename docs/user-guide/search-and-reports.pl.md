@@ -19,13 +19,20 @@ Raporty można filtrować według:
 - opis lub inne pola rezerwacji; i
 - niestandardowe pola dodane do bazy danych.
 
-Domyślny okres raportowania wynosi 60 dni w MRBS 1.12.2.
+Domyślny okres raportowania wynosi 60 dni w MRBS 1.13.3.
 
 ## Eksport
 
 W zależności od konfiguracji raportu i instalacji wyniki można pobrać w formacie CSV, arkuszu kalkulacyjnym lub w innym obsługiwanym formacie.
 
 Wpisy kalendarza można także eksportować jako dane iCalendar. Jest przeznaczony do wymiany z klientami kalendarza i innymi systemami planowania.
+
+Eksport CSV poprzedza apostrofem tekst zaczynający się od `=`, `+`, `-`, `@`, `TAB`, `CR`. Liczby pozostają bez zmian.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Raporty publiczne
 

@@ -43,4 +43,7 @@ Nettstedkonfigurasjon kan også overstyre tema, autentisering, e-post og andre i
 - Bekreft kioskmodus og offentlige rapporter i hver nettstedskontekst.
 - Dokumenttabellprefikser for å unngå utilsiktet vedlikehold på tvers av nettsteder.
 
-WordPress multisite-autentisering støttes ikke av MRBS 1.12.2-integrasjonen.
+WordPress multisite-autentisering støttes ikke av MRBS 1.13.3-integrasjonen.
+
+[Tilbakestill passord](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

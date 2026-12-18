@@ -1,6 +1,6 @@
 # Konfigurációs hivatkozás
 
-Ez az oldal a gyakori feladatokat az MRBS 1.12.2 megfelelő beállításcsoportjaihoz rendeli. A mérvadó alapértékeket és részletes megjegyzéseket az 1.12.2-es kiadás `web/systemdefaults.inc.php` és `web/areadefaults.inc.php` fájljai tartalmazzák.
+Ez az oldal a gyakori feladatokat az MRBS 1.13.3 megfelelő beállításcsoportjaihoz rendeli. A mérvadó alapértékeket és részletes megjegyzéseket az 1.13.3-es kiadás `web/systemdefaults.inc.php` és `web/areadefaults.inc.php` fájljai tartalmazzák.
 
 ## Alapbeállítások
 
@@ -12,6 +12,11 @@ Ez az oldal a gyakori feladatokat az MRBS 1.12.2 megfelelő beállításcsoportj
 | A táblázat előtagjának módosítása | `$db_tbl_prefix` |
 | Alap URL-viselkedés beállítása | `$url_base` és a kapcsolódó URL-beállítások |
 | Több webhely engedélyezése | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Jelszó visszaállítása](../authentication/database.md)
+
+A `db` használatakor a jelszó visszaállításához az `$url_base` értéke a teljes nyilvános URL legyen protokollal, gépnévvel és útvonallal. Máskülönben a hivatkozás eltűnik, és a kérés a bejelentkezéshez irányít.
 
 ## Naptár és kijelző
 
@@ -24,6 +29,9 @@ Ez az oldal a gyakori feladatokat az MRBS 1.12.2 megfelelő beállításcsoportj
 | Idővonal | `$show_timeline` |
 | Dátum és idő formátumok | `$datetime_formats` |
 | Kioszk mód | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Távolítsa el a `$clipped` beállítást. A havi nézet továbbra is a `$clipped_month` beállítást használja.
 
 ## Hitelesítés és hozzáférés
 
@@ -36,6 +44,14 @@ Ez az oldal a gyakori feladatokat az MRBS 1.12.2 megfelelő beállításcsoportj
 | Az adminisztrátorok követeljék meg az irányelvek betartását | `$auth['admin_must_obey_policies']` |
 | LDAP konfigurálása | `$ldap_*` beállítások |
 | SAML konfigurálása | `$auth['saml']` beállítások |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Jelszó visszaállítása | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+A 24 óra utáni első kérés frissíti a profilt. A 0 érték kikapcsolja a frissítést. A PHP belső kezelőjével az MRBS nem titkosítja a munkameneteket.
 
 ## E-mail
 
@@ -56,6 +72,7 @@ Ez az oldal a gyakori feladatokat az MRBS 1.12.2 megfelelő beállításcsoportj
 | CSV elválasztók és kódolás | `$csv_*` beállítások |
 | Nyilvános jelentési kulcsok | `$report_keys_enabled`, `$report_keys` |
 | Nyilvános területek/helyiségek engedélyezési listája | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Terület alapértelmezett beállításai
 
@@ -71,3 +88,5 @@ Az `web/areadefaults.inc.php` új terület alapértelmezett beállításait tart
 - foglalási típusok.
 
 Meglévő területek konfigurálása a webes felületen keresztül.
+
+[Foglalási szabályzat](../admin-guide/booking-policies.md) · `$exempt_types`

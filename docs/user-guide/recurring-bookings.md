@@ -35,7 +35,7 @@ Every generated occurrence is checked. A series can fail when:
 - the series exceeds the configured maximum number of entries; or
 - the requested end date is outside the allowed booking window.
 
-MRBS 1.12.2 defaults to a maximum of 366 generated entries. Administrators can
+MRBS 1.13.3 defaults to a maximum of 366 generated entries. Administrators can
 change `$max_rep_entrys`, but should keep a practical limit to prevent accidental
 large series.
 

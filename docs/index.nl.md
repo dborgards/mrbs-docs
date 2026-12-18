@@ -6,7 +6,7 @@ hide:
 
 # Vergaderruimtes, zonder papieren spoor
 
-MRBS is een gratis webgebaseerde applicatie voor het boeken van vergaderruimtes en andere gedeelde bronnen. Deze handleiding behandelt **MRBS 1.12.2**.
+MRBS is een gratis webgebaseerde applicatie voor het boeken van vergaderruimtes en andere gedeelde bronnen. Deze handleiding behandelt **MRBS 1.13.3**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS is een gratis webgebaseerde applicatie voor het boeken van vergaderruimtes 
 
     1. Lees de [upgrade-gids](operations/upgrading.md).
     2. Maak een back-up van zowel de database als de configuratie.
-    3. Bekijk de [1.12.2 releaseopmerkingen](reference/release-notes.md).
+    3. Bekijk de [1.13.3 releaseopmerkingen](reference/release-notes.md).
 
 === "Moet iets configureren"
 
@@ -64,7 +64,7 @@ MRBS is een gratis webgebaseerde applicatie voor het boeken van vergaderruimtes 
 
 !!! info "Releasespecifieke documentatie"
 
-    Deze handleiding beschrijft MRBS 1.12.2. Instellingen en gedrag in de ontwikkelingstak of in oudere releases kunnen verschillen.
+    Deze handleiding beschrijft MRBS 1.13.3. Instellingen en gedrag in de ontwikkelingstak of in oudere releases kunnen verschillen.
 
 ## Wat MRBS biedt
 

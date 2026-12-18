@@ -71,6 +71,7 @@ Novo spletno mesto običajno potrebuje časovni pas sobe in povezavo z bazo poda
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Trajne povezave so privzeto onemogočene. Omogočite jih šele po merjenju resni
 
 ## Nastavitve URL-ja in povratnega posrednika
 
+Za ponastavitev gesla pri `db` v `$url_base` vnesite celoten javni URL s protokolom, gostiteljem in potjo. Sicer se povezava skrije, zahteve pa se preusmerijo na prijavo.
+
 MRBS svoj URL običajno izpelje iz zahteve. Če je zaradi obratnega proxyja, predpone poti ali nenavadne nastavitve navideznega gostitelja to nezanesljivo, kopirajte ustrezne nastavitve URL-ja iz `systemdefaults.inc.php` in nastavite eksplicitno javno bazo.
 
 Zunanji URL mora uporabljati shemo in gostitelja, ki ju vidijo uporabniki. Konfigurirajte proxy za posredovanje zaupanja vredne sheme in informacij o gostitelju ter zavrnitev nezaupljivih glav gostitelja.
@@ -133,6 +136,8 @@ Po spremembi obnašanja URL-ja preizkusite:
 - povezave za izhod iz kioska;
 - večstranske povezave; in
 - HTTP-na-HTTPS preusmeri.
+
+[Ponastavitev gesla](../authentication/database.md)
 
 ## Avtentikacija in seje
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Ne kopirajte vzorčnih uporabnikov ali gesel v produkcijo. Administratorski dostop zemljevida izrecno in preizkusite tako običajnega uporabnika kot skrbnika. Glej [Preverjanje pristnosti](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Prva zahteva po 24 urah osveži profil. Interval 0 izklopi osveževanje. Z notranjim upravljalnikom PHP sistem MRBS ne šifrira sej.
 
 ## Nadzor dostopa
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

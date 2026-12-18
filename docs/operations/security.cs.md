@@ -4,7 +4,9 @@ Zabezpečení závisí na webovém serveru, PHP, databázi, konfiguraci MRBS a v
 
 ## Udržujte software aktuální
 
-MRBS 1.12.2 obsahuje bezpečnostní opravy, mimo jiné ochranu proti otevřenému přesměrování a padělání požadavků na straně serveru. Sledujte novější vydání a bezpečnostní upozornění; verzi 1.12.2 nepovažujte za trvale aktuální.
+Při importu kalendáře MRBS ošetří názvy souborů před zobrazením proti útokům XSS.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Poznámky k vydání MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Udržujte PHP, databázi, webový server a operační systém v rámci podporovaných životních cyklů dodavatele.
 

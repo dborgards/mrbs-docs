@@ -1,6 +1,6 @@
 # 9. Architecture decisions
 
-These records describe decisions visible in MRBS 1.12.2. They document the
+These records describe decisions visible in MRBS 1.13.3. They document the
 current architecture; they are not reconstructed meeting minutes.
 
 ## ADR-001: Server-rendered modular monolith
@@ -88,3 +88,19 @@ manually.
 
 **Consequences:** Upgrade behavior is part of the request bootstrap and may
 temporarily require elevated database credentials.
+
+## ADR-008: Coordinate availability checks and booking changes per room
+
+**Status:** Implemented in 1.13.3
+
+**Decision:** Begin a transaction at `READ COMMITTED` and acquire row locks for
+the distinct affected rooms in ascending numeric order before checking and
+writing bookings.
+
+**Rationale:** Two requests can both see an available slot before either writes.
+Locking the room also covers the case where no booking row exists yet.
+
+**Consequences:** Concurrent changes to the same room wait for one another.
+A consistent lock order reduces deadlock risk when moving between rooms.
+New write paths need to follow the same protocol. The
+[runtime view](06-runtime-view.md) shows where the locks are held.

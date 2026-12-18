@@ -19,13 +19,20 @@ Rapporter kan filtreres etter:
 - beskrivelse eller andre bestillingsfelt; og
 - egendefinerte felt lagt til i databasen.
 
-Standard rapportperiode er 60 dager i MRBS 1.12.2.
+Standard rapportperiode er 60 dager i MRBS 1.13.3.
 
 ## Eksporter
 
 Avhengig av rapporten og installasjonskonfigurasjonen, kan resultatene lastes ned som CSV, regneark eller andre støttede formater.
 
 Kalenderoppføringer kan også eksporteres som iCalendar-data. Dette er beregnet for utveksling med kalenderklienter og andre planleggingssystemer.
+
+CSV-eksport setter en apostrof foran tekst som begynner med `=`, `+`, `-`, `@`, `TAB`, `CR`. Tall endres ikke.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Offentlige rapporter
 

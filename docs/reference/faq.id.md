@@ -1,12 +1,12 @@
 # Pertanyaan yang sering diajukan
 
-FAQ ini merangkum pertanyaan yang berulang dalam isu dukungan MRBS, baik yang masih terbuka maupun yang sudah ditutup. Jawabannya telah diperiksa terhadap MRBS 1.12.2; solusi lama tidak disertakan hanya karena pernah disebutkan dalam sebuah isu.
+FAQ ini merangkum pertanyaan yang berulang dalam isu dukungan MRBS, baik yang masih terbuka maupun yang sudah ditutup. Jawabannya telah diperiksa terhadap MRBS 1.13.3; solusi lama tidak disertakan hanya karena pernah disebutkan dalam sebuah isu.
 
 ## Bagaimana FAQ ini dipilih
 
 Tinjauan tersebut mencakup masalah yang memiliki setidaknya satu dari label berikut: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, dan `custom view help`.
 
-Pada 26 Juli 2026, label `support request` saja mencakup 3.076 isu: 1.590 terbuka dan 1.486 tertutup. Banyak di antaranya merupakan kasus historis yang diimpor, penyesuaian sekali pakai, permintaan fitur, atau pertanyaan tanpa jawaban terkonfirmasi. Di bawah ini hanya disertakan pertanyaan berulang yang jawabannya masih berguna untuk versi 1.12.2. Tautan isu menunjukkan asal informasi, bukan menggantikan referensi konfigurasi terkini.
+Pada 26 Juli 2026, label `support request` saja mencakup 3.076 isu: 1.590 terbuka dan 1.486 tertutup. Banyak di antaranya merupakan kasus historis yang diimpor, penyesuaian sekali pakai, permintaan fitur, atau pertanyaan tanpa jawaban terkonfirmasi. Di bawah ini hanya disertakan pertanyaan berulang yang jawabannya masih berguna untuk versi 1.13.3. Tautan isu menunjukkan asal informasi, bukan menggantikan referensi konfigurasi terkini.
 
 ## Instalasi dan diagnosis
 
@@ -164,7 +164,9 @@ Periksa, secara berurutan:
 4. transisi musim panas pada tanggal yang terkena dampak; dan
 5. apakah stempel waktu yang disimpan atau hanya tampilannya saja yang salah.
 
-Gunakan zona waktu IANA seperti `Europe/Berlin`, bukan offset UTC yang tetap. Edisi lama menyebutkan solusi pemformatan khusus versi; `$force_strftime` bukan merupakan pengaturan di MRBS 1.12.2 dan tidak boleh disalin dari [isu #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Lihat [Pemecahan masalah](../operations/troubleshooting.md).
+Gunakan zona waktu IANA seperti `Europe/Berlin`. Pengaturan `$force_strftime` hanya mengubah format tanggal.
+
+[Pemecahan masalah](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Bagaimana cara menyesuaikan atau menerjemahkan halaman Bantuan dan teks antarmuka?
 
@@ -202,7 +204,7 @@ Buat tabel setiap situs dengan skrip skema MRBS dan terapkan awalannya secara ko
 
 Tidak. Permintaan seperti memasukkan teks ruangan tambahan ke dalam tata letak kalender tertentu, menghubungkan pemesanan independen, menambahkan tingkat akses, atau mengganti arsitektur tema mungkin memerlukan perubahan kode. Sebelum menerapkan patch dari masalah dukungan:
 
-- periksa apakah 1.12.2 sudah memiliki titik pengaturan atau ekstensi;
+- periksa apakah 1.13.3 sudah memiliki titik pengaturan atau ekstensi;
 - menyimpan perubahan di luar file yang dihasilkan dan vendor;
 - menambahkan tes untuk membuat, mengedit, menghapus, privasi, dan izin; dan
 - catat penyesuaian untuk peningkatan berikutnya.

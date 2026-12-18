@@ -29,13 +29,20 @@ Ha a jóváhagyás engedélyezve van, a felelős adminisztrátorok felülvizsgá
 
 ## Rendszergazda viselkedése
 
-A rendszergazdák hagyományosan megkerülhetnek bizonyos szabályokat. Az MRBS 1.12.2 olyan beállítást is tartalmaz, amely a rendszergazdáktól is megköveteli a foglalási szabályzat betartását.
+A rendszergazdák hagyományosan megkerülhetnek bizonyos szabályokat. Az MRBS 1.13.3 olyan beállítást is tartalmaz, amely a rendszergazdáktól is megköveteli a foglalási szabályzat betartását.
 
 Használja ezt, ha a házirend valódi működési vagy biztonsági korlátozást jelent, nem pedig kényelmi szabályt.
 
 ## Kivételek a szabályzat alól
 
 Bizonyos foglalási típusok mentesülhetnek a kiválasztott limitek alól. Szűkítse meg a kivételeket, és dokumentálja, hogy miért léteznek.
+
+A foglalás típusának módosításakor az űrlap újra ellenőrzi a maximális időtartamot. Az órák és időszakok kivételeit külön állítsa be.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Tesztelje a határeseteket
 

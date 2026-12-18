@@ -29,13 +29,20 @@ Når godkjenning er aktivert, vurderer ansvarlige administratorer bestillinger f
 
 ## Administratoradferd
 
-Administratorer omgår tradisjonelt noen retningslinjer. MRBS 1.12.2 inkluderer konfigurasjon som krever at administratorer også følger bestillingsreglene.
+Administratorer omgår tradisjonelt noen retningslinjer. MRBS 1.13.3 inkluderer konfigurasjon som krever at administratorer også følger bestillingsreglene.
 
 Bruk denne når policyen representerer en reell drifts- eller sikkerhetsbegrensning i stedet for en bekvemmelighetsregel.
 
 ## Politikkfritak
 
 Spesifikke bookingtyper kan unntas fra utvalgte grenser. Hold unntakene smale og dokumenter hvorfor de eksisterer.
+
+Skjemaet kontrollerer maksimal varighet på nytt når bestillingstypen endres. Angi unntak separat for klokkeslett og perioder.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Test grensetilfellene
 

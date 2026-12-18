@@ -29,13 +29,20 @@ När godkännande är aktiverat granskar ansvariga administratörer bokningar in
 
 ## Administratörens beteende
 
-Administratörer kringgår traditionellt vissa policyer. MRBS 1.12.2 innehåller konfiguration som kräver att administratörer också följer bokningspolicyn.
+Administratörer kringgår traditionellt vissa policyer. MRBS 1.13.3 innehåller konfiguration som kräver att administratörer också följer bokningspolicyn.
 
 Använd detta när policyn representerar en verklig drifts- eller säkerhetsbegränsning snarare än en bekvämlighetsregel.
 
 ## Policyundantag
 
 Specifika bokningstyper kan undantas från utvalda gränser. Håll undantagen smala och dokumentera varför de finns.
+
+Formuläret kontrollerar maxlängden igen när bokningstypen ändras. Ange undantag separat för klockslag och perioder.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Testa gränsfallen
 

@@ -6,7 +6,7 @@ hide:
 
 # Sales de reunions, sense rastre de paper
 
-MRBS és una aplicació gratuïta basada en web per reservar sales de reunions i altres recursos compartits. Aquest manual cobreix **MRBS 1.12.2**.
+MRBS és una aplicació gratuïta basada en web per reservar sales de reunions i altres recursos compartits. Aquest manual cobreix **MRBS 1.13.3**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS és una aplicació gratuïta basada en web per reservar sales de reunions i
 
     1. Llegiu la [guia d'actualització](operations/upgrading.md).
     2. Feu una còpia de seguretat tant de la base de dades com de la configuració.
-    3. Reviseu les [notes de la versió 1.12.2](reference/release-notes.md).
+    3. Reviseu les [notes de la versió 1.13.3](reference/release-notes.md).
 
 === "Cal configurar alguna cosa"
 
@@ -64,7 +64,7 @@ MRBS és una aplicació gratuïta basada en web per reservar sales de reunions i
 
 !!! info "Documentació específica de la versió"
 
-    Aquest manual descriu MRBS 1.12.2. La configuració i el comportament a la branca de desenvolupament o en versions anteriors poden diferir.
+    Aquest manual descriu MRBS 1.13.3. La configuració i el comportament a la branca de desenvolupament o en versions anteriors poden diferir.
 
 ## Què ofereix MRBS
 

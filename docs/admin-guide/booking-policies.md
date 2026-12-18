@@ -35,7 +35,7 @@ bookings are visible to the right people.
 
 ## Administrator behavior
 
-Administrators traditionally bypass some policies. MRBS 1.12.2 includes
+Administrators traditionally bypass some policies. MRBS 1.13.3 includes
 configuration to require administrators to obey booking policy as well.
 
 Use this when policy represents a real operational or safety constraint rather
@@ -45,6 +45,14 @@ than a convenience rule.
 
 Specific booking types can be exempted from selected limits. Keep exemptions
 narrow and document why they exist.
+
+Changing the booking type triggers another duration check. Exemptions apply
+separately to clock times and periods.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Test the boundary cases
 

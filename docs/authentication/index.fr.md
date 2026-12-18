@@ -16,18 +16,22 @@ MRBS distingue visiteurs inconnus, utilisateurs authentifiés et
 administrateurs. L’authentification établit l’identité ; le backend ou la
 configuration fixe le niveau.
 
-## Méthodes disponibles dans 1.12.2
+## Méthodes disponibles dans 1.13.3
 
 | Méthode | Cas d’utilisation |
 | --- | --- |
 | `db` | MRBS gère ses propres utilisateurs |
 | `db_ext` | Les utilisateurs résident dans une autre base SQL |
 | `ldap` | LDAP ou Active Directory est disponible |
-| `imap`, `imap_php`, `pop3`, `smtp` | Un serveur de courrier vérifie les identifiants |
+| `imap`, `imap_php`, `pop3` | Un serveur de courrier vérifie les identifiants |
 | `cas`, `saml` | L’organisation dispose d’une authentification unique |
 | `joomla`, `wordpress`, `wix` | Une identité de site existante est réutilisée |
 | `config` | Une très petite liste locale suffit |
 | `ext` | Un programme externe fiable effectue la vérification |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Aucune vérification n’est volontairement requise |
 
 !!! warning

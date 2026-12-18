@@ -1,6 +1,6 @@
 # Požadavky
 
-MRBS 1.12.2 je aplikace napsaná v PHP, která podporuje databáze MySQL, MariaDB a PostgreSQL. Před instalací připravte webový server a databázi.
+MRBS 1.13.3 je aplikace napsaná v PHP, která podporuje databáze MySQL, MariaDB a PostgreSQL. Před instalací připravte webový server a databázi.
 
 ## Podporovaná platforma
 
@@ -16,7 +16,9 @@ MRBS může běžet pod jakýmkoli webovým serverem podporovaným PHP. Apache, 
 
 !!! note "Rozsah verze"
 
-    Zde jsou uvedeny požadavky zveřejněné pro MRBS 1.12.2. Váš operační systém nebo poskytovatel databáze může vyžadovat novější podporované verze.
+    Zde jsou uvedeny požadavky zveřejněné pro MRBS 1.13.3. Váš operační systém nebo poskytovatel databáze může vyžadovat novější podporované verze.
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## PHP rozšíření
 

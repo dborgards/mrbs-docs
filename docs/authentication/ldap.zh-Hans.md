@@ -30,6 +30,9 @@ $auth["session"] = "php";
 - 禁用帐户；和
 - 包含有效非 ASCII 字符的用户名（如果适用）。
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## 群组和管理员
 
 MRBS 可以使用目录属性和组成员身份来识别或描述用户。确保嵌套组行为与您的目录和文档相匹配，哪些组授予MRBS管理权。

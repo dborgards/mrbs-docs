@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBSk saioa hasi ez duten bisitariak, autentifikatutako erabiltzaileak eta administratzaileak bereizten ditu. Autentifikazioak identitatea ezartzen du; konfigurazioak edo hautatutako metodoak sarbide-maila zehazten du.
 
-## Eskuragarri dauden metodoak 1.12.2
+## Eskuragarri dauden metodoak 1.13.3
 
 | Metodoa | Erabili noiz |
 | --- | --- |
 | `db` | MRBS erabiltzaileak eta pasahitzak kudeatu beharko lituzke |
 | `db_ext` | Erabiltzaileak beste SQL datu-base batean gordetzen dira |
 | `ldap` | Erakundeak LDAP edo Active Directory du |
-| `imap`, `imap_php`, `pop3`, `smtp` | Posta-zerbitzari batek kredentzialak egiaztatzen ditu |
+| `imap`, `imap_php`, `pop3` | Posta-zerbitzari batek kredentzialak egiaztatzen ditu |
 | `cas` | Erakundeak CAS saio-hasiera bakarreko zerbitzua erabiltzen du |
 | `saml` | SAML identitate-hornitzailea eskuragarri dago SimpleSAMLphp bidez |
 | `joomla`, `wordpress`, `wix` | MRBS lehendik dagoen gune-identitatea erabili beharko luke |
 | `config` | Nahikoa da lokalean konfiguratutako erabiltzaile-zerrenda txiki bat |
 | `ext` | Kanpoko programa fidagarri batek egiaztapena egiten du |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Ez da kredentzial egiaztapenik behar |
 
 !!! warning

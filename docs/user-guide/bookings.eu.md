@@ -47,6 +47,8 @@ Eremuek erreserbaren onespena eska dezakete. Zain dagoen erreserba erregistratze
 
 Berrespena aparteko eginbide bat da. Konfigurazioaren arabera, erabiltzaileei erreserba bat berresteko eskatuko zaie edo administratzaileek abisuak bidal ditzakete.
 
+Erreserba-administratzaileek soilik eska dezakete informazio gehiago. Erabiltzaileek beren erreserben abisuak soilik bidal ditzakete.
+
 ## Izen ematea
 
 Izen-ematea gaituta dagoenean, erreserba batek parte-hartzaileak onar ditzake ezarritako mugara arte eta aukerako izen-emate epe baten barruan. Erreserbaren sortzaileak eta administratzaileek zehazten dute izen-emateak ikusgai dauden eta nork eman dezakeen izena beste erabiltzaile batzuen izenean.

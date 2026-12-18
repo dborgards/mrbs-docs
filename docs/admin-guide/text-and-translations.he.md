@@ -44,6 +44,15 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 שמור גם על קטעי HTML מכוונים, סמנטיקה של סימני פיסוק ורווחים מסביב. בדוק מחרוזות עם ספירות של אפס, אחד ורבים במידת האפשר.
 
+לצורות רבים השתמשו ב־MessageFormatter עם `other`. ללא `intl` זמינים רק `one` עבור 1 ו־`other`. התאמות ישנות עם `sprintf` עדיין פועלות.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## בחירת שפת הממשק
 
 כברירת מחדל, MRBS בוחר שפה מהדפדפן:
@@ -89,7 +98,7 @@ cp web/lang/lang.en web/lang/lang.xx
 php -l web/lang/lang.xx
 ```
 
-MRBS טוען תחילה את ההפניה באנגלית ולאחר מכן את השפה הנבחרת, כך שאסימונים חסרים חוזרים לאנגלית.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### בדוק את השלמות
 
