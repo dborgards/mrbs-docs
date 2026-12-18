@@ -1,7 +1,7 @@
 # Frequently asked questions
 
 This FAQ condenses recurring questions from open and closed MRBS support
-issues. The answers have been checked against MRBS 1.12.2; an old workaround
+issues. The answers have been checked against MRBS 1.13.3; an old workaround
 is not included merely because it once appeared in an issue.
 
 ## How this FAQ was selected
@@ -14,7 +14,7 @@ The review covered issues carrying at least one of these labels:
 On 26 July 2026, the `support request` label alone contained 3,076 issues:
 1,590 open and 1,486 closed. Many are imported historical cases, one-off
 customizations, feature requests, or questions without a confirmed answer.
-Only recurring questions with an answer that is still useful for 1.12.2 are
+Only recurring questions with an answer that is still useful for 1.13.3 are
 included below. Issue links provide provenance, not a replacement for the
 current configuration reference.
 
@@ -260,11 +260,10 @@ Check, in order:
 4. the affected date's daylight-saving transition; and
 5. whether the stored timestamp or only its display is wrong.
 
-Use an IANA timezone such as `Europe/Berlin`, not a fixed UTC offset. Old
-issues mention version-specific formatting workarounds; `$force_strftime` is
-not a setting in MRBS 1.12.2 and must not be copied from
-[issue #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967).
-See [Troubleshooting](../operations/troubleshooting.md).
+Use an IANA zone such as `Europe/Berlin`. The setting `$force_strftime` changes
+date formatting only. It cannot correct a timezone offset.
+
+[Troubleshooting](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### How do I customize or translate the Help page and interface text?
 
@@ -321,7 +320,7 @@ layout, linking otherwise independent bookings, adding access levels, or
 replacing the theme architecture may require code changes. Before applying a
 patch from a support issue:
 
-- check whether 1.12.2 already has a setting or extension point;
+- check whether 1.13.3 already has a setting or extension point;
 - keep the change outside generated and vendor files;
 - add tests for create, edit, delete, privacy, and permissions; and
 - record the customization for the next upgrade.

@@ -49,4 +49,4 @@ Când lipsește o traducere, site-ul revine la limba engleză. O traducere ar tr
 
 ## Domeniul de aplicare
 
-Acest arbore de documentație vizează MRBS 1.12.2. Modificările care descriu o ediție ulterioară trebuie să actualizeze domeniul de aplicare al versiunii vizibile sau să fie dezvoltate în setul de documentație pentru acea ediție.
+Acest arbore de documentație vizează MRBS 1.13.3. Modificările care descriu o ediție ulterioară trebuie să actualizeze domeniul de aplicare al versiunii vizibile sau să fie dezvoltate în setul de documentație pentru acea ediție.

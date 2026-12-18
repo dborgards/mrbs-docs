@@ -51,4 +51,4 @@ Periodläget ersätter klocktider med namngivna platser, som lektioner eller ski
 
 MRBS kan visa ytterligare databaskolumner på rum. Anpassade fält kräver en schemaändring och konfiguration för etiketter eller urvalsalternativ.
 
-Säkerhetskopiera databasen först och följ reglerna för anpassade fält i originaldokumentet `INSTALL` för MRBS 1.12.2.
+Säkerhetskopiera databasen först och följ reglerna för anpassade fält i originaldokumentet [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) för MRBS 1.13.3.

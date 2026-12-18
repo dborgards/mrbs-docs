@@ -4,7 +4,9 @@
 
 ## 保持軟體最新
 
-MRBS 1.12.2 包含安全修復，包括開放重定向和伺服器端請求偽造的保護。監控後續版本和安全建議，而不是將 1.12.2 視為永久最新版本。
+匯入行事曆時，MRBS 會先將檔名中的特殊字元轉義再顯示，以防範跨網站指令碼攻擊（XSS）。
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 發行說明](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 將PHP、資料庫、Web 伺服器和作業系統保持在支援的供應商生命週期內。
 

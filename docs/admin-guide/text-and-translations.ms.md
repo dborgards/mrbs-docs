@@ -44,6 +44,15 @@ Rentetan bahasa boleh mengandungi `printf` penanda seperti `%s`, `%d` atau bentu
 
 Juga simpan serpihan HTML yang disengajakan, semantik tanda baca dan ruang sekeliling. Uji rentetan dengan kiraan sifar, satu dan banyak jika berkenaan.
 
+Gunakan MessageFormatter dengan `other` untuk bentuk jamak. Tanpa `intl`, hanya `one` bagi 1 dan `other` tersedia. Penyesuaian lama dengan `sprintf` masih berfungsi.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Pilih bahasa antara muka
 
 Secara lalai, MRBS memilih bahasa daripada penyemak imbas:
@@ -89,7 +98,7 @@ Kemudian:
 php -l web/lang/lang.xx
 ```
 
-MRBS mula-mula memuatkan rujukan bahasa Inggeris dan kemudian bahasa yang dipilih, jadi token yang hilang akan kembali kepada bahasa Inggeris.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Semak kesempurnaan
 

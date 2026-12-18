@@ -16,6 +16,9 @@ Med standardmetoden `db` gemmes brugere og adgangsniveauer i MRBS-databasen og a
 
 Administratorer kan oprette brugere, ændre adgangsniveauer, nulstille adgangskoder og administrere beskyttede profilfelter.
 
+[Databaseautentificering](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Eksterne brugere
 
 Med LDAP, SAML, WordPress, Joomla eller en anden ekstern udbyder administreres legitimationsoplysningerne uden for MRBS. MRBS skal stadig kunne identificere administratorer, normalt gennem konfiguration, eksterne grupper, roller eller attributter.
@@ -28,7 +31,7 @@ Område- og lokalekontakter kan modtage meddelelser og, afhængigt af reglerne, 
 
 ## Begræns rettigheder
 
-MRBS 1.12.2 indeholder indstillinger for begrænsning af:
+MRBS 1.13.3 indeholder indstillinger for begrænsning af:
 
 - offentlig adgang;
 - hvem kan oprette bookinger;

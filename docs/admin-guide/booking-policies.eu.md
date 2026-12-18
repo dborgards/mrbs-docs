@@ -29,13 +29,20 @@ Onarpena gaituta dagoenean, administratzaile arduradunek erreserbak berrikusten 
 
 ## Administratzailearen portaera
 
-Administratzaileek politika batzuen salbuespena izan ohi dute. MRBS 1.12.2 bertsioak administratzaileek ere erreserba-politika bete behar izatea ezartzeko aukera du.
+Administratzaileek politika batzuen salbuespena izan ohi dute. MRBS 1.13.3 bertsioak administratzaileek ere erreserba-politika bete behar izatea ezartzeko aukera du.
 
 Erabili hau politikak erosotasun-arau bat baino funtzionamendu- edo segurtasun-murriztapen erreala adierazten duenean.
 
 ## Politiken salbuespenak
 
 Erreserba mota espezifikoak hautatutako mugetatik salbuetsita egon daitezke. Mantendu salbuespenak estu eta dokumentatu zergatik dauden.
+
+Erreserba mota aldatzean, formularioak gehieneko iraupena egiaztatzen du berriro. Zehaztu salbuespenak bereizita orduetarako eta aldietarako.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Probatu muga-kasuak
 

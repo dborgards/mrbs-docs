@@ -29,13 +29,20 @@ Kun hyväksyntä on käytössä, vastuulliset ylläpitäjät tarkistavat varauks
 
 ## Järjestelmänvalvojan käyttäytyminen
 
-Järjestelmänvalvojat ohittavat perinteisesti jotkin käytännöt. MRBS 1.12.2 sisältää määrityksen, joka edellyttää myös järjestelmänvalvojien noudattavan varauskäytäntöjä.
+Järjestelmänvalvojat ohittavat perinteisesti jotkin käytännöt. MRBS 1.13.3 sisältää määrityksen, joka edellyttää myös järjestelmänvalvojien noudattavan varauskäytäntöjä.
 
 Käytä asetusta, kun käytäntö on todellinen toiminnallinen tai turvallisuuteen liittyvä rajoitus eikä vain käyttömukavuutta parantava sääntö.
 
 ## Politiikan poikkeukset
 
 Tietyt varaustyypit voidaan vapauttaa valituista rajoituksista. Pidä poikkeukset tiukoina ja dokumentoi niiden olemassaolo.
+
+Lomake tarkistaa enimmäiskeston uudelleen, kun varaustyyppi vaihtuu. Määritä poikkeukset erikseen kellonajoille ja jaksoille.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Testaa rajatapaukset
 

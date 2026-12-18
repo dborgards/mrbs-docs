@@ -16,6 +16,9 @@ Amb el mètode d'autenticació predeterminat `db`, els usuaris i els nivells d'a
 
 Els administradors poden crear usuaris, canviar els nivells d'accés, restablir contrasenyes i gestionar camps de perfil protegits.
 
+[Autenticació mitjançant la base de dades](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Usuaris externs
 
 Amb LDAP, SAML, WordPress, Joomla o un altre proveïdor extern, les credencials es gestionen fora de MRBS. MRBS encara necessita una manera d'identificar els administradors, normalment mitjançant la configuració, grups externs, rols o atributs.
@@ -28,7 +31,7 @@ Els contactes de l'àrea i de l'aula poden rebre notificacions i, segons la pol�
 
 ## Restringir les capacitats
 
-MRBS 1.12.2 inclou paràmetres per restringir:
+MRBS 1.13.3 inclou paràmetres per restringir:
 
 - accés públic;
 - qui pot crear reserves;

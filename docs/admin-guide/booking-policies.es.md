@@ -35,7 +35,7 @@ visibles para las personas adecuadas.
 
 ## Comportamiento de administradores
 
-Tradicionalmente los administradores omiten algunas políticas. MRBS 1.12.2
+Tradicionalmente los administradores omiten algunas políticas. MRBS 1.13.3
 puede obligarlos también a cumplirlas.
 
 Úselo cuando la política represente una restricción operativa o de seguridad,
@@ -45,6 +45,14 @@ no una simple comodidad.
 
 Determinados tipos pueden quedar exentos de límites concretos. Mantenga las
 exenciones reducidas y documente su motivo.
+
+El formulario vuelve a comprobar la duración máxima al cambiar el tipo de reserva.
+Definir por separado las excepciones para horas y períodos.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Probar casos límite
 

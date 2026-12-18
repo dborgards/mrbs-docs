@@ -18,18 +18,22 @@ MRBS kennt unbekannte, angemeldete und administrative Benutzer.
 Authentifizierung stellt die Identität fest; Konfiguration oder Backend
 bestimmen die Zugriffsstufe.
 
-## Verfügbare Methoden in 1.12.2
+## Verfügbare Methoden in 1.13.3
 
 | Methode | Geeignet wenn |
 | --- | --- |
 | `db` | MRBS Benutzer und Passwörter selbst verwalten soll |
 | `db_ext` | Benutzer in einer anderen SQL-Datenbank liegen |
 | `ldap` | LDAP oder Active Directory vorhanden ist |
-| `imap`, `imap_php`, `pop3`, `smtp` | Ein Mailserver Zugangsdaten prüft |
+| `imap`, `imap_php`, `pop3` | Ein Mailserver Zugangsdaten prüft |
 | `cas`, `saml` | Eine zentrale Anmeldung betrieben wird |
 | `joomla`, `wordpress`, `wix` | Eine bestehende Website-Identität genutzt wird |
 | `config` | Eine sehr kleine lokale Benutzerliste genügt |
 | `ext` | Ein vertrauenswürdiges externes Programm prüft |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Absichtlich keine Zugangsdaten geprüft werden |
 
 !!! warning

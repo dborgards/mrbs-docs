@@ -18,6 +18,9 @@ MRBS-Datenbank und werden über die Benutzerverwaltung gepflegt.
 Administratoren können Benutzer anlegen, Stufen ändern, Passwörter zurücksetzen
 und geschützte Profilfelder verwalten.
 
+[Datenbank-Authentifizierung](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Externe Benutzer
 
 Bei LDAP, SAML, WordPress, Joomla oder einem anderen Anbieter werden
@@ -36,7 +39,7 @@ delegieren, ohne systemweite Administration zu vergeben.
 
 ## Möglichkeiten einschränken
 
-MRBS 1.12.2 bietet Einstellungen zur Einschränkung von:
+MRBS 1.13.3 bietet Einstellungen zur Einschränkung von:
 
 - öffentlichem Zugriff;
 - Berechtigung zum Erstellen von Buchungen;

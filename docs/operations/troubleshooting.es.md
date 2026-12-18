@@ -23,6 +23,16 @@ Comprobar `$auth["session"]`, `$auth["type"]`, TLS, filtros, grupos, roles,
 atributos y extensiones PHP. Mantener un procedimiento de recuperación para
 administradores.
 
+### [Restablecer contraseña](../authentication/database.md)
+
+Con `db`, para restablecer la contraseña se necesita la URL pública completa en
+`$url_base`, incluidos el protocolo, el servidor y la ruta de instalación. De lo
+contrario, se oculta el enlace y la solicitud vuelve al inicio de sesión.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Horas incorrectas
 
 Revisar la zona horaria de sala, área e instalación y los cambios de horario de

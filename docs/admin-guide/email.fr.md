@@ -5,7 +5,7 @@ destinataires des changements de réservation.
 
 ## Choisir un backend
 
-MRBS 1.12.2 prend en charge PHP mail, Sendmail, qmail et SMTP. SMTP est
+MRBS 1.13.3 prend en charge PHP mail, Sendmail, qmail et SMTP. SMTP est
 généralement le plus simple à diagnostiquer et sécuriser.
 
 ```php
@@ -74,3 +74,5 @@ Créer, modifier et supprimer une réservation de test. Vérifier :
 
 N’activer `$mail_settings['debug']` que temporairement et empêcher que la
 sortie expose des identifiants aux utilisateurs.
+
+[Réinitialisation du mot de passe](../authentication/database.md) · `$url_base`

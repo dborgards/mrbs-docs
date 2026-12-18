@@ -18,19 +18,23 @@ MRBS recognizes unknown users, authenticated users, and administrators.
 Authentication establishes identity; configuration or the selected backend
 determines the access level.
 
-## Available methods in 1.12.2
+## Available methods in 1.13.3
 
 | Method | Use when |
 | --- | --- |
 | `db` | MRBS should manage its own users and passwords |
 | `db_ext` | Users are stored in another SQL database |
 | `ldap` | The organization has LDAP or Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | A mail server verifies credentials |
+| `imap`, `imap_php`, `pop3` | A mail server verifies credentials |
 | `cas` | The organization uses a CAS single sign-on service |
 | `saml` | A SAML identity provider is available through SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS should use an existing site identity |
 | `config` | A small, locally configured user list is sufficient |
 | `ext` | A trusted external program performs verification |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | No credential verification is required |
 
 !!! warning

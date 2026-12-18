@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS skiljer mellan okända användare, autentiserade användare och administratörer. Autentiseringen fastställer identiteten, medan konfigurationen och den valda metoden avgör åtkomstnivån.
 
-## Tillgängliga metoder i 1.12.2
+## Tillgängliga metoder i 1.13.3
 
 | Metod | Använd när |
 | --- | --- |
 | `db` | MRBS bör hantera sina egna användare och lösenord |
 | `db_ext` | Användare lagras i en annan SQL-databas |
 | `ldap` | Organisationen har LDAP eller Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | En e-postserver verifierar autentiseringsuppgifter |
+| `imap`, `imap_php`, `pop3` | En e-postserver verifierar autentiseringsuppgifter |
 | `cas` | Organisationen använder en CAS-tjänst för enkel inloggning |
 | `saml` | En SAML identitetsleverantör är tillgänglig via SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS bör använda en befintlig webbplatsidentitet |
 | `config` | En liten, lokalt konfigurerad användarlista räcker |
 | `ext` | Ett pålitligt externt program utför verifiering |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Ingen behörighetsverifiering krävs |
 
 !!! warning

@@ -47,6 +47,8 @@ Oblasti môžu vyžadovať schválenie rezervácie. Čakajúca rezervácia je za
 
 Potvrdenie je samostatná funkcia. V závislosti od konfigurácie môžu byť používatelia požiadaní o potvrdenie rezervácie alebo správcovia môžu posielať pripomienky.
 
+Ďalšie informácie môžu žiadať len správcovia rezervácií. Bežní používatelia môžu posielať pripomienky iba k vlastným rezerváciám.
+
 ## Registrácia
 
 Keď je registrácia povolená, rezervácia môže akceptovať účastníkov až do nakonfigurovaného limitu a v rámci voliteľného registračného okna. Tvorca rezervácie a správcovia kontrolujú, či sú registrácie viditeľné a kto môže registrovať ďalších používateľov.

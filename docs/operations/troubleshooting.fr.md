@@ -23,6 +23,16 @@ Vérifier `$auth["session"]`, `$auth["type"]`, TLS, les filtres, groupes, rôles
 attributs et extensions PHP. Documenter un accès de secours pour les
 administrateurs.
 
+### [Réinitialisation du mot de passe](../authentication/database.md)
+
+Avec `db`, la réinitialisation du mot de passe exige une URL publique complète
+dans `$url_base`, avec protocole, hôte et chemin d’installation. Sinon le lien
+disparaît et toute demande renvoie à la page de connexion.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Heures incorrectes
 
 Contrôler les fuseaux de la salle, de la zone et de l’installation, ainsi que

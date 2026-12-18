@@ -37,7 +37,7 @@ voient les demandes en attente.
 ## Comportement des administrateurs
 
 Traditionnellement, les administrateurs contournent certaines règles.
-MRBS 1.12.2 peut aussi leur imposer les règles de réservation.
+MRBS 1.13.3 peut aussi leur imposer les règles de réservation.
 
 Utiliser cette option lorsque la règle représente une vraie contrainte
 d’exploitation ou de sécurité.
@@ -46,6 +46,14 @@ d’exploitation ou de sécurité.
 
 Certains types peuvent être exemptés de limites précises. Garder ces exemptions
 étroites et en documenter la raison.
+
+Le formulaire vérifie à nouveau la durée maximale lors d’un changement de type de
+réservation. Définir les exceptions séparément pour les horaires et les périodes.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Tester les limites
 

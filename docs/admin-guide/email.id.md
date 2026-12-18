@@ -4,7 +4,7 @@ MRBS dapat memberi tahu administrator, kontak ruangan, pembuat pemesanan, dan pe
 
 ## Pilih metode pengiriman
 
-MRBS 1.12.2 mendukung fungsi mail PHP, Sendmail, qmail, dan SMTP. SMTP biasanya merupakan pilihan yang paling mudah didiagnosis dan diamankan.
+MRBS 1.13.3 mendukung fungsi mail PHP, Sendmail, qmail, dan SMTP. SMTP biasanya merupakan pilihan yang paling mudah didiagnosis dan diamankan.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Membuat, mengubah, dan menghapus pemesanan tes. Periksa:
 - server email mencatat ketika pesan tidak sampai.
 
 Aktifkan `$mail_settings['debug']` hanya untuk sementara dan pastikan keluaran debug tidak dapat mengekspos kredensial kepada pengguna.
+
+[Penyetelan ulang kata sandi](../authentication/database.md) · `$url_base`

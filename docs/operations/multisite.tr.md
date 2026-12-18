@@ -43,4 +43,7 @@ Site yapılandırması ayrıca temayı, kimlik doğrulamayı, postayı ve diğer
 - Her site bağlamında kiosk modunu ve genel raporları doğrulayın.
 - Yanlışlıkla siteler arası bakımı önlemek için tablo öneklerini belgeleyin.
 
-WordPress çoklu site kimlik doğrulaması MRBS 1.12.2 entegrasyonu tarafından desteklenmez.
+WordPress çoklu site kimlik doğrulaması MRBS 1.13.3 entegrasyonu tarafından desteklenmez.
+
+[Şifre sıfırlama](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

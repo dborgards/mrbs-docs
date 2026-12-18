@@ -62,4 +62,4 @@ MRBS peut afficher des colonnes supplémentaires de la table des salles. Cela
 nécessite une modification du schéma et des libellés ou options configurés.
 
 Sauvegardez la base puis suivez [Champs personnalisés](custom-fields.md) pour
-MRBS 1.12.2.
+MRBS 1.13.3.

@@ -1,6 +1,6 @@
 # הפניה לתצורה
 
-דף זה ממפה משימות נפוצות לקבוצת ההגדרות הרלוונטית ב-MRBS 1.12.2. ברירות המחדל המוסמכות וההערות המפורטות נשארות ב-`web/systemdefaults.inc.php` וב-`web/areadefaults.inc.php` מהגרסה 1.12.2.
+דף זה ממפה משימות נפוצות לקבוצת ההגדרות הרלוונטית ב-MRBS 1.13.3. ברירות המחדל המוסמכות וההערות המפורטות נשארות ב-`web/systemdefaults.inc.php` וב-`web/areadefaults.inc.php` מהגרסה 1.13.3.
 
 ## הגדרות ליבה
 
@@ -12,6 +12,11 @@
 | שנה קידומת טבלה | `$db_tbl_prefix` |
 | הגדר את התנהגות כתובת האתר הבסיסית | `$url_base` והגדרות כתובת URL קשורות |
 | אפשר ריבוי אתרים | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[איפוס סיסמה](../authentication/database.md)
+
+בשיטת `db` יש להגדיר ב־`$url_base` כתובת ציבורית מלאה עם פרוטוקול, שם שרת ונתיב לאיפוס הסיסמה. אחרת הקישור מוסתר ובקשות איפוס חוזרות לדף הכניסה.
 
 ## לוח שנה ותצוגה
 
@@ -24,6 +29,9 @@
 | ציר זמן | `$show_timeline` |
 | פורמטים של תאריך ושעה | `$datetime_formats` |
 | מצב קיוסק | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+הסירו את `$clipped`. התצוגה החודשית עדיין משתמשת ב־`$clipped_month`.
 
 ## אימות וגישה
 
@@ -36,6 +44,14 @@
 | דרוש ממנהלי מערכת לציית למדיניות | `$auth['admin_must_obey_policies']` |
 | הגדר את LDAP | `$ldap_*` הגדרות |
 | הגדר את SAML | `$auth['saml']` הגדרות |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · איפוס סיסמה | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+הבקשה הראשונה אחרי 24 שעות מרעננת את הפרופיל. ערך 0 מבטל את הרענון. בשימוש במנגנון הפנימי של PHP אין הצפנה של נתוני ההפעלה בידי MRBS.
 
 ## דוא"ל
 
@@ -56,6 +72,7 @@
 | מפרידי CSV וקידוד | `$csv_*` הגדרות |
 | מפתחות דיווח ציבוריים | `$report_keys_enabled`, `$report_keys` |
 | רשימת היתרים של אזור ציבורי/חדר | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## ברירת מחדל של אזור
 
@@ -71,3 +88,5 @@
 - סוגי הזמנות.
 
 הגדר אזורים קיימים דרך ממשק האינטרנט.
+
+[מדיניות הזמנה](../admin-guide/booking-policies.md) · `$exempt_types`

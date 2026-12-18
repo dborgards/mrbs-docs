@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS razlikuje nepoznate korisnike, prijavljene korisnike i administratore. Autentifikacija utvrđuje identitet, a konfiguracija i izabrani metod određuju nivo pristupa.
 
-## Dostupne metode u 1.12.2
+## Dostupne metode u 1.13.3
 
 | Metod | Koristite kada |
 | --- | --- |
 | `db` | MRBS treba da upravlja sopstvenim korisnicima i lozinkama |
 | `db_ext` | Korisnici se čuvaju u drugoj SKL bazi podataka |
 | `ldap` | Organizacija ima LDAP ili Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Server pošte proverava akreditive |
+| `imap`, `imap_php`, `pop3` | Server pošte proverava akreditive |
 | `cas` | Organizacija koristi CAS uslugu jedinstvene prijave |
 | `saml` | Provajder identiteta SAML dostupan je preko SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS treba da koristi postojeći identitet sajta |
 | `config` | Mala, lokalno konfigurisana lista korisnika je dovoljna |
 | `ext` | Pouzdani spoljni program vrši verifikaciju |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Nije potrebna verifikacija akreditiva |
 
 !!! warning

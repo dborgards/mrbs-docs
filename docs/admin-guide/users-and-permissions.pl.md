@@ -16,6 +16,9 @@ Przy domyślnej metodzie uwierzytelniania `db` użytkownicy i poziomy dostępu s
 
 Administratorzy mogą tworzyć użytkowników, zmieniać poziomy dostępu, resetować hasła i zarządzać chronionymi polami profili.
 
+[Uwierzytelnianie bazy danych](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Użytkownicy zewnętrzni
 
 W przypadku LDAP, SAML, WordPress, Joomla lub innego zewnętrznego dostawcy dane uwierzytelniające są zarządzane poza MRBS. MRBS nadal potrzebuje sposobu identyfikacji administratorów, zwykle poprzez konfigurację, grupy zewnętrzne, role lub atrybuty.
@@ -28,7 +31,7 @@ Osoby kontaktowe dotyczące obszaru i pokoju mogą otrzymywać powiadomienia i, 
 
 ## Ogranicz możliwości
 
-MRBS 1.12.2 zawiera ustawienia ograniczające:
+MRBS 1.13.3 zawiera ustawienia ograniczające:
 
 - dostęp publiczny;
 - kto może tworzyć rezerwacje;

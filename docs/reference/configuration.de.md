@@ -1,8 +1,8 @@
 # Konfigurationsreferenz
 
-Diese Seite ordnet häufige Aufgaben den Einstellungsgruppen von MRBS 1.12.2 zu.
+Diese Seite ordnet häufige Aufgaben den Einstellungsgruppen von MRBS 1.13.3 zu.
 Maßgeblich bleiben Vorgaben und Kommentare in
-`web/systemdefaults.inc.php` und `web/areadefaults.inc.php` der Version 1.12.2.
+`web/systemdefaults.inc.php` und `web/areadefaults.inc.php` der Version 1.13.3.
 
 ## Kerneinstellungen
 
@@ -14,6 +14,14 @@ Maßgeblich bleiben Vorgaben und Kommentare in
 | Tabellenpräfix | `$db_tbl_prefix` |
 | Basis-URL-Verhalten | `$url_base` und verwandte URL-Einstellungen |
 | Multisite aktivieren | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Passwort zurücksetzen](../authentication/database.md)
+
+Bei `db` setzt die Passwortwiederherstellung die vollständige öffentliche URL in
+`$url_base` voraus, einschließlich Protokoll, Host und Installationspfad. Sonst
+fehlt der Link im Anmeldeformular und der direkte Aufruf führt zurück zur
+Anmeldung.
 
 ## Kalender und Anzeige
 
@@ -26,6 +34,9 @@ Maßgeblich bleiben Vorgaben und Kommentare in
 | Zeitlinie | `$show_timeline` |
 | Datums- und Zeitformate | `$datetime_formats` |
 | Kioskmodus | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+`$clipped` entfernen. Für die Monatsansicht gilt weiterhin `$clipped_month`.
 
 ## Authentifizierung und Zugriff
 
@@ -38,6 +49,16 @@ Maßgeblich bleiben Vorgaben und Kommentare in
 | Regeln auch für Admins verlangen | `$auth['admin_must_obey_policies']` |
 | LDAP konfigurieren | `$ldap_*` |
 | SAML konfigurieren | `$auth['saml']` |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Passwort zurücksetzen | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+Standardmäßig aktualisiert die erste Anfrage nach 24 Stunden das Benutzerprofil.
+Das Intervall 0 deaktiviert die Prüfung. Beim internen PHP-Handler entfällt die
+Verschlüsselung der Sitzungsdaten durch MRBS.
 
 ## E-Mail
 
@@ -58,6 +79,7 @@ Maßgeblich bleiben Vorgaben und Kommentare in
 | CSV-Trennzeichen und Kodierung | `$csv_*` |
 | Öffentliche Berichtsschlüssel | `$report_keys_enabled`, `$report_keys` |
 | Erlaubte öffentliche Bereiche/Räume | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Bereichsvorgaben
 
@@ -73,3 +95,5 @@ Maßgeblich bleiben Vorgaben und Kommentare in
 - Buchungstypen.
 
 Vorhandene Bereiche werden über die Weboberfläche konfiguriert.
+
+[Buchungsregeln](../admin-guide/booking-policies.md) · `$exempt_types`

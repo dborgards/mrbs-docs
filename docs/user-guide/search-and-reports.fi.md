@@ -19,13 +19,20 @@ Raportit voidaan suodattaa seuraavilla tavoilla:
 - kuvaus tai muut varauskentät; ja
 - tietokantaan lisätyt mukautetut kentät.
 
-MRBS 1.12.2:ssa raportin oletusajanjakso on 60 päivää.
+MRBS 1.13.3:ssa raportin oletusajanjakso on 60 päivää.
 
 ## Vie
 
 Raportista ja asennuskokoonpanosta riippuen tulokset voidaan ladata CSV-tiedostona, laskentataulukkona tai muussa tuetussa muodossa.
 
 Kalenterimerkinnät voidaan viedä myös iCalendar-muodossa. Se on tarkoitettu tietojen vaihtoon kalenterisovellusten ja muiden aikataulujärjestelmien kanssa.
+
+CSV-vienti lisää heittomerkin tekstin eteen, jos teksti alkaa merkillä `=`, `+`, `-`, `@`, `TAB`, `CR`. Numerot eivät muutu.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Julkiset raportit
 

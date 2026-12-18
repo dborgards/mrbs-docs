@@ -14,6 +14,22 @@ Tratați actualizarea MRBS ca pe o modificare atât a aplicației, cât și a ba
 
     Nu suprascrieți instalarea și presupuneți că modificările locale vor supraviețui. Comparați configurația dvs. cu noul eșantion și aplicați din nou modificările intenționate.
 
+## 1.12.x → 1.13.3
+
+[Note de lansare pentru MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+Pentru `db`, resetarea parolei necesită în `$url_base` adresa URL publică completă, cu protocol, gazdă și cale. Altfel, linkul este ascuns, iar cererile revin la autentificare.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- Pentru `ext` și `nw`, transmiteți argumentele cu spații într-un tablou. Șirurile sunt separate la spații chiar și între ghilimele.
+- Exportul CSV adaugă un apostrof înaintea textelor care încep cu `=`, `+`, `-`, `@`, `TAB`, `CR`. Numerele nu se schimbă.
+- Eliminați `$clipped`. Vizualizarea lunară folosește în continuare `$clipped_month`.
+
+[Program extern](../authentication/external.md) · [Căutare și rapoarte](../user-guide/search-and-reports.md)
+
 ## Înlocuiți fișierele aplicației
 
 Instalați o copie curată a noii ediții. Transferați fișiere specifice site-ului, nu fișiere de aplicații vechi.
@@ -27,11 +43,15 @@ Instalați o copie curată a noii ediții. Transferați fișiere specifice site-
 
 ## Actualizarea bazei de date
 
+Schema standard rămâne la versiunea 82. Nu rulați din nou scripturile de instalare.
+
 MRBS actualizează automat schemele istorice acceptate la prima rulare a aplicației. Poate solicita acreditări ale bazei de date cu drepturi de modificare a tabelelor.
 
 Utilizați un cont de upgrade dedicat dacă contul normal de rulare nu poate schimba schema.
 
 ## Verificare
+
+Verificați gazda și calea linkului din e-mailul de resetare. Rezervați simultan aceeași sală la aceeași oră în două sesiuni. O singură rezervare trebuie acceptată.
 
 După actualizare, testați:
 

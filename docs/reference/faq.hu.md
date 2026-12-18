@@ -1,12 +1,12 @@
 # Gyakran ismételt kérdések
 
-Ez a GYIK a nyitott és lezárt MRBS-támogatási hibajegyekben visszatérő kérdéseket foglalja össze. A válaszokat az MRBS 1.12.2 alapján ellenőriztük; egy régi kerülő megoldás nem került be pusztán azért, mert egyszer szerepelt egy hibajegyben.
+Ez a GYIK a nyitott és lezárt MRBS-támogatási hibajegyekben visszatérő kérdéseket foglalja össze. A válaszokat az MRBS 1.13.3 alapján ellenőriztük; egy régi kerülő megoldás nem került be pusztán azért, mert egyszer szerepelt egy hibajegyben.
 
 ## Hogyan választották ki ezt a GYIK-et
 
 A felülvizsgálat a következő címkék közül legalább egyet tartalmazó problémákra terjedt ki: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, és `custom view help`.
 
-A `support request` címkéhez 2026. július 26-án 3076 hibajegy tartozott: 1590 nyitott és 1486 lezárt. Sok közülük importált történeti eset, egyszeri testreszabás, funkciókérés vagy megerősített válasz nélküli kérdés. Az alábbiakban csak azok a visszatérő kérdések szerepelnek, amelyek válasza az 1.12.2-es verzióhoz is hasznos. A hibajegyekre mutató hivatkozások a válasz eredetét jelzik, de nem helyettesítik az aktuális konfigurációs dokumentációt.
+A `support request` címkéhez 2026. július 26-án 3076 hibajegy tartozott: 1590 nyitott és 1486 lezárt. Sok közülük importált történeti eset, egyszeri testreszabás, funkciókérés vagy megerősített válasz nélküli kérdés. Az alábbiakban csak azok a visszatérő kérdések szerepelnek, amelyek válasza az 1.13.3-es verzióhoz is hasznos. A hibajegyekre mutató hivatkozások a válasz eredetét jelzik, de nem helyettesítik az aktuális konfigurációs dokumentációt.
 
 ## Telepítés és diagnosztika
 
@@ -164,7 +164,9 @@ Ellenőrzés, sorrendben:
 4. az érintett dátum nyári időszámítási átállása; és
 5. hogy a tárolt időbélyeg vagy csak a megjelenítése hibás-e.
 
-Használjon IANA-időzónát, például `Europe/Berlin`, ne rögzített UTC-eltolást. Régi hibajegyek verzióspecifikus formázási kerülő megoldásokat említenek; a `$force_strftime` nem beállítás az MRBS 1.12.2-ben, ezért ne másolja át a [#3967 hibajegyből](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Lásd: [Hibaelhárítás](../operations/troubleshooting.md).
+Használjon IANA-időzónát, például `Europe/Berlin`. A `$force_strftime` csak a dátumformázást módosítja.
+
+[Hibaelhárítás](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Hogyan szabhatom testre vagy fordíthatom le a Súgó oldalt és a felület szövegét?
 
@@ -202,7 +204,7 @@ Hozzon létre minden webhely tábláit az MRBS sémaszkriptekkel, és alkalmazza
 
 Nem. Az olyan kérések, mint például további szobaszöveg beillesztése egy adott naptár-elrendezésbe, egyébként független foglalások összekapcsolása, hozzáférési szintek hozzáadása vagy a téma architektúra cseréje, kódmódosítást igényelhet. Támogatási probléma miatti javítás alkalmazása előtt:
 
-- ellenőrizze, hogy az 1.12.2 rendelkezik-e már beállítási vagy bővítési ponttal;
+- ellenőrizze, hogy az 1.13.3 rendelkezik-e már beállítási vagy bővítési ponttal;
 - tartsa a változást a generált és szállítói fájlokon kívül;
 - adjon hozzá teszteket a létrehozáshoz, szerkesztéshez, törléshez, adatvédelemhez és engedélyekhez; és
 - rögzítse a testreszabást a következő frissítéshez.

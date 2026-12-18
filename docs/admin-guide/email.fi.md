@@ -4,7 +4,7 @@ MRBS voi ilmoittaa järjestelmänvalvojille, huoneiden yhteyshenkilöille, varau
 
 ## Valitse lähetystapa
 
-MRBS 1.12.2 tukee PHP:n mail-toimintoa, Sendmailia, qmailia ja SMTP:tä. SMTP:n toiminta on yleensä helpointa selvittää ja suojata.
+MRBS 1.13.3 tukee PHP:n mail-toimintoa, Sendmailia, qmailia ja SMTP:tä. SMTP:n toiminta on yleensä helpointa selvittää ja suojata.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Luo, muuta ja poista testivaraus. Tarkista:
 - sähköpostipalvelimen lokit, jos viesti ei saavu perille.
 
 Ota `$mail_settings['debug']` käyttöön vain väliaikaisesti ja varmista, että virheenkorjaustulos ei paljasta käyttäjätietoja.
+
+[Salasanan palautus](../authentication/database.md) · `$url_base`

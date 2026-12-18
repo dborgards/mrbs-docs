@@ -14,6 +14,22 @@ Rancang peningkatan MRBS sebagai aplikasi dan perubahan pangkalan data.
 
     Jangan tulis ganti pemasangan dan anggap perubahan setempat akan bertahan. Bandingkan konfigurasi anda dengan sampel baharu dan gunakan semula penggantian yang disengajakan.
 
+## 1.12.x → 1.13.3
+
+[Nota keluaran untuk MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+Bagi `db`, tetapkan `$url_base` kepada URL awam lengkap dengan protokol, hos dan laluan untuk menetapkan semula kata laluan. Jika tidak, pautan disembunyikan dan permintaan kembali ke halaman log masuk.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- Bagi `ext` dan `nw`, gunakan tatasusunan untuk argumen yang mengandungi ruang. Rentetan dipisahkan pada ruang kosong walaupun dalam tanda petik.
+- Eksport CSV menambah tanda petik tunggal di hadapan teks yang bermula dengan `=`, `+`, `-`, `@`, `TAB`, `CR`. Nombor tidak berubah.
+- Alih keluar `$clipped`. Paparan bulanan masih menggunakan `$clipped_month`.
+
+[Program luar](../authentication/external.md) · [Carian dan laporan](../user-guide/search-and-reports.md)
+
 ## Gantikan fail aplikasi
 
 Pasang salinan bersih keluaran baharu. Bawa ke hadapan fail khusus tapak, bukan fail aplikasi lama.
@@ -27,11 +43,15 @@ khususnya:
 
 ## Peningkatan pangkalan data
 
+Skema standard kekal pada versi 82. Jangan jalankan semula skrip pemasangan.
+
 MRBS naik taraf menyokong skema sejarah secara automatik apabila aplikasi mula dijalankan. Ia mungkin meminta bukti kelayakan pangkalan data dengan hak untuk mengubah jadual.
 
 Gunakan akaun peningkatan khusus jika akaun aplikasi biasa tidak boleh menukar skema.
 
 ## Pengesahan
+
+Semak hos dan laluan pautan dalam e-mel tetapan semula. Tempah bilik dan waktu yang sama serentak dalam dua sesi. Hanya satu tempahan patut berjaya.
 
 Selepas menaik taraf, uji:
 

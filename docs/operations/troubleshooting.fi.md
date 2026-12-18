@@ -33,6 +33,14 @@ Selvitä, onko vika istunnon käsittelyssä vai valtuustietojen tarkistuksessa. 
 
 Pidä erillinen palautusmenettely järjestelmänvalvojan pääsyä varten.
 
+### [Salasanan palautus](../authentication/database.md)
+
+Kun käytössä on `db`, salasanan palautus edellyttää, että `$url_base` sisältää koko julkisen URL-osoitteen protokollasta palvelinnimeen ja polkuun. Muuten linkki piilotetaan ja pyynnöt ohjataan kirjautumissivulle.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Ajat ovat väärässä
 
 Tarkista huoneen ja alueen aikavyöhykkeet, yleinen `$timezone`-asetus, PHP:n aikavyöhyke sekä kesäaikaan siirtyminen. Käytä huoneiden aikavyöhykkeenä niiden todellista sijaintia, joka ei välttämättä ole sama kuin palvelimen tai järjestelmänvalvojan aikavyöhyke.

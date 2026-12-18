@@ -51,4 +51,4 @@ Změny používaného rozvrhu mohou ovlivnit zobrazení stávajících rezervac�
 
 MRBS může u místností zobrazovat další databázové sloupce. Vlastní pole vyžadují změnu schématu a nastavení popisků nebo možností výběru.
 
-Nejprve zálohujte databázi a postupujte podle pravidel pro vlastní pole v původním dokumentu `INSTALL` pro MRBS 1.12.2.
+Nejprve zálohujte databázi a postupujte podle pravidel pro vlastní pole v původním dokumentu [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) pro MRBS 1.13.3.

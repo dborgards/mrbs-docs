@@ -47,6 +47,8 @@ As áreas podem exigir aprovação de reserva. Uma reserva pendente é registada
 
 A confirmação é uma funcionalidade separada. Dependendo da configuração, os utilizadores podem ser solicitados a confirmar uma reserva ou os administradores podem enviar lembretes.
 
+Só os administradores de reservas podem pedir mais informações. Os utilizadores só podem enviar lembretes das suas próprias reservas.
+
 ## Registo
 
 Quando o registo está ativado, uma reserva pode aceitar participantes até um limite configurado e dentro de uma janela de registo opcional. O criador da reserva e os administradores controlam se os registos são visíveis e quem pode registar outros utilizadores.

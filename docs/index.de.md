@@ -8,7 +8,7 @@ hide:
 
 MRBS ist eine freie webbasierte Anwendung zur Buchung von Besprechungsräumen
 und anderen gemeinsam genutzten Ressourcen. Dieses Handbuch beschreibt
-**MRBS 1.12.2**.
+**MRBS 1.13.3**.
 
 <div class="grid cards" markdown>
 
@@ -70,7 +70,7 @@ und anderen gemeinsam genutzten Ressourcen. Dieses Handbuch beschreibt
 
 !!! info "Versionsbezogenes Handbuch"
 
-    Dieses Handbuch beschreibt MRBS 1.12.2. Entwicklungsstände und ältere
+    Dieses Handbuch beschreibt MRBS 1.13.3. Entwicklungsstände und ältere
     Versionen können davon abweichen.
 
 ## Was MRBS bietet

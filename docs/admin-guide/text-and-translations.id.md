@@ -44,6 +44,15 @@ String bahasa dapat berisi penanda `printf` seperti `%s`, `%d`, atau bentuk posi
 
 Pertahankan juga fragmen HTML yang disengaja, semantik tanda baca, dan spasi di sekitarnya. Uji string dengan jumlah nol, satu, dan banyak jika memungkinkan.
 
+Gunakan MessageFormatter dengan `other` untuk bentuk jamak. Tanpa `intl`, hanya tersedia `one` untuk 1 dan `other`. Penyesuaian lama dengan `sprintf` tetap berfungsi.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Pilih bahasa antarmuka
 
 Secara default, MRBS memilih bahasa dari browser:
@@ -89,7 +98,7 @@ Kemudian:
 php -l web/lang/lang.xx
 ```
 
-MRBS pertama-tama memuat referensi bahasa Inggris dan kemudian bahasa yang dipilih, sehingga token yang hilang akan dikembalikan ke bahasa Inggris.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Periksa kelengkapan
 

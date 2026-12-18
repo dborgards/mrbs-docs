@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Aktifkan pilihan ini untuk mewajibkan alamat e-mel yang unik. Semak dahulu jika terdapat pendua.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Tetapan semula kata laluan
+
+Bagi `db`, tetapkan `$url_base` kepada URL awam lengkap dengan protokol, hos dan laluan untuk menetapkan semula kata laluan. Jika tidak, pautan disembunyikan dan permintaan kembali ke halaman log masuk.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Tetapan semula kata laluan bergantung pada alamat e-mel pengguna yang sah dan mel keluar yang ditetapkan dengan betul. Kunci tetapan semula mempunyai jangka hayat yang terhad:
 

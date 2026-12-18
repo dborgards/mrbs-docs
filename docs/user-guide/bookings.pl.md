@@ -47,6 +47,8 @@ Obszary mogą wymagać zatwierdzenia rezerwacji. Rezerwacja oczekująca jest rej
 
 Potwierdzenie to osobna funkcja. W zależności od konfiguracji użytkownicy mogą zostać poproszeni o potwierdzenie rezerwacji, a administratorzy mogą wysyłać przypomnienia.
 
+Tylko administratorzy rezerwacji mogą prosić o dodatkowe informacje. Zwykli użytkownicy mogą wysyłać przypomnienia tylko o własnych rezerwacjach.
+
 ## Rejestracja
 
 Gdy rejestracja jest włączona, rezerwacja może przyjąć uczestników do skonfigurowanego limitu i w opcjonalnym oknie rejestracji. Twórca rezerwacji i administratorzy kontrolują, czy rejestracje są widoczne i kto może rejestrować innych użytkowników.

@@ -4,7 +4,9 @@ A biztonság a webszervertől, PHP, adatbázistól, MRBS konfigurációtól és 
 
 ## Tartsa naprakészen a szoftvert
 
-Az MRBS 1.12.2 biztonsági javításokat tartalmaz, többek között a nyílt átirányítások és a szerveroldali kéréshamisítás elleni védelmet. Kövesse az újabb kiadásokat és biztonsági közleményeket; az 1.12.2 nem marad korlátlan ideig naprakész.
+Naptárimportáláskor az MRBS megjelenítés előtt kódolja a fájlneveket az XSS elkerülésére.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 kiadási megjegyzések](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Tartsa a PHP, az adatbázist, a webszervert és az operációs rendszert a támogatott szállítói életciklusokon belül.
 

@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Benzersiz e-posta adresleri zorunlu olsun istiyorsanız bu seçeneği açın. Önce yinelenen adresleri kontrol edin.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Şifre sıfırlama
+
+`db` ile parola sıfırlamak için `$url_base` değerine protokol, sunucu adı ve yolu içeren tam genel URL’yi girin. Aksi halde bağlantı gizlenir ve istekler giriş sayfasına yönlendirilir.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Parola sıfırlama, geçerli bir kullanıcı e-posta adresine ve doğru yapılandırılmış giden postaya bağlıdır. Sıfırlama anahtarının sınırlı bir ömrü vardır:
 

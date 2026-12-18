@@ -71,6 +71,7 @@ Yeni bir sitenin normalde bir oda saat dilimine ve veritabanı bağlantısına i
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Kalıcı bağlantılar varsayılan olarak devre dışıdır. Bunları yalnızca 
 
 ## URL ve ters proxy ayarları
 
+`db` ile parola sıfırlamak için `$url_base` değerine protokol, sunucu adı ve yolu içeren tam genel URL’yi girin. Aksi halde bağlantı gizlenir ve istekler giriş sayfasına yönlendirilir.
+
 MRBS genellikle URL'sini istekten alır. Bir ters proxy, yol öneki veya olağandışı sanal ana bilgisayar kurulumu bunu güvenilmez hale getirdiğinde, ilgili URL ayarlarını `systemdefaults.inc.php` adresinden kopyalayın ve açık bir genel taban ayarlayın.
 
 Harici URL, kullanıcılar tarafından görülen şemayı ve ana bilgisayarı kullanmalıdır. Proxy'yi güvenilir şema ve ana bilgisayar bilgilerini iletecek ve güvenilmeyen ana bilgisayar başlıklarını reddedecek şekilde yapılandırın.
@@ -133,6 +136,8 @@ URL davranışını değiştirdikten sonra şunları test edin:
 - kiosk çıkış bağlantıları;
 - çok siteli bağlantılar; Ve
 - HTTP-to-HTTPS yönlendirmeleri.
+
+[Şifre sıfırlama](../authentication/database.md)
 
 ## Kimlik doğrulama ve oturumlar
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Örnek kullanıcıları veya şifreleri üretime kopyalamayın. Yönetici erişimini açık bir şekilde eşleyin ve yöneticinin yanı sıra normal bir kullanıcıyı da test edin. Bakınız [Kimlik doğrulama](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+24 saatten sonraki ilk istek profili yeniler. Aralık 0 olursa yenileme kapanır. Dahili PHP işleyicisi kullanılırken MRBS oturum verilerini şifrelemez.
 
 ## Erişim kontrolü
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

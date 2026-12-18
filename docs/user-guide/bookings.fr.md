@@ -61,6 +61,10 @@ responsable.
 La confirmation est une fonction distincte. Selon la configuration,
 l’utilisateur doit confirmer ou l’administrateur peut envoyer des rappels.
 
+Seuls les administrateurs de réservations peuvent demander des précisions. Les
+utilisateurs ordinaires ne peuvent envoyer de rappel aux administrateurs que pour
+leurs propres réservations.
+
 ## Inscription
 
 Si l’inscription est activée, une réservation peut accepter des participants

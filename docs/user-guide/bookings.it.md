@@ -47,6 +47,8 @@ Le aree possono richiedere l'approvazione della prenotazione. Una prenotazione i
 
 La conferma è una funzionalità separata. A seconda della configurazione, agli utenti potrebbe essere chiesto di confermare una prenotazione oppure gli amministratori potrebbero inviare promemoria.
 
+Solo gli amministratori delle prenotazioni possono richiedere maggiori informazioni. Gli utenti possono inviare promemoria solo per le proprie prenotazioni.
+
 ## Registrazione
 
 Quando la registrazione è abilitata, una prenotazione può accettare partecipanti fino a un limite configurato e all'interno di una finestra di registrazione opzionale. Il creatore della prenotazione e gli amministratori controllano se le registrazioni sono visibili e chi può registrare altri utenti.

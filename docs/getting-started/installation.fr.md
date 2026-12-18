@@ -5,12 +5,14 @@ base de données et la configuration locale.
 
 ## 1. Installer les fichiers
 
-Décompresser MRBS 1.12.2 hors de la racine web et ne publier que le contenu du
+Décompresser MRBS 1.13.3 hors de la racine web et ne publier que le contenu du
 dossier `web/` :
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 !!! warning "Publier uniquement l’application"
@@ -50,6 +52,7 @@ Configurer au minimum le fuseau horaire et la base :
 
 ```php
 $timezone = "Europe/Paris";
+$url_base = "https://salles.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -66,6 +69,10 @@ $dbsys = "pgsql";
 
 Protéger `config.inc.php`, car ce fichier contient des secrets et ne doit être
 lisible que par le compte du serveur web et les administrateurs de confiance.
+
+Avec `db`, la réinitialisation du mot de passe exige une URL publique complète
+dans `$url_base`, avec protocole, hôte et chemin d’installation. Sinon le lien
+disparaît et toute demande renvoie à la page de connexion.
 
 ## 4. Ouvrir MRBS
 

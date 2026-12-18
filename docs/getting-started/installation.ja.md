@@ -4,13 +4,15 @@ MRBS インストールには、アプリケーション ファイル、デー�
 
 ## 1. アプリケーションファイルをインストールする
 
-MRBS 1.12.2 をダウンロードし、Web サーバーの公開ディレクトリ外に展開します。MRBS を公開する URL に、`web/` ディレクトリの内容を配置します。
+MRBS 1.13.3 をダウンロードし、Web サーバーの公開ディレクトリ外に展開します。MRBS を公開する URL に、`web/` ディレクトリの内容を配置します。
 
 たとえば:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 `/var/www/mrbs` がアプリケーション ドキュメント ルートになるか、専用パスとして公開されるように Web サーバーを設定します。
@@ -57,6 +59,7 @@ cp config.inc.php-sample config.inc.php
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 `config.inc.php` には資格情報が含まれているため、Web サーバー アカウントと信頼できる管理者のみが読み取りできるようにしてください。
+
+`db` でパスワードを再設定するには、`$url_base` にプロトコル、ホスト名、パスを含む完全な公開 URL を設定します。未設定の場合はリンクが非表示になり、再設定を開くとログイン画面に戻ります。
 
 ## 4. MRBS を開く
 

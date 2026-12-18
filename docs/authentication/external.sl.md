@@ -1,6 +1,6 @@
 # Zunanji ponudniki identitet
 
-MRBS 1.12.2 je mogoče povezati z več obstoječimi sistemi za upravljanje identitet. Prednost dajte metodi, ki jo vaša organizacija že uporablja in podpira.
+MRBS 1.13.3 je mogoče povezati z več obstoječimi sistemi za upravljanje identitet. Prednost dajte metodi, ki jo vaša organizacija že uporablja in podpira.
 
 ## CAS
 
@@ -8,6 +8,7 @@ Konfigurirajte gostitelja CAS, vrata in kontekst ter zagotovite zaupanja vredno 
 
 ```php
 $auth["type"] = "cas";
+$auth["session"] = "cas";
 $auth['cas']['host'] = 'cas.example.org';
 $auth['cas']['port'] = 443;
 $auth['cas']['context'] = '/cas';
@@ -22,6 +23,7 @@ Podpora SAML uporablja obstoječo namestitev SimpleSAMLphp. Konfigurirajte njego
 
 ```php
 $auth["type"] = "saml";
+$auth["session"] = "saml";
 $auth['saml']['ssp_path'] = '/opt/simplesamlphp';
 $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
@@ -35,6 +37,8 @@ Te metode naložijo okoliški CMS in ponovno uporabijo njegove račune in vloge.
 
 Nadgradnje CMS lahko vplivajo na vedenje integracije. Preizkusite prijavo MRBS po vsaki nadgradnji CMS.
 
+`$auth["session"] = $auth["type"];` (`wordpress`, `joomla`)
+
 ## Wix
 
 Integracija Wix uporablja ključ API spletnega mesta in podatke o znački ali profilu. Poverilnice API-ja hranite izven repozitorija in uporabite najožja razpoložljiva dovoljenja.
@@ -46,6 +50,26 @@ Integracija Wix uporablja ključ API spletnega mesta in podatke o znački ali pr
 ## Zunanji program
 
 Metoda `ext` posreduje delo preverjanja pristnosti konfigurirani izvršljivi datoteki. Program in vsak argument obravnavajte kot varnostno občutljive. Izogibajte se interpolaciji lupine, omejite dovoljenja datotečnega sistema in nikoli ne beležite gesel.
+
+Pri `ext` in `nw` argumente s presledki podajte v polju. Nizi se razdelijo pri presledkih tudi znotraj narekovajev.
+
+**`ext`**
+
+```php
+$auth['type'] = 'ext';
+$auth['prog'] = '/usr/local/bin/check-user';
+$auth['params'] = ['/etc/room service/users', '#USERNAME#', '#PASSWORD#'];
+```
+
+**`nw`** · `-S … -U username` · STDIN (`password`)
+
+```php
+$auth['type'] = 'nw';
+$auth['prog'] = '/usr/local/bin/check-netware';
+$auth['params'] = ['Server A'];
+```
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## Kontrolni seznam za uvedbo
 

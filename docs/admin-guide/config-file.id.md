@@ -71,6 +71,7 @@ Situs baru biasanya memerlukan zona waktu ruangan dan koneksi database:
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Koneksi persisten dinonaktifkan secara default. Aktifkan mereka hanya setelah me
 
 ## URL dan pengaturan proksi terbalik
 
+Untuk `db`, atur `$url_base` ke URL publik lengkap dengan protokol, host, dan jalur agar pengguna dapat mengatur ulang kata sandi. Jika tidak, tautan disembunyikan dan permintaan kembali ke halaman masuk.
+
 MRBS biasanya mendapatkan URL-nya dari permintaan. Ketika proksi terbalik, awalan jalur, atau pengaturan host virtual yang tidak biasa membuat ini tidak dapat diandalkan, salin pengaturan URL yang relevan dari `systemdefaults.inc.php` dan tetapkan basis publik eksplisit.
 
 URL eksternal harus menggunakan skema dan host yang dilihat oleh pengguna. Konfigurasikan proxy untuk meneruskan skema tepercaya dan informasi host, serta menolak header host yang tidak tepercaya.
@@ -133,6 +136,8 @@ Setelah mengubah perilaku URL, uji:
 - tautan keluar kios;
 - tautan multisitus; dan
 - HTTP-ke-HTTPS pengalihan.
+
+[Penyetelan ulang kata sandi](../authentication/database.md)
 
 ## Autentikasi dan sesi
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Jangan menyalin contoh pengguna atau kata sandi ke dalam produksi. Akses administrator peta secara eksplisit dan menguji pengguna normal serta administrator. Lihat [Autentikasi](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Permintaan pertama setelah 24 jam memperbarui profil. Interval 0 menonaktifkannya. Dengan pengelola internal PHP, MRBS tidak mengenkripsi data sesi.
 
 ## Kontrol akses
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Ezzel a beállítással egyedi e-mail-címeket írhat elő. Előtte ellenőrizze az ismétlődéseket.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Jelszó visszaállítása
+
+A `db` használatakor a jelszó visszaállításához az `$url_base` értéke a teljes nyilvános URL legyen protokollal, gépnévvel és útvonallal. Máskülönben a hivatkozás eltűnik, és a kérés a bejelentkezéshez irányít.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 A jelszó visszaállítása az érvényes felhasználói e-mail címtől és a megfelelően konfigurált kimenő levelektől függ. A visszaállító kulcs élettartama korlátozott:
 

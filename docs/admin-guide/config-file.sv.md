@@ -71,6 +71,7 @@ En ny webbplats behöver normalt en tidszon och en databasanslutning:
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Beständiga anslutningar är inaktiverade som standard. Aktivera dem först efte
 
 ## URL och omvänd proxyinställningar
 
+Med `db` kräver lösenordsåterställning att `$url_base` innehåller den fullständiga offentliga webbadressen med protokoll, värd och sökväg. Annars döljs länken och förfrågningar går tillbaka till inloggningen.
+
 MRBS härleder vanligtvis sin URL från begäran. När en omvänd proxy, sökvägsprefix eller ovanlig virtuell värdinstallation gör detta opålitligt, kopiera de relevanta URL-inställningarna från `systemdefaults.inc.php` och ställ in en explicit offentlig bas.
 
 Den externa URL:en måste använda schemat och värden som ses av användarna. Konfigurera proxyn så att den skickar betrodd schema och värdinformation, och avvisa opålitliga värdhuvuden.
@@ -133,6 +136,8 @@ Efter att ha ändrat URL-beteende, testa:
 - kioskutgångslänkar;
 - flera webbplatslänkar; och
 - HTTP-till-HTTPS omdirigeringar.
+
+[Lösenordsåterställning](../authentication/database.md)
 
 ## Autentisering och sessioner
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Kopiera inte exempelanvändare eller lösenord till produktionen. Kartlägg administratörsåtkomst explicit och testa en normal användare såväl som en administratör. Se [Autentisering](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Första förfrågan efter 24 timmar uppdaterar profilen. Intervallet 0 stänger av kontrollen. Med den interna PHP-hanteraren krypterar MRBS inte sessionsdata.
 
 ## Tillträdeskontroll
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

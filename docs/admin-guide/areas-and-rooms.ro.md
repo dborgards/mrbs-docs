@@ -51,4 +51,4 @@ Modificările unui orar live pot afecta modul în care sunt afișate rezervăril
 
 MRBS poate afișa coloane de baze de date suplimentare pe săli. Câmpurile personalizate necesită o modificare a schemei și o configurare pentru etichete sau opțiuni de selecție.
 
-Mai întâi faceți o copie de rezervă a bazei de date și urmați regulile de câmp personalizat din documentul original `INSTALL` pentru MRBS 1.12.2.
+Mai întâi faceți o copie de rezervă a bazei de date și urmați regulile de câmp personalizat din documentul original [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) pentru MRBS 1.13.3.

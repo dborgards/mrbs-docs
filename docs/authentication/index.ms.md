@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS mengenali pengguna yang tidak dikenali, pengguna yang disahkan dan pentadbir. Pengesahan mewujudkan identiti; konfigurasi atau kaedah pengesahan yang dipilih menentukan tahap akses.
 
-## Kaedah yang tersedia dalam 1.12.2
+## Kaedah yang tersedia dalam 1.13.3
 
 | Kaedah | Gunakan apabila |
 | --- | --- |
 | `db` | MRBS harus mengurus pengguna dan kata laluannya sendiri |
 | `db_ext` | Pengguna disimpan dalam pangkalan data SQL yang lain |
 | `ldap` | Organisasi mempunyai LDAP atau Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Pelayan mel mengesahkan kelayakan |
+| `imap`, `imap_php`, `pop3` | Pelayan mel mengesahkan kelayakan |
 | `cas` | Organisasi menggunakan perkhidmatan log masuk tunggal CAS |
 | `saml` | Pembekal identiti SAML tersedia melalui SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS harus menggunakan identiti tapak sedia ada |
 | `config` | Senarai pengguna kecil yang ditetapkan secara tempatan sudah memadai |
 | `ext` | Program luaran yang dipercayai menjalankan pengesahan |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Tiada pengesahan kelayakan diperlukan |
 
 !!! warning

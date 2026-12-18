@@ -16,6 +16,9 @@ Met de standaard authenticatiemethode `db` worden gebruikers en toegangsniveaus 
 
 Beheerders kunnen gebruikers aanmaken, toegangsniveaus wijzigen, wachtwoorden opnieuw instellen en beveiligde profielvelden beheren.
 
+[Database-authenticatie](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Externe gebruikers
 
 Met LDAP, SAML, WordPress, Joomla of een andere externe provider worden de inloggegevens buiten MRBS beheerd. MRBS heeft nog steeds een manier nodig om beheerders te identificeren, meestal via configuratie, externe groepen, rollen of attributen.
@@ -28,7 +31,7 @@ Gebouw- en ruimtecontacten kunnen meldingen ontvangen en, afhankelijk van het be
 
 ## Beperk mogelijkheden
 
-MRBS 1.12.2 bevat instellingen voor het beperken van:
+MRBS 1.13.3 bevat instellingen voor het beperken van:
 
 - publieke toegang;
 - wie boekingen kan aanmaken;

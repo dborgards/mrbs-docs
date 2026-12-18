@@ -1,6 +1,6 @@
 # Konfigurazioaren erreferentzia
 
-Orrialde honek ohiko zereginak MRBS 1.12.2 bertsioaren ezarpen-taldeekin lotzen ditu. Balio lehenetsi autoritatiboak eta azalpen zehatzak 1.12.2 bertsioaren `web/systemdefaults.inc.php` eta `web/areadefaults.inc.php` fitxategietan daude.
+Orrialde honek ohiko zereginak MRBS 1.13.3 bertsioaren ezarpen-taldeekin lotzen ditu. Balio lehenetsi autoritatiboak eta azalpen zehatzak 1.13.3 bertsioaren `web/systemdefaults.inc.php` eta `web/areadefaults.inc.php` fitxategietan daude.
 
 ## Oinarrizko ezarpenak
 
@@ -12,6 +12,11 @@ Orrialde honek ohiko zereginak MRBS 1.12.2 bertsioaren ezarpen-taldeekin lotzen 
 | Aldatu taularen aurrizkia | `$db_tbl_prefix` |
 | Ezarri oinarrizko URL portaera | `$url_base` eta erlazionatutako URL ezarpenak |
 | Gaitu gune anitzeko modua | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Pasahitza berrezarri](../authentication/database.md)
+
+`db` erabiltzean, pasahitza berrezartzeko, ezarri URL publiko osoa `$url_base` aldagaian, protokoloa, ostalaria eta bidea barne. Bestela, esteka ezkutatu eta eskaerak saioa hasteko orrira bideratzen dira.
 
 ## Egutegia eta pantaila
 
@@ -24,6 +29,9 @@ Orrialde honek ohiko zereginak MRBS 1.12.2 bertsioaren ezarpen-taldeekin lotzen 
 | Denbora-lerroa | `$show_timeline` |
 | Data eta ordu formatuak | `$datetime_formats` |
 | Kiosko modua | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Kendu `$clipped`. Hileko ikuspegiak `$clipped_month` erabiltzen jarraitzen du.
 
 ## Autentifikazioa eta sarbidea
 
@@ -36,6 +44,14 @@ Orrialde honek ohiko zereginak MRBS 1.12.2 bertsioaren ezarpen-taldeekin lotzen 
 | Eskatu administratzaileek politika bete dezaten | `$auth['admin_must_obey_policies']` |
 | Konfiguratu LDAP | `$ldap_*` ezarpenak |
 | Konfiguratu SAML | `$auth['saml']` ezarpenak |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Pasahitza berrezarri | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+24 orduren ondorengo lehen eskaerak profila eguneratzen du. 0 tarteak eguneratzea desgaitzen du. PHP barne-kudeatzailearekin MRBS sistemak ez ditu saioak zifratzen.
 
 ## Posta elektronikoa
 
@@ -56,6 +72,7 @@ Orrialde honek ohiko zereginak MRBS 1.12.2 bertsioaren ezarpen-taldeekin lotzen 
 | CSV bereizleak eta kodeketa | `$csv_*` ezarpenak |
 | Txosten publikoaren gakoak | `$report_keys_enabled`, `$report_keys` |
 | Eremu publiko/gela baimenduen zerrenda | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Eremu lehenetsiak
 
@@ -71,3 +88,5 @@ Orrialde honek ohiko zereginak MRBS 1.12.2 bertsioaren ezarpen-taldeekin lotzen 
 - erreserba motak.
 
 Konfiguratu lehendik dauden eremuak web interfazearen bidez.
+
+[Erreserba-politikak](../admin-guide/booking-policies.md) · `$exempt_types`

@@ -4,7 +4,9 @@ Keselamatan bergantung pada pelayan web, PHP, pangkalan data, konfigurasi MRBS d
 
 ## Pastikan perisian terkini
 
-MRBS 1.12.2 mengandungi pembetulan keselamatan, termasuk perlindungan terhadap ubah hala terbuka dan pemalsuan permintaan sebelah pelayan. Pantau keluaran kemudian dan nasihat keselamatan daripada menganggap 1.12.2 sebagai terkini secara kekal.
+Semasa mengimport kalendar, MRBS mengekod nama fail sebelum dipaparkan untuk mencegah XSS.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Nota keluaran untuk MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Simpan PHP, pangkalan data, pelayan web dan sistem pengendalian dalam kitaran hayat vendor yang disokong.
 

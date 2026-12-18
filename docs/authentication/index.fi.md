@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS erottaa toisistaan todentamattomat käyttäjät, todennetut käyttäjät ja järjestelmänvalvojat. Todennus vahvistaa henkilöllisyyden; määritykset tai valittu todennusmenetelmä ratkaisevat käyttöoikeustason.
 
-## Käytettävissä olevat menetelmät kohdassa 1.12.2
+## Käytettävissä olevat menetelmät kohdassa 1.13.3
 
 | Menetelmä | Käytä milloin |
 | --- | --- |
 | `db` | MRBS:n halutaan hallitsevan omia käyttäjiään ja salasanojaan |
 | `db_ext` | Käyttäjät tallennetaan toiseen SQL-tietokantaan |
 | `ldap` | Organisaatiolla on LDAP tai Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Postipalvelin vahvistaa tunnistetiedot |
+| `imap`, `imap_php`, `pop3` | Postipalvelin vahvistaa tunnistetiedot |
 | `cas` | Organisaatio käyttää CAS-kertakirjautumispalvelua |
 | `saml` | SAML-identiteetintarjoaja on käytettävissä SimpleSAMLphp:n kautta |
 | `joomla`, `wordpress`, `wix` | MRBS:n halutaan käyttävän sivuston olemassa olevia käyttäjätietoja |
 | `config` | Pieni, paikallisesti määritetty käyttäjäluettelo riittää |
 | `ext` | Luotettu ulkoinen ohjelma suorittaa vahvistuksen |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Tunnuksia ei vaadita |
 
 !!! warning

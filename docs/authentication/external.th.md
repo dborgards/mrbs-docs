@@ -1,6 +1,6 @@
 # ผู้ให้บริการข้อมูลประจำตัวภายนอก
 
-MRBS 1.12.2 สามารถเชื่อมต่อกับระบบจัดการข้อมูลประจำตัวที่มีอยู่ได้หลายแบบ ควรเลือกวิธีที่องค์กรของคุณใช้งานและดูแลอยู่แล้ว
+MRBS 1.13.3 สามารถเชื่อมต่อกับระบบจัดการข้อมูลประจำตัวที่มีอยู่ได้หลายแบบ ควรเลือกวิธีที่องค์กรของคุณใช้งานและดูแลอยู่แล้ว
 
 ## CAS
 
@@ -8,6 +8,7 @@ MRBS 1.12.2 สามารถเชื่อมต่อกับระบบ�
 
 ```php
 $auth["type"] = "cas";
+$auth["session"] = "cas";
 $auth['cas']['host'] = 'cas.example.org';
 $auth['cas']['port'] = 443;
 $auth['cas']['context'] = '/cas';
@@ -22,6 +23,7 @@ $auth['cas']['ca_cert_path'] = '/path/to/ca-chain.pem';
 
 ```php
 $auth["type"] = "saml";
+$auth["session"] = "saml";
 $auth['saml']['ssp_path'] = '/opt/simplesamlphp';
 $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
@@ -35,6 +37,8 @@ $auth['saml']['attr']['username'] = 'sAMAccountName';
 
 การอัปเกรดเป็น CMS อาจส่งผลต่อพฤติกรรมการรวมระบบ ทดสอบ MRBS เข้าสู่ระบบหลังจากอัปเกรด CMS แต่ละครั้ง
 
+`$auth["session"] = $auth["type"];` (`wordpress`, `joomla`)
+
 ## วิกซ์
 
 การรวม Wix ใช้คีย์ API ของไซต์และตราสัญลักษณ์หรือข้อมูลโปรไฟล์ เก็บข้อมูลรับรอง API ไว้นอกพื้นที่เก็บข้อมูล และใช้สิทธิ์ที่แคบที่สุดที่มีอยู่
@@ -46,6 +50,26 @@ $auth['saml']['attr']['username'] = 'sAMAccountName';
 ## โปรแกรมภายนอก
 
 เมธอด `ext` ส่งผ่านงานการตรวจสอบสิทธิ์ไปยังไฟล์ปฏิบัติการที่กำหนดค่าไว้ ปฏิบัติต่อโปรแกรมและทุกอาร์กิวเมนต์โดยคำนึงถึงความปลอดภัย หลีกเลี่ยงการแก้ไขเชลล์ จำกัดสิทธิ์ของระบบไฟล์ และไม่บันทึกรหัสผ่าน
+
+สำหรับ `ext` และ `nw` ให้ส่งอาร์กิวเมนต์ที่มีช่องว่างเป็นอาร์เรย์ สตริงจะแยกตามช่องว่างแม้จะอยู่ในเครื่องหมายคำพูด
+
+**`ext`**
+
+```php
+$auth['type'] = 'ext';
+$auth['prog'] = '/usr/local/bin/check-user';
+$auth['params'] = ['/etc/room service/users', '#USERNAME#', '#PASSWORD#'];
+```
+
+**`nw`** · `-S … -U username` · STDIN (`password`)
+
+```php
+$auth['type'] = 'nw';
+$auth['prog'] = '/usr/local/bin/check-netware';
+$auth['params'] = ['Server A'];
+```
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## รายการตรวจสอบการเปิดตัว
 

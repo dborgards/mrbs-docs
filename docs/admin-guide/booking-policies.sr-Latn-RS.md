@@ -29,13 +29,20 @@ Kada je odobrenje omogućeno, odgovorni administratori pregledaju rezervacije pr
 
 ## Ponašanje administratora
 
-Administratori tradicionalno zaobilaze neke politike. MRBS 1.12.2 uključuje konfiguraciju koja zahteva i da se administratori pridržavaju politike rezervacije.
+Administratori tradicionalno zaobilaze neke politike. MRBS 1.13.3 uključuje konfiguraciju koja zahteva i da se administratori pridržavaju politike rezervacije.
 
 Koristite ovo kada politika predstavlja stvarno operativno ili sigurnosno ograničenje, a ne pravilo pogodnosti.
 
 ## Izuzeci od politike
 
 Određeni tipovi rezervacija mogu biti izuzeti od izabranih ograničenja. Neka izuzeci budu uski i dokumentujte zašto postoje.
+
+Kada se promeni tip rezervacije, obrazac ponovo proverava maksimalno trajanje. Zasebno podesite izuzetke za sate i periode.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Testirajte granične slučajeve
 

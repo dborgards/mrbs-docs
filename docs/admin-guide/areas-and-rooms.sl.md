@@ -51,4 +51,4 @@ Spremembe voznega reda v živo lahko vplivajo na prikaz obstoječih rezervacij. 
 
 MRBS lahko prikaže dodatne stolpce baze podatkov v sobah. Polja po meri zahtevajo spremembo sheme in konfiguracijo za oznake ali izbirne možnosti.
 
-Najprej varnostno kopirajte bazo podatkov in upoštevajte pravila za polja po meri v izvirnem dokumentu `INSTALL` za MRBS 1.12.2.
+Najprej varnostno kopirajte bazo podatkov in upoštevajte pravila za polja po meri v izvirnem dokumentu [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) za MRBS 1.13.3.

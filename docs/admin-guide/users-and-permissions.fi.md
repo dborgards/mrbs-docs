@@ -16,6 +16,9 @@ Oletusarvoista `db`-todennusta käytettäessä käyttäjät ja käyttöoikeustas
 
 Järjestelmänvalvojat voivat luoda käyttäjiä, muuttaa käyttöoikeustasoja, nollata salasanoja ja hallita suojattuja profiilikenttiä.
 
+[Tietokannan todennus](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Ulkoiset käyttäjät
 
 LDAPia, SAMLia, WordPressiä, Joomlaa tai muuta ulkoista palvelua käytettäessä kirjautumistietoja hallitaan MRBS:n ulkopuolella. MRBS tarvitsee silti tavan tunnistaa järjestelmänvalvojat, yleensä määritysten, ulkoisten ryhmien, roolien tai attribuuttien avulla.
@@ -28,7 +31,7 @@ Alueen ja huoneiden yhteyshenkilöt voivat vastaanottaa ilmoituksia ja käytänn
 
 ## Rajoita ominaisuuksia
 
-MRBS 1.12.2 sisältää rajoitusasetukset:
+MRBS 1.13.3 sisältää rajoitusasetukset:
 
 - julkinen pääsy;
 - kuka voi tehdä varauksia;

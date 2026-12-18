@@ -1,12 +1,12 @@
 # Domande frequenti
 
-Queste domande frequenti riassumono i quesiti ricorrenti emersi nelle segnalazioni di supporto MRBS, sia aperte sia chiuse. Le risposte sono state verificate rispetto a MRBS 1.12.2: una vecchia soluzione alternativa non viene inclusa soltanto perché è comparsa in una segnalazione.
+Queste domande frequenti riassumono i quesiti ricorrenti emersi nelle segnalazioni di supporto MRBS, sia aperte sia chiuse. Le risposte sono state verificate rispetto a MRBS 1.13.3: una vecchia soluzione alternativa non viene inclusa soltanto perché è comparsa in una segnalazione.
 
 ## Come è stata selezionata questa FAQ
 
 La revisione ha riguardato questioni che riportano almeno una di queste etichette: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, e `custom view help`.
 
-Al 26 luglio 2026, la sola etichetta `support request` comprendeva 3.076 segnalazioni: 1.590 aperte e 1.486 chiuse. Molte riguardano casi storici importati, personalizzazioni una tantum, richieste di funzionalità o domande prive di una risposta confermata. Di seguito sono riportate soltanto le domande ricorrenti la cui risposta è ancora utile per la versione 1.12.2. I collegamenti alle segnalazioni indicano la provenienza delle informazioni, ma non sostituiscono la documentazione della configurazione corrente.
+Al 26 luglio 2026, la sola etichetta `support request` comprendeva 3.076 segnalazioni: 1.590 aperte e 1.486 chiuse. Molte riguardano casi storici importati, personalizzazioni una tantum, richieste di funzionalità o domande prive di una risposta confermata. Di seguito sono riportate soltanto le domande ricorrenti la cui risposta è ancora utile per la versione 1.13.3. I collegamenti alle segnalazioni indicano la provenienza delle informazioni, ma non sostituiscono la documentazione della configurazione corrente.
 
 ## Installazione e diagnosi
 
@@ -164,7 +164,9 @@ Controlla, in ordine:
 4. il passaggio all'ora legale della data interessata; e
 5. se il timestamp memorizzato o solo la sua visualizzazione è errata.
 
-Utilizza un fuso orario IANA come `Europe/Berlin`, non un offset UTC fisso. I vecchi problemi menzionano soluzioni alternative di formattazione specifiche della versione; `$force_strftime` non è un'impostazione in MRBS 1.12.2 e non deve essere copiata da [segnalazione #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Vedi [Risoluzione dei problemi](../operations/troubleshooting.md).
+Usare un fuso IANA come `Europe/Berlin`. L’opzione `$force_strftime` cambia solo il formato della data.
+
+[Risoluzione dei problemi](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Come posso personalizzare o tradurre la pagina della Guida e il testo dell'interfaccia?
 
@@ -202,7 +204,7 @@ Crea le tabelle di ciascun sito con gli script dello schema MRBS e applica il re
 
 No. Richieste quali l'inserimento di testo aggiuntivo per la sala in un particolare layout del calendario, il collegamento di prenotazioni altrimenti indipendenti, l'aggiunta di livelli di accesso o la sostituzione dell'architettura del tema potrebbero richiedere modifiche al codice. Prima di applicare una patch da un problema di supporto:
 
-- verificare se 1.12.2 ha già un punto di impostazione o di estensione;
+- verificare se 1.13.3 ha già un punto di impostazione o di estensione;
 - mantenere la modifica al di fuori dei file generati e dei fornitori;
 - aggiungere test per creazione, modifica, eliminazione, privacy e autorizzazioni; e
 - registrare la personalizzazione per il prossimo aggiornamento.

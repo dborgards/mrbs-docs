@@ -33,6 +33,14 @@ Zistite, či je chyba v spracovaní relácie alebo overení poverení. Potom sko
 
 Pre prístup správcu si ponechajte samostatný postup obnovy.
 
+### [Obnovenie hesla](../authentication/database.md)
+
+Na obnovenie hesla pri `db` nastavte v `$url_base` úplnú verejnú adresu URL s protokolom, hostiteľom a cestou. Inak sa odkaz skryje a požiadavky sa presmerujú na prihlásenie.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Časy sú zlé
 
 Overte si časové pásmo miestnosti, časové pásmo oblasti, globálne časové pásmo `$timezone`, PHP a prechod na letný čas. Použite časové pásmo miestností, nie nevyhnutne server alebo správcu.

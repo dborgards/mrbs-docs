@@ -1,6 +1,6 @@
 # 配置参考
 
-本页将常见任务对应到 MRBS 1.12.2 的相关设置组。正式的默认值和详细注释位于 1.12.2 版本的 `web/systemdefaults.inc.php` 和 `web/areadefaults.inc.php` 中。
+本页将常见任务对应到 MRBS 1.13.3 的相关设置组。正式的默认值和详细注释位于 1.13.3 版本的 `web/systemdefaults.inc.php` 和 `web/areadefaults.inc.php` 中。
 
 ## 核心设置
 
@@ -12,6 +12,11 @@
 | 更改表前缀 | `$db_tbl_prefix` |
 | 设置基本 URL 行为 | `$url_base`及相关URL设置 |
 | 启用多站点 | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[密码重置](../authentication/database.md)
+
+使用 `db` 时，必须在 `$url_base` 中设置包含协议、主机名和安装路径的完整公共 URL 才能重置密码。否则登录页会隐藏链接，重置请求也会返回登录页。
 
 ## 日历及显示
 
@@ -24,6 +29,9 @@
 | 时间轴 | `$show_timeline` |
 | 日期和时间格式 | `$datetime_formats` |
 | 信息亭模式 | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+请删除 `$clipped`。月视图仍使用 `$clipped_month`。
 
 ## 身份验证和访问
 
@@ -36,6 +44,14 @@
 | 要求管理员遵守政策 | `$auth['admin_must_obey_policies']` |
 | 配置LDAP | `$ldap_*`设置 |
 | 配置SAML | `$auth['saml']`设置 |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · 密码重置 | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+24 小时后的首次请求会刷新用户资料。将间隔设为 0 可关闭此功能。使用 PHP 内置处理程序时，MRBS 不会加密会话数据。
 
 ## 电子邮件
 
@@ -56,6 +72,7 @@
 | CSV 分隔符和编码 | `$csv_*`设置 |
 | 公开报告密钥 | `$report_keys_enabled`, `$report_keys` |
 | 公共区域/房间许可名单 | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## 区域默认值
 
@@ -71,3 +88,5 @@
 - 预订类型。
 
 通过 Web 界面配置现有区域。
+
+[预订政策](../admin-guide/booking-policies.md) · `$exempt_types`

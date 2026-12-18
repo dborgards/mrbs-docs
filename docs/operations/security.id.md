@@ -4,7 +4,9 @@ Keamanan bergantung pada server web, PHP, database, konfigurasi MRBS, dan penyed
 
 ## Selalu perbarui perangkat lunak
 
-MRBS 1.12.2 berisi perbaikan keamanan, termasuk perlindungan terhadap pengalihan terbuka dan pemalsuan permintaan sisi server. Pantau rilis selanjutnya dan saran keamanan daripada memperlakukan 1.12.2 sebagai versi terbaru secara permanen.
+Saat mengimpor kalender, MRBS mengodekan nama berkas sebelum menampilkannya untuk mencegah XSS.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Catatan rilis MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Simpan PHP, database, server web, dan sistem operasi dalam siklus hidup vendor yang didukung.
 

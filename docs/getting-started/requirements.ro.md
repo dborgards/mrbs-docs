@@ -1,6 +1,6 @@
 # Cerințe
 
-MRBS 1.12.2 este o aplicație PHP care folosește MySQL, MariaDB sau PostgreSQL. Pregătiți serverul web și baza de date înainte de instalarea fișierelor.
+MRBS 1.13.3 este o aplicație PHP care folosește MySQL, MariaDB sau PostgreSQL. Pregătiți serverul web și baza de date înainte de instalarea fișierelor.
 
 ## Platformă acceptată
 
@@ -16,7 +16,9 @@ MRBS poate rula pe orice server web acceptat de PHP. Apache, nginx cu PHP-FPM ș
 
 !!! note „Scopul versiunii”
 
-    Acestea sunt cerințele publicate cu MRBS 1.12.2. Sistemul dvs. de operare și furnizorul bazei de date pot impune versiuni mai noi acceptate.
+    Acestea sunt cerințele publicate cu MRBS 1.13.3. Sistemul dvs. de operare și furnizorul bazei de date pot impune versiuni mai noi acceptate.
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## Extensii PHP
 

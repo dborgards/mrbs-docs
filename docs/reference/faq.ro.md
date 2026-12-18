@@ -1,12 +1,12 @@
 # Întrebări frecvente
 
-Acest FAQ sintetizează întrebările recurente din issue-urile de asistență MRBS, atât deschise, cât și închise. Răspunsurile au fost verificate pentru MRBS 1.12.2; o soluție veche nu este inclusă doar pentru că a apărut într-un issue.
+Acest FAQ sintetizează întrebările recurente din issue-urile de asistență MRBS, atât deschise, cât și închise. Răspunsurile au fost verificate pentru MRBS 1.13.3; o soluție veche nu este inclusă doar pentru că a apărut într-un issue.
 
 ## Cum au fost selectate întrebările
 
 Examinarea a acoperit probleme care poartă cel puțin una dintre aceste etichete: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, și `custom view help`.
 
-La 26 iulie 2026, doar eticheta `support request` conținea 3.076 de issue-uri: 1.590 deschise și 1.486 închise. Multe sunt cazuri istorice importate, personalizări unice, solicitări de funcții sau întrebări fără un răspuns confirmat. Doar întrebările recurente cu un răspuns care este încă util pentru 1.12.2 sunt incluse mai jos. Legăturile pentru probleme oferă proveniența, nu un înlocuitor pentru referința de configurare curentă.
+La 26 iulie 2026, doar eticheta `support request` conținea 3.076 de issue-uri: 1.590 deschise și 1.486 închise. Multe sunt cazuri istorice importate, personalizări unice, solicitări de funcții sau întrebări fără un răspuns confirmat. Doar întrebările recurente cu un răspuns care este încă util pentru 1.13.3 sunt incluse mai jos. Legăturile pentru probleme oferă proveniența, nu un înlocuitor pentru referința de configurare curentă.
 
 ## Instalare si diagnosticare
 
@@ -164,7 +164,9 @@ Verifica, in ordine:
 4. trecerea la ora de vară a datei afectate; şi
 5. dacă marca temporală stocată sau numai afișarea acesteia este greșită.
 
-Folosiți un fus orar IANA, cum ar fi `Europe/Berlin`, nu un decalaj UTC fix. Problemele vechi menționează soluții de formatare specifice versiunii; `$force_strftime` nu este o setare în MRBS 1.12.2 și nu trebuie copiat din [issue-ul #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Vezi [Depanare](../operations/troubleshooting.md).
+Folosiți un fus orar IANA precum `Europe/Berlin`. Opțiunea `$force_strftime` schimbă doar formatul datei.
+
+[Depanare](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Cum personalizez sau traduc pagina de ajutor și textul interfeței?
 
@@ -202,7 +204,7 @@ Creați tabelele fiecărui site cu scripturile de schemă MRBS și aplicați-i p
 
 Nu. Solicitările, cum ar fi inserarea de text suplimentar pentru sală într-un anumit aspect al calendarului, conectarea rezervărilor altfel independente, adăugarea de niveluri de acces sau înlocuirea arhitecturii temei pot necesita modificări de cod. Înainte de a aplica un patch dintr-o problemă de asistență:
 
-- verificați dacă 1.12.2 are deja un punct de setare sau de extensie;
+- verificați dacă 1.13.3 are deja un punct de setare sau de extensie;
 - păstrați modificarea în afara fișierelor generate și ale furnizorului;
 - adăugați teste pentru crearea, editarea, ștergerea, confidențialitatea și permisiunile; şi
 - înregistrați personalizarea pentru următoarea actualizare.

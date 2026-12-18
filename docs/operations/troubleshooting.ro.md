@@ -33,6 +33,14 @@ Determinați dacă eșecul este în gestionarea sesiunii sau verificarea acredit
 
 Păstrați o procedură de recuperare separată pentru accesul administratorului.
 
+### [Resetarea parolei](../authentication/database.md)
+
+Pentru `db`, resetarea parolei necesită în `$url_base` adresa URL publică completă, cu protocol, gazdă și cale. Altfel, linkul este ascuns, iar cererile revin la autentificare.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Vremurile sunt greșite
 
 Verificați fusul orar al sălii, fusul orar al zonei, fusul orar global `$timezone`, PHP și tranziția la ora de vară. Utilizați fusul orar al sălilor, nu neapărat serverul sau administratorul.

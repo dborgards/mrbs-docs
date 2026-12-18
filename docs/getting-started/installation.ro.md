@@ -4,13 +4,15 @@ O instalare MRBS are trei componente: fișierele aplicației, tabelele bazei de 
 
 ## 1. Instalați fișierele aplicației
 
-Descărcați MRBS 1.12.2 și dezarhivați-l în afara rădăcinii documentelor web. Publicați conținutul directorului `web/` la adresa la care doriți să fie disponibil MRBS.
+Descărcați MRBS 1.13.3 și dezarhivați-l în afara rădăcinii documentelor web. Publicați conținutul directorului `web/` la adresa la care doriți să fie disponibil MRBS.
 
 De exemplu:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Configurați serverul web astfel încât `/var/www/mrbs` să fie rădăcina documentului aplicației sau să fie expus ca o cale dedicată.
@@ -57,6 +59,7 @@ Editați `config.inc.php` și setați cel puțin fusul orar și conexiunea la ba
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 Păstrați `config.inc.php` lizibil numai de contul de server web și de administratorii de încredere, deoarece conține acreditări.
+
+Pentru `db`, resetarea parolei necesită în `$url_base` adresa URL publică completă, cu protocol, gazdă și cale. Altfel, linkul este ascuns, iar cererile revin la autentificare.
 
 ## 4. Deschideți MRBS
 

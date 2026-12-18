@@ -43,17 +43,30 @@ sequenceDiagram
   F->>A: Check access and available slot
   F-->>U: Form and policy constraints
   U->>H: Submit booking
-  H->>A: Validate identity, input, policy, conflicts
-  H->>Q: Create entry or recurrence
-  Q->>DB: Transactional writes
-  DB-->>Q: Stored booking
-  H->>M: Queue notifications
-  H-->>U: Redirect to calendar or entry
-  M->>M: Flush during shutdown
+  H->>A: Validate identity and input
+  H->>DB: Begin READ COMMITTED transaction
+  H->>DB: Lock room rows in ascending ID order
+  H->>Q: mrbsMakeBookings
+  Q->>DB: Check policy and conflicts under lock
+  alt booking accepted
+    Q->>DB: Write entry or series
+    opt notifications enabled
+      Q->>M: Queue notifications
+    end
+    H->>DB: Commit
+    H-->>U: Redirect to calendar or entry
+    M->>M: Flush during shutdown
+  else conflict on a single booking
+    H->>DB: End transaction without inserting a booking
+    H-->>U: Show conflict and return to form
+  end
 ```
 
-Database checks remain authoritative; client-side availability is only a user
-experience aid.
+Opening the form does not reserve the room. A second writer waits for the
+first transaction to finish, then sees the committed bookings when checking
+availability. The editor locks both the old and new rooms for a move. If
+deleting the original entry fails, the transaction rolls back the replacement.
+See [BookingLocks.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/BookingLocks.php).
 
 ## Scenario 3: authenticate
 
@@ -73,6 +86,11 @@ sequenceDiagram
     A-->>S: MRBS user
     S-->>P: authenticated identity
   else existing session
+    opt PHP profile refresh due
+      S->>A: getUserFresh(username)
+      A-->>S: Updated user or null
+      S->>S: Regenerate ID if access level changed or user disappeared
+    end
     S-->>P: current identity
   end
   P->>P: compare access level and resource rules
@@ -84,3 +102,6 @@ During bootstrap, upgrade logic compares the stored schema version with the
 application's expected version. If migration is necessary, an administrator
 may supply a database account able to alter the schema. Upgrade steps modify
 tables and record the new version before ordinary operation continues.
+The stock 1.12.2 and 1.13.3 schemas both use `db_version = 82` and
+`local_db_version = 1`. Sites with custom migrations should also check their
+local version before deployment.

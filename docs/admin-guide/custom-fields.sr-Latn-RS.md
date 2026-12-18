@@ -1,6 +1,6 @@
 # Prilagođena polja
 
-MRBS 1.12.2 može da prepozna dodatne kolone baze podataka i koristi ih kao polja rezervacija, soba i korisnika. Prilagođena polja su zato proširenje šeme, a ne podešavanja koja automatski prave kolone.
+MRBS 1.13.3 može da prepozna dodatne kolone baze podataka i koristi ih kao polja rezervacija, soba i korisnika. Prilagođena polja su zato proširenje šeme, a ne podešavanja koja automatski prave kolone.
 
 !!! warning „Prvo napravite rezervnu kopiju“
 
@@ -66,7 +66,7 @@ Obe izjave rade sa MySQL i PostgreSQL. Proverite dobijene definicije u obe tabel
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-U MRBS 1.12.2, podrazumevana baza podataka se koristi kada se kreira novi red. Namerno birajte podrazumevane vrednosti, posebno za obavezna polja i polja za potvrdu.
+U MRBS 1.13.3, podrazumevana baza podataka se koristi kada se kreira novi red. Namerno birajte podrazumevane vrednosti, posebno za obavezna polja i polja za potvrdu.
 
 ## Dajte polju prevedenu oznaku
 

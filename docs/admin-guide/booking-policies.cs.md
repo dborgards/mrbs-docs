@@ -29,13 +29,20 @@ Je-li zapnuto schvalování, odpovědní správci rezervace před schválením k
 
 ## Chování správce
 
-Správci mohou některá pravidla běžně obejít. V MRBS 1.12.2 však lze nastavit, aby pravidla rezervací platila i pro ně.
+Správci mohou některá pravidla běžně obejít. V MRBS 1.13.3 však lze nastavit, aby pravidla rezervací platila i pro ně.
 
 Tuto možnost použijte, pokud pravidlo představuje skutečné provozní nebo bezpečnostní omezení, nikoli pouhé doporučení.
 
 ## Výjimky z pravidel
 
 Specifické typy rezervací mohou být osvobozeny od vybraných limitů. Udržujte výjimky úzké a zdokumentujte, proč existují.
+
+Po změně typu rezervace formulář znovu ověří maximální délku. Výjimky pro čas a vyučovací hodiny nastavte zvlášť.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Otestujte hraniční případy
 

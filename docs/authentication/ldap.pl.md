@@ -30,6 +30,9 @@ Nazwa logowania jest lokalizowana przy użyciu skonfigurowanego atrybutu użytko
 - wyłączone konto; i
 - nazwę użytkownika zawierającą prawidłowe znaki spoza zestawu ASCII, jeśli ma to zastosowanie.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Grupy i administratorzy
 
 MRBS może wykorzystywać atrybuty katalogów i członkostwo w grupach do identyfikowania lub opisywania użytkowników. Upewnij się, że zachowanie grupy zagnieżdżonej jest zgodne z Twoim katalogiem i dokumentem, który grupy przyznają uprawnienia administracyjne MRBS.

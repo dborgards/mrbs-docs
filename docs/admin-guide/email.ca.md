@@ -4,7 +4,7 @@ MRBS pot notificar els administradors, els contactes de les aules, els creadors 
 
 ## Selecció del sistema d'enviament
 
-MRBS 1.12.2 admet PHP mail, Sendmail, qmail i SMTP. Normalment, SMTP és l'opció més fàcil de diagnosticar i protegir.
+MRBS 1.13.3 admet PHP mail, Sendmail, qmail i SMTP. Normalment, SMTP és l'opció més fàcil de diagnosticar i protegir.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Creeu, modifiqueu i suprimiu una reserva de prova. Comproveu:
 - registres del servidor de correu quan un missatge no arriba.
 
 Activeu `$mail_settings['debug']` només temporalment i assegureu-vos que la sortida de depuració no pugui exposar les credencials als usuaris.
+
+[Restableix la contrasenya](../authentication/database.md) · `$url_base`

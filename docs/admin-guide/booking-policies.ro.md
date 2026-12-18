@@ -29,13 +29,20 @@ Când aprobarea este activată, administratorii responsabili examinează rezerv�
 
 ## Comportamentul administratorului
 
-În mod tradițional, administratorii ocolesc unele politici. MRBS 1.12.2 include configurație pentru a solicita administratorilor să respecte și politica de rezervare.
+În mod tradițional, administratorii ocolesc unele politici. MRBS 1.13.3 include configurație pentru a solicita administratorilor să respecte și politica de rezervare.
 
 Utilizați acest lucru atunci când politica reprezintă o constrângere reală operațională sau de siguranță, mai degrabă decât o regulă de confort.
 
 ## Scutiri de politică
 
 Tipuri specifice de rezervare pot fi exceptate de la limitele selectate. Păstrați scutirile înguste și documentați de ce există.
+
+Formularul verifică din nou durata maximă când se schimbă tipul rezervării. Configurați separat excepțiile pentru ore și perioade.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Testați cazurile limită
 

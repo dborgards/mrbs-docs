@@ -30,6 +30,9 @@ Kirjautumisnimi löytyy määritetyn käyttäjän määritteen ja suodattimen av
 - käytöstä poistettu tili; ja
 - käyttäjänimi, joka sisältää kelvollisia ei-ASCII-merkkejä, jos mahdollista.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Ryhmät ja ylläpitäjät
 
 MRBS voi käyttää hakemistoattribuutteja ja ryhmäjäsenyyttä käyttäjien tunnistamiseen tai kuvaamiseen. Varmista, että sisäkkäisten ryhmien toiminta vastaa hakemistoasi ja dokumentoi, mitkä ryhmät myöntävät MRBS-hallinnan.

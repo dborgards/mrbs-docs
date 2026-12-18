@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS herkent onbekende gebruikers, geverifieerde gebruikers en beheerders. Authenticatie stelt identiteit vast; configuratie of de geselecteerde authenticatiemethode bepaalt het toegangsniveau.
 
-## Beschikbare methoden in 1.12.2
+## Beschikbare methoden in 1.13.3
 
 | Methode | Gebruik wanneer |
 | --- | --- |
 | `db` | MRBS moet zijn eigen gebruikers en wachtwoorden beheren |
 | `db_ext` | Gebruikers worden opgeslagen in een andere SQL-database |
 | `ldap` | De organisatie heeft LDAP of Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Een mailserver verifieert de inloggegevens |
+| `imap`, `imap_php`, `pop3` | Een mailserver verifieert de inloggegevens |
 | `cas` | De organisatie maakt gebruik van een CAS single sign-on service |
 | `saml` | Een identiteitsprovider SAML is beschikbaar via SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS moet een bestaande site-identiteit gebruiken |
 | `config` | Een kleine, lokaal geconfigureerde gebruikerslijst is voldoende |
 | `ext` | Een vertrouwd extern programma voert de verificatie uit |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Er is geen legitimatieverificatie vereist |
 
 !!! warning

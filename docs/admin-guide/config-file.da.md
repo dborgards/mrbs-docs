@@ -71,6 +71,7 @@ Et nyt websted har normalt brug for en tidszone og en databaseforbindelse:
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Vedvarende forbindelser er som standard deaktiveret. Aktivér dem kun, hvis mål
 
 ## URL-indstillinger og reverse proxy
 
+Ved `db` kræver nulstilling af adgangskoder en fuld offentlig URL i `$url_base` med protokol, vært og sti. Ellers skjules linket, og anmodninger sendes tilbage til login.
+
 MRBS udleder normalt sin URL af anmodningen. Hvis en reverse proxy, et stipræfiks eller en usædvanlig virtuel værtskonfiguration gør dette upålideligt, skal du kopiere de relevante URL-indstillinger fra `systemdefaults.inc.php` og angive den offentlige basisadresse udtrykkeligt.
 
 Den eksterne URL skal bruge den protokol og vært, som brugerne ser. Konfigurer proxyen til at videresende pålidelige oplysninger om protokol og vært og til at afvise upålidelige Host-headere.
@@ -133,6 +136,8 @@ Efter at have ændret URL-adfærd, test:
 - links til at forlade kiosktilstand;
 - links mellem flere websteder;
 - HTTP-til-HTTPS omdirigeringer.
+
+[Nulstilling af adgangskode](../authentication/database.md)
 
 ## Autentificering og sessioner
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Kopiér ikke eksempelbrugere eller adgangskoder til produktionen. Tilknyt administratoradgang udtrykkeligt, og test både en almindelig bruger og en administrator. Se [Autentificering](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Den første forespørgsel efter 24 timer opdaterer profilen. Intervallet 0 slår det fra. Med den interne PHP-håndtering krypterer MRBS ikke sessionsdata.
 
 ## Adgangskontrol
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

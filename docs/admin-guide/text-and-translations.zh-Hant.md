@@ -44,6 +44,15 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 也保留刻意的 HTML 片段、標點符號語意和周圍的空格。如果適用，測試字串的計數為零、一和多。
 
+請使用 MessageFormatter 處理複數，並在每個模式中加入 `other`。沒有 `intl` 時，僅支援用於 1 的 `one` 和其餘情況的 `other`。舊版的 `sprintf` 自訂文字仍然有效。
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## 選擇介面語言
 
 預設情況下，MRBS從瀏覽器中選擇語言：
@@ -89,7 +98,7 @@ cp web/lang/lang.en web/lang/lang.xx
 php -l web/lang/lang.xx
 ```
 
-MRBS 先載入英文參考，然後載入所選語言，因此遺失的標記會回退為英文。
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### 檢查完整性
 

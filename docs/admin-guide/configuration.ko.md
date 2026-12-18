@@ -29,6 +29,7 @@ $default_view = "week";
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -36,6 +37,8 @@ $db_login = "mrbs";
 $db_password = "replace-this-password";
 $db_tbl_prefix = "mrbs_";
 ```
+
+[비밀번호 재설정](../authentication/database.md) · `db` / `$url_base`
 
 ## 시스템 및 영역 기본값
 

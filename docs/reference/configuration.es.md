@@ -1,6 +1,6 @@
 # Referencia de configuración
 
-Esta página relaciona tareas habituales con ajustes de MRBS 1.12.2. Los valores
+Esta página relaciona tareas habituales con ajustes de MRBS 1.13.3. Los valores
 y comentarios autorizados siguen en `web/systemdefaults.inc.php` y
 `web/areadefaults.inc.php` de esa versión.
 
@@ -14,6 +14,13 @@ y comentarios autorizados siguen en `web/systemdefaults.inc.php` y
 | Prefijo de tablas | `$db_tbl_prefix` |
 | URL base | `$url_base` y ajustes relacionados |
 | Activar multisitio | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Restablecer contraseña](../authentication/database.md)
+
+Con `db`, para restablecer la contraseña se necesita la URL pública completa en
+`$url_base`, incluidos el protocolo, el servidor y la ruta de instalación. De lo
+contrario, se oculta el enlace y la solicitud vuelve al inicio de sesión.
 
 ## Calendario y presentación
 
@@ -26,6 +33,9 @@ y comentarios autorizados siguen en `web/systemdefaults.inc.php` y
 | Línea temporal | `$show_timeline` |
 | Formatos de fecha y hora | `$datetime_formats` |
 | Modo quiosco | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Eliminar `$clipped`. La vista mensual sigue usando `$clipped_month`.
 
 ## Autenticación y acceso
 
@@ -38,6 +48,16 @@ y comentarios autorizados siguen en `web/systemdefaults.inc.php` y
 | Aplicar políticas a admins | `$auth['admin_must_obey_policies']` |
 | Configurar LDAP | `$ldap_*` |
 | Configurar SAML | `$auth['saml']` |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Restablecer contraseña | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+De forma predeterminada, la primera solicitud después de 24 horas actualiza el
+perfil. El intervalo 0 desactiva la comprobación. Con el gestor interno de PHP,
+MRBS no cifra las sesiones.
 
 ## Correo
 
@@ -58,6 +78,7 @@ y comentarios autorizados siguen en `web/systemdefaults.inc.php` y
 | Separadores y codificación CSV | `$csv_*` |
 | Claves de informes públicos | `$report_keys_enabled`, `$report_keys` |
 | Áreas/salas públicas permitidas | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Valores de áreas nuevas
 
@@ -73,3 +94,5 @@ y comentarios autorizados siguen en `web/systemdefaults.inc.php` y
 - tipos de reserva.
 
 Configure las áreas existentes desde la interfaz web.
+
+[Políticas de reserva](../admin-guide/booking-policies.md) · `$exempt_types`

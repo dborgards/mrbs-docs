@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS は、匿名ユーザー、認証済みユーザー、管理者を区別します。認証によって利用者の身元を確認し、設定と選択した認証方式によってアクセスレベルを決定します。
 
-## 1.12.2で利用可能なメソッド
+## 1.13.3で利用可能なメソッド
 
 | 方法 | いつ使用しますか |
 | --- | --- |
 | `db` | MRBS は独自のユーザーとパスワードを管理する必要があります |
 | `db_ext` | ユーザーは別の SQL データベースに保存されます |
 | `ldap` | 組織には LDAP または Active Directory があります |
-| `imap`, `imap_php`, `pop3`, `smtp` | メールサーバーが資格情報を検証する |
+| `imap`, `imap_php`, `pop3` | メールサーバーが資格情報を検証する |
 | `cas` | 組織は CAS シングル サインオン サービスを使用しています |
 | `saml` | SAML ID プロバイダーは、SimpleSAMLphp を通じて利用できます。 |
 | `joomla`, `wordpress`, `wix` | MRBS は既存のサイト ID を使用する必要があります |
 | `config` | ローカルに設定された小規模なユーザー リストで十分です |
 | `ext` | 信頼できる外部プログラムが検証を実行します |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | 資格情報の検証は必要ありません |
 
 !!! warning

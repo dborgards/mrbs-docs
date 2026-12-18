@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Activeu aquesta opció per exigir adreces electròniques úniques. Comproveu abans si hi ha duplicats.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Restableix la contrasenya
+
+Amb `db`, restablir la contrasenya requereix l’URL públic complet a `$url_base`, amb protocol, servidor i camí. Si falta, s’amaga l’enllaç i les sol·licituds tornen a l’inici de sessió.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 El restabliment de la contrasenya depèn d'una adreça de correu electrònic d'usuari vàlida i del correu de sortida configurat correctament. La clau de restabliment té una vida útil limitada:
 

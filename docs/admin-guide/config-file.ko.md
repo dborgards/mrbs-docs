@@ -71,6 +71,7 @@ $report_open_areas = [1, 3];
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ $db_tbl_prefix = 'mrbs_';
 
 ## URL 및 역방향 프록시 설정
 
+`db`에서 비밀번호를 재설정하려면 `$url_base`에 프로토콜, 호스트, 경로를 포함한 전체 공개 URL을 설정하세요. 그렇지 않으면 링크가 숨겨지고 요청 시 로그인 화면으로 돌아갑니다.
+
 MRBS는 일반적으로 요청에서 URL을 파생합니다. 역방향 프록시, 경로 접두사 또는 비정상적인 가상 호스트 설정으로 인해 이를 신뢰할 수 없게 되면 `systemdefaults.inc.php`에서 관련 URL 설정을 복사하고 명시적인 공개 기반을 설정하세요.
 
 외부 URL은 사용자가 보는 스키마와 호스트를 사용해야 합니다. 신뢰할 수 있는 체계와 호스트 정보를 전달하고 신뢰할 수 없는 호스트 헤더를 거부하도록 프록시를 설정합니다.
@@ -133,6 +136,8 @@ URL 동작을 변경한 후 다음을 테스트하세요.
 - 키오스크 종료 링크.
 - 다중 사이트 링크.
 - HTTP-to-HTTPS 리디렉션.
+
+[비밀번호 재설정](../authentication/database.md)
 
 ## 인증 및 세션
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 샘플 사용자 또는 비밀번호를 프로덕션에 복사하지 마십시오. 관리자 액세스를 명시적으로 매핑하고 일반 사용자와 관리자를 테스트합니다. [입증](../authentication/index.md)를 참조하세요.
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+24시간이 지난 후 첫 요청에서 프로필을 갱신합니다. 간격을 0으로 설정하면 갱신을 끕니다. PHP 내부 처리기를 사용하면 MRBS가 세션을 암호화하지 않습니다.
 
 ## 접근 통제
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

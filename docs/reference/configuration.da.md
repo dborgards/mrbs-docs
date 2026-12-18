@@ -1,6 +1,6 @@
 # Konfigurationsreference
 
-Denne side kortlægger almindelige opgaver til den relevante indstillingsgruppe i MRBS 1.12.2. De autoritative standardindstillinger og detaljerede kommentarer forbliver i `web/systemdefaults.inc.php` og `web/areadefaults.inc.php` fra 1.12.2-udgivelsen.
+Denne side kortlægger almindelige opgaver til den relevante indstillingsgruppe i MRBS 1.13.3. De autoritative standardindstillinger og detaljerede kommentarer forbliver i `web/systemdefaults.inc.php` og `web/areadefaults.inc.php` fra 1.13.3-udgivelsen.
 
 ## Kerneindstillinger
 
@@ -12,6 +12,11 @@ Denne side kortlægger almindelige opgaver til den relevante indstillingsgruppe 
 | Skift tabelpræfiks | `$db_tbl_prefix` |
 | Indstil grundlæggende URL-adfærd | `$url_base` og relaterede URL-indstillinger |
 | Aktivér flere websteder | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Nulstilling af adgangskode](../authentication/database.md)
+
+Ved `db` kræver nulstilling af adgangskoder en fuld offentlig URL i `$url_base` med protokol, vært og sti. Ellers skjules linket, og anmodninger sendes tilbage til login.
 
 ## Kalender og visning
 
@@ -24,6 +29,9 @@ Denne side kortlægger almindelige opgaver til den relevante indstillingsgruppe 
 | Tidslinje | `$show_timeline` |
 | Dato- og tidsformater | `$datetime_formats` |
 | Kiosktilstand | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Fjern `$clipped`. Månedsvisningen bruger stadig `$clipped_month`.
 
 ## Autentificering og adgang
 
@@ -36,6 +44,14 @@ Denne side kortlægger almindelige opgaver til den relevante indstillingsgruppe 
 | Kræv, at administratorer følger reglerne | `$auth['admin_must_obey_policies']` |
 | Konfigurer LDAP | `$ldap_*` indstillinger |
 | Konfigurer SAML | `$auth['saml']` indstillinger |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Nulstilling af adgangskode | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+Den første forespørgsel efter 24 timer opdaterer profilen. Intervallet 0 slår det fra. Med den interne PHP-håndtering krypterer MRBS ikke sessionsdata.
 
 ## E-mail
 
@@ -56,6 +72,7 @@ Denne side kortlægger almindelige opgaver til den relevante indstillingsgruppe 
 | CSV-separatorer og kodning | `$csv_*` indstillinger |
 | Offentlige rapportnøgler | `$report_keys_enabled`, `$report_keys` |
 | Tilladelsesliste for offentlige områder/lokaler | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Områdestandarder
 
@@ -71,3 +88,5 @@ Denne side kortlægger almindelige opgaver til den relevante indstillingsgruppe 
 - bookingtyper.
 
 Konfigurer eksisterende områder via webgrænsefladen.
+
+[Bookingregler](../admin-guide/booking-policies.md) · `$exempt_types`

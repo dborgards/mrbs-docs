@@ -19,13 +19,20 @@ Rapoartele pot fi filtrate după:
 - descriere sau alte câmpuri de rezervare; şi
 - câmpuri personalizate adăugate la baza de date.
 
-Perioada implicită de raportare este de 60 de zile în MRBS 1.12.2.
+Perioada implicită de raportare este de 60 de zile în MRBS 1.13.3.
 
 ## Exportați
 
 În funcție de raport și de configurația instalării, rezultatele pot fi descărcate ca CSV, foaie de calcul sau alte formate acceptate.
 
 Înregistrările din calendar pot fi exportate și ca date iCalendar. Acesta este destinat schimbului cu clienții de calendar și alte sisteme de planificare.
+
+Exportul CSV adaugă un apostrof înaintea textelor care încep cu `=`, `+`, `-`, `@`, `TAB`, `CR`. Numerele nu se schimbă.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Rapoarte publice
 

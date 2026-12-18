@@ -19,13 +19,20 @@ I report possono essere filtrati per:
 - descrizione o altri campi di prenotazione; e
 - campi personalizzati aggiunti al database.
 
-Il periodo di report predefinito è di 60 giorni in MRBS 1.12.2.
+Il periodo di report predefinito è di 60 giorni in MRBS 1.13.3.
 
 ## Esportazione
 
 A seconda del report e della configurazione dell'installazione, i risultati possono essere scaricati come CSV, foglio di calcolo o altri formati supportati.
 
 Le voci del calendario possono anche essere esportate come dati iCalendar. Questo è destinato allo scambio con client di calendario e altri sistemi di pianificazione.
+
+L’esportazione CSV antepone un apostrofo ai testi che iniziano con `=`, `+`, `-`, `@`, `TAB`, `CR`. I valori numerici restano invariati.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Rapporti pubblici
 

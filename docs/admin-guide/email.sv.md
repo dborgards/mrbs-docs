@@ -4,7 +4,7 @@ När en bokning ändras kan MRBS meddela administratörer, kontaktpersoner för 
 
 ## Välj leveransmetod
 
-MRBS 1.12.2 kan skicka e-post via PHP mail, Sendmail, qmail eller SMTP. SMTP är vanligtvis enklast att felsöka och konfigurera säkert.
+MRBS 1.13.3 kan skicka e-post via PHP mail, Sendmail, qmail eller SMTP. SMTP är vanligtvis enklast att felsöka och konfigurera säkert.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Skapa, ändra och ta bort en testbokning. Kontrollera:
 - e-postserver loggar när ett meddelande inte kommer.
 
 Aktivera endast `$mail_settings['debug']` tillfälligt och se till att felsökningsutdata inte kan exponera användaruppgifter.
+
+[Lösenordsåterställning](../authentication/database.md) · `$url_base`

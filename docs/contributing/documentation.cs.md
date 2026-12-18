@@ -49,4 +49,4 @@ Pokud překlad chybí, zobrazí se anglická verze stránky. Překlad musí zach
 
 ## Rozsah
 
-Tato dokumentace se vztahuje k MRBS 1.12.2. Změny popisující novější verze musejí upravit viditelně uvedený rozsah verzí nebo vzniknout v samostatné sadě dokumentace pro příslušnou verzi.
+Tato dokumentace se vztahuje k MRBS 1.13.3. Změny popisující novější verze musejí upravit viditelně uvedený rozsah verzí nebo vzniknout v samostatné sadě dokumentace pro příslušnou verzi.

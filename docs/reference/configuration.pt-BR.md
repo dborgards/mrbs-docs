@@ -1,6 +1,6 @@
 # Referência de configuração
 
-Esta página mapeia tarefas comuns para o grupo de configurações relevante em MRBS 1.12.2. Os padrões oficiais e comentários detalhados permanecem em `web/systemdefaults.inc.php` e `web/areadefaults.inc.php` da versão 1.12.2.
+Esta página mapeia tarefas comuns para o grupo de configurações relevante em MRBS 1.13.3. Os padrões oficiais e comentários detalhados permanecem em `web/systemdefaults.inc.php` e `web/areadefaults.inc.php` da versão 1.13.3.
 
 ## Configurações principais
 
@@ -12,6 +12,11 @@ Esta página mapeia tarefas comuns para o grupo de configurações relevante em 
 | Alterar prefixo da tabela | `$db_tbl_prefix` |
 | Definir comportamento do URL base | `$url_base` e configurações de URL relacionadas |
 | Habilitar multisite | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Redefinição de senha](../authentication/database.md)
+
+Com `db`, para redefinir a senha, informe em `$url_base` a URL pública completa com protocolo, host e caminho. Caso contrário, o link fica oculto e as solicitações voltam à página de login.
 
 ## Calendário e exibição
 
@@ -24,6 +29,9 @@ Esta página mapeia tarefas comuns para o grupo de configurações relevante em 
 | Linha do tempo | `$show_timeline` |
 | Formatos de data e hora | `$datetime_formats` |
 | Modo quiosque | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Remova `$clipped`. A visualização mensal ainda usa `$clipped_month`.
 
 ## Autenticação e acesso
 
@@ -36,6 +44,14 @@ Esta página mapeia tarefas comuns para o grupo de configurações relevante em 
 | Exigir que os administradores obedeçam à política | `$auth['admin_must_obey_policies']` |
 | Configurar LDAP | `$ldap_*` configurações |
 | Configurar SAML | `$auth['saml']` configurações |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Redefinição de senha | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+A primeira solicitação após 24 horas atualiza o perfil. O intervalo 0 desativa essa verificação. Com o manipulador interno do PHP, o MRBS não criptografa as sessões.
 
 ## E-mail
 
@@ -56,6 +72,7 @@ Esta página mapeia tarefas comuns para o grupo de configurações relevante em 
 | Separadores e codificação CSV | `$csv_*` configurações |
 | Chaves de relatório público | `$report_keys_enabled`, `$report_keys` |
 | Lista de permissões de áreas/salas públicos | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Padrões de área
 
@@ -71,3 +88,5 @@ Esta página mapeia tarefas comuns para o grupo de configurações relevante em 
 - tipos de reserva.
 
 Configure áreas existentes através da interface web.
+
+[Políticas de reserva](../admin-guide/booking-policies.md) · `$exempt_types`

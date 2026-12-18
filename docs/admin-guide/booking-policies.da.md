@@ -29,13 +29,20 @@ Når godkendelse er aktiveret, gennemgår de ansvarlige administratorer bookinge
 
 ## Administratoradfærd
 
-Administratorer kan normalt omgå visse regler. MRBS 1.12.2 kan dog konfigureres til også at håndhæve bookingreglerne for administratorer.
+Administratorer kan normalt omgå visse regler. MRBS 1.13.3 kan dog konfigureres til også at håndhæve bookingreglerne for administratorer.
 
 Brug denne mulighed, når reglen er en reel drifts- eller sikkerhedsbegrænsning og ikke blot en praktisk retningslinje.
 
 ## Undtagelser fra reglerne
 
 Specifikke bookingtyper kan undtages fra udvalgte grænser. Hold undtagelserne snævre og dokumenter, hvorfor de eksisterer.
+
+Formularen kontrollerer den maksimale varighed igen, når bookingtypen ændres. Angiv undtagelser særskilt for tid og perioder.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Test grænsetilfældene
 

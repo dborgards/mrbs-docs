@@ -35,6 +35,14 @@ Chaque annuaire diffère ; tester avec :
 - un compte désactivé ;
 - un nom contenant des caractères non ASCII valides, si nécessaire.
 
+Tester le compte de recherche après la mise à niveau, y compris sur les serveurs
+sans Active Directory. Vérifier séparément le filtre et l’appartenance aux
+groupes. L’application échappe le nom d’utilisateur selon le contexte du filtre ou
+du nom distinctif.
+
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Groupes et administrateurs
 
 MRBS peut utiliser attributs et groupes. Vérifier le traitement des groupes

@@ -44,6 +44,15 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 ยังรักษาส่วนย่อย HTML ความหมายเครื่องหมายวรรคตอน และช่องว่างโดยรอบที่ตั้งใจไว้ด้วย ทดสอบสตริงที่มีการนับศูนย์ หนึ่ง และหลายเมื่อเกี่ยวข้อง
 
+ใช้ MessageFormatter พร้อม `other` สำหรับรูปพหูพจน์ หากไม่มี `intl` จะใช้ได้เพียง `one` สำหรับ 1 และ `other` การปรับแต่งเดิมด้วย `sprintf` ยังใช้ได้
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## เลือกภาษาของส่วนติดต่อ
 
 ตามค่าเริ่มต้น MRBS จะเลือกภาษาจากเบราว์เซอร์:
@@ -89,7 +98,7 @@ cp web/lang/lang.en web/lang/lang.xx
 php -l web/lang/lang.xx
 ```
 
-MRBS โหลดการอ้างอิงภาษาอังกฤษก่อน จากนั้นจึงโหลดภาษาที่เลือก ดังนั้นโทเค็นที่หายไปจึงกลับไปเป็นภาษาอังกฤษ
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### ตรวจสอบความสมบูรณ์
 

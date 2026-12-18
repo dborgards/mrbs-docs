@@ -33,6 +33,14 @@ Finn ut om feilen er i økthåndtering eller legitimasjonsverifisering. Sjekk de
 
 Hold en egen gjenopprettingsprosedyre for administratortilgang.
 
+### [Tilbakestill passord](../authentication/database.md)
+
+Med `db` krever tilbakestilling av passord en fullstendig offentlig URL i `$url_base` med protokoll, vert og sti. Ellers skjules lenken og forespørsler sendes tilbake til innlogging.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Tidene er feil
 
 Bekreft rommets tidssone, områdetidssone, globale `$timezone`, PHP tidssone og sommertid. Bruk tidssonen til rommene, ikke nødvendigvis serveren eller administratoren.

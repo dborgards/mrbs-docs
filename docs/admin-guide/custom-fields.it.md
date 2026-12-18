@@ -1,6 +1,6 @@
 # Campi personalizzati
 
-MRBS 1.12.2 può scoprire colonne aggiuntive del database e utilizzarle come campi per prenotazioni, sale e utenti. I campi personalizzati sono quindi estensioni dello schema, non impostazioni che creano colonne automaticamente.
+MRBS 1.13.3 può scoprire colonne aggiuntive del database e utilizzarle come campi per prenotazioni, sale e utenti. I campi personalizzati sono quindi estensioni dello schema, non impostazioni che creano colonne automaticamente.
 
 !!! warning "Prima fai il backup"
 
@@ -66,7 +66,7 @@ Entrambe le istruzioni funzionano con MySQL e PostgreSQL. Verificare le definizi
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-In MRBS 1.12.2, quando viene creata una nuova riga viene utilizzato il valore predefinito del database. Scegli questi valori con attenzione, in particolare per i campi obbligatori e le caselle di controllo.
+In MRBS 1.13.3, quando viene creata una nuova riga viene utilizzato il valore predefinito del database. Scegli questi valori con attenzione, in particolare per i campi obbligatori e le caselle di controllo.
 
 ## Assegna al campo un'etichetta tradotta
 

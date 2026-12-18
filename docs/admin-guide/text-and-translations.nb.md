@@ -44,6 +44,15 @@ Språkstrenger kan inneholde `printf`-markører som `%s`, `%d` eller posisjonsfo
 
 Ta også vare på bevisste HTML-fragmenter, tegnsettingssemantikk og omkringliggende mellomrom. Teststrenger med antall null, én og mange der det er aktuelt.
 
+Bruk MessageFormatter med `other` for flertall. Uten `intl` er bare `one` for 1 og `other` tilgjengelige. Eldre tilpasninger med `sprintf` fungerer fortsatt.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Velg språk for brukergrensesnittet
 
 Som standard velger MRBS et språk fra nettleseren:
@@ -89,7 +98,7 @@ Deretter:
 php -l web/lang/lang.xx
 ```
 
-MRBS laster først den engelske referansen og deretter det valgte språket, så manglende tokens faller tilbake til engelsk.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Sjekk fullstendighet
 

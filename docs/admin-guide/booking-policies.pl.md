@@ -29,13 +29,20 @@ Gdy zatwierdzanie jest włączone, odpowiedzialni administratorzy sprawdzają re
 
 ## Zachowanie administratora
 
-Administratorzy tradycyjnie omijają niektóre zasady. MRBS 1.12.2 zawiera konfigurację wymagającą od administratorów przestrzegania zasad rezerwacji.
+Administratorzy tradycyjnie omijają niektóre zasady. MRBS 1.13.3 zawiera konfigurację wymagającą od administratorów przestrzegania zasad rezerwacji.
 
 Użyj tego, gdy zasady stanowią rzeczywiste ograniczenie operacyjne lub bezpieczeństwo, a nie zasadę wygody.
 
 ## Wyjątki polisowe
 
 Określone rodzaje rezerwacji mogą być wyłączone z wybranych limitów. Staraj się, aby wyjątki były wąskie i dokumentuj, dlaczego istnieją.
+
+Po zmianie typu rezerwacji formularz ponownie sprawdza maksymalny czas trwania. Ustaw wyjątki oddzielnie dla godzin i okresów.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Przetestuj przypadki graniczne
 

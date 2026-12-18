@@ -49,4 +49,4 @@ Kada prevod nedostaje, sajt se vraća na engleski. Prevod treba da sačuva kod, 
 
 ## Obim
 
-Ovo stablo dokumentacije cilja MRBS 1.12.2. Promene koje opisuju kasnije izdanje moraju ažurirati vidljivi opseg verzije ili biti razvijene u dokumentaciji setu za to izdanje.
+Ovo stablo dokumentacije cilja MRBS 1.13.3. Promene koje opisuju kasnije izdanje moraju ažurirati vidljivi opseg verzije ili biti razvijene u dokumentaciji setu za to izdanje.

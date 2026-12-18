@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Uključite opciju da biste zahtevali jedinstvene adrese e-pošte. Prvo proverite duplikate.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Resetovanje lozinke
+
+Za resetovanje lozinke uz `db` unesite u `$url_base` punu javnu URL adresu sa protokolom, imenom servera i putanjom. U suprotnom se veza skriva, a zahtevi vraćaju na prijavu.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Resetovanje lozinke zavisi od važeće korisničke adrese e-pošte i ispravno konfigurisane odlazne pošte. Ključ za resetovanje ima ograničen životni vek:
 

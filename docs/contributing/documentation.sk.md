@@ -49,4 +49,4 @@ Ak chýba preklad, stránka sa vráti do angličtiny. Preklad by mal zachovať k
 
 ## Rozsah
 
-Tento strom dokumentácie sa zameriava na MRBS 1.12.2. Zmeny popisujúce neskoršie vydanie musia aktualizovať rozsah viditeľných verzií alebo musia byť vyvinuté v sade dokumentácie pre toto vydanie.
+Tento strom dokumentácie sa zameriava na MRBS 1.13.3. Zmeny popisujúce neskoršie vydanie musia aktualizovať rozsah viditeľných verzií alebo musia byť vyvinuté v sade dokumentácie pre toto vydanie.

@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS 區分未知使用者、已通過驗證的使用者和管理員。身分驗證確定使用者身分；設定和所選方法決定存取等級。
 
-## 1.12.2中可用的方法
+## 1.13.3中可用的方法
 
 | 方法 | 使用時 |
 | --- | --- |
 | `db` | MRBS 應該管理自己的使用者和密碼 |
 | `db_ext` | 使用者儲存在另一個 SQL 資料庫中 |
 | `ldap` | 組織擁有 LDAP 或 Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | 郵件伺服器驗證憑證 |
+| `imap`, `imap_php`, `pop3` | 郵件伺服器驗證憑證 |
 | `cas` | 該組織使用 CAS 單一登入服務 |
 | `saml` | SAML 身分提供者可透過 SimpleSAMLphp 取得 |
 | `joomla`, `wordpress`, `wix` | MRBS 應使用現有的網站標識 |
 | `config` | 本地設定的小型使用者清單就足夠了 |
 | `ext` | 受信任的外部程式執行驗證 |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | 無需憑證驗證 |
 
 !!! warning

@@ -22,7 +22,7 @@ the real interface of a workflow larger than its function signature.
 
 ### Legacy third-party code
 
-Some libraries under `web/File`, `web/Mail`, and other bundled directories
+Some libraries under `web/Mail` and other bundled directories
 originate from older PHP ecosystems. A file can pass through normal MRBS use
 while an optional class still contains incompatible syntax or runtime calls.
 
@@ -36,6 +36,9 @@ integration environment.
 
 MySQL and PostgreSQL differ in SQL, locking, identifiers, and driver behavior.
 A change verified on only one database carries material regression risk.
+Custom importers that bypass `BookingLocks` can still race with the editor.
+Exercise these paths on a copy of the site database, including moves between
+rooms and a failed edit that must restore the original entry.
 
 ## Prioritization guidance
 

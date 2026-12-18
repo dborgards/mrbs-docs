@@ -32,7 +32,7 @@ Setiap kejadian yang dijana disemak. Satu siri boleh gagal apabila:
 - siri tersebut melebihi bilangan entri maksimum yang ditetapkan; atau
 - tarikh tamat yang diminta adalah di luar tetingkap tempahan yang dibenarkan.
 
-MRBS 1.12.2 lalai kepada maksimum 366 entri yang dijana. Pentadbir boleh menukar `$max_rep_entrys`, tetapi harus mengekalkan had praktikal untuk mengelakkan siri besar yang tidak disengajakan.
+MRBS 1.13.3 lalai kepada maksimum 366 entri yang dijana. Pentadbir boleh menukar `$max_rep_entrys`, tetapi harus mengekalkan had praktikal untuk mengelakkan siri besar yang tidak disengajakan.
 
 ## Tukar atau padamkan siri
 

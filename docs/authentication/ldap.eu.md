@@ -30,6 +30,9 @@ Saioa hasteko izena konfiguratutako erabiltzaile-atributua eta iragazkia erabili
 - desgaitutako kontu bat; eta
 - ASCII ez diren karaktere baliozkoak dituen erabiltzaile-izena, hala badagokio.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Taldeak eta administratzaileak
 
 MRBSk direktorio-atributuak eta talde-kidetasuna erabil ditzake erabiltzaileak identifikatzeko edo deskribatzeko. Ziurtatu habiaratutako taldeen portaera zure direktorioarekin bat datorrela, eta dokumentatu zein taldek ematen duten MRBS administratzeko baimena.

@@ -30,6 +30,9 @@ Prijavno ime se najde s pomočjo konfiguriranega uporabniškega atributa in filt
 - onemogočen račun; in
 - uporabniško ime, ki vsebuje veljavne znake, ki niso ASCII, če je primerno.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Skupine in skrbniki
 
 MRBS lahko uporablja atribute imenika in članstvo v skupini za identifikacijo ali opis uporabnikov. Zagotovite, da se vedenje ugnezdenih skupin ujema z vašim imenikom in dokumentirajte, katere skupine dodeljujejo upravljanje MRBS.

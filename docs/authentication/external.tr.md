@@ -1,6 +1,6 @@
 # Harici kimlik sağlayıcıları
 
-MRBS 1.12.2 mevcut birçok kimlik yönetim sistemiyle bütünleştirilebilir. Öncelikle kuruluşunuzun zaten işlettiği ve desteklediği yöntemi kullanın.
+MRBS 1.13.3 mevcut birçok kimlik yönetim sistemiyle bütünleştirilebilir. Öncelikle kuruluşunuzun zaten işlettiği ve desteklediği yöntemi kullanın.
 
 ## CAS
 
@@ -8,6 +8,7 @@ CAS ana bilgisayarını, bağlantı noktasını ve içeriğini yapılandırın v
 
 ```php
 $auth["type"] = "cas";
+$auth["session"] = "cas";
 $auth['cas']['host'] = 'cas.example.org';
 $auth['cas']['port'] = 443;
 $auth['cas']['context'] = '/cas';
@@ -22,6 +23,7 @@ SAML destek mevcut bir SimpleSAMLphp kurulumunu kullanır. Mutlak yolunu, kimlik
 
 ```php
 $auth["type"] = "saml";
+$auth["session"] = "saml";
 $auth['saml']['ssp_path'] = '/opt/simplesamlphp';
 $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
@@ -35,6 +37,8 @@ Bu yöntemler çevredeki CMS'yi yükler ve hesaplarını ve rollerini yeniden ku
 
 CMS'ye yapılan yükseltmeler entegrasyon davranışını etkileyebilir. Her CMS yükseltmesinden sonra MRBS oturum açma işlemini test edin.
 
+`$auth["session"] = $auth["type"];` (`wordpress`, `joomla`)
+
 ## Wix
 
 Wix entegrasyonu bir site API anahtarı ve rozet veya profil bilgilerini kullanır. API kimlik bilgilerini deponun dışında tutun ve mevcut en dar izinleri kullanın.
@@ -46,6 +50,26 @@ Wix entegrasyonu bir site API anahtarı ve rozet veya profil bilgilerini kullan�
 ## Harici program
 
 `ext` yöntemi, kimlik doğrulama çalışmasını yapılandırılmış bir yürütülebilir dosyaya aktarır. Programa ve her bağımsız değişkene güvenliğe duyarlı davranın. Kabuk enterpolasyonundan kaçının, dosya sistemi izinlerini kısıtlayın ve parolaları asla günlüğe kaydetmeyin.
+
+`ext` ve `nw` için boşluk içeren bağımsız değişkenleri dizi olarak iletin. Metinler tırnak içinde bile boşluklardan bölünür.
+
+**`ext`**
+
+```php
+$auth['type'] = 'ext';
+$auth['prog'] = '/usr/local/bin/check-user';
+$auth['params'] = ['/etc/room service/users', '#USERNAME#', '#PASSWORD#'];
+```
+
+**`nw`** · `-S … -U username` · STDIN (`password`)
+
+```php
+$auth['type'] = 'nw';
+$auth['prog'] = '/usr/local/bin/check-netware';
+$auth['params'] = ['Server A'];
+```
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## Kullanıma sunma kontrol listesi
 

@@ -1,6 +1,6 @@
 # Informacje o konfiguracji
 
-Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.12.2. Wiarygodne wartości domyślne i szczegółowe komentarze pozostają w `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` z wersji 1.12.2.
+Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.13.3. Wiarygodne wartości domyślne i szczegółowe komentarze pozostają w `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` z wersji 1.13.3.
 
 ## Podstawowe ustawienia
 
@@ -12,6 +12,11 @@ Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.12.
 | Zmień prefiks tabeli | `$db_tbl_prefix` |
 | Ustaw podstawowe zachowanie adresu URL | `$url_base` i powiązane ustawienia adresu URL |
 | Włącz wiele witryn | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Resetowanie hasła](../authentication/database.md)
+
+Przy `db` resetowanie hasła wymaga pełnego publicznego adresu URL w `$url_base` z protokołem, hostem i ścieżką. W przeciwnym razie łącze znika, a żądania wracają do strony logowania.
 
 ## Kalendarz i wyświetlacz
 
@@ -24,6 +29,9 @@ Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.12.
 | Oś czasu | `$show_timeline` |
 | Formaty daty i godziny | `$datetime_formats` |
 | Tryb kiosku | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Usuń `$clipped`. Widok miesiąca nadal używa `$clipped_month`.
 
 ## Uwierzytelnianie i dostęp
 
@@ -36,6 +44,14 @@ Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.12.
 | Wymagaj od administratorów przestrzegania zasad | `$auth['admin_must_obey_policies']` |
 | Skonfiguruj LDAP | Ustawienia `$ldap_*` |
 | Skonfiguruj SAML | Ustawienia `$auth['saml']` |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Resetowanie hasła | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+Pierwsze żądanie po 24 godzinach odświeża profil. Interwał 0 wyłącza odświeżanie. Przy wewnętrznej obsłudze sesji przez PHP system MRBS nie szyfruje danych sesji.
 
 ## E-mail
 
@@ -56,6 +72,7 @@ Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.12.
 | Separatory CSV i kodowanie | Ustawienia `$csv_*` |
 | Klucze raportów publicznych | `$report_keys_enabled`, `$report_keys` |
 | Lista dozwolonych miejsc/pokojów publicznych | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Domyślne ustawienia obszaru
 
@@ -71,3 +88,5 @@ Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.12.
 - typy rezerwacji.
 
 Skonfiguruj istniejące obszary za pomocą interfejsu internetowego.
+
+[Zasady rezerwacji](../admin-guide/booking-policies.md) · `$exempt_types`

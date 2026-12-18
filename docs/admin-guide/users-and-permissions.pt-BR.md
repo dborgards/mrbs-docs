@@ -16,6 +16,9 @@ Com o método de autenticação padrão `db`, os usuários e níveis de acesso s
 
 Os administradores podem criar usuários, alterar níveis de acesso, redefinir senhas e gerenciar campos de perfil protegidos.
 
+[Autenticação pelo banco de dados](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Usuários externos
 
 Com LDAP, SAML, WordPress, Joomla ou outro provedor externo, as credenciais são gerenciadas fora de MRBS. MRBS ainda precisa de uma forma de identificar administradores, geralmente por meio de configuração, grupos externos, funções ou atributos.
@@ -28,7 +31,7 @@ Os contatos de áreas e salas podem receber notificações e, dependendo da pol�
 
 ## Restringir capacidades
 
-MRBS 1.12.2 inclui configurações para restringir:
+MRBS 1.13.3 inclui configurações para restringir:
 
 - acesso público;
 - quem pode criar reservas;

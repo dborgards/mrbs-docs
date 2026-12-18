@@ -51,4 +51,4 @@ Wijzigingen in een live dienstregeling kunnen van invloed zijn op de manier waar
 
 MRBS kan extra databasekolommen op ruimtes weergeven. Aangepaste velden vereisen een schemawijziging en configuratie voor labels of selectieopties.
 
-Maak eerst een back-up van de database en volg de regels voor aangepaste velden in het originele document `INSTALL` voor MRBS 1.12.2.
+Maak eerst een back-up van de database en volg de regels voor aangepaste velden in het originele document [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) voor MRBS 1.13.3.

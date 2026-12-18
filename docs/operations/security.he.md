@@ -4,7 +4,9 @@
 
 ## שמרו על התוכנה עדכנית
 
-MRBS 1.12.2 מכיל תיקוני אבטחה, כולל הגנות מפני הפניות פתוחות וזיוף בקשות בצד השרת. עקוב אחר מהדורות מאוחרות יותר ועצות אבטחה במקום להתייחס ל-1.12.2 כעדכני לצמיתות.
+בייבוא לוח שנה MRBS מקודד את שמות הקבצים לפני הצגתם למניעת XSS.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [הערות המהדורה של MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 שמור את PHP, מסד הנתונים, שרת האינטרנט ומערכת ההפעלה בתוך מחזורי החיים של הספקים הנתמכים.
 

@@ -33,6 +33,14 @@ Bestäm om felet är i sessionshantering eller verifiering av autentiseringsuppg
 
 Behåll en separat återställningsprocedur för administratörsåtkomst.
 
+### [Lösenordsåterställning](../authentication/database.md)
+
+Med `db` kräver lösenordsåterställning att `$url_base` innehåller den fullständiga offentliga webbadressen med protokoll, värd och sökväg. Annars döljs länken och förfrågningar går tillbaka till inloggningen.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Tiderna är fel
 
 Verifiera rummets tidszon, områdes tidszon, globala `$timezone`, PHP tidszon och sommartid. Använd rummens tidszon, inte nödvändigtvis servern eller administratören.

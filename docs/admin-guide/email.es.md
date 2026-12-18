@@ -5,7 +5,7 @@ destinatarios cuando cambian las reservas.
 
 ## Elegir un backend
 
-MRBS 1.12.2 admite PHP mail, Sendmail, qmail y SMTP. SMTP suele ser el más fácil
+MRBS 1.13.3 admite PHP mail, Sendmail, qmail y SMTP. SMTP suele ser el más fácil
 de diagnosticar y proteger.
 
 ```php
@@ -74,3 +74,5 @@ Cree, cambie y elimine una reserva de prueba. Compruebe:
 
 Active `$mail_settings['debug']` solo temporalmente y evite que la salida
 exponga credenciales a los usuarios.
+
+[Restablecer contraseña](../authentication/database.md) · `$url_base`

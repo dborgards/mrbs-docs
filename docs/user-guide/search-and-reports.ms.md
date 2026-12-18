@@ -19,13 +19,20 @@ Laporan boleh ditapis oleh:
 - penerangan atau medan tempahan lain; dan
 - medan tersuai ditambahkan pada pangkalan data.
 
-Tempoh laporan lalai ialah 60 hari dalam MRBS 1.12.2.
+Tempoh laporan lalai ialah 60 hari dalam MRBS 1.13.3.
 
 ## Eksport
 
 Bergantung pada laporan dan konfigurasi pemasangan, hasil boleh dimuat turun sebagai CSV, hamparan atau format lain yang disokong.
 
 Entri kalendar juga boleh dieksport sebagai data iCalendar. Ini bertujuan untuk pertukaran dengan pelanggan kalendar dan sistem penjadualan lain.
+
+Eksport CSV menambah tanda petik tunggal di hadapan teks yang bermula dengan `=`, `+`, `-`, `@`, `TAB`, `CR`. Nombor tidak berubah.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Laporan awam
 

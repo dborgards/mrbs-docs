@@ -52,8 +52,12 @@ Multiple PHP/web nodes can serve the same installation if they share:
 - consistent timezone, locale, and PHP extensions; and
 - shared or externally delivered mail behavior.
 
-Database-backed session handling is preferable to node-local files where the
-database supports the required locking behavior.
+MRBS normally encrypts PHP session data and stores it in the database. The
+session handler falls back to PHP storage when the schema predates the
+sessions table or the server cannot hold multiple locks. Setting
+`$auth['session_php']['use_internal_php_handler'] = true` explicitly selects
+that handler. In this case MRBS does not encrypt the session data. Verify
+storage permissions and test a login across nodes before switching.
 
 ## Trust boundaries
 
@@ -67,6 +71,9 @@ flowchart LR
 
 Terminate TLS at a trusted proxy or web server, preserve the correct client and
 scheme information, and restrict direct access to PHP and database nodes.
+For database password resets, configure the external scheme, host and path
+in `$url_base` on every node. The reset email never derives its destination
+from the request's Host header.
 
 ## Operational files
 

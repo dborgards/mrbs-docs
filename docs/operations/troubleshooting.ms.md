@@ -33,6 +33,14 @@ Tentukan sama ada kegagalan dalam pengendalian sesi atau pengesahan kelayakan. K
 
 Simpan prosedur pemulihan yang berasingan untuk akses pentadbir.
 
+### [Tetapan semula kata laluan](../authentication/database.md)
+
+Bagi `db`, tetapkan `$url_base` kepada URL awam lengkap dengan protokol, hos dan laluan untuk menetapkan semula kata laluan. Jika tidak, pautan disembunyikan dan permintaan kembali ke halaman log masuk.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Masa adalah salah
 
 Sahkan zon waktu bilik, zon waktu lokasi, global `$timezone`, PHP zon waktu dan peralihan penjimatan siang. Gunakan zon waktu bilik, tidak semestinya pelayan atau pentadbir.

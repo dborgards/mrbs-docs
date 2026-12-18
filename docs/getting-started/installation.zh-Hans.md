@@ -4,13 +4,15 @@ MRBS 安装包含三个部分：应用程序文件、数据库表和站点配置
 
 ## 1.安装应用程序文件
 
-下载 MRBS 1.12.2，并将其解压到 Web 服务器公共文档根目录之外。把 `web/` 目录的内容发布到计划提供 MRBS 服务的 URL。
+下载 MRBS 1.13.3，并将其解压到 Web 服务器公共文档根目录之外。把 `web/` 目录的内容发布到计划提供 MRBS 服务的 URL。
 
 例如：
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 配置 Web 服务器，使 `/var/www/mrbs` 成为应用程序文档根目录或公开为专用路径。
@@ -57,6 +59,7 @@ cp config.inc.php-sample config.inc.php
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 保持 `config.inc.php` 只能由 Web 服务器帐户和受信任的管理员读取，因为它包含凭据。
+
+使用 `db` 时，必须在 `$url_base` 中设置包含协议、主机名和安装路径的完整公共 URL 才能重置密码。否则登录页会隐藏链接，重置请求也会返回登录页。
 
 ## 4.打开MRBS
 

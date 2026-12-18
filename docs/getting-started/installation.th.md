@@ -4,13 +4,15 @@
 
 ## 1. ติดตั้งไฟล์แอปพลิเคชัน
 
-ดาวน์โหลด MRBS 1.12.2 และแตกไฟล์ไว้นอกไดเรกทอรีเอกสารสาธารณะของเว็บเซิร์ฟเวอร์ จากนั้นเผยแพร่เนื้อหาในไดเรกทอรี `web/` ที่ URL ที่ต้องการให้ MRBS ใช้งานได้
+ดาวน์โหลด MRBS 1.13.3 และแตกไฟล์ไว้นอกไดเรกทอรีเอกสารสาธารณะของเว็บเซิร์ฟเวอร์ จากนั้นเผยแพร่เนื้อหาในไดเรกทอรี `web/` ที่ URL ที่ต้องการให้ MRBS ใช้งานได้
 
 ตัวอย่างเช่น:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 กำหนดค่าเว็บเซิร์ฟเวอร์เพื่อให้ `/var/www/mrbs` เป็นรูทเอกสารแอปพลิเคชันหรือแสดงเป็นเส้นทางเฉพาะ
@@ -57,6 +59,7 @@ cp config.inc.php-sample config.inc.php
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 ทำให้ `config.inc.php` สามารถอ่านได้โดยบัญชีเว็บเซิร์ฟเวอร์และผู้ดูแลระบบที่เชื่อถือได้เท่านั้น เนื่องจากมีข้อมูลรับรอง
+
+เมื่อใช้ `db` ให้กำหนด URL สาธารณะแบบเต็มรวมโปรโตคอล โฮสต์ และเส้นทางใน `$url_base` เพื่อรีเซ็ตรหัสผ่าน มิฉะนั้นลิงก์จะถูกซ่อนและคำขอจะกลับไปยังหน้าเข้าสู่ระบบ
 
 ## 4. เปิด MRBS
 

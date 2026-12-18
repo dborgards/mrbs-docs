@@ -4,7 +4,9 @@ La seguretat depèn del servidor web, de PHP, de la base de dades, de la configu
 
 ## Mantenir el programari actualitzat
 
-MRBS 1.12.2 conté solucions de seguretat, incloses les proteccions contra les redireccions obertes i la falsificació de sol·licituds del servidor. Superviseu les versions posteriors i els avisos de seguretat en lloc de tractar l'1.12.2 com a actual permanent.
+En importar calendaris, MRBS escapa els noms dels fitxers abans de mostrar-los per evitar atacs XSS.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Notes de la versió MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Mantingueu PHP, la base de dades, el servidor web i el sistema operatiu dins dels cicles de vida dels proveïdors compatibles.
 

@@ -33,6 +33,14 @@ Determine se a falha está no tratamento da sessão ou na verificação de crede
 
 Mantenha um procedimento de recuperação separado para acesso de administrador.
 
+### [Redefinição de senha](../authentication/database.md)
+
+Com `db`, para redefinir a senha, informe em `$url_base` a URL pública completa com protocolo, host e caminho. Caso contrário, o link fica oculto e as solicitações voltam à página de login.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Os tempos estão errados
 
 Verifique o fuso horário da sala, o fuso horário da área, o fuso horário global `$timezone`, PHP e a transição para o horário de verão. Utilize o fuso horário das salas, não necessariamente o servidor ou administrador.

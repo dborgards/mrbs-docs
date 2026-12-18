@@ -4,7 +4,7 @@ Pri zmene rezervácie môže MRBS upozorniť správcov, kontaktné osoby miestno
 
 ## Vyberte spôsob odosielania
 
-MRBS 1.12.2 môže odosielať poštu cez PHP mail, Sendmail, qmail alebo SMTP. SMTP sa zvyčajne najľahšie diagnostikuje a bezpečne nastavuje.
+MRBS 1.13.3 môže odosielať poštu cez PHP mail, Sendmail, qmail alebo SMTP. SMTP sa zvyčajne najľahšie diagnostikuje a bezpečne nastavuje.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Vytvorte, zmeňte a odstráňte testovaciu rezerváciu. Skontrolujte:
 - mail-server protokoluje, keď správa nedorazí.
 
 Povoľte `$mail_settings['debug']` iba dočasne a zabezpečte, aby výstup ladenia nesprístupnil používateľom poverenia.
+
+[Obnovenie hesla](../authentication/database.md) · `$url_base`

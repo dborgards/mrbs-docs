@@ -35,6 +35,14 @@ directorio difiere, pruebe:
 - una cuenta desactivada; y
 - un nombre con caracteres no ASCII válidos, si corresponde.
 
+Probar la cuenta de búsqueda tras actualizar, también en servidores sin Active
+Directory. Comprobar el filtro de usuarios y la pertenencia a grupos por separado.
+La aplicación escapa el nombre de usuario según se use en el filtro o en el nombre
+distinguido.
+
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Grupos y administradores
 
 MRBS puede usar atributos y pertenencia a grupos. Compruebe los grupos anidados

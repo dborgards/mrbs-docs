@@ -30,6 +30,9 @@ PHP LDAP 확장 프로그램을 설치해야 합니다.
 - 비활성화된 계정 그리고
 - 해당되는 경우 유효한 비ASCII 문자가 포함된 사용자 이름입니다.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## 그룹 및 관리자
 
 MRBS 디렉터리 속성과 그룹 멤버십을 사용하여 사용자를 식별하거나 설명할 수 있습니다. 중첩된 그룹 동작이 그룹에 MRBS 관리 권한을 부여하는 디렉터리 및 문서와 일치하는지 확인하세요.

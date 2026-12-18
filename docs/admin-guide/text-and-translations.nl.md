@@ -44,6 +44,15 @@ Taalreeksen kunnen `printf`-markeringen bevatten, zoals `%s`, `%d`, of positione
 
 Bewaar ook opzettelijke HTML-fragmenten, interpunctie-semantiek en omringende spaties. Test tekenreeksen met tellingen van nul, één en veel, waar van toepassing.
 
+Gebruik MessageFormatter met `other` voor meervouden. Zonder `intl` zijn alleen `one` voor 1 en `other` beschikbaar. Eerdere aanpassingen met `sprintf` blijven werken.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Selecteer de taal van de gebruikersinterface
 
 Standaard kiest MRBS een taal uit de browser:
@@ -89,7 +98,7 @@ Dan:
 php -l web/lang/lang.xx
 ```
 
-MRBS laadt eerst de Engelse referentie en vervolgens de geselecteerde taal, zodat ontbrekende tokens terugvallen op het Engels.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Controleer de volledigheid
 

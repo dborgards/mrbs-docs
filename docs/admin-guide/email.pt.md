@@ -4,7 +4,7 @@ O MRBS pode notificar administradores, responsáveis pelas salas, autores das re
 
 ## Escolha um método de envio
 
-O MRBS 1.12.2 pode enviar correio através de PHP mail, Sendmail, qmail ou SMTP. Em geral, o SMTP é a opção mais fácil de diagnosticar e configurar com segurança.
+O MRBS 1.13.3 pode enviar correio através de PHP mail, Sendmail, qmail ou SMTP. Em geral, o SMTP é a opção mais fácil de diagnosticar e configurar com segurança.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Crie, altere e apague uma reserva de teste. Verificar:
 - registos do servidor de correio quando uma mensagem não chega.
 
 Ative `$mail_settings['debug']` apenas temporariamente e garanta que a saída de depuração não pode expor as credenciais aos utilizadores.
+
+[Redefinição de palavra-passe](../authentication/database.md) · `$url_base`

@@ -47,6 +47,8 @@ Alanlar rezervasyon onayı gerektirebilir. Bekleyen bir rezervasyon kaydedilir a
 
 Onay ayrı bir özelliktir. Yapılandırmaya bağlı olarak kullanıcılardan bir rezervasyonu onaylamaları istenebilir veya yöneticiler hatırlatıcı gönderebilir.
 
+Yalnızca rezervasyon yöneticileri ek bilgi isteyebilir. Normal kullanıcılar yalnızca kendi rezervasyonları için hatırlatma gönderebilir.
+
 ## Kayıt
 
 Kayıt etkinleştirildiğinde, rezervasyon, yapılandırılmış bir sınıra kadar ve isteğe bağlı bir kayıt penceresi dahilinde katılımcıları kabul edebilir. Rezervasyonu oluşturan kişi ve yöneticiler, kayıtların görünür olup olmayacağını ve diğer kullanıcıları kimlerin kaydedebileceğini kontrol eder.

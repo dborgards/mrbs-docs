@@ -71,6 +71,7 @@ $report_open_areas = [1, 3];
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ $db_tbl_prefix = 'mrbs_';
 
 ## URL 和反向代理设置
 
+使用 `db` 时，必须在 `$url_base` 中设置包含协议、主机名和安装路径的完整公共 URL 才能重置密码。否则登录页会隐藏链接，重置请求也会返回登录页。
+
 MRBS 通常从请求中获取其 URL。当反向代理、路径前缀或不寻常的虚拟主机设置使其变得不可靠时，请从 `systemdefaults.inc.php` 复制相关 URL 设置并设置显式公共基础。
 
 外部 URL 必须使用用户看到的方案和主机。配置代理以传递受信任的方案和主机信息，并拒绝不受信任的主机标头。
@@ -133,6 +136,8 @@ MRBS 通常从请求中获取其 URL。当反向代理、路径前缀或不寻�
 - 信息亭出口链接；
 - 多站点链接；和
 - HTTP-到-HTTPS重定向。
+
+[密码重置](../authentication/database.md)
 
 ## 身份验证和会话
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 请勿将示例用户或密码复制到生产环境中。明确映射管理员访问权限并测试普通用户和管理员。请参阅[认证](../authentication/index.md)。
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+24 小时后的首次请求会刷新用户资料。将间隔设为 0 可关闭此功能。使用 PHP 内置处理程序时，MRBS 不会加密会话数据。
 
 ## 访问控制
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

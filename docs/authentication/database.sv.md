@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Aktivera alternativet för att kräva unika e-postadresser. Kontrollera först om det finns dubbletter.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Lösenordsåterställning
+
+Med `db` kräver lösenordsåterställning att `$url_base` innehåller den fullständiga offentliga webbadressen med protokoll, värd och sökväg. Annars döljs länken och förfrågningar går tillbaka till inloggningen.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Lösenordsåterställning beror på en giltig användares e-postadress och korrekt konfigurerad utgående e-post. Återställningsnyckeln har en begränsad livslängd:
 

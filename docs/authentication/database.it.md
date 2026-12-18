@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Attivare questa opzione per richiedere indirizzi e-mail univoci. Verificare prima la presenza di duplicati.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Reimpostazione della password
+
+Con `db`, per reimpostare la password occorre indicare in `$url_base` l’URL pubblico completo di protocollo, host e percorso. Altrimenti il collegamento è nascosto e le richieste tornano alla pagina di accesso.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 La reimpostazione della password dipende da un indirizzo e-mail utente valido e dalla posta in uscita correttamente configurata. La chiave di ripristino ha una durata limitata:
 

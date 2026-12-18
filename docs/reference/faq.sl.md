@@ -1,12 +1,12 @@
 # Pogosta vprašanja
 
-Ta FAQ povzema ponavljajoča se vprašanja iz odprtih in zaprtih zahtevkov za podporo MRBS. Odgovori so preverjeni za MRBS 1.12.2; zastarela rešitev ni vključena samo zato, ker se je nekoč pojavila v zahtevku.
+Ta FAQ povzema ponavljajoča se vprašanja iz odprtih in zaprtih zahtevkov za podporo MRBS. Odgovori so preverjeni za MRBS 1.13.3; zastarela rešitev ni vključena samo zato, ker se je nekoč pojavila v zahtevku.
 
 ## Kako je bilo izbrano to pogosto vprašanje
 
 Pregled je zajemal zahtevke z vsaj eno od teh oznak: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` in `custom view help`.
 
-Na dan 26. julija 2026 je imela samo oznaka `support request` 3076 zahtevkov: 1590 odprtih in 1486 zaprtih. Mnogi so uvoženi zgodovinski primeri, enkratne prilagoditve, zahteve po funkcijah ali vprašanja brez potrjenega odgovora. Spodaj so vključena samo ponavljajoča se vprašanja z odgovorom, ki je še uporaben za 1.12.2. Povezave do zahtevkov dokazujejo izvor informacij, vendar ne nadomeščajo trenutne referenčne dokumentacije konfiguracije.
+Na dan 26. julija 2026 je imela samo oznaka `support request` 3076 zahtevkov: 1590 odprtih in 1486 zaprtih. Mnogi so uvoženi zgodovinski primeri, enkratne prilagoditve, zahteve po funkcijah ali vprašanja brez potrjenega odgovora. Spodaj so vključena samo ponavljajoča se vprašanja z odgovorom, ki je še uporaben za 1.13.3. Povezave do zahtevkov dokazujejo izvor informacij, vendar ne nadomeščajo trenutne referenčne dokumentacije konfiguracije.
 
 ## Namestitev in diagnoza
 
@@ -164,7 +164,9 @@ Preverite po vrsti:
 4. prehod prizadetega datuma na poletni čas; in
 5. ali je shranjeni časovni žig ali samo njegov prikaz napačen.
 
-Uporabite časovni pas IANA, kot je `Europe/Berlin`, ne fiksnega odmika UTC. Stare težave omenjajo rešitve oblikovanja, specifične za različico; `$force_strftime` ni nastavitev v MRBS 1.12.2 in se ne sme kopirati iz [issue #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Glej [Odpravljanje težav](../operations/troubleshooting.md).
+Uporabite časovni pas IANA, na primer `Europe/Berlin`. Nastavitev `$force_strftime` spremeni samo obliko datuma.
+
+[Odpravljanje težav](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Kako prilagodim ali prevedem stran s pomočjo in besedilo vmesnika?
 
@@ -202,7 +204,7 @@ Ustvarite tabele vsakega mesta s skripti sheme MRBS in dosledno uporabite njegov
 
 Ne. Zahteve, kot je vstavljanje dodatnega besedila sobe v določeno postavitev koledarja, povezovanje sicer neodvisnih rezervacij, dodajanje ravni dostopa ali zamenjava arhitekture teme, lahko zahtevajo spremembe kode. Preden uporabite popravek iz težave s podporo:
 
-- preverite, ali 1.12.2 že ima nastavitveno ali razširitveno točko;
+- preverite, ali 1.13.3 že ima nastavitveno ali razširitveno točko;
 - hranite spremembo zunaj ustvarjenih datotek in datotek dobavitelja;
 - dodajte preizkuse za ustvarjanje, urejanje, brisanje, zasebnost in dovoljenja; in
 - zabeležite prilagoditev za naslednjo nadgradnjo.

@@ -16,6 +16,9 @@ Pri predvolenom spôsobe autentifikácie `db` sú používatelia a úrovne prís
 
 Administrátori môžu vytvárať používateľov, meniť úrovne prístupu, resetovať heslá a spravovať chránené polia profilu.
 
+[Autentifikácia databázy](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Externí používatelia
 
 Pomocou LDAP, SAML, WordPress, Joomla alebo iného externého poskytovateľa sú poverenia spravované mimo MRBS. MRBS stále potrebuje spôsob, ako identifikovať správcov, zvyčajne prostredníctvom konfigurácie, externých skupín, rolí alebo atribútov.
@@ -28,7 +31,7 @@ Oblastné a miestne kontakty môžu dostávať upozornenia a v závislosti od pr
 
 ## Obmedzte schopnosti
 
-MRBS 1.12.2 obsahuje nastavenia na obmedzenie:
+MRBS 1.13.3 obsahuje nastavenia na obmedzenie:
 
 - verejný prístup;
 - kto môže vytvárať rezervácie;

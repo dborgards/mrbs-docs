@@ -328,7 +328,7 @@ LANGUAGE_REFINEMENTS = {
     "id": {
         "5. Selamatkan area tersebut.": "5. Simpan area tersebut.",
         "**area** mengelompokkan": "**Area** mengelompokkan",
-        "[1.12.2 catatan rilis]": "[catatan rilis 1.12.2]",
+        "[1.13.3 catatan rilis]": "[catatan rilis 1.13.3]",
         "kebijakan kawasan": "kebijakan area",
     },
     "it": {
@@ -345,8 +345,8 @@ LANGUAGE_REFINEMENTS = {
         "Leggi il [guida all'aggiornamento]":
             "Leggi la [guida all'aggiornamento]",
         "Eseguire il backup sia": "Esegui il backup sia",
-        "Rivedi il [Note sulla versione 1.12.2]":
-            "Rivedi le [note sulla versione 1.12.2]",
+        "Rivedi il [Note sulla versione 1.13.3]":
+            "Rivedi le [note sulla versione 1.13.3]",
     },
     "ja": {
         "2. **客室**をオープンします。": "2. **部屋**を開きます。",
@@ -371,7 +371,7 @@ LANGUAGE_REFINEMENTS = {
         "5. Selamatkan kawasan itu.": "5. Simpan lokasi tersebut.",
         "Kawasan": "Lokasi",
         "kawasan": "lokasi",
-        "[1.12.2 nota keluaran]": "[nota keluaran 1.12.2]",
+        "[1.13.3 nota keluaran]": "[nota keluaran 1.13.3]",
     },
     "nb": {
         "5. Redd rommet.": "5. Lagre rommet.",
@@ -379,7 +379,7 @@ LANGUAGE_REFINEMENTS = {
         "[installasjonsveiledning]": "[installasjonsveiledningen]",
         "[første oppsett]": "[det første oppsettet]",
         "[oppgraderingsguide]": "[oppgraderingsguiden]",
-        "[1.12.2 versjonsnotater]": "[versjonsnotatene for 1.12.2]",
+        "[1.13.3 versjonsnotater]": "[versjonsnotatene for 1.13.3]",
     },
     "nl": {
         "2. Open **Kamers**.": "2. Open **Ruimtes**.",
@@ -409,8 +409,8 @@ LANGUAGE_REFINEMENTS = {
         "[instrukcja instalacji]": "[instrukcją instalacji]",
         "Wypełnij [pierwsza konfiguracja]":
             "Wykonaj [pierwszą konfigurację]",
-        "[Informacje o wersji 1.12.2]":
-            "[informacje o wersji 1.12.2]",
+        "[Informacje o wersji 1.13.3]":
+            "[informacje o wersji 1.13.3]",
         "Zacznij od [przegląd konfiguracji]":
             "Zacznij od [przeglądu konfiguracji]",
         "użyj [odniesienie do konfiguracji]":
@@ -433,8 +433,8 @@ LANGUAGE_REFINEMENTS = {
         "Verifique o [requisitos]": "Verifique os [requisitos]",
         "Preencha o [primeira configuração]":
             "Conclua a [primeira configuração]",
-        "Reveja o [Notas de versão 1.12.2]":
-            "Reveja as [notas de versão 1.12.2]",
+        "Reveja o [Notas de versão 1.13.3]":
+            "Reveja as [notas de versão 1.13.3]",
     },
     "pt-BR": {
         "2. Adicione um quarto.": "2. Adicione uma sala.",
@@ -445,8 +445,8 @@ LANGUAGE_REFINEMENTS = {
         "Verifique o [requisitos]": "Verifique os [requisitos]",
         "Preencha o [primeira configuração]":
             "Conclua a [primeira configuração]",
-        "Revise o [Notas de versão 1.12.2]":
-            "Revise as [notas de versão 1.12.2]",
+        "Revise o [Notas de versão 1.13.3]":
+            "Revise as [notas de versão 1.13.3]",
     },
     "ro": {
         "2. Deschideți **Camere**.": "2. Deschideți **Săli**.",
@@ -465,7 +465,7 @@ LANGUAGE_REFINEMENTS = {
         "[cerințe]": "[cerințele]",
         "[ghid de instalare]": "[ghidul de instalare]",
         "[ghid de upgrade]": "[ghidul de actualizare]",
-        "[Note de lansare 1.12.2]": "[notele versiunii 1.12.2]",
+        "[Note de lansare 1.13.3]": "[notele versiunii 1.13.3]",
         "[prezentare generală a configurației]":
             "[prezentarea generală a configurației]",
         "[referință de configurare]": "[referința de configurare]",
@@ -530,7 +530,7 @@ LANGUAGE_REFINEMENTS = {
             "Postupujte podľa [návodu na inštaláciu]",
         "Vyplňte [prvé nastavenie]": "Dokončite [prvé nastavenie]",
         "[sprievodca inováciou]": "[sprievodcu inováciou]",
-        "[1.12.2 poznámky k vydaniu]": "[poznámky k vydaniu 1.12.2]",
+        "[1.13.3 poznámky k vydaniu]": "[poznámky k vydaniu 1.13.3]",
         "[prehľad konfigurácie]": "[prehľadom konfigurácie]",
         "[odkaz na konfiguráciu]": "[referenčnú príručku konfigurácie]",
         "iný overovací server": "inú metódu autentifikácie",
@@ -568,7 +568,7 @@ LANGUAGE_REFINEMENTS = {
         "Sledite [vodnik za namestitev]":
             "Sledite [vodniku za namestitev]",
         "Izpolnite [prva nastavitev]": "Dokončajte [prvo nastavitev]",
-        "[1.12.2 opombe ob izdaji]": "[opombe ob izdaji 1.12.2]",
+        "[1.13.3 opombe ob izdaji]": "[opombe ob izdaji 1.13.3]",
         "Začnite z [pregled konfiguracije]":
             "Začnite s [pregledom konfiguracije]",
         "[sklic na konfiguracijo]":
@@ -596,7 +596,7 @@ LANGUAGE_REFINEMENTS = {
         "5. Sačuvaj sobu.": "5. Sačuvajte prostoriju.",
         "[zahtevima]": "[zahteve]",
         "Popunite [prvo podešavanje]": "Dovršite [prvo podešavanje]",
-        "[1.12.2 beleške o izdanju]": "[beleške o izdanju 1.12.2]",
+        "[1.13.3 beleške o izdanju]": "[beleške o izdanju 1.13.3]",
         "[pregled konfiguracije]": "[pregledom konfiguracije]",
         "[referenca konfiguracije]": "[referencu konfiguracije]",
         "da biste locirali relevantno podešavanje":
@@ -613,7 +613,7 @@ LANGUAGE_REFINEMENTS = {
             "Prostorije mogu predstavljati više od fizičkih prostorija za sastanke — na primer vozila, opremu, stolove ili prostore za učenje.",
         "u očekivanoj sobi i vremenskoj zoni":
             "u očekivanoj prostoriji i vremenskoj zoni",
-        "MRBS izveštava verzija 1.12.2": "MRBS izveštava verziju 1.12.2",
+        "MRBS izveštava verzija 1.13.3": "MRBS izveštava verziju 1.13.3",
         "vremenska zona sobe": "vremenska zona prostorije",
         "otvorenim i zatvorenim issues za MRBS podršku":
             "otvorenim i zatvorenim zahtevima za podršku za MRBS",
@@ -635,8 +635,8 @@ LANGUAGE_REFINEMENTS = {
         "Fyll i [första installationen]":
             "Slutför den [första konfigurationen]",
         "[uppgraderingsguide]": "[uppgraderingsguiden]",
-        "[1.12.2 release notes]": "[versionsinformationen för 1.12.2]",
-        "# MRBS 1.12.2 release notes": "# Versionsinformation för MRBS 1.12.2",
+        "[1.13.3 release notes]": "[versionsinformationen för 1.13.3]",
+        "# MRBS 1.13.3 release notes": "# Versionsinformation för MRBS 1.13.3",
         "support-issues": "supportärenden",
         "förekom i ett issue": "förekom i ett ärende",
         "innehöll etiketten `support request` enbart 3 076 nummer":
@@ -663,8 +663,8 @@ LANGUAGE_REFINEMENTS = {
             "[İlk kurulumu](getting-started/first-setup.md)",
         "[yükseltme kılavuzu](operations/upgrading.md)'yı":
             "[Yükseltme kılavuzunu](operations/upgrading.md)",
-        "[1.12.2 sürüm notları](reference/release-notes.md)'yi":
-            "[1.12.2 sürüm notlarını](reference/release-notes.md)",
+        "[1.13.3 sürüm notları](reference/release-notes.md)'yi":
+            "[1.13.3 sürüm notlarını](reference/release-notes.md)",
         "[konfigürasyona genel bakış](admin-guide/configuration.md)":
             "[Yapılandırmaya genel bakış](admin-guide/configuration.md)",
         "[konfigürasyon referansı](reference/configuration.md)'yi":

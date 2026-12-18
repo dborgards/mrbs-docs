@@ -17,6 +17,26 @@ Plan an MRBS upgrade as an application and database change.
     Compare your configuration with the new sample and reapply intentional
     overrides.
 
+## 1.12.x → 1.13.3
+
+[MRBS 1.13.3 release notes](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+With `db`, password reset requires the full public URL in `$url_base`, including
+scheme, host and installation path. Otherwise the login form hides the link and
+reset requests return to login.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- For `ext` and `nw`, use an array for arguments containing spaces. Strings are
+  split on whitespace and shell quoting has no effect.
+- CSV exports prefix text starting with `=`, `+`, `-`, `@`, `TAB`, `CR` with an
+  apostrophe. Numeric values stay unchanged. Check any downstream imports.
+- Remove `$clipped`. The monthly view still uses `$clipped_month`.
+
+[External program](../authentication/external.md) · [Search and reports](../user-guide/search-and-reports.md)
+
 ## Replace application files
 
 Install a clean copy of the new release. Carry forward site-specific files,
@@ -31,6 +51,9 @@ In particular:
 
 ## Database upgrade
 
+The standard schema stays at version 82. Do not reload the installation scripts
+over an existing database.
+
 MRBS upgrades supported historical schemas automatically when the application
 first runs. It may request database credentials with rights to alter tables.
 
@@ -38,6 +61,13 @@ Use a dedicated upgrade account if the normal runtime account cannot change
 the schema.
 
 ## Verification
+
+Test a reset email and check the host and path. In two sessions, try booking the
+same room and time. Only one request should succeed.
+
+For a move, test the original and destination rooms. Change the type of an
+overlong booking from exempt to restricted and verify that the duration warning
+returns.
 
 After upgrading, test:
 

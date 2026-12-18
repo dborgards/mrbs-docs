@@ -44,6 +44,15 @@ Jazykové reťazce môžu obsahovať značky `printf`, ako napríklad `%s`, `%d`
 
 Zachovajte tiež zámerné fragmenty HTML, sémantiku interpunkcie a okolité medzery. V prípade potreby testujte reťazce s nulou, jednotkou a mnohými.
 
+Pre množné číslo použite MessageFormatter s možnosťou `other`. Bez `intl` sú dostupné len `one` pre 1 a `other`. Staršie úpravy s `sprintf` fungujú naďalej.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Vyberte jazyk spustenia
 
 MRBS predvolene vyberá jazyk z prehliadača:
@@ -89,7 +98,7 @@ potom:
 php -l web/lang/lang.xx
 ```
 
-MRBS najprv načíta anglickú referenciu a potom vybraný jazyk, takže chýbajúce tokeny sa vrátia späť do angličtiny.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Skontrolujte úplnosť
 

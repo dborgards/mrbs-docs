@@ -71,6 +71,7 @@ Nová lokalita zvyčajne potrebuje časové pásmo miestnosti a pripojenie k dat
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Trvalé pripojenia sú predvolene zakázané. Povoľte ich až po zmeraní skuto
 
 ## Nastavenia adresy URL a reverzného servera proxy
 
+Na obnovenie hesla pri `db` nastavte v `$url_base` úplnú verejnú adresu URL s protokolom, hostiteľom a cestou. Inak sa odkaz skryje a požiadavky sa presmerujú na prihlásenie.
+
 MRBS zvyčajne odvodzuje svoju adresu URL z požiadavky. Keď to robí reverzný proxy server, predpona cesty alebo nezvyčajné nastavenie virtuálneho hostiteľa nespoľahlivé, skopírujte príslušné nastavenia adresy URL z `systemdefaults.inc.php` a nastavte explicitnú verejnú základňu.
 
 Externá adresa URL musí používať schému a hostiteľa, ktoré vidia používatelia. Nakonfigurujte proxy tak, aby odovzdával dôveryhodnú schému a informácie o hostiteľovi a odmietal nedôveryhodné hlavičky hostiteľa.
@@ -133,6 +136,8 @@ Po zmene správania URL otestujte:
 - výstupné odkazy kiosku;
 - odkazy na viacero stránok; a
 - HTTP-to-HTTPS presmerovania.
+
+[Obnovenie hesla](../authentication/database.md)
 
 ## Autentifikácia a relácie
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Nekopírujte vzorových používateľov alebo heslá do produkcie. Explicitne mapujte prístup správcu a otestujte bežného používateľa aj správcu. Pozri [Autentifikácia](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Prvá požiadavka po 24 hodinách obnoví profil. Interval 0 obnovenie vypne. Pri použití interného správcu PHP systém MRBS nešifruje údaje relácie.
 
 ## Kontrola prístupu
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

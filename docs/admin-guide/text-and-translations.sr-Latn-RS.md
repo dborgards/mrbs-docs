@@ -44,6 +44,15 @@ Nizovi jezika mogu da sadrže markere `printf` kao što su `%s`, `%d` ili pozici
 
 Takođe sačuvajte namerno HTML fragmente, semantiku interpunkcije i okolne prostore. Test stringovi sa brojem nula, jedan i mnogo gde je primenljivo.
 
+Za množinu koristite MessageFormatter sa opcijom `other`. Bez `intl` dostupni su samo `one` za 1 i `other`. Stare izmene sa `sprintf` i dalje rade.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Izaberite jezik za izvršavanje
 
 Podrazumevano, MRBS bira jezik iz pretraživača:
@@ -89,7 +98,7 @@ onda:
 php -l web/lang/lang.xx
 ```
 
-MRBS prvo učitava referencu na engleskom, a zatim izabrani jezik, tako da se tokeni koji nedostaju vraćaju na engleski.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Proverite kompletnost
 

@@ -22,7 +22,7 @@ Se pueden filtrar por:
 - descripción u otros campos; y
 - campos personalizados añadidos a la base.
 
-En MRBS 1.12.2 el periodo predeterminado es de 60 días.
+En MRBS 1.13.3 el periodo predeterminado es de 60 días.
 
 ## Exportación
 
@@ -31,6 +31,15 @@ CSV, hoja de cálculo u otros formatos compatibles.
 
 Las entradas también pueden exportarse como datos iCalendar para intercambiar
 con calendarios y otros sistemas de planificación.
+
+Al exportar a CSV se antepone un apóstrofo a los textos que empiezan por `=`, `+`,
+`-`, `@`, `TAB`, `CR`. Los números no cambian. Comprobar las importaciones
+posteriores.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Informes públicos
 

@@ -44,6 +44,15 @@ Kielimerkkijonot voivat sisältää `printf`-muotoilumääreitä, kuten `%s` ja 
 
 Säilytä myös tarkoitukselliset HTML-katkelmat, välimerkkien merkitys ja ympäröivät välilyönnit. Testaa määrää ilmaisevat tekstit tarvittaessa arvoilla nolla, yksi ja monta.
 
+Käytä monikkomuotoihin MessageFormatter-malleja, joissa on `other`. Ilman `intl`-laajennusta käytössä ovat vain `one` luvulle 1 ja `other`. Vanhat `sprintf`-muutokset toimivat edelleen.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Valitse käyttöliittymän kieli
 
 Oletusarvoisesti MRBS valitsee kielen selaimesta:
@@ -89,7 +98,7 @@ Sitten:
 php -l web/lang/lang.xx
 ```
 
-MRBS lataa ensin englanninkielisen viitetiedoston ja sitten valitun kielen, joten puuttuvien tunnusten tekstit näytetään englanniksi.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Tarkista täydellisyys
 

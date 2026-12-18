@@ -30,6 +30,9 @@ De inlognaam wordt gevonden met behulp van het geconfigureerde gebruikersattribu
 - een uitgeschakeld account; en
 - een gebruikersnaam die geldige niet-ASCII-tekens bevat, indien van toepassing.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Groepen en beheerders
 
 MRBS kan directorykenmerken en groepslidmaatschap gebruiken om gebruikers te identificeren of te beschrijven. Zorg ervoor dat het gedrag van geneste groepen overeenkomt met uw directory en documenteer welke groepen MRBS beheer verlenen.

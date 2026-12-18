@@ -47,7 +47,7 @@ Die Testbuchung anschließend löschen.
 
 ## Installation prüfen
 
-Auf **Hilfe** Version 1.12.2, Datenbanksystem, Authentifizierung,
+Auf **Hilfe** Version 1.13.3, Datenbanksystem, Authentifizierung,
 Sitzungsmethode, Serverzeit, Raumzeitzone und PHP-Erweiterungen prüfen.
 
 Danach lesen:

@@ -5,14 +5,16 @@ site configuration.
 
 ## 1. Install the application files
 
-Download the MRBS 1.12.2 release and unpack it outside the web root. Publish
+Download the MRBS 1.13.3 release and unpack it outside the web root. Publish
 the contents of its `web/` directory at the URL where MRBS should be available.
 
 For example:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Configure the web server so that `/var/www/mrbs` is the application document
@@ -63,6 +65,7 @@ Edit `config.inc.php` and set at least the timezone and database connection:
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -79,6 +82,10 @@ $dbsys = "pgsql";
 
 Keep `config.inc.php` readable only by the web-server account and trusted
 administrators because it contains credentials.
+
+With `db`, password reset requires the full public URL in `$url_base`, including
+scheme, host and installation path. Otherwise the login form hides the link and
+reset requests return to login.
 
 ## 4. Open MRBS
 

@@ -5,9 +5,10 @@ selected identity provider.
 
 ## Keep software current
 
-MRBS 1.12.2 contains security fixes, including protections against open
-redirects and server-side request forgery. Monitor later releases and security
-advisories rather than treating 1.12.2 as permanently current.
+MRBS now escapes calendar import file names before displaying them to prevent
+cross-site scripting (XSS).
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 release notes](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Keep PHP, the database, web server, and operating system within supported
 vendor lifecycles.

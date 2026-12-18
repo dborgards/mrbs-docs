@@ -1,6 +1,6 @@
 # Referenca za konfiguraciju
 
-Ova stranica povezuje uobičajene zadatke sa odgovarajućim grupama podešavanja u MRBS 1.12.2. Zvanične podrazumevane vrednosti i detaljni komentari nalaze se u datotekama `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` iz verzije 1.12.2.
+Ova stranica povezuje uobičajene zadatke sa odgovarajućim grupama podešavanja u MRBS 1.13.3. Zvanične podrazumevane vrednosti i detaljni komentari nalaze se u datotekama `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` iz verzije 1.13.3.
 
 ## Osnovna podešavanja
 
@@ -12,6 +12,11 @@ Ova stranica povezuje uobičajene zadatke sa odgovarajućim grupama podešavanja
 | Promenite prefiks tabele | `$db_tbl_prefix` |
 | Podesite ponašanje osnovnog URL-a | `$url_base` i srodna podešavanja URL-a |
 | Omogući više lokacija | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Resetovanje lozinke](../authentication/database.md)
+
+Za resetovanje lozinke uz `db` unesite u `$url_base` punu javnu URL adresu sa protokolom, imenom servera i putanjom. U suprotnom se veza skriva, a zahtevi vraćaju na prijavu.
 
 ## Kalendar i displej
 
@@ -24,6 +29,9 @@ Ova stranica povezuje uobičajene zadatke sa odgovarajućim grupama podešavanja
 | Vremenska linija | `$show_timeline` |
 | Formati datuma i vremena | `$datetime_formats` |
 | Režim kioska | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Uklonite `$clipped`. Mesečni prikaz i dalje koristi `$clipped_month`.
 
 ## Autentifikacija i pristup
 
@@ -36,6 +44,14 @@ Ova stranica povezuje uobičajene zadatke sa odgovarajućim grupama podešavanja
 | Zahtevajte od administratora da poštuju smernice | `$auth['admin_must_obey_policies']` |
 | Konfigurišite LDAP | `$ldap_*` podešavanja |
 | Konfigurišite SAML | `$auth['saml']` podešavanja |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Resetovanje lozinke | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+Prvi zahtev posle 24 sata osvežava profil. Interval 0 isključuje osvežavanje. Uz interni PHP mehanizam MRBS ne šifruje podatke sesije.
 
 ## Email
 
@@ -56,6 +72,7 @@ Ova stranica povezuje uobičajene zadatke sa odgovarajućim grupama podešavanja
 | CSV separatori i kodiranje | `$csv_*` podešavanja |
 | Ključevi javnih izveštaja | `$report_keys_enabled`, `$report_keys` |
 | Lista dozvoljenih javnih površina/prostora | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Podrazumevane vrednosti oblasti
 
@@ -71,3 +88,5 @@ Ova stranica povezuje uobičajene zadatke sa odgovarajućim grupama podešavanja
 - vrste rezervacija.
 
 Konfigurišite postojeće oblasti preko veb interfejsa.
+
+[Politika rezervacije](../admin-guide/booking-policies.md) · `$exempt_types`

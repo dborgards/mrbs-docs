@@ -1,6 +1,6 @@
 # การอ้างอิงการกำหนดค่า
 
-หน้านี้เชื่อมโยงงานทั่วไปกับกลุ่มการตั้งค่าที่เกี่ยวข้องใน MRBS 1.12.2 ค่าเริ่มต้นอย่างเป็นทางการและคำอธิบายโดยละเอียดอยู่ใน `web/systemdefaults.inc.php` และ `web/areadefaults.inc.php` ของรุ่น 1.12.2
+หน้านี้เชื่อมโยงงานทั่วไปกับกลุ่มการตั้งค่าที่เกี่ยวข้องใน MRBS 1.13.3 ค่าเริ่มต้นอย่างเป็นทางการและคำอธิบายโดยละเอียดอยู่ใน `web/systemdefaults.inc.php` และ `web/areadefaults.inc.php` ของรุ่น 1.13.3
 
 ## การตั้งค่าหลัก
 
@@ -12,6 +12,11 @@
 | เปลี่ยนคำนำหน้าตาราง | `$db_tbl_prefix` |
 | ตั้งค่าลักษณะการทำงานของ URL พื้นฐาน | `$url_base` และการตั้งค่า URL ที่เกี่ยวข้อง |
 | เปิดใช้งานหลายไซต์ | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[รีเซ็ตรหัสผ่าน](../authentication/database.md)
+
+เมื่อใช้ `db` ให้กำหนด URL สาธารณะแบบเต็มรวมโปรโตคอล โฮสต์ และเส้นทางใน `$url_base` เพื่อรีเซ็ตรหัสผ่าน มิฉะนั้นลิงก์จะถูกซ่อนและคำขอจะกลับไปยังหน้าเข้าสู่ระบบ
 
 ## ปฏิทินและการแสดงผล
 
@@ -24,6 +29,9 @@
 | ไทม์ไลน์ | `$show_timeline` |
 | รูปแบบวันที่และเวลา | `$datetime_formats` |
 | โหมดคีออสก์ | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+นำ `$clipped` ออก มุมมองรายเดือนยังคงใช้ `$clipped_month`
 
 ## การรับรองความถูกต้องและการเข้าถึง
 
@@ -36,6 +44,14 @@
 | กำหนดให้ผู้ดูแลระบบปฏิบัติตามนโยบาย | `$auth['admin_must_obey_policies']` |
 | กำหนดค่า LDAP | `$ldap_*` การตั้งค่า |
 | กำหนดค่า SAML | `$auth['saml']` การตั้งค่า |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · รีเซ็ตรหัสผ่าน | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+คำขอแรกหลังจาก 24 ชั่วโมงจะรีเฟรชโปรไฟล์ ตั้งช่วงเวลาเป็น 0 เพื่อปิดการรีเฟรช เมื่อใช้ตัวจัดการภายในของ PHP ระบบ MRBS จะไม่เข้ารหัสข้อมูลเซสชัน
 
 ## อีเมล
 
@@ -56,6 +72,7 @@
 | ตัวคั่น CSV และการเข้ารหัส | `$csv_*` การตั้งค่า |
 | คีย์รายงานสาธารณะ | `$report_keys_enabled`, `$report_keys` |
 | พื้นที่ส่วนกลาง/ห้องที่อนุญาต | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## ค่าเริ่มต้นของพื้นที่
 
@@ -71,3 +88,5 @@
 - ประเภทการจอง
 
 กำหนดค่าพื้นที่ที่มีอยู่ผ่านทางเว็บอินเตอร์เฟส
+
+[นโยบายการจอง](../admin-guide/booking-policies.md) · `$exempt_types`

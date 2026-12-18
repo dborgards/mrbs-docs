@@ -29,13 +29,20 @@ Keď je schválenie povolené, zodpovední správcovia kontrolujú rezervácie s
 
 ## Správanie správcu
 
-Správcovia tradične obchádzajú niektoré zásady. MRBS 1.12.2 obsahuje konfiguráciu, ktorá vyžaduje, aby správcovia dodržiavali aj zásady rezervácie.
+Správcovia tradične obchádzajú niektoré zásady. MRBS 1.13.3 obsahuje konfiguráciu, ktorá vyžaduje, aby správcovia dodržiavali aj zásady rezervácie.
 
 Použite to, keď politika predstavuje skutočné prevádzkové alebo bezpečnostné obmedzenie a nie pravidlo vhodnosti.
 
 ## Politické výnimky
 
 Špecifické typy rezervácií môžu byť oslobodené od vybraných limitov. Udržujte výnimky úzke a zdokumentujte, prečo existujú.
+
+Po zmene typu rezervácie formulár znova overí maximálne trvanie. Výnimky pre čas a obdobia nastavte samostatne.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Otestujte hraničné prípady
 

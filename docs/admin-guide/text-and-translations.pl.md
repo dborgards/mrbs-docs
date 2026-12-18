@@ -44,6 +44,15 @@ Ciągi językowe mogą zawierać znaczniki `printf`, takie jak `%s`, `%d`, lub f
 
 Zachowaj także celowe fragmenty HTML, semantykę interpunkcyjną i otaczające je spacje. Ciągi testowe z liczbą zero, jeden i wiele, jeśli ma to zastosowanie.
 
+Dla liczby mnogiej używaj MessageFormatter z wariantem `other`. Bez `intl` dostępne są tylko `one` dla 1 i `other`. Starsze zmiany z `sprintf` nadal działają.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Wybierz język środowiska wykonawczego
 
 Domyślnie MRBS wybiera język z przeglądarki:
@@ -89,7 +98,7 @@ Następnie:
 php -l web/lang/lang.xx
 ```
 
-MRBS najpierw ładuje odwołanie do języka angielskiego, a następnie wybrany język, więc brakujące tokeny wracają do języka angielskiego.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Sprawdź kompletność
 

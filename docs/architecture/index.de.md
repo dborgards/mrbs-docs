@@ -1,10 +1,10 @@
 # Architekturüberblick
 
 Diese Architekturdokumentation folgt den zwölf Abschnitten von
-[arc42](https://arc42.org/) und beschreibt **MRBS 1.12.2**.
+[arc42](https://arc42.org/) und beschreibt **MRBS 1.13.3**.
 
 Sie beschreibt das veröffentlichte System auf Grundlage des Quellcodes, der
-Datenbankschemata und der mit dem Tag `v1.12.2` ausgelieferten Konfiguration.
+Datenbankschemata und der mit dem Tag `v1.13.3` ausgelieferten Konfiguration.
 
 ## System auf einen Blick
 
@@ -46,7 +46,7 @@ Wichtige Quellen sind:
   Autorisierung;
 - `tables.my.sql` und `tables.pg.sql` für die Persistenz;
 - `systemdefaults.inc.php` und `areadefaults.inc.php` für die Konfiguration;
-- `AUTHENTICATION`, `INSTALL` und `UPGRADE` für die betrieblichen Vorgaben.
+- [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md), [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) und [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md) für die betrieblichen Vorgaben.
 
 Bei Architekturänderungen ist der betroffene arc42-Abschnitt im selben
 Änderungssatz zu aktualisieren. Bedeutende neue Entscheidungen gehören in den

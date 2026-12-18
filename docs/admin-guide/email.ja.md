@@ -4,7 +4,7 @@ MRBS は、予約が変更されたときに管理者、部屋の連絡先、予
 
 ## 送信方式を選択する
 
-MRBS 1.12.2 は、PHP mail、Sendmail、qmail、および SMTP 方式をサポートします。通常、SMTP は、診断と安全性を確保するための最も簡単なオプションです。
+MRBS 1.13.3 は、PHP mail、Sendmail、qmail、および SMTP 方式をサポートします。通常、SMTP は、診断と安全性を確保するための最も簡単なオプションです。
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ $smtp_settings['ssl_allow_self_signed'] = false;
 - mail-server は、メッセージが到着しないときにログを記録します。
 
 `$mail_settings['debug']` を一時的にのみ有効にし、デバッグ出力で資格情報がユーザーに公開されないようにします。
+
+[パスワードのリセット](../authentication/database.md) · `$url_base`

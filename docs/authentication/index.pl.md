@@ -16,19 +16,23 @@ $auth["type"] = "db";
 
 MRBS rozróżnia użytkowników anonimowych, uwierzytelnionych i administratorów. Uwierzytelnianie ustala tożsamość, a konfiguracja i wybrana metoda uwierzytelniania określają poziom dostępu.
 
-## Dostępne metody w 1.12.2
+## Dostępne metody w 1.13.3
 
 | Metoda | Użyj kiedy |
 | --- | --- |
 | `db` | MRBS powinien zarządzać własnymi użytkownikami i hasłami |
 | `db_ext` | Użytkownicy są przechowywani w innej bazie danych SQL |
 | `ldap` | Organizacja ma LDAP lub Active Directory |
-| `imap`, `imap_php`, `pop3`, `smtp` | Serwer pocztowy weryfikuje poświadczenia |
+| `imap`, `imap_php`, `pop3` | Serwer pocztowy weryfikuje poświadczenia |
 | `cas` | Organizacja korzysta z usługi pojedynczego logowania CAS |
 | `saml` | Dostawca tożsamości SAML jest dostępny za pośrednictwem SimpleSAMLphp |
 | `joomla`, `wordpress`, `wix` | MRBS powinien używać istniejącej tożsamości witryny |
 | `config` | Wystarczy mała, lokalnie skonfigurowana lista użytkowników |
 | `ext` | Weryfikację przeprowadza zaufany program zewnętrzny |
+| `nw` | NetWare |
+| `auth_basic` | Apache (`$auth['auth_basic']['passwd_file']`) |
+| `crypt` | `$auth['crypt']['passwd_file']` |
+| `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Nie jest wymagana żadna weryfikacja danych uwierzytelniających |
 
 !!! warning

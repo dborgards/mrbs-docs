@@ -1,6 +1,6 @@
 # Proveedores de identidad externos
 
-MRBS 1.12.2 se integra con varios sistemas de identidad. Es preferible usar el
+MRBS 1.13.3 se integra con varios sistemas de identidad. Es preferible usar el
 que ya opere y respalde la organización.
 
 ## CAS
@@ -9,6 +9,7 @@ Configure host, puerto, contexto y un certificado CA fiable:
 
 ```php
 $auth["type"] = "cas";
+$auth["session"] = "cas";
 $auth['cas']['host'] = 'cas.example.org';
 $auth['cas']['port'] = 443;
 $auth['cas']['context'] = '/cas';
@@ -24,6 +25,7 @@ fuente de autenticación y atributos:
 
 ```php
 $auth["type"] = "saml";
+$auth["session"] = "saml";
 $auth['saml']['ssp_path'] = '/opt/simplesamlphp';
 $auth['saml']['authsource'] = 'default-sp';
 $auth['saml']['attr']['username'] = 'sAMAccountName';
@@ -40,6 +42,8 @@ relativa y mapee explícitamente roles de usuario y administrador.
 Las actualizaciones del CMS pueden afectar a la integración. Pruebe después el
 acceso MRBS.
 
+`$auth["session"] = $auth["type"];` (`wordpress`, `joomla`)
+
 ## Wix
 
 La integración usa una clave API del sitio e información de distintivo o
@@ -55,6 +59,31 @@ dedicada de solo lectura y el formato de contraseña correcto.
 El método `ext` delega en un ejecutable. Trate programa y argumentos como
 sensibles, evite interpolación de shell, limite permisos y nunca registre
 contraseñas.
+
+Con `ext` y `nw`, pasar los argumentos que contienen espacios en un array. Las
+cadenas se dividen por espacios en blanco aunque se usen comillas.
+
+Las rutas son ejemplos. Indicar la ruta absoluta y los argumentos del programa
+utilizado. Un código de salida cero indica éxito. Con NetWare, la aplicación añade
+el usuario y pasa la contraseña por la entrada estándar.
+
+**`ext`**
+
+```php
+$auth['type'] = 'ext';
+$auth['prog'] = '/usr/local/bin/check-user';
+$auth['params'] = ['/etc/room service/users', '#USERNAME#', '#PASSWORD#'];
+```
+
+**`nw`** · `-S … -U username` · STDIN (`password`)
+
+```php
+$auth['type'] = 'nw';
+$auth['prog'] = '/usr/local/bin/check-netware';
+$auth['params'] = ['Server A'];
+```
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## Lista de despliegue
 

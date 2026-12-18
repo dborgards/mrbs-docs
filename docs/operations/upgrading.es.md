@@ -16,6 +16,27 @@ Una actualización MRBS debe planificarse como cambio de aplicación y base.
     Compare con el nuevo ejemplo y vuelva a aplicar solo las sustituciones
     intencionadas.
 
+## 1.12.x → 1.13.3
+
+[Notas de MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+Con `db`, para restablecer la contraseña se necesita la URL pública completa en
+`$url_base`, incluidos el protocolo, el servidor y la ruta de instalación. De lo
+contrario, se oculta el enlace y la solicitud vuelve al inicio de sesión.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- Con `ext` y `nw`, pasar los argumentos que contienen espacios en un array. Las
+  cadenas se dividen por espacios en blanco aunque se usen comillas.
+- Al exportar a CSV se antepone un apóstrofo a los textos que empiezan por `=`,
+  `+`, `-`, `@`, `TAB`, `CR`. Los números no cambian. Comprobar las importaciones
+  posteriores.
+- Eliminar `$clipped`. La vista mensual sigue usando `$clipped_month`.
+
+[Programa externo](../authentication/external.md) · [Búsqueda e informes](../user-guide/search-and-reports.md)
+
 ## Sustituir archivos
 
 Instale una copia limpia de la nueva versión. Transfiera archivos propios del
@@ -30,6 +51,9 @@ En particular:
 
 ## Actualizar la base
 
+El esquema estándar sigue en la versión 82. No volver a importar los scripts de
+instalación en una base existente.
+
 MRBS actualiza esquemas históricos compatibles al primer inicio. Puede pedir
 credenciales con permisos para alterar tablas.
 
@@ -37,6 +61,14 @@ Use una cuenta de actualización si la cuenta de ejecución no puede modificar
 el esquema.
 
 ## Verificación
+
+Comprobar el servidor y la ruta del enlace de restablecimiento recibido por
+correo. Reservar la misma sala a la misma hora desde dos sesiones simultáneas.
+Solo una reserva debe aceptarse.
+
+Al mover una reserva, comprobar la sala de origen y la de destino. Cambiar una
+reserva demasiado larga de un tipo exento a uno restringido y comprobar que
+reaparece el aviso de duración.
 
 Pruebe:
 

@@ -4,7 +4,9 @@ Segurtasuna web-zerbitzariaren, PHPren, datu-basearen, MRBS konfigurazioaren eta
 
 ## Mantendu softwarea eguneratuta
 
-MRBS 1.12.2 bertsioak segurtasun-konponketak ditu, birbideratze irekien eta zerbitzariaren aldeko eskaera-faltsutzearen aurkako babesak barne. Jarraitu bertsio berriei eta segurtasun-oharrei; ez hartu 1.12.2 betiko bertsio eguneratutzat.
+Egutegia inportatzean, MRBS sistemak fitxategi-izenak kodetzen ditu erakutsi aurretik XSS erasoak saihesteko.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 bertsioaren oharrak](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Mantendu PHP, datu-basea, web zerbitzaria eta sistema eragilea onartzen diren saltzaileen bizi-zikloetan.
 

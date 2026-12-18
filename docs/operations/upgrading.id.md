@@ -14,6 +14,22 @@ Rencanakan peningkatan MRBS seiring perubahan aplikasi dan basis data.
 
     Jangan menimpa instalasi dan menganggap perubahan lokal akan bertahan. Bandingkan konfigurasi Anda dengan sampel baru dan terapkan kembali penggantian yang disengaja.
 
+## 1.12.x → 1.13.3
+
+[Catatan rilis MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+Untuk `db`, atur `$url_base` ke URL publik lengkap dengan protokol, host, dan jalur agar pengguna dapat mengatur ulang kata sandi. Jika tidak, tautan disembunyikan dan permintaan kembali ke halaman masuk.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- Untuk `ext` dan `nw`, gunakan larik untuk argumen yang berisi spasi. String dipisah pada spasi meskipun diapit tanda kutip.
+- Ekspor CSV menambahkan apostrof sebelum teks yang diawali `=`, `+`, `-`, `@`, `TAB`, `CR`. Angka tidak berubah.
+- Hapus `$clipped`. Tampilan bulanan tetap menggunakan `$clipped_month`.
+
+[Program eksternal](../authentication/external.md) · [Pencarian dan laporan](../user-guide/search-and-reports.md)
+
 ## Ganti file aplikasi
 
 Instal salinan bersih dari rilis baru. Teruskan file khusus situs, bukan file aplikasi lama.
@@ -27,11 +43,15 @@ Secara khusus:
 
 ## Peningkatan basis data
 
+Versi skema standar tetap 82. Jangan menjalankan ulang skrip instalasi.
+
 MRBS meningkatkan skema historis yang didukung secara otomatis saat aplikasi pertama kali dijalankan. Ini mungkin meminta kredensial database dengan hak untuk mengubah tabel.
 
 Gunakan akun peningkatan khusus jika akun operasi normal tidak dapat mengubah skema.
 
 ## Verifikasi
+
+Periksa host dan jalur tautan pengaturan ulang di email. Pesan ruangan dan waktu yang sama secara bersamaan dari dua sesi. Hanya satu pemesanan yang boleh berhasil.
 
 Setelah memutakhirkan, uji:
 

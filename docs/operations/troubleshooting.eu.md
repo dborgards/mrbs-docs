@@ -33,6 +33,14 @@ Zehaztu hutsegitea saioaren kudeaketan edo kredentzialak egiaztatzean dagoen. On
 
 Mantendu beste berreskuratze-prozedura bat administratzailea sartzeko.
 
+### [Pasahitza berrezarri](../authentication/database.md)
+
+`db` erabiltzean, pasahitza berrezartzeko, ezarri URL publiko osoa `$url_base` aldagaian, protokoloa, ostalaria eta bidea barne. Bestela, esteka ezkutatu eta eskaerak saioa hasteko orrira bideratzen dira.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Orduak oker daude
 
 Egiaztatu gelaren eta eremuaren ordu-zonak, `$timezone` ezarpen globala, PHPren ordu-zona eta udako ordutegiaren trantsizioak. Erabili gelaren tokiko ordu-zona, ez nahitaez zerbitzariarena edo administratzailearena.

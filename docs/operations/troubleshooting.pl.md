@@ -33,6 +33,14 @@ Określ, czy błąd dotyczy obsługi sesji, czy weryfikacji poświadczeń. Nast�
 
 Zachowaj osobną procedurę odzyskiwania dla dostępu administratora.
 
+### [Resetowanie hasła](../authentication/database.md)
+
+Przy `db` resetowanie hasła wymaga pełnego publicznego adresu URL w `$url_base` z protokołem, hostem i ścieżką. W przeciwnym razie łącze znika, a żądania wracają do strony logowania.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
 ## Czasy są złe
 
 Sprawdź strefę czasową pokoju, strefę czasową obszaru, globalną strefę czasową `$timezone`, PHP i przejście na czas letni. Korzystaj ze strefy czasowej pomieszczeń, niekoniecznie serwera czy administratora.

@@ -29,13 +29,20 @@ Ko je odobritev omogočena, odgovorni skrbniki pregledajo rezervacije, preden po
 
 ## Obnašanje skrbnika
 
-Skrbniki tradicionalno zaobidejo nekatere politike. MRBS 1.12.2 vključuje konfiguracijo, ki od skrbnikov zahteva, da upoštevajo tudi politiko rezervacij.
+Skrbniki tradicionalno zaobidejo nekatere politike. MRBS 1.13.3 vključuje konfiguracijo, ki od skrbnikov zahteva, da upoštevajo tudi politiko rezervacij.
 
 Uporabite to, ko pravilnik predstavlja resnično operativno ali varnostno omejitev in ne priročno pravilo.
 
 ## Politika izjem
 
 Določene vrste rezervacij je mogoče izvzeti iz izbranih omejitev. Naj bodo izjeme ozke in dokumentirajte, zakaj obstajajo.
+
+Ob spremembi vrste rezervacije obrazec znova preveri najdaljše trajanje. Izjeme za ure in obdobja določite ločeno.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Preizkusite mejne primere
 

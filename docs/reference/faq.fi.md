@@ -1,12 +1,12 @@
 # Usein kysytyt kysymykset
 
-Tämä UKK kokoaa MRBS:n avoimissa ja suljetuissa tukipyynnöissä toistuvia kysymyksiä. Vastaukset on tarkistettu MRBS 1.12.2:ta vasten. Vanhaa kiertotapaa ei ole otettu mukaan vain siksi, että se on joskus mainittu tukipyynnössä.
+Tämä UKK kokoaa MRBS:n avoimissa ja suljetuissa tukipyynnöissä toistuvia kysymyksiä. Vastaukset on tarkistettu MRBS 1.13.3:ta vasten. Vanhaa kiertotapaa ei ole otettu mukaan vain siksi, että se on joskus mainittu tukipyynnössä.
 
 ## Miten tämän UKK:n sisältö valittiin
 
 Tarkastelu kattoi tukipyynnöt, joilla oli vähintään yksi seuraavista tunnisteista: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` ja `custom view help`.
 
-Pelkästään tunnisteella `support request` oli 26. heinäkuuta 2026 yhteensä 3 076 tukipyyntöä: 1 590 avointa ja 1 486 suljettua. Monet niistä ovat muualta tuotuja historiallisia tapauksia, kertaluonteisia mukautuksia, ominaisuuspyyntöjä tai kysymyksiä, joihin ei ole vahvistettua vastausta. Alla ovat vain sellaiset toistuvat kysymykset, joiden vastaus on edelleen hyödyllinen versiossa 1.12.2. Linkit tukipyyntöihin osoittavat tiedon alkuperän, mutta eivät korvaa nykyisiä määritysohjeita.
+Pelkästään tunnisteella `support request` oli 26. heinäkuuta 2026 yhteensä 3 076 tukipyyntöä: 1 590 avointa ja 1 486 suljettua. Monet niistä ovat muualta tuotuja historiallisia tapauksia, kertaluonteisia mukautuksia, ominaisuuspyyntöjä tai kysymyksiä, joihin ei ole vahvistettua vastausta. Alla ovat vain sellaiset toistuvat kysymykset, joiden vastaus on edelleen hyödyllinen versiossa 1.13.3. Linkit tukipyyntöihin osoittavat tiedon alkuperän, mutta eivät korvaa nykyisiä määritysohjeita.
 
 ## Asennus ja vianmääritys
 
@@ -164,7 +164,9 @@ Tarkista, järjestyksessä:
 4. kyseisen päivämäärän kesäaikasiirtymä; ja
 5. onko tallennettu aikaleima vai vain sen näyttö väärä.
 
-Käytä IANA-aikavyöhykettä, kuten `Europe/Berlin`, älä kiinteää UTC-poikkeamaa. Vanhoissa tukipyynnöissä mainitaan versiokohtaisia muotoilun kiertotapoja. `$force_strftime` ei ole MRBS 1.12.2:n asetus, eikä sitä pidä kopioida [tukipyynnöstä #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Katso [Vianetsintä](../operations/troubleshooting.md).
+Käytä IANA-aikavyöhykettä, esimerkiksi `Europe/Berlin`. Asetus `$force_strftime` muuttaa vain päivämäärän muotoilua.
+
+[Vianetsintä](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Miten voin mukauttaa tai kääntää ohjesivun ja käyttöliittymän tekstejä?
 
@@ -202,7 +204,7 @@ Luo kunkin sivuston taulut MRBS:n skeemakomentosarjoilla ja käytä sen etuliite
 
 Ei. Esimerkiksi ylimääräisen huonetekstin lisääminen tiettyyn kalenteriasetteluun, toisistaan riippumattomien varausten linkittäminen, käyttöoikeustasojen lisääminen tai teema-arkkitehtuurin korvaaminen voivat edellyttää koodimuutoksia. Ennen kuin otat käyttöön tukipyyntöön liitetyn korjaustiedoston:
 
-- tarkista, tarjoaako versio 1.12.2 jo sopivan asetuksen tai laajennuskohdan;
+- tarkista, tarjoaako versio 1.13.3 jo sopivan asetuksen tai laajennuskohdan;
 - pidä muutos automaattisesti luotujen tiedostojen ja ulkopuolisten riippuvuuksien ulkopuolella;
 - lisää testit luomiselle, muokkaamiselle, poistamiselle, yksityisyydelle ja käyttöoikeuksille; ja
 - dokumentoi mukautus seuraavaa päivitystä varten.

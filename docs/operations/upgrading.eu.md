@@ -14,6 +14,22 @@ Planifikatu MRBSren bertsio-berritzea aplikazioaren eta datu-basearen aldaketa g
 
     Ez gainidatzi instalazioa tokiko aldaketak berez mantenduko direla pentsatuz. Konparatu konfigurazioa adibide berriarekin, eta aplikatu berriro nahita egindako gainidazketak.
 
+## 1.12.x → 1.13.3
+
+[MRBS 1.13.3 bertsioaren oharrak](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+`db` erabiltzean, pasahitza berrezartzeko, ezarri URL publiko osoa `$url_base` aldagaian, protokoloa, ostalaria eta bidea barne. Bestela, esteka ezkutatu eta eskaerak saioa hasteko orrira bideratzen dira.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- `ext` eta `nw` erabiltzean, eman zuriuneak dituzten argumentuak array batean. Kateak zuriuneetan banatzen dira, baita komatxoen barruan ere.
+- CSV esportazioak apostrofoa gehitzen die `=`, `+`, `-`, `@`, `TAB`, `CR` karaktereekin hasten diren testuei. Zenbakiak ez dira aldatzen.
+- Kendu `$clipped`. Hileko ikuspegiak `$clipped_month` erabiltzen jarraitzen du.
+
+[Kanpoko programa](../authentication/external.md) · [Bilaketa eta txostenak](../user-guide/search-and-reports.md)
+
 ## Ordeztu aplikazioaren fitxategiak
 
 Instalatu bertsio berriaren kopia garbi bat. Eraman guneko fitxategi espezifikoak, ez aplikazio zaharreko fitxategiak.
@@ -27,11 +43,15 @@ Bereziki:
 
 ## Datu-basearen berritzea
 
+Eskema estandarrak 82 bertsioan jarraitzen du. Ez exekutatu berriro instalazio-scriptak.
+
 MRBSk automatikoki eguneratzen ditu onartutako eskema zaharrak aplikazioa lehen aldiz exekutatzen denean. Datu-basearen kredentzialak eska ditzake taulak aldatzeko eskubideekin.
 
 Erabili eguneratze-kontu dedikatu bat exekuzio-denborako kontu arruntak eskema aldatu ezin badu.
 
 ## Egiaztapena
+
+Egiaztatu ostalaria eta bidea berrezartzeko mezuan. Erreserbatu baliabide bera ordu berean bi saiotan batera. Erreserba bakarra onartu behar da.
 
 Berritu ondoren, probatu:
 

@@ -5,9 +5,10 @@ Identitätsanbieter ab.
 
 ## Software aktuell halten
 
-MRBS 1.12.2 enthält Sicherheitskorrekturen, unter anderem gegen offene
-Weiterleitungen und serverseitige Request-Fälschung. Spätere Versionen und
-Hinweise beobachten; 1.12.2 ist nicht dauerhaft aktuell.
+Beim Kalenderimport maskiert MRBS Dateinamen vor der Anzeige und verhindert so
+Cross-Site-Scripting (XSS).
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Versionshinweise zu MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 PHP, Datenbank, Webserver und Betriebssystem innerhalb der unterstützten
 Herstellerlebenszyklen halten.

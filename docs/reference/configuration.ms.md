@@ -1,6 +1,6 @@
 # Rujukan konfigurasi
 
-Halaman ini memetakan tugas biasa kepada kumpulan tetapan yang berkaitan dalam MRBS 1.12.2. Tetapan lalai berwibawa dan ulasan terperinci kekal dalam `web/systemdefaults.inc.php` dan `web/areadefaults.inc.php` daripada keluaran 1.12.2.
+Halaman ini memetakan tugas biasa kepada kumpulan tetapan yang berkaitan dalam MRBS 1.13.3. Tetapan lalai berwibawa dan ulasan terperinci kekal dalam `web/systemdefaults.inc.php` dan `web/areadefaults.inc.php` daripada keluaran 1.13.3.
 
 ## Tetapan teras
 
@@ -12,6 +12,11 @@ Halaman ini memetakan tugas biasa kepada kumpulan tetapan yang berkaitan dalam M
 | Tukar awalan jadual | `$db_tbl_prefix` |
 | Tetapkan gelagat URL asas | `$url_base` dan tetapan URL yang berkaitan |
 | Dayakan berbilang tapak | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Tetapan semula kata laluan](../authentication/database.md)
+
+Bagi `db`, tetapkan `$url_base` kepada URL awam lengkap dengan protokol, hos dan laluan untuk menetapkan semula kata laluan. Jika tidak, pautan disembunyikan dan permintaan kembali ke halaman log masuk.
 
 ## Kalendar dan paparan
 
@@ -24,6 +29,9 @@ Halaman ini memetakan tugas biasa kepada kumpulan tetapan yang berkaitan dalam M
 | Garis masa | `$show_timeline` |
 | Format tarikh dan masa | `$datetime_formats` |
 | Mod kiosk | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Alih keluar `$clipped`. Paparan bulanan masih menggunakan `$clipped_month`.
 
 ## Pengesahan dan akses
 
@@ -36,6 +44,14 @@ Halaman ini memetakan tugas biasa kepada kumpulan tetapan yang berkaitan dalam M
 | Memerlukan pentadbir untuk mematuhi dasar | `$auth['admin_must_obey_policies']` |
 | Konfigurasikan LDAP | `$ldap_*` tetapan |
 | Konfigurasikan SAML | `$auth['saml']` tetapan |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Tetapan semula kata laluan | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+Permintaan pertama selepas 24 jam mengemas kini profil. Selang 0 melumpuhkan semakan ini. Dengan pengendali dalaman PHP, MRBS tidak menyulitkan sesi.
 
 ## E-mel
 
@@ -56,6 +72,7 @@ Halaman ini memetakan tugas biasa kepada kumpulan tetapan yang berkaitan dalam M
 | Pemisah dan pengekodan CSV | Tetapan `$csv_*` |
 | Kunci laporan awam | `$report_keys_enabled`, `$report_keys` |
 | Senarai dibenarkan lokasi/bilik awam | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Lokasi lalai
 
@@ -71,3 +88,5 @@ Halaman ini memetakan tugas biasa kepada kumpulan tetapan yang berkaitan dalam M
 - jenis tempahan.
 
 Konfigurasikan lokasi sedia ada melalui antara muka web.
+
+[Polisi tempahan](../admin-guide/booking-policies.md) · `$exempt_types`

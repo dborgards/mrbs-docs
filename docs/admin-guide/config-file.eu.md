@@ -71,6 +71,7 @@ Gune berri batek normalean gelaren ordu-zona eta datu-basearen konexioa behar di
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Konexio iraunkorrak desgaituta daude lehenespenez. Gaitu itzazu benetako behar b
 
 ## URL eta alderantzizko proxy ezarpenak
 
+`db` erabiltzean, pasahitza berrezartzeko, ezarri URL publiko osoa `$url_base` aldagaian, protokoloa, ostalaria eta bidea barne. Bestela, esteka ezkutatu eta eskaerak saioa hasteko orrira bideratzen dira.
+
 MRBSk normalean eskaeratik ondorioztatzen du bere URLa. Alderantzizko proxy batek, bide-aurrizki batek edo ezohiko ostalari birtualaren konfigurazio batek informazio hori fidagaitz bihurtzen duenean, kopiatu dagozkion URL ezarpenak `systemdefaults.inc.php` fitxategitik eta ezarri oinarri publiko esplizitua.
 
 Kanpoko URLak erabiltzaileek ikusitako eskema eta ostalaria erabili behar ditu. Konfiguratu proxy eskema fidagarriak eta ostalariaren informazioa pasatzeko eta fidagarriak ez diren ostalariaren goiburuak baztertzeko.
@@ -133,6 +136,8 @@ URLaren portaera aldatu ondoren, probatu:
 - kiosko irteera estekak;
 - gune anitzeko estekak; eta
 - HTTP-to-HTTPS birzuzenketak.
+
+[Pasahitza berrezarri](../authentication/database.md)
 
 ## Autentifikazioa eta saioak
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Ez kopiatu adibideko erabiltzaileak edo pasahitzak ekoizpenera. Maparen administratzailearen sarbidea esplizituki eta probatu erabiltzaile arrunt bat eta baita administratzaile bat ere. Ikusi [Autentifikazioa](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+24 orduren ondorengo lehen eskaerak profila eguneratzen du. 0 tarteak eguneratzea desgaitzen du. PHP barne-kudeatzailearekin MRBS sistemak ez ditu saioak zifratzen.
 
 ## Sarbide kontrola
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

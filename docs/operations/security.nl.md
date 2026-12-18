@@ -4,7 +4,9 @@ De beveiliging hangt af van de webserver, PHP, de database, de MRBS-configuratie
 
 ## Houd software actueel
 
-MRBS 1.12.2 bevat beveiligingsoplossingen, waaronder bescherming tegen open omleidingen en vervalsing van verzoeken aan de serverzijde. Controleer latere releases en beveiligingsadviezen in plaats van 1.12.2 als permanent actueel te beschouwen.
+Bij agenda-import codeert MRBS de bestandsnamen vóór weergave om XSS te voorkomen.
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Releaseopmerkingen voor MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 Houd PHP, de database, de webserver en het besturingssysteem binnen de ondersteunde levenscycli van de leverancier.
 

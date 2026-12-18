@@ -29,13 +29,20 @@ Quando a aprovação está ativada, os administradores responsáveis analisam as
 
 ## Comportamento do administrador
 
-Os administradores ignoram tradicionalmente algumas políticas. MRBS 1.12.2 inclui a configuração para exigir que os administradores também obedeçam à política de reservas.
+Os administradores ignoram tradicionalmente algumas políticas. MRBS 1.13.3 inclui a configuração para exigir que os administradores também obedeçam à política de reservas.
 
 Utilize isto quando a política representa uma restrição operacional ou de segurança real, em vez de uma regra de conveniência.
 
 ## Isenções de política
 
 Os tipos de reserva específicos podem ser isentos dos limites selecionados. Mantenha as isenções restritas e documente por que razão existem.
+
+Ao alterar o tipo de reserva, o formulário volta a verificar a duração máxima. Defina separadamente as exceções para horas e períodos.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Teste os casos limite
 

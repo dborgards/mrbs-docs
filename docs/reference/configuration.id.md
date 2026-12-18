@@ -1,6 +1,6 @@
 # Referensi konfigurasi
 
-Halaman ini memetakan tugas umum ke grup pengaturan yang relevan di MRBS 1.12.2. Default resmi dan komentar mendetail tetap ada di `web/systemdefaults.inc.php` dan `web/areadefaults.inc.php` dari rilis 1.12.2.
+Halaman ini memetakan tugas umum ke grup pengaturan yang relevan di MRBS 1.13.3. Default resmi dan komentar mendetail tetap ada di `web/systemdefaults.inc.php` dan `web/areadefaults.inc.php` dari rilis 1.13.3.
 
 ## Pengaturan inti
 
@@ -12,6 +12,11 @@ Halaman ini memetakan tugas umum ke grup pengaturan yang relevan di MRBS 1.12.2.
 | Ubah awalan tabel | `$db_tbl_prefix` |
 | Tetapkan perilaku URL dasar | `$url_base` dan pengaturan URL terkait |
 | Aktifkan multisitus | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Penyetelan ulang kata sandi](../authentication/database.md)
+
+Untuk `db`, atur `$url_base` ke URL publik lengkap dengan protokol, host, dan jalur agar pengguna dapat mengatur ulang kata sandi. Jika tidak, tautan disembunyikan dan permintaan kembali ke halaman masuk.
 
 ## Kalender dan tampilan
 
@@ -24,6 +29,9 @@ Halaman ini memetakan tugas umum ke grup pengaturan yang relevan di MRBS 1.12.2.
 | Garis Waktu | `$show_timeline` |
 | Format tanggal dan waktu | `$datetime_formats` |
 | Modus kios | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Hapus `$clipped`. Tampilan bulanan tetap menggunakan `$clipped_month`.
 
 ## Autentikasi dan akses
 
@@ -36,6 +44,14 @@ Halaman ini memetakan tugas umum ke grup pengaturan yang relevan di MRBS 1.12.2.
 | Mewajibkan admin untuk mematuhi kebijakan | `$auth['admin_must_obey_policies']` |
 | Konfigurasikan LDAP | `$ldap_*` pengaturan |
 | Konfigurasikan SAML | `$auth['saml']` pengaturan |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Penyetelan ulang kata sandi | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+Permintaan pertama setelah 24 jam memperbarui profil. Interval 0 menonaktifkannya. Dengan pengelola internal PHP, MRBS tidak mengenkripsi data sesi.
 
 ## Surel
 
@@ -56,6 +72,7 @@ Halaman ini memetakan tugas umum ke grup pengaturan yang relevan di MRBS 1.12.2.
 | Pemisah dan pengkodean CSV | `$csv_*` pengaturan |
 | Kunci laporan publik | `$report_keys_enabled`, `$report_keys` |
 | Daftar izin area/ruangan publik | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Default wilayah
 
@@ -71,3 +88,5 @@ Halaman ini memetakan tugas umum ke grup pengaturan yang relevan di MRBS 1.12.2.
 - jenis pemesanan.
 
 Konfigurasikan area yang ada melalui antarmuka web.
+
+[Kebijakan pemesanan](../admin-guide/booking-policies.md) · `$exempt_types`

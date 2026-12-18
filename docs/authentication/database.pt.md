@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Ative esta opção para exigir endereços de correio eletrónico únicos. Verifique primeiro se existem duplicados.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Redefinição de palavra-passe
+
+Com `db`, a reposição da palavra-passe exige o URL público completo em `$url_base`, incluindo protocolo, servidor e caminho. Caso contrário, a ligação fica oculta e os pedidos regressam ao início de sessão.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 A redefinição da palavra-passe depende de um endereço de e-mail de utilizador válido e de e-mail de saída configurado corretamente. A chave de reposição tem uma vida útil limitada:
 

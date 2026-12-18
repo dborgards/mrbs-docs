@@ -1,12 +1,12 @@
 # Veelgestelde vragen
 
-Deze FAQ vat terugkerende vragen uit open en gesloten MRBS-supportissues samen. De antwoorden zijn getoetst aan MRBS 1.12.2; een oude oplossing is niet alleen opgenomen omdat die ooit in een issue werd genoemd.
+Deze FAQ vat terugkerende vragen uit open en gesloten MRBS-supportissues samen. De antwoorden zijn getoetst aan MRBS 1.13.3; een oude oplossing is niet alleen opgenomen omdat die ooit in een issue werd genoemd.
 
 ## Hoe deze FAQ is geselecteerd
 
 De beoordeling had betrekking op Issues met ten minste één van deze labels: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, en `custom view help`.
 
-Op 26 juli 2026 telde alleen het label `support request` al 3.076 issues: 1.590 open en 1.486 gesloten. Veel daarvan zijn geïmporteerde historische gevallen, eenmalige aanpassingen, functieverzoeken of vragen zonder bevestigd antwoord. Hieronder staan alleen terugkerende vragen met een antwoord dat nog bruikbaar is voor 1.12.2. De issuelinks vermelden de herkomst, maar vervangen de actuele configuratiereferentie niet.
+Op 26 juli 2026 telde alleen het label `support request` al 3.076 issues: 1.590 open en 1.486 gesloten. Veel daarvan zijn geïmporteerde historische gevallen, eenmalige aanpassingen, functieverzoeken of vragen zonder bevestigd antwoord. Hieronder staan alleen terugkerende vragen met een antwoord dat nog bruikbaar is voor 1.13.3. De issuelinks vermelden de herkomst, maar vervangen de actuele configuratiereferentie niet.
 
 ## Installatie en diagnose
 
@@ -164,7 +164,9 @@ Controleer in volgorde:
 4. de zomertijdovergang van de betreffende datum; en
 5. of de opgeslagen tijdstempel of alleen de weergave ervan verkeerd is.
 
-Gebruik een tijdzone IANA zoals `Europe/Berlin`, en geen vaste UTC-offset. Oude problemen vermelden versiespecifieke opmaakoplossingen; `$force_strftime` is geen instelling in MRBS 1.12.2 en mag niet worden gekopieerd uit [issue #3967](https://github.com/meeting-room-booking-system/mrbs-code/issues/3967). Zie [Problemen oplossen](../operations/troubleshooting.md).
+Gebruik een IANA-tijdzone zoals `Europe/Berlin`. De instelling `$force_strftime` wijzigt alleen de datumopmaak.
+
+[Problemen oplossen](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
 
 ### Hoe pas ik de Help-pagina en interfacetekst aan of vertaal ik deze?
 
@@ -202,7 +204,7 @@ Maak de tabellen van elke site met de schemascripts MRBS en pas het voorvoegsel 
 
 Nee. Voor verzoeken zoals het invoegen van extra ruimtetekst in een bepaalde kalenderindeling, het koppelen van anderszins onafhankelijke boekingen, het toevoegen van toegangsniveaus of het vervangen van de thema-architectuur kunnen codewijzigingen nodig zijn. Voordat u een patch van een ondersteuningsprobleem toepast:
 
-- controleer of 1.12.2 al een instel- of uitbreidingspunt heeft;
+- controleer of 1.13.3 al een instel- of uitbreidingspunt heeft;
 - bewaar de wijziging buiten gegenereerde bestanden en leveranciersbestanden;
 - tests toevoegen voor maken, bewerken, verwijderen, privacy en machtigingen; en
 - leg de aanpassing vast voor de volgende upgrade.

@@ -29,6 +29,7 @@ O nouă instalare necesită în mod normal:
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -36,6 +37,8 @@ $db_login = "mrbs";
 $db_password = "replace-this-password";
 $db_tbl_prefix = "mrbs_";
 ```
+
+[Resetarea parolei](../authentication/database.md) · `db` / `$url_base`
 
 ## Setări implicite de sistem și zonă
 

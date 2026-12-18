@@ -14,6 +14,22 @@ Planifiqueu una actualització de MRBS com a canvi d'aplicació i base de dades.
 
     No sobreescriviu la instal·lació suposant que els canvis locals es conservaran. Compareu la configuració amb el nou fitxer de mostra i torneu a aplicar intencionadament les personalitzacions necessàries.
 
+## 1.12.x → 1.13.3
+
+[Notes de la versió MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+Amb `db`, restablir la contrasenya requereix l’URL públic complet a `$url_base`, amb protocol, servidor i camí. Si falta, s’amaga l’enllaç i les sol·licituds tornen a l’inici de sessió.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- Amb `ext` i `nw`, passeu els arguments amb espais en una matriu. Les cadenes es divideixen pels espais en blanc, fins i tot entre cometes.
+- En exportar a CSV, s’afegeix un apòstrof davant dels textos que comencen per `=`, `+`, `-`, `@`, `TAB`, `CR`. Els números no canvien.
+- Suprimiu `$clipped`. La vista mensual encara fa servir `$clipped_month`.
+
+[Programa extern](../authentication/external.md) · [Recerca i informes](../user-guide/search-and-reports.md)
+
 ## Substituïu els fitxers de l'aplicació
 
 Instal·leu una còpia neta de la nova versió. Transferiu fitxers específics del lloc, no fitxers d'aplicacions antigues.
@@ -27,11 +43,15 @@ En particular:
 
 ## Actualització de la base de dades
 
+L’esquema estàndard es manté a la versió 82. No torneu a importar els scripts d’instal·lació.
+
 Les actualitzacions d'MRBS adapten automàticament els esquemes antics quan l'aplicació nova s'executa per primera vegada. El procés pot demanar credencials de base de dades amb permisos per modificar taules.
 
 Utilitzeu un compte d'actualització dedicat si el compte d'execució normal no pot canviar l'esquema.
 
 ## Verificació
+
+Comproveu el servidor i el camí de l’enllaç de restabliment rebut per correu. Reserveu alhora la mateixa sala i hora en dues sessions. Només s’ha d’acceptar una reserva.
 
 Després de l'actualització, proveu:
 

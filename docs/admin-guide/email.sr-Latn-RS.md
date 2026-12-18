@@ -4,7 +4,7 @@ Kada se rezervacija promeni, MRBS može da obavesti administratore, kontakt osob
 
 ## Izaberite način slanja
 
-MRBS 1.12.2 može da šalje poštu preko PHP mail, Sendmail, qmail ili SMTP. SMTP je obično najlakše dijagnostikovati i bezbedno podesiti.
+MRBS 1.13.3 može da šalje poštu preko PHP mail, Sendmail, qmail ili SMTP. SMTP je obično najlakše dijagnostikovati i bezbedno podesiti.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Napravite, promenite i izbrišite probnu rezervaciju. Proverite:
 - mail-server evidentira kada poruka ne stigne.
 
 Omogućite `$mail_settings['debug']` samo privremeno i osigurajte da izlaz za otklanjanje grešaka ne može da izloži akreditive korisnicima.
+
+[Resetovanje lozinke](../authentication/database.md) · `$url_base`

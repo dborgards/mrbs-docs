@@ -19,13 +19,20 @@ Os relatórios podem ser filtrados por:
 - descrição ou outros campos de reserva; e
 - campos personalizados adicionados ao banco de dados.
 
-O período de relatório padrão é de 60 dias em MRBS 1.12.2.
+O período de relatório padrão é de 60 dias em MRBS 1.13.3.
 
 ## Exportar
 
 Dependendo do relatório e da configuração da instalação, os resultados podem ser baixados como CSV, planilha ou outros formatos suportados.
 
 As entradas do calendário também podem ser exportadas como dados do iCalendar. Destina-se à troca com clientes de calendário e outros sistemas de agendamento.
+
+A exportação CSV adiciona um apóstrofo antes de textos que começam com `=`, `+`, `-`, `@`, `TAB`, `CR`. Os números não são alterados.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Relatórios públicos
 

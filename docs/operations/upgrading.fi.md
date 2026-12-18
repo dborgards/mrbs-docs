@@ -14,6 +14,22 @@ Suunnittele MRBS-päivitys sovelluksen ja tietokannan muutoksena.
 
     Älä korvaa vanhaa asennusta olettaen, että paikalliset muutokset säilyvät. Vertaa asetuksiasi uuteen mallitiedostoon ja ota tarkoitukselliset ohitukset uudelleen käyttöön.
 
+## 1.12.x → 1.13.3
+
+[MRBS 1.13.3:n julkaisutiedot](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+Kun käytössä on `db`, salasanan palautus edellyttää, että `$url_base` sisältää koko julkisen URL-osoitteen protokollasta palvelinnimeen ja polkuun. Muuten linkki piilotetaan ja pyynnöt ohjataan kirjautumissivulle.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- Anna välilyöntejä sisältävät argumentit taulukkona menetelmissä `ext` ja `nw`. Merkkijonot jaetaan tyhjemerkkien kohdalta myös lainausmerkkien sisällä.
+- CSV-vienti lisää heittomerkin tekstin eteen, jos teksti alkaa merkillä `=`, `+`, `-`, `@`, `TAB`, `CR`. Numerot eivät muutu.
+- Poista `$clipped`. Kuukausinäkymä käyttää edelleen asetusta `$clipped_month`.
+
+[Ulkoinen ohjelma](../authentication/external.md) · [Haku ja raportit](../user-guide/search-and-reports.md)
+
 ## Vaihda sovellustiedostot
 
 Asenna puhdas kopio uudesta julkaisusta. Siirrä eteenpäin sivustokohtaisia ​​tiedostoja, älä vanhoja sovellustiedostoja.
@@ -27,11 +43,15 @@ Erityisesti:
 
 ## Tietokannan päivitys
 
+Vakioskeeman versio on edelleen 82. Älä suorita asennuskomentosarjoja uudelleen.
+
 MRBS päivittää tuetut historialliset skeemat automaattisesti, kun sovellus suoritetaan ensimmäisen kerran. Se voi pyytää tietokannan valtuustietoja, joilla on oikeus muuttaa taulukoita.
 
 Käytä erillistä päivitystiliä, jos normaali ajonaikainen tili ei voi muuttaa skeemaa.
 
 ## Vahvistus
+
+Tarkista palautusviestin linkin palvelinnimi ja polku. Varaa sama tila samaksi ajaksi yhtä aikaa kahdessa istunnossa. Vain yhden varauksen tulee onnistua.
 
 Testaa päivityksen jälkeen:
 

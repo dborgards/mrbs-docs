@@ -30,6 +30,9 @@ Přihlašovací jméno se vyhledává podle nastaveného atributu uživatele a f
 - deaktivovaný účet; a
 - uživatelské jméno obsahující platné jiné znaky než ASCII, je-li to vhodné.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Skupiny a správci
 
 MRBS může k identifikaci a popisu uživatelů používat atributy adresáře a členství ve skupinách. Ověřte, že práce s vnořenými skupinami odpovídá vašemu adresáři, a zdokumentujte skupiny, které udělují oprávnění správce MRBS.

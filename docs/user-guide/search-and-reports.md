@@ -22,7 +22,7 @@ Reports can be filtered by:
 - description or other booking fields; and
 - custom fields added to the database.
 
-The default report period is 60 days in MRBS 1.12.2.
+The default report period is 60 days in MRBS 1.13.3.
 
 ## Export
 
@@ -31,6 +31,14 @@ downloaded as CSV, spreadsheet, or other supported formats.
 
 Calendar entries can also be exported as iCalendar data. This is intended for
 exchange with calendar clients and other scheduling systems.
+
+CSV exports prefix text starting with `=`, `+`, `-`, `@`, `TAB`, `CR` with an
+apostrophe. Numeric values stay unchanged. Check any downstream imports.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Public reports
 

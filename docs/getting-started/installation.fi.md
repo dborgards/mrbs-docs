@@ -4,13 +4,15 @@ MRBS-asennuksessa on kolme osaa: sovellustiedostot, tietokantataulukot ja sivust
 
 ## 1. Asenna sovellustiedostot
 
-Lataa MRBS 1.12.2 ja pura se verkkopalvelimen julkisen hakemiston ulkopuolelle. Julkaise `web/`-hakemiston sisältö URL-osoitteessa, jossa MRBS:n on tarkoitus olla käytettävissä.
+Lataa MRBS 1.13.3 ja pura se verkkopalvelimen julkisen hakemiston ulkopuolelle. Julkaise `web/`-hakemiston sisältö URL-osoitteessa, jossa MRBS:n on tarkoitus olla käytettävissä.
 
 Esimerkiksi:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Määritä verkkopalvelin siten, että `/var/www/mrbs` on sovelluksen dokumenttijuuri tai julkaistaan erillisenä polkuna.
@@ -57,6 +59,7 @@ Muokkaa `config.inc.php` ja aseta ainakin aikavyöhyke ja tietokantayhteys:
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 Pidä `config.inc.php` vain verkkopalvelintilin ja luotettujen järjestelmänvalvojien luettavissa, koska se sisältää tunnistetiedot.
+
+Kun käytössä on `db`, salasanan palautus edellyttää, että `$url_base` sisältää koko julkisen URL-osoitteen protokollasta palvelinnimeen ja polkuun. Muuten linkki piilotetaan ja pyynnöt ohjataan kirjautumissivulle.
 
 ## 4. Avaa MRBS
 

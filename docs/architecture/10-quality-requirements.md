@@ -54,4 +54,8 @@ mindmap
 - Time tests include DST gaps, DST overlaps, and multiple room timezones.
 - Upgrade tests start from representative historical schemas.
 - Static checks cover all PHP files and bundled compatibility-sensitive code.
-- Documentation builds in strict mode and checks all four language variants.
+- Two independent connections submit the same slot concurrently, then
+  verify the stored entries. Repeat with an import competing with an edit.
+- Password reset is unavailable without an absolute base URL. With one
+  configured, the email points to the public installation path.
+- Documentation builds in strict mode across all 32 language variants.

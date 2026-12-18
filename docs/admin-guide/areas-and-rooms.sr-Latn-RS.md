@@ -51,4 +51,4 @@ Promene u rasporedu uživo mogu uticati na to kako se prikazuju postojeće rezer
 
 MRBS može prikazati dodatne kolone baze podataka u sobama. Prilagođena polja zahtevaju promenu šeme i konfiguraciju za oznake ili opcije izbora.
 
-Prvo napravite rezervnu kopiju baze podataka i pratite pravila prilagođenog polja u originalnom dokumentu `INSTALL` za MRBS 1.12.2.
+Prvo napravite rezervnu kopiju baze podataka i pratite pravila prilagođenog polja u originalnom dokumentu [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) za MRBS 1.13.3.

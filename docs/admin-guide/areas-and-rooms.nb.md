@@ -51,4 +51,4 @@ Endringer i en live timeplan kan påvirke hvordan eksisterende bestillinger vise
 
 MRBS kan vise flere databasekolonner på rom. Egendefinerte felt krever skjemaendring og konfigurasjon for etiketter eller valgalternativer.
 
-Sikkerhetskopier databasen først og følg de egendefinerte feltreglene i det originale `INSTALL`-dokumentet for MRBS 1.12.2.
+Sikkerhetskopier databasen først og følg de egendefinerte feltreglene i det originale [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md)-dokumentet for MRBS 1.13.3.

@@ -19,13 +19,20 @@ A jelentések a következők szerint szűrhetők:
 - leírás vagy egyéb foglalási mezők; és
 - egyéni mezők hozzáadva az adatbázishoz.
 
-Az alapértelmezett jelentési időszak 60 nap az MRBS 1.12.2-ben.
+Az alapértelmezett jelentési időszak 60 nap az MRBS 1.13.3-ben.
 
 ## Exportálás
 
 A jelentéstől és a telepítés konfigurációjától függően az eredmények letölthetők CSV-ként, táblázatként vagy más támogatott formátumban.
 
 A naptárbejegyzések iCalendar-adatként is exportálhatók. Ez a naptárkliensekkel és más ütemezési rendszerekkel való cserére szolgál.
+
+A CSV-export aposztrófot tesz a következő karakterekkel kezdődő szövegek elé: `=`, `+`, `-`, `@`, `TAB`, `CR`. A számok változatlanok.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Nyilvános jelentések
 

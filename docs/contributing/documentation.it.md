@@ -49,4 +49,4 @@ Quando manca una traduzione, il sito utilizza la pagina inglese. Una traduzione 
 
 ## Ambito
 
-Questo albero della documentazione è rivolto a MRBS 1.12.2. Le modifiche che descrivono una versione successiva devono aggiornare l'ambito della versione visibile o essere sviluppate nella documentazione impostata per quella versione.
+Questo albero della documentazione è rivolto a MRBS 1.13.3. Le modifiche che descrivono una versione successiva devono aggiornare l'ambito della versione visibile o essere sviluppate nella documentazione impostata per quella versione.

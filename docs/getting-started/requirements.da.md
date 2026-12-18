@@ -1,6 +1,6 @@
 # Krav
 
-MRBS 1.12.2 er en PHP-applikation, der understøtter MySQL, MariaDB og PostgreSQL. Forbered webserveren og databasen, før du installerer filerne.
+MRBS 1.13.3 er en PHP-applikation, der understøtter MySQL, MariaDB og PostgreSQL. Forbered webserveren og databasen, før du installerer filerne.
 
 ## Understøttet platform
 
@@ -16,7 +16,9 @@ MRBS kan køre under enhver webserver, der understøttes af PHP. Apache, nginx m
 
 !!! note "Versionsomfang"
 
-    Dette er kravene, der blev offentliggjort sammen med MRBS 1.12.2. Dit operativsystem eller din databaseleverandør kan kræve nyere understøttede versioner.
+    Dette er kravene, der blev offentliggjort sammen med MRBS 1.13.3. Dit operativsystem eller din databaseleverandør kan kræve nyere understøttede versioner.
+
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
 
 ## PHP-udvidelser
 

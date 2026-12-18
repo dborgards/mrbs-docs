@@ -43,4 +43,7 @@ Konfigurasi situs juga dapat mengesampingkan tema, autentikasi, email, dan penga
 - Verifikasi mode kios dan laporan publik di setiap konteks situs.
 - Dokumentasikan awalan tabel untuk menghindari pemeliharaan lintas situs yang tidak disengaja.
 
-Autentikasi multisitus WordPress tidak didukung oleh integrasi MRBS 1.12.2.
+Autentikasi multisitus WordPress tidak didukung oleh integrasi MRBS 1.13.3.
+
+[Penyetelan ulang kata sandi](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

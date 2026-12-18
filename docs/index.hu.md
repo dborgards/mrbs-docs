@@ -6,7 +6,7 @@ hide:
 
 # Tárgyalótermek foglalása, papírmunka nélkül
 
-Az MRBS egy ingyenes, webalapú alkalmazás tárgyalók és egyéb megosztott erőforrások lefoglalására. Ez a kézikönyv a következőre vonatkozik: **MRBS 1.12.2**.
+Az MRBS egy ingyenes, webalapú alkalmazás tárgyalók és egyéb megosztott erőforrások lefoglalására. Ez a kézikönyv a következőre vonatkozik: **MRBS 1.13.3**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ Az MRBS egy ingyenes, webalapú alkalmazás tárgyalók és egyéb megosztott er
 
     1. Olvassa el a [frissítési útmutatót](operations/upgrading.md).
     2. Készítsen biztonsági másolatot az adatbázisról és a konfigurációról.
-    3. Tekintse át az [1.12.2 kiadási megjegyzéseit](reference/release-notes.md).
+    3. Tekintse át az [1.13.3 kiadási megjegyzéseit](reference/release-notes.md).
 
 === "Valamit konfigurálni kell"
 
@@ -64,7 +64,7 @@ Az MRBS egy ingyenes, webalapú alkalmazás tárgyalók és egyéb megosztott er
 
 !!! info "Kiadás-specifikus dokumentáció"
 
-    Ez a kézikönyv az MRBS 1.12.2. A beállítások és a viselkedés a fejlesztési ágban vagy a régebbi kiadásokban eltérhetnek.
+    Ez a kézikönyv az MRBS 1.13.3. A beállítások és a viselkedés a fejlesztési ágban vagy a régebbi kiadásokban eltérhetnek.
 
 ## Mit kínál az MRBS
 

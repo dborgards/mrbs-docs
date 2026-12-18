@@ -29,13 +29,20 @@ Onay etkinleştirildiğinde, sorumlu yöneticiler rezervasyonları onaylanmadan 
 
 ## Yönetici davranışı
 
-Yöneticiler geleneksel olarak bazı politikaları atlar. MRBS 1.12.2, yöneticilerin rezervasyon politikasına uymasını zorunlu kılacak yapılandırmayı da içerir.
+Yöneticiler geleneksel olarak bazı politikaları atlar. MRBS 1.13.3, yöneticilerin rezervasyon politikasına uymasını zorunlu kılacak yapılandırmayı da içerir.
 
 Politikanın bir kolaylık kuralı yerine gerçek bir operasyonel veya güvenlik kısıtlamasını temsil ettiği durumlarda bunu kullanın.
 
 ## Politika muafiyetleri
 
 Belirli rezervasyon türleri seçilen limitlerden muaf tutulabilir. Muafiyetleri dar tutun ve bunların neden var olduğunu belgeleyin.
+
+Rezervasyon türü değiştiğinde form azami süreyi yeniden denetler. Saat ve dönem istisnalarını ayrı ayrı ayarlayın.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Sınır durumlarını test edin
 

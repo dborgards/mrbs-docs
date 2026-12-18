@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Volba vyžaduje jedinečné e-mailové adresy. Před zapnutím zkontrolujte duplicity.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Obnova hesla
+
+Pro obnovu hesla u `db` zadejte do `$url_base` úplnou veřejnou adresu URL včetně protokolu, hostitele a cesty. Jinak odkaz zmizí a žádosti se přesměrují na přihlášení.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Obnova hesla vyžaduje platnou e-mailovou adresu uživatele a správně nastavené odesílání pošty. Klíč pro obnovení má omezenou platnost:
 

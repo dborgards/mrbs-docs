@@ -33,7 +33,27 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Cette option impose des adresses e-mail uniques. Vérifier les doublons avant de
+l’activer.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
+Cette option est désactivée par défaut. La comparaison ignore la casse. Pour
+Gmail, elle ignore les points avant le @ et considère gmail.com et googlemail.com
+comme équivalents. La réinitialisation interdit de reprendre le mot de passe d’un
+autre compte ayant la même adresse.
+
 ## Réinitialisation du mot de passe
+
+Avec `db`, la réinitialisation du mot de passe exige une URL publique complète
+dans `$url_base`, avec protocole, hôte et chemin d’installation. Sinon le lien
+disparaît et toute demande renvoie à la page de connexion.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Elle exige une adresse valide et un courrier sortant correctement configuré.
 La clé a une durée limitée :
@@ -43,6 +63,10 @@ $auth['db']['reset_key_expiry'] = 60 * 60 * 24;
 ```
 
 Tester tout le processus avant d’en dépendre pour récupérer un compte.
+
+Vérifier que le lien reçu par e-mail mène au site public, même derrière un proxy.
+Ne pas recopier d’en-tête de requête dans la configuration. Tester le lien après
+déconnexion.
 
 ## Suppression d’un utilisateur
 

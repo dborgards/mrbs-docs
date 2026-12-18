@@ -30,6 +30,9 @@ A bejelentkezési név a konfigurált felhasználói attribútum és szűrő has
 - letiltott fiók; és
 - adott esetben érvényes, nem ASCII karaktereket tartalmazó felhasználónév.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Csoportok és rendszergazdák
 
 Az MRBS címtárattribútumokat és csoporttagságot használhat a felhasználók azonosítására vagy leírására. Győződjön meg arról, hogy a beágyazott csoport viselkedése megegyezik a címtárával, és dokumentálja, hogy mely csoportok biztosítják az MRBS adminisztrációt.

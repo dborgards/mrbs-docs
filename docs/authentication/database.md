@@ -33,7 +33,27 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Enable this option to require unique email addresses. Check existing accounts for
+duplicates first.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
+This option is off by default. Address comparisons ignore case. For Gmail, dots in
+the local part are ignored and gmail.com and googlemail.com are treated as
+equivalent. When multiple accounts share an address, resetting a password cannot
+give them the same password.
+
 ## Password reset
+
+With `db`, password reset requires the full public URL in `$url_base`, including
+scheme, host and installation path. Otherwise the login form hides the link and
+reset requests return to login.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Password reset depends on a valid user email address and correctly configured
 outgoing mail. The reset key has a limited lifetime:
@@ -43,6 +63,9 @@ $auth['db']['reset_key_expiry'] = 60 * 60 * 24;
 ```
 
 Test the entire reset flow before relying on it for account recovery.
+
+Check that the reset URL points to the public site even behind a proxy. Never copy
+a request header into the configuration. Test the link while signed out.
 
 ## User deletion
 

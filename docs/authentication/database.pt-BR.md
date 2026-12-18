@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Ative esta opção para exigir endereços de e-mail exclusivos. Antes disso, verifique se há duplicatas.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Redefinição de senha
+
+Com `db`, para redefinir a senha, informe em `$url_base` a URL pública completa com protocolo, host e caminho. Caso contrário, o link fica oculto e as solicitações voltam à página de login.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 A redefinição de senha depende de um endereço de e-mail de usuário válido e de e-mail de saída configurado corretamente. A chave de redefinição tem vida útil limitada:
 

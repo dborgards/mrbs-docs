@@ -4,13 +4,15 @@ MRBS instalacija ima tri dela: datoteke aplikacije, tabele baze podataka i konfi
 
 ## 1. Instalirajte datoteke aplikacije
 
-Preuzmite izdanje MRBS 1.12.2 i raspakujte ga van korena veba. Objavite sadržaj njegovog direktorijuma `web/` na URL adresi gde bi MRBS trebalo da bude dostupno.
+Preuzmite izdanje MRBS 1.13.3 i raspakujte ga van korena veba. Objavite sadržaj njegovog direktorijuma `web/` na URL adresi gde bi MRBS trebalo da bude dostupno.
 
 na primer:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Konfigurišite veb server tako da `/var/www/mrbs` bude koren dokumenta aplikacije ili da bude izložen kao namenska putanja.
@@ -57,6 +59,7 @@ Uredite `config.inc.php` i postavite barem vremensku zonu i vezu sa bazom podata
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 Neka `config.inc.php` bude čitljiv samo od strane naloga veb servera i pouzdanih administratora jer sadrži akreditive.
+
+Za resetovanje lozinke uz `db` unesite u `$url_base` punu javnu URL adresu sa protokolom, imenom servera i putanjom. U suprotnom se veza skriva, a zahtevi vraćaju na prijavu.
 
 ## 4. Otvori MRBS
 

@@ -43,4 +43,7 @@ A webhely konfigurációja felülírhatja a témát, a hitelesítést, a levelez
 - Ellenőrizze a kioszk módot és a nyilvános jelentéseket az egyes webhelyek kontextusában.
 - Dokumentálja a táblaelőtagokat, hogy a karbantartás véletlenül se érintsen más webhelyet.
 
-A WordPress többhelyes hitelesítését az MRBS 1.12.2-es integráció nem támogatja.
+A WordPress többhelyes hitelesítését az MRBS 1.13.3-es integráció nem támogatja.
+
+[Jelszó visszaállítása](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

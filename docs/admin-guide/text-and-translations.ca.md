@@ -44,6 +44,15 @@ Les cadenes traduïbles poden contenir marcadors de `printf`, com ara `%s` i `%d
 
 Preserveu també els fragments HTML deliberats, la semàntica de puntuació i els espais circumdants. Proveu les cadenes amb recomptes de zero, un i molts si escau.
 
+Feu servir MessageFormatter amb `other` per als plurals. Sense `intl` només hi ha `one` per a 1 i `other`. Les substitucions amb `sprintf` continuen funcionant.
+
+```php
+$vocab_override['en']['duration_hours'] =
+    '{0, plural, one {# hour} other {# hours}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+
 ## Seleccioneu l'idioma d'execució
 
 Per defecte, MRBS tria un idioma al navegador:
@@ -89,7 +98,7 @@ Llavors:
 php -l web/lang/lang.xx
 ```
 
-MRBS carrega primer el fitxer anglès de referència i després la llengua seleccionada; per tant, les claus que hi faltin es mostraran en anglès.
+MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang.en`
 
 ### Comproveu la integritat
 

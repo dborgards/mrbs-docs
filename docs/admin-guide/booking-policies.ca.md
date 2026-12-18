@@ -29,13 +29,20 @@ Quan l'aprovació està activada, els administradors responsables revisen les re
 
 ## Comportament de l'administrador
 
-Els administradors tradicionalment obvien algunes polítiques. MRBS 1.12.2 inclou una configuració perquè els administradors també compleixin la política de reserves.
+Els administradors tradicionalment obvien algunes polítiques. MRBS 1.13.3 inclou una configuració perquè els administradors també compleixin la política de reserves.
 
 Utilitzeu-ho quan la política representi una restricció operativa o de seguretat real en lloc d'una regla de conveniència.
 
 ## Exempcions de polítiques
 
 Els tipus de reserva específics poden estar exempts dels límits seleccionats. Manteniu les exempcions limitades i documenteu per què existeixen.
+
+El formulari torna a comprovar la durada màxima quan canvia el tipus de reserva. Definiu les excepcions per separat per a hores i períodes.
+
+```php
+$exempt_types['max_duration_secs'] = ['A'];
+$exempt_types['max_duration_periods'] = ['B'];
+```
 
 ## Prova dels casos límit
 

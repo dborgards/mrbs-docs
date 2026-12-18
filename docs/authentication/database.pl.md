@@ -31,7 +31,19 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Włącz tę opcję, aby wymagać unikalnych adresów e-mail. Najpierw sprawdź duplikaty.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
 ## Resetowanie hasła
+
+Przy `db` resetowanie hasła wymaga pełnego publicznego adresu URL w `$url_base` z protokołem, hostem i ścieżką. W przeciwnym razie łącze znika, a żądania wracają do strony logowania.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Resetowanie hasła zależy od prawidłowego adresu e-mail użytkownika i prawidłowo skonfigurowanej poczty wychodzącej. Klucz resetowania ma ograniczoną żywotność:
 

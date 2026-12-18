@@ -71,6 +71,7 @@ Un site nou are nevoie în mod normal de un fus orar al sălii și o conexiune l
 ```php
 $timezone = 'Europe/Berlin';
 
+$url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
@@ -121,6 +122,8 @@ Conexiunile persistente sunt dezactivate implicit. Activați-le numai după măs
 
 ## Setări URL și proxy invers
 
+Pentru `db`, resetarea parolei necesită în `$url_base` adresa URL publică completă, cu protocol, gazdă și cale. Altfel, linkul este ascuns, iar cererile revin la autentificare.
+
 MRBS își derivă de obicei adresa URL din solicitare. Când un proxy invers, un prefix de cale sau o configurare neobișnuită a gazdei virtuale face acest lucru nesigur, copiați setările URL relevante din `systemdefaults.inc.php` și setați o bază publică explicită.
 
 Adresa URL externă trebuie să utilizeze schema și gazda văzute de utilizatori. Configurați proxy-ul pentru a transmite informații despre schemă și gazdă de încredere și pentru a respinge anteturile gazdei care nu sunt de încredere.
@@ -133,6 +136,8 @@ După modificarea comportamentului adresei URL, testați:
 - legături de ieșire la chioșc;
 - link-uri multisite; şi
 - redirecționări HTTP-to-HTTPS.
+
+[Resetarea parolei](../authentication/database.md)
 
 ## Autentificare și sesiuni
 
@@ -151,6 +156,13 @@ $auth["session"] = "php";
 ```
 
 Nu copiați exemple de utilizatori sau parole în producție. Hartă accesul administratorului în mod explicit și testează un utilizator normal, precum și un administrator. Vezi [Autentificare](../authentication/index.md).
+
+```php
+$auth['session_php']['user_refresh_interval'] = 24 * 3600;
+$auth['session_php']['use_internal_php_handler'] = false;
+```
+
+Prima cerere după 24 de ore actualizează profilul. Intervalul 0 dezactivează verificarea. Cu gestionarul intern PHP, MRBS nu criptează sesiunile.
 
 ## Control acces
 
@@ -328,6 +340,7 @@ namespace MRBS;
 
 // Timezone
 $timezone = 'Europe/Berlin';
+$url_base = "https://example.org/mrbs";
 
 // Database
 $dbsys = 'mysql';

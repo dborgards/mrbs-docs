@@ -16,6 +16,9 @@ Med standardautentiseringsmetoden `db` lagras användare och åtkomstnivåer i d
 
 Administratörer kan skapa användare, ändra åtkomstnivåer, återställa lösenord och hantera skyddade profilfält.
 
+[Databasautentisering](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## Externa användare
 
 Med LDAP, SAML, WordPress, Joomla eller annan extern leverantör hanteras autentiseringsuppgifter utanför MRBS. MRBS behöver fortfarande ett sätt att identifiera administratörer, vanligtvis genom konfiguration, externa grupper, roller eller attribut.
@@ -28,7 +31,7 @@ Områdes- och rumskontakter kan ta emot aviseringar och, beroende på policy, ha
 
 ## Begränsa kapaciteten
 
-MRBS 1.12.2 innehåller inställningar för att begränsa:
+MRBS 1.13.3 innehåller inställningar för att begränsa:
 
 - allmänhetens tillgång;
 - vem kan skapa bokningar;

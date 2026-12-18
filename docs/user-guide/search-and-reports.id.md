@@ -19,13 +19,20 @@ Laporan dapat disaring berdasarkan:
 - deskripsi atau kolom pemesanan lainnya; dan
 - bidang khusus ditambahkan ke database.
 
-Periode laporan default adalah 60 hari di MRBS 1.12.2.
+Periode laporan default adalah 60 hari di MRBS 1.13.3.
 
 ## Ekspor
 
 Bergantung pada laporan dan konfigurasi instalasi, hasilnya dapat diunduh sebagai CSV, spreadsheet, atau format lain yang didukung.
 
 Entri kalender juga dapat diekspor sebagai data iCalendar. Hal ini dimaksudkan untuk pertukaran dengan klien kalender dan sistem penjadwalan lainnya.
+
+Ekspor CSV menambahkan apostrof sebelum teks yang diawali `=`, `+`, `-`, `@`, `TAB`, `CR`. Angka tidak berubah.
+
+```text
+@team  →  '@team
+-12    →  -12
+```
 
 ## Laporan publik
 

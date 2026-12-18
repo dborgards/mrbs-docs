@@ -33,7 +33,27 @@ $auth['db']['protected_fields'] = array(
 );
 ```
 
+Esta opción exige direcciones de correo únicas. Comprobar si hay duplicados antes
+de activarla.
+
+```php
+$auth['db']['unique_email'] = true;
+```
+
+La opción está desactivada por defecto. Se ignoran las mayúsculas y minúsculas. En
+Gmail también se ignoran los puntos antes de @ y se consideran equivalentes
+gmail.com y googlemail.com. Al restablecer la contraseña de una cuenta no se
+permite repetir la de otra con el mismo correo.
+
 ## Restablecer contraseña
+
+Con `db`, para restablecer la contraseña se necesita la URL pública completa en
+`$url_base`, incluidos el protocolo, el servidor y la ruta de instalación. De lo
+contrario, se oculta el enlace y la solicitud vuelve al inicio de sesión.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
 
 Requiere un correo válido y envío saliente bien configurado. La clave tiene
 vida limitada:
@@ -43,6 +63,10 @@ $auth['db']['reset_key_expiry'] = 60 * 60 * 24;
 ```
 
 Pruebe el flujo completo antes de depender de él para recuperar cuentas.
+
+Comprobar que el enlace del correo apunta al sitio público incluso detrás de un
+proxy. No copiar cabeceras de la solicitud en la configuración. Probar el enlace
+sin iniciar sesión.
 
 ## Eliminar usuarios
 

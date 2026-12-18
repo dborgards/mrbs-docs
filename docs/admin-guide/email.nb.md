@@ -4,7 +4,7 @@ MRBS kan varsle administratorer, romkontakter, bestillingsskapere og andre motta
 
 ## Velg sendemetode
 
-MRBS 1.12.2 støtter PHP mail, Sendmail, qmail og SMTP. SMTP er vanligvis det enkleste alternativet å feilsøke og sikre.
+MRBS 1.13.3 støtter PHP mail, Sendmail, qmail og SMTP. SMTP er vanligvis det enkleste alternativet å feilsøke og sikre.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -69,3 +69,5 @@ Opprett, endre og slett en testbestilling. Sjekk:
 - e-postserver logger når en melding ikke kommer.
 
 Aktiver `$mail_settings['debug']` bare midlertidig og sørg for at feilsøkingsutdata ikke kan eksponere legitimasjon for brukere.
+
+[Tilbakestill passord](../authentication/database.md) · `$url_base`

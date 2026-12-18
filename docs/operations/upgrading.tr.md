@@ -14,6 +14,22 @@ MRBS yükseltmesini hem uygulama hem de veritabanı değişikliği olarak ele al
 
     Kurulumun üzerine yazmayın ve yerel değişikliklerin geçerli olacağını varsayın. Yapılandırmanızı yeni örnekle karşılaştırın ve kasıtlı geçersiz kılmaları yeniden uygulayın.
 
+## 1.12.x → 1.13.3
+
+[MRBS 1.13.3 sürüm notları](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+
+`db` ile parola sıfırlamak için `$url_base` değerine protokol, sunucu adı ve yolu içeren tam genel URL’yi girin. Aksi halde bağlantı gizlenir ve istekler giriş sayfasına yönlendirilir.
+
+```php
+$url_base = "https://example.org/mrbs";
+```
+
+- `ext` ve `nw` için boşluk içeren bağımsız değişkenleri dizi olarak iletin. Metinler tırnak içinde bile boşluklardan bölünür.
+- CSV dışa aktarımı `=`, `+`, `-`, `@`, `TAB`, `CR` ile başlayan metinlerin başına tek tırnak ekler. Sayılar değişmez.
+- `$clipped` ayarını kaldırın. Aylık görünüm hâlâ `$clipped_month` ayarını kullanır.
+
+[Harici program](../authentication/external.md) · [Arama ve raporlar](../user-guide/search-and-reports.md)
+
 ## Uygulama dosyalarını değiştirin
 
 Yeni sürümün temiz bir kopyasını yükleyin. Eski uygulama dosyalarını değil, siteye özel dosyaları iletin.
@@ -27,11 +43,15 @@ Yeni sürümün temiz bir kopyasını yükleyin. Eski uygulama dosyalarını de�
 
 ## Veritabanı yükseltmesi
 
+Standart şema sürümü 82 olarak kalır. Kurulum betiklerini yeniden çalıştırmayın.
+
 MRBS uygulama ilk çalıştırıldığında desteklenen geçmiş şemaları otomatik olarak yükseltir. Tabloları değiştirme haklarına sahip veritabanı kimlik bilgileri isteyebilir.
 
 Uygulamanın normal veritabanı hesabı şemayı değiştiremiyorsa yükseltme için ayrı bir hesap kullanın.
 
 ## Doğrulama
+
+Sıfırlama bağlantısındaki sunucu adını ve yolu denetleyin. İki oturumda aynı salonu aynı saat için eşzamanlı olarak ayırtın. Yalnızca bir rezervasyon başarılı olmalıdır.
 
 Yükseltmeden sonra şunları test edin:
 

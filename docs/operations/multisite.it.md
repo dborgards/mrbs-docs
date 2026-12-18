@@ -43,4 +43,7 @@ La configurazione del sito può anche sovrascrivere tema, autenticazione, posta 
 - Verifica la modalità tutto schermo e i report pubblici in ogni contesto del sito.
 - Documenta i prefissi delle tabelle per evitare interventi accidentali sul sito sbagliato.
 
-L'autenticazione multisito di WordPress non è supportata dall'integrazione MRBS 1.12.2.
+L'autenticazione multisito di WordPress non è supportata dall'integrazione MRBS 1.13.3.
+
+[Reimpostazione della password](../authentication/database.md) · `$url_base` →
+`reset_password.php?…&site=example`

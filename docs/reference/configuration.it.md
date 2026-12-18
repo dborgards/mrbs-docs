@@ -1,6 +1,6 @@
 # Riferimento alla configurazione
 
-Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in MRBS 1.12.2. I valori predefiniti autorevoli e i commenti dettagliati rimangono in `web/systemdefaults.inc.php` e `web/areadefaults.inc.php` dalla versione 1.12.2.
+Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in MRBS 1.13.3. I valori predefiniti autorevoli e i commenti dettagliati rimangono in `web/systemdefaults.inc.php` e `web/areadefaults.inc.php` dalla versione 1.13.3.
 
 ## Impostazioni principali
 
@@ -12,6 +12,11 @@ Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in 
 | Modifica il prefisso della tabella | `$db_tbl_prefix` |
 | Imposta il comportamento dell'URL di base | `$url_base` e relative impostazioni URL |
 | Abilita multisito | `$multisite` |
+| OPcache | `$debug_opcache_reset = false` (`$debug`) |
+
+[Reimpostazione della password](../authentication/database.md)
+
+Con `db`, per reimpostare la password occorre indicare in `$url_base` l’URL pubblico completo di protocollo, host e percorso. Altrimenti il collegamento è nascosto e le richieste tornano alla pagina di accesso.
 
 ## Calendario e visualizzazione
 
@@ -24,6 +29,9 @@ Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in 
 | Cronologia | `$show_timeline` |
 | Formati di data e ora | `$datetime_formats` |
 | Modalità chiosco | `$kiosk_mode_enabled` |
+| ICU / `strftime` | `$force_strftime = false` |
+
+Rimuovere `$clipped`. La vista mensile usa ancora `$clipped_month`.
 
 ## Autenticazione e accesso
 
@@ -36,6 +44,14 @@ Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in 
 | Richiedere agli amministratori di rispettare la politica | `$auth['admin_must_obey_policies']` |
 | Configura LDAP | `$ldap_*` impostazioni |
 | Configura SAML | `$auth['saml']` impostazioni |
+| `auth_basic` | `$auth['auth_basic']['passwd_file']` |
+| `ext`, `nw` | `$auth['prog']`, `$auth['params']` |
+| `db` | `$auth['db']['unique_email'] = false` |
+| `db` · Reimpostazione della password | `$auth['db']['reset_key_expiry'] = 86400` |
+| `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
+| `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+
+La prima richiesta dopo 24 ore aggiorna il profilo. L’intervallo 0 disattiva il controllo. Con il gestore interno di PHP, MRBS non cifra le sessioni.
 
 ## E-mail
 
@@ -56,6 +72,7 @@ Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in 
 | Separatori e codifica CSV | `$csv_*` impostazioni |
 | Chiavi di rapporto pubbliche | `$report_keys_enabled`, `$report_keys` |
 | Lista consentita per aree/sale pubbliche | `$report_open_areas`, `$report_open_rooms` |
+| `report.php` · GET | `$report_unauthenticated_get_enabled = false` |
 
 ## Impostazioni predefinite dell'area
 
@@ -71,3 +88,5 @@ Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in 
 - tipologie di prenotazione.
 
 Configura le aree esistenti tramite l'interfaccia web.
+
+[Politiche di prenotazione](../admin-guide/booking-policies.md) · `$exempt_types`

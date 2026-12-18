@@ -61,6 +61,9 @@ Die Bestätigung ist eine getrennte Funktion. Je nach Konfiguration müssen
 Benutzer ihre Buchung bestätigen oder Administratoren können Erinnerungen
 versenden.
 
+Nur Buchungsadministratoren dürfen weitere Informationen anfordern. Normale
+Benutzer können Administratoren nur an eigene Buchungen erinnern.
+
 ## Registrierung
 
 Ist die Registrierung aktiviert, kann eine Buchung bis zu einer festgelegten

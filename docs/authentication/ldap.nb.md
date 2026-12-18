@@ -30,6 +30,9 @@ Påloggingsnavnet finner du ved å bruke det konfigurerte brukerattributtet og f
 - en deaktivert konto; og
 - et brukernavn som inneholder gyldige ikke-ASCII-tegn, hvis aktuelt.
 
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+· `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
+
 ## Grupper og administratorer
 
 MRBS kan bruke katalogattributter og gruppemedlemskap for å identifisere eller beskrive brukere. Sørg for at atferd med nestede grupper samsvarer med katalogen din og dokumentet hvilke grupper som gir MRBS administrasjon.

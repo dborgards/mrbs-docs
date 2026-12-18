@@ -19,6 +19,9 @@ in the MRBS database and managed through the user administration interface.
 Administrators can create users, change access levels, reset passwords, and
 manage protected profile fields.
 
+[Database authentication](../authentication/database.md) ·
+`$auth['db']['unique_email']`
+
 ## External users
 
 With LDAP, SAML, WordPress, Joomla, or another external provider, credentials
@@ -36,7 +39,7 @@ work without granting system-wide administration.
 
 ## Restrict capabilities
 
-MRBS 1.12.2 includes settings for restricting:
+MRBS 1.13.3 includes settings for restricting:
 
 - public access;
 - who can create bookings;

@@ -4,13 +4,15 @@ Az MRBS telepítés három részből áll: alkalmazásfájlokból, adatbázistá
 
 ## 1. Telepítse az alkalmazásfájlokat
 
-Töltse le az MRBS 1.12.2-es kiadást, és csomagolja ki a webgyökéren kívül. Tegye közzé a `web/` könyvtár tartalmát azon az URL-címen, ahol az MRBS elérhetőnek kell lennie.
+Töltse le az MRBS 1.13.3-es kiadást, és csomagolja ki a webgyökéren kívül. Tegye közzé a `web/` könyvtár tartalmát azon az URL-címen, ahol az MRBS elérhetőnek kell lennie.
 
 Például:
 
 ```console
-tar -xzf mrbs-1.12.2.tar.gz
-cp -R mrbs-1.12.2/web /var/www/mrbs
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
+tar -xzf mrbs-1.13.3.tar.gz
+cd mrbs-code-1.13.3
+cp -R web /var/www/mrbs
 ```
 
 Állítsa be a webszervert úgy, hogy a `/var/www/mrbs` legyen az alkalmazás dokumentumának gyökere, vagy dedikált elérési útként legyen látható.
@@ -57,6 +59,7 @@ Szerkessze a `config.inc.php`-t, és állítsa be legalább az időzónát és a
 ```php
 $timezone = "Europe/Berlin";
 
+$url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
@@ -72,6 +75,8 @@ $dbsys = "pgsql";
 ```
 
 A `config.inc.php` csak a webszerver-fiók és a megbízható rendszergazdák számára legyen olvasható, mert hitelesítő adatokat tartalmaz.
+
+A `db` használatakor a jelszó visszaállításához az `$url_base` értéke a teljes nyilvános URL legyen protokollal, gépnévvel és útvonallal. Máskülönben a hivatkozás eltűnik, és a kérés a bejelentkezéshez irányít.
 
 ## 4. Nyissa meg az MRBS-t
 

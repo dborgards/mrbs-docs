@@ -4,7 +4,9 @@
 
 ## ソフトウェアを最新の状態に保つ
 
-MRBS 1.12.2 には、オープン リダイレクトやサーバー側のリクエスト フォージェリに対する保護などのセキュリティ修正が含まれています。 1.12.2 を永続的に最新のものとして扱うのではなく、以降のリリースとセキュリティ アドバイザリを監視します。
+カレンダーのインポート時に MRBS はファイル名をエスケープしてから表示し、XSS を防ぎます。
+
+[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 リリースノート](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
 
 PHP、データベース、Web サーバー、およびオペレーティング システムは、サポートされているベンダーのライフサイクル内に維持してください。
 
