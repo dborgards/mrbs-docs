@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {# Resolve preferences before Material reads the palette and draws the page. #}
+  <script src="{{ 'javascripts/preferences.js' | url }}"></script>
+{% endblock %}
