@@ -1,16 +1,8 @@
 *~
 *.bak
-web/config.inc.php.*
-web/css/custom.css
-web/config.inc.php
-
-/.settings
-/.project
-/.buildpath
+.DS_Store
+__pycache__/
 /.idea
-/hg-code.iml
-/nbproject
-/.vs
 
 # Documentation build output
 /site/

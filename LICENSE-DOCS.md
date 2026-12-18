@@ -14,9 +14,11 @@ the same license.
 This documentation license does not change the licensing of:
 
 - MRBS software or source-code excerpts, which remain under the GNU General
-  Public License version 2 as described in `COPYING`;
+  Public License version 2 as described in [COPYING][gpl],
 - third-party components or material, which remain under their respective
-  license terms documented in `LICENSE`; or
+  license terms documented in [LICENSE][third-party], or
 - names, logos, or trademarks.
 
 [cc-by-sa]: https://creativecommons.org/licenses/by-sa/4.0/
+[gpl]: https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/COPYING
+[third-party]: https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LICENSE

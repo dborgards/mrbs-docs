@@ -133,7 +133,7 @@ Language metadata and translation-provider target codes are defined in
 `LANGUAGES`. Navigation labels are defined in `NAV_LABELS`. Reviewed MRBS terms
 and corrections for recurring machine-translation mistakes are defined in
 `MANUAL_TERMS` and `LANGUAGE_REFINEMENTS`; keep them aligned with the
-application strings in `web/lang/`.
+application strings in [the MRBS language files](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.13.3/web/lang).
 
 European and Brazilian Portuguese deliberately use separate translation target
 codes. Do not collapse them to the generic `pt` target: doing so can produce
