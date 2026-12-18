@@ -1,9 +1,9 @@
 site_name: MRBS Manual
 site_description: Installation, administration, and user documentation for MRBS 1.13.3
 site_url: https://docs.mrbs.onl/
-repo_url: https://github.com/dborgards/mrbs-docs
-repo_name: dborgards/mrbs-docs
-edit_uri: edit/main/docs/
+repo_url: https://github.com/meeting-room-booking-system/mrbs-code
+repo_name: meeting-room-booking-system/mrbs-code
+edit_uri: https://github.com/dborgards/mrbs-docs/edit/main/docs/
 
 docs_dir: docs
 site_dir: site
@@ -1827,7 +1827,7 @@ extra:
       name: MRBS on GitHub
 
 copyright: >
-  Documentation for MRBS 1.13.3 ·
+  <a href="https://github.com/dborgards/mrbs-docs">Documentation for MRBS 1.13.3</a> ·
   <a href="https://creativecommons.org/licenses/by-sa/4.0/">
     CC BY-SA 4.0
   </a>
