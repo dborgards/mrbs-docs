@@ -13,10 +13,10 @@ $auth["session"] = "php";
 
 Настройте серверы каталогов, версию протокола, транспортную безопасность, базовое отличительное имя и фильтры поиска в `config.inc.php`. Скопируйте соответствующие настройки LDAP из `systemdefaults.inc.php` перед их изменением.
 
-Предпочитаю зашифрованный транспорт:
+По умолчанию для входа в LDAP с паролем требуется LDAPS или StartTLS. При сбое StartTLS соединение всегда отклоняется.
 
-- LDAPS, где поддерживается; или
-- LDAP с помощью StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Установите и проверьте цепочку сертификатов сервера каталогов. Не отключайте проверку, чтобы обойти проблему с сертификатом.
 
@@ -30,7 +30,7 @@ $auth["session"] = "php";
 - отключенный аккаунт; и
 - имя пользователя, содержащее допустимые символы, отличные от ASCII, если применимо.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Группы и администраторы

@@ -1,12 +1,12 @@
 # Preguntes freqüents
 
-Aquest document de preguntes freqüents resumeix temes recurrents de les incidències de suport d'MRBS, tant obertes com tancades. Les respostes s'han contrastat amb MRBS 1.13.3; una solució provisional antiga no s'hi inclou només perquè aparegués una vegada en una incidència.
+Aquest document de preguntes freqüents resumeix temes recurrents de les incidències de suport d'MRBS, tant obertes com tancades. Les respostes s'han contrastat amb MRBS 1.14.0; una solució provisional antiga no s'hi inclou només perquè aparegués una vegada en una incidència.
 
 ## Com es va seleccionar aquesta PMF
 
 La revisió va incloure les incidències que tenien com a mínim una d'aquestes etiquetes: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` o `custom view help`.
 
-El 26 de juliol de 2026, només l'etiqueta `support request` contenia 3.076 incidències: 1.590 d'obertes i 1.486 de tancades. Moltes corresponen a casos històrics importats, personalitzacions puntuals, sol·licituds de funcions o preguntes sense una resposta confirmada. A continuació només s'inclouen les preguntes recurrents amb una resposta que encara és útil per a la versió 1.13.3. Els enllaços a les incidències indiquen la procedència, però no substitueixen la referència de configuració actual.
+El 26 de juliol de 2026, només l'etiqueta `support request` contenia 3.076 incidències: 1.590 d'obertes i 1.486 de tancades. Moltes corresponen a casos històrics importats, personalitzacions puntuals, sol·licituds de funcions o preguntes sense una resposta confirmada. A continuació només s'inclouen les preguntes recurrents amb una resposta que encara és útil per a la versió 1.14.0. Els enllaços a les incidències indiquen la procedència, però no substitueixen la referència de configuració actual.
 
 ## Instal·lació i diagnosi
 
@@ -150,7 +150,7 @@ Vegeu [incidència #3795](https://github.com/meeting-room-booking-system/mrbs-co
 
 ### Pot MRBS enviar un correu a qui ha fet la reserva cinc minuts abans que comenci?
 
-No. MRBS 1.13.3 pot [enviar notificacions per correu](../admin-guide/email.md) quan es crea, es modifica o se suprimeix una reserva. L’opció `$mail_settings['booker']` permet incloure-hi la persona que ha fet la reserva, però no programa cap recordatori abans de l’inici. `$reminders_enabled` i `$reminder_interval` determinen si els usuaris poden recordar als administradors que hi ha reserves pendents d’aprovació i amb quina freqüència.
+No. MRBS 1.14.0 pot [enviar notificacions per correu](../admin-guide/email.md) quan es crea, es modifica o se suprimeix una reserva. L’opció `$mail_settings['booker']` permet incloure-hi la persona que ha fet la reserva, però no programa cap recordatori abans de l’inici. `$reminders_enabled` i `$reminder_interval` determinen si els usuaris poden recordar als administradors que hi ha reserves pendents d’aprovació i amb quina freqüència.
 
 Per a les reserves amb hora d’inici, una tasca cron pròpia pot comprovar cada minut les reserves imminents. Tracteu cada sessió d’una sèrie per separat. Quan el servei de correu accepti el missatge, deseu l’identificador de l’entrada i l’hora d’inici fora del camp `reminded`, que MRBS utilitza per a les aprovacions.
 
@@ -176,7 +176,7 @@ Comproveu, per ordre:
 
 Utilitzeu una zona IANA com `Europe/Berlin`. El paràmetre `$force_strftime` només canvia el format de la data.
 
-[Resolució de problemes](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
+[Resolució de problemes](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
 
 ### Com personalitzo o tradueixo la pàgina d'ajuda i el text de la interfície?
 
@@ -214,7 +214,7 @@ Creeu les taules de cada lloc amb els scripts d'esquema MRBS i apliqueu-ne el pr
 
 No. Peticions com inserir text addicional d'una aula en una vista concreta del calendari, vincular reserves que altrament serien independents, afegir nivells d'accés o substituir l'arquitectura del tema poden requerir canvis al codi. Abans d'aplicar un pedaç procedent d'una incidència de suport:
 
-- comproveu si 1.13.3 ja té un punt de configuració o d'extensió;
+- comproveu si 1.14.0 ja té un punt de configuració o d'extensió;
 - mantingueu el canvi fora dels fitxers generats i dels fitxers de tercers;
 - afegiu proves de creació, edició, supressió, privadesa i permisos; i
 - documenteu la personalització per a l'actualització següent.

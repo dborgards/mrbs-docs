@@ -4,14 +4,14 @@
 
 ## 1. Εγκαταστήστε τα αρχεία εφαρμογής
 
-Κατεβάστε το MRBS 1.13.3 και αποσυμπιέστε το έξω από τη ρίζα του ιστοτόπου. Κάντε διαθέσιμα τα περιεχόμενα του καταλόγου `web/` στη διεύθυνση URL όπου θα λειτουργεί το MRBS.
+Κατεβάστε το MRBS 1.14.0 και αποσυμπιέστε το έξω από τη ρίζα του ιστοτόπου. Κάντε διαθέσιμα τα περιεχόμενα του καταλόγου `web/` στη διεύθυνση URL όπου θα λειτουργεί το MRBS.
 
 Για παράδειγμα:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Αποθηκεύστε τα `$db_login` και `$db_password` σε αρχείο εκτός του ριζικού καταλόγου του ιστοτόπου. Συμπεριλάβετέ το στο `config.inc.php` με απόλυτη διαδρομή.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Για PostgreSQL, χρησιμοποιήστε:
@@ -74,7 +83,7 @@ $db_tbl_prefix = "mrbs_";
 $dbsys = "pgsql";
 ```
 
-Διατηρήστε το `config.inc.php` αναγνώσιμο μόνο από τον λογαριασμό διακομιστή ιστού και από έμπιστους διαχειριστές, επειδή περιέχει διαπιστευτήρια.
+Επιτρέψτε την ανάγνωση και των δύο αρχείων μόνο στον λογαριασμό του διακομιστή ιστού και σε έμπιστους διαχειριστές.
 
 Με `db`, η επαναφορά κωδικού απαιτεί στο `$url_base` πλήρες δημόσιο URL με πρωτόκολλο, όνομα διακομιστή και διαδρομή. Διαφορετικά ο σύνδεσμος κρύβεται και τα αιτήματα επιστρέφουν στη σύνδεση.
 

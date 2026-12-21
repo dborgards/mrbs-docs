@@ -4,14 +4,14 @@
 
 ## 1. Установите файлы приложения
 
-Загрузите MRBS 1.13.3 и распакуйте архив за пределами корневого каталога веб-сервера. Опубликуйте содержимое каталога `web/` по адресу, на котором должен быть доступен MRBS.
+Загрузите MRBS 1.14.0 и распакуйте архив за пределами корневого каталога веб-сервера. Опубликуйте содержимое каталога `web/` по адресу, на котором должен быть доступен MRBS.
 
 Например:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Храните `$db_login` и `$db_password` в файле за пределами корневого каталога сайта. Подключите его в `config.inc.php` по абсолютному пути.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Для PostgreSQL используйте:
@@ -74,7 +83,7 @@ $db_tbl_prefix = "mrbs_";
 $dbsys = "pgsql";
 ```
 
-Сохраняйте `config.inc.php` доступным для чтения только учетной записи веб-сервера и доверенным администраторам, поскольку он содержит учетные данные.
+Разрешите чтение обоих файлов только учётной записи веб-сервера и доверенным администраторам.
 
 Для сброса пароля при использовании `db` укажите в `$url_base` полный публичный URL с протоколом, именем сервера и путём. Иначе ссылка скрыта, а запросы перенаправляются на страницу входа.
 

@@ -33,10 +33,11 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "replace-this-password";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+Αποθηκεύστε τα `$db_login` και `$db_password` σε αρχείο εκτός του ριζικού καταλόγου του ιστοτόπου. Συμπεριλάβετέ το στο [`config.inc.php`](../getting-started/installation.md) με απόλυτη διαδρομή.
 
 [Επαναφορά κωδικού πρόσβασης](../authentication/database.md) · `db` / `$url_base`
 

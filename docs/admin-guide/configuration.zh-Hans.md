@@ -33,10 +33,11 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "replace-this-password";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+请将 `$db_login` 和 `$db_password` 保存在网站根目录之外的文件中，并在 [`config.inc.php`](../getting-started/installation.md) 中使用绝对路径加载该文件。
 
 [密码重置](../authentication/database.md) · `db` / `$url_base`
 

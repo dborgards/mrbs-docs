@@ -13,10 +13,10 @@ $auth["session"] = "php";
 
 הגדר את שרתי הספריות, גרסת הפרוטוקול, אבטחת התעבורה, השם הבסיסי ומסנני החיפוש ב-`config.inc.php`. העתק את ההגדרות הרלוונטיות LDAP מ-`systemdefaults.inc.php` לפני שתשנה אותן.
 
-העדף תעבורה מוצפנת:
+כברירת מחדל, אימות LDAP באמצעות סיסמה מחייב LDAPS או StartTLS. אם StartTLS נכשל, החיבור תמיד נדחה.
 
-- LDAPS כאשר נתמך; או
-- LDAP עם StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 התקן ואמת את שרשרת האישורים של שרת הספריות. אל תבטל את האימות כדי לעקוף בעיית אישור.
 
@@ -30,7 +30,7 @@ $auth["session"] = "php";
 - חשבון מושבת; ו
 - שם משתמש המכיל תווים חוקיים שאינם ASCII, אם רלוונטי.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## קבוצות ומנהלים

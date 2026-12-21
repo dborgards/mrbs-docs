@@ -1,12 +1,12 @@
 # Soalan lazim
 
-Soalan lazim ini merangkum pertanyaan berulang daripada isu sokongan MRBS yang masih terbuka dan yang telah ditutup. Jawapannya telah disemak berdasarkan MRBS 1.13.3; penyelesaian lama tidak dimasukkan semata-mata kerana pernah disebut dalam sesuatu isu.
+Soalan lazim ini merangkum pertanyaan berulang daripada isu sokongan MRBS yang masih terbuka dan yang telah ditutup. Jawapannya telah disemak berdasarkan MRBS 1.14.0; penyelesaian lama tidak dimasukkan semata-mata kerana pernah disebut dalam sesuatu isu.
 
 ## Cara Soalan Lazim ini dipilih
 
 Semakan meliputi isu yang mengandungi sekurang-kurangnya satu daripada label ini: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, dan `custom view help`.
 
-Pada 26 Julai 2026, label `support request` sahaja merangkumi 3,076 isu: 1,590 terbuka dan 1,486 ditutup. Kebanyakannya ialah kes lama yang diimport, penyesuaian sekali sahaja, permintaan ciri atau soalan tanpa jawapan yang disahkan. Di bawah hanya disenaraikan soalan berulang yang jawapannya masih berguna untuk 1.13.3. Pautan isu menunjukkan sumber maklumat dan bukan pengganti rujukan konfigurasi semasa.
+Pada 26 Julai 2026, label `support request` sahaja merangkumi 3,076 isu: 1,590 terbuka dan 1,486 ditutup. Kebanyakannya ialah kes lama yang diimport, penyesuaian sekali sahaja, permintaan ciri atau soalan tanpa jawapan yang disahkan. Di bawah hanya disenaraikan soalan berulang yang jawapannya masih berguna untuk 1.14.0. Pautan isu menunjukkan sumber maklumat dan bukan pengganti rujukan konfigurasi semasa.
 
 ## Pemasangan dan diagnosis
 
@@ -150,7 +150,7 @@ Lihat [isu #3795](https://github.com/meeting-room-booking-system/mrbs-code/issue
 
 ### Bolehkah MRBS menghantar e-mel kepada penempah lima minit sebelum tempahan bermula?
 
-Tidak. MRBS 1.13.3 boleh [menghantar pemberitahuan e-mel](../admin-guide/email.md) apabila tempahan dibuat, diubah atau dipadamkan. Tetapan `$mail_settings['booker']` menentukan sama ada penempah menerima pemberitahuan, tetapi tidak menjadualkan peringatan sebelum waktu mula. `$reminders_enabled` dan `$reminder_interval` menentukan sama ada pengguna boleh mengingatkan pentadbir tentang tempahan yang menunggu kelulusan dan kekerapan peringatan tersebut.
+Tidak. MRBS 1.14.0 boleh [menghantar pemberitahuan e-mel](../admin-guide/email.md) apabila tempahan dibuat, diubah atau dipadamkan. Tetapan `$mail_settings['booker']` menentukan sama ada penempah menerima pemberitahuan, tetapi tidak menjadualkan peringatan sebelum waktu mula. `$reminders_enabled` dan `$reminder_interval` menentukan sama ada pengguna boleh mengingatkan pentadbir tentang tempahan yang menunggu kelulusan dan kekerapan peringatan tersebut.
 
 Bagi tempahan yang mempunyai waktu mula tertentu, jalankan tugas cron tersuai setiap minit untuk menyemak tempahan yang bakal bermula. Proses setiap tempahan dalam satu siri secara berasingan. Setelah perkhidmatan e-mel menerima mesej, simpan ID entri dan waktu mula secara berasingan daripada medan `reminded` yang digunakan oleh MRBS untuk kelulusan.
 
@@ -176,7 +176,7 @@ Semak, mengikut urutan:
 
 Gunakan zon waktu IANA seperti `Europe/Berlin`. Tetapan `$force_strftime` hanya mengubah format tarikh.
 
-[Menyelesaikan masalah](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
+[Menyelesaikan masalah](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
 
 ### Bagaimanakah saya boleh menyesuaikan atau menterjemah halaman Bantuan dan teks antara muka?
 
@@ -214,7 +214,7 @@ Cipta setiap jadual tapak dengan skrip skema MRBS dan gunakan awalannya secara k
 
 Tidak. Permintaan seperti memasukkan teks bilik tambahan ke dalam susun atur kalendar tertentu, memautkan tempahan bebas, menambah tahap akses atau menggantikan seni bina tema mungkin memerlukan perubahan kod. Sebelum menggunakan tampung daripada isu sokongan:
 
-- semak sama ada 1.13.3 sudah mempunyai tetapan atau titik lanjutan;
+- semak sama ada 1.14.0 sudah mempunyai tetapan atau titik lanjutan;
 - simpan perubahan di luar fail yang dijana dan vendor;
 - tambah ujian untuk membuat, mengedit, memadam, privasi dan kebenaran; dan
 - rekod penyesuaian untuk naik taraf seterusnya.

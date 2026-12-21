@@ -4,7 +4,7 @@ Kada se rezervacija promeni, MRBS može da obavesti administratore, kontakt osob
 
 ## Izaberite način slanja
 
-MRBS 1.13.3 može da šalje poštu preko PHP mail, Sendmail, qmail ili SMTP. SMTP je obično najlakše dijagnostikovati i bezbedno podesiti.
+MRBS 1.14.0 može da šalje poštu preko PHP mail, Sendmail, qmail ili SMTP. SMTP je obično najlakše dijagnostikovati i bezbedno podesiti.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+SMTP sa autentifikacijom podrazumevano zahteva TLS. Ako je `$smtp_settings['secure']` prazno, koristi se STARTTLS.
 
 Ne objavljujte akreditive za poštu.
 

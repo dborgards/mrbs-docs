@@ -32,7 +32,7 @@ Hver genereret forekomst kontrolleres. En serie kan mislykkes, når:
 - serien overskrider det konfigurerede maksimale antal poster; eller
 - den ønskede slutdato er uden for det tilladte reservationsvindue.
 
-MRBS 1.13.3 genererer som standard højst 366 poster. Administratorer kan ændre `$max_rep_entrys`, men bør fastholde en rimelig grænse for at forhindre, at der ved en fejl oprettes meget store serier.
+MRBS 1.14.0 genererer som standard højst 366 poster. Administratorer kan ændre `$max_rep_entrys`, men bør fastholde en rimelig grænse for at forhindre, at der ved en fejl oprettes meget store serier.
 
 ## Skift eller slet en serie
 

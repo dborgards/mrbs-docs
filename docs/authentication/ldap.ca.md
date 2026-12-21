@@ -13,10 +13,10 @@ S'ha d'instal·lar l'extensió PHP LDAP.
 
 Configureu els servidors de directori, la versió del protocol, la seguretat del transport, el nom distingit base i els filtres de cerca a `config.inc.php`. Copieu de `systemdefaults.inc.php` els paràmetres LDAP pertinents abans de modificar-los.
 
-Preferiu el transport xifrat:
+Per defecte, l’autenticació LDAP amb contrasenya requereix LDAPS o StartTLS. Si falla StartTLS, sempre es rebutja la connexió.
 
-- LDAPS quan sigui compatible; o
-- LDAP amb StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Instal·leu i verifiqueu la cadena de certificats del servidor de directoris. No desactiveu la verificació per solucionar un problema de certificat.
 
@@ -30,7 +30,7 @@ El nom d'inici de sessió es localitza mitjançant l'atribut d'usuari i el filtr
 - un compte desactivat; i
 - un nom d'usuari que contingui caràcters vàlids no ASCII, si escau.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grups i administradors

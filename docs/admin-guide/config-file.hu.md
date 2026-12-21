@@ -75,11 +75,12 @@ $url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
-$db_login = 'mrbs';
-$db_password = 'replace-this-password';
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
+
+Mentse a `$db_login` és `$db_password` értékét a webes gyökérkönyvtáron kívüli fájlba. A [`config.inc.php`](../getting-started/installation.md) fájlban abszolút elérési úttal töltse be.
 
 Használja azt az időzónát, ahol a szobák találhatók. Ez eltérhet a szerver időzónájától.
 

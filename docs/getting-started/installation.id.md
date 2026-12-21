@@ -4,14 +4,14 @@ Instalasi MRBS memiliki tiga bagian: file aplikasi, tabel database, dan konfigur
 
 ## 1. Instal file aplikasi
 
-Unduh rilis MRBS 1.13.3 dan ekstrak di luar direktori publik server web. Publikasikan isi direktori `web/` pada URL tempat MRBS akan tersedia.
+Unduh rilis MRBS 1.14.0 dan ekstrak di luar direktori publik server web. Publikasikan isi direktori `web/` pada URL tempat MRBS akan tersedia.
 
 Misalnya:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Simpan `$db_login` dan `$db_password` dalam berkas di luar direktori akar web. Muat berkas tersebut dari `config.inc.php` menggunakan jalur absolut.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Untuk PostgreSQL, gunakan:
@@ -74,7 +83,7 @@ Untuk PostgreSQL, gunakan:
 $dbsys = "pgsql";
 ```
 
-Jaga agar `config.inc.php` hanya dapat dibaca oleh akun server web dan administrator tepercaya karena berisi kredensial.
+Hanya akun server web dan administrator tepercaya yang boleh membaca kedua berkas tersebut.
 
 Untuk `db`, atur `$url_base` ke URL publik lengkap dengan protokol, host, dan jalur agar pengguna dapat mengatur ulang kata sandi. Jika tidak, tautan disembunyikan dan permintaan kembali ke halaman masuk.
 

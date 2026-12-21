@@ -5,7 +5,7 @@ MRBS kann Administratoren, Raumkontakte, Ersteller und weitere Empfänger über
 
 ## Backend wählen
 
-MRBS 1.13.3 unterstützt PHP-Mail, Sendmail, qmail und SMTP. SMTP ist meist am
+MRBS 1.14.0 unterstützt PHP-Mail, Sendmail, qmail und SMTP. SMTP ist meist am
 einfachsten zu diagnostizieren und abzusichern.
 
 ```php
@@ -18,6 +18,9 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'dieses-passwort-ersetzen';
 ```
+
+SMTP mit Anmeldung erfordert standardmäßig TLS. Bei leerem
+`$smtp_settings['secure']` wird STARTTLS verwendet.
 
 Zugangsdaten niemals veröffentlichen.
 

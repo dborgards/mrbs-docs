@@ -6,7 +6,7 @@ hide:
 
 # Prenotazione delle sale riunioni, senza moduli cartacei
 
-MRBS è un'applicazione gratuita basata sul Web per la prenotazione di sale riunioni e altre risorse condivise. Questo manuale riguarda **MRBS 1.13.3**.
+MRBS è un'applicazione gratuita basata sul Web per la prenotazione di sale riunioni e altre risorse condivise. Questo manuale riguarda **MRBS 1.14.0**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS è un'applicazione gratuita basata sul Web per la prenotazione di sale riun
 
     1. Leggi la [guida all'aggiornamento](operations/upgrading.md).
     2. Esegui il backup sia del database che della configurazione.
-    3. Rivedi le [note sulla versione 1.13.3](reference/release-notes.md).
+    3. Rivedi le [note sulla versione 1.14.0](reference/release-notes.md).
 
 === "È necessario configurare qualcosa"
 
@@ -64,7 +64,7 @@ MRBS è un'applicazione gratuita basata sul Web per la prenotazione di sale riun
 
 !!! info "Documentazione specifica della release"
 
-    Questo manuale descrive MRBS 1.13.3. Le impostazioni e il comportamento nel ramo di sviluppo o nelle versioni precedenti potrebbero differire.
+    Questo manuale descrive MRBS 1.14.0. Le impostazioni e il comportamento nel ramo di sviluppo o nelle versioni precedenti potrebbero differire.
 
 ## Cosa offre MRBS
 

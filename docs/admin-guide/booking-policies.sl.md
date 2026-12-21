@@ -29,7 +29,7 @@ Ko je odobritev omogočena, odgovorni skrbniki pregledajo rezervacije, preden po
 
 ## Obnašanje skrbnika
 
-Skrbniki tradicionalno zaobidejo nekatere politike. MRBS 1.13.3 vključuje konfiguracijo, ki od skrbnikov zahteva, da upoštevajo tudi politiko rezervacij.
+Skrbniki tradicionalno zaobidejo nekatere politike. MRBS 1.14.0 vključuje konfiguracijo, ki od skrbnikov zahteva, da upoštevajo tudi politiko rezervacij.
 
 Uporabite to, ko pravilnik predstavlja resnično operativno ali varnostno omejitev in ne priročno pravilo.
 

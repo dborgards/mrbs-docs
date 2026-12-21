@@ -14,9 +14,27 @@ Planifiqueu una actualització de MRBS com a canvi d'aplicació i base de dades.
 
     No sobreescriviu la instal·lació suposant que els canvis locals es conservaran. Compareu la configuració amb el nou fitxer de mostra i torneu a aplicar intencionadament les personalitzacions necessàries.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[Notes de la versió MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Notes de la versió MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Elimineu qualsevol còpia antiga de `checklang.php` del directori web. Executeu [`check_language.php`](../admin-guide/text-and-translations.md) en una còpia de prova. Només hi poden accedir els administradors inclosos a `$auth['check_language_users']`.
+- El mètode [`config`](../authentication/index.md) ja no inclou comptes d’exemple. Definiu els vostres usuaris a `$auth['user']` dins de `config.inc.php`.
+- Per defecte, l’autenticació [LDAP](../authentication/ldap.md) amb contrasenya requereix LDAPS o StartTLS. Si falla StartTLS, sempre es rebutja la connexió.
+- [POP3](../authentication/external.md#pop3) amb USER/PASS requereix per defecte una connexió xifrada.
+- [SMTP](../admin-guide/email.md) amb autenticació requereix TLS per defecte. Si `$smtp_settings['secure']` és buit, s’utilitza STARTTLS.
+
+!!! warning
+
+    Manteniu aquestes excepcions desactivades. Activar-les pot exposar les contrasenyes a la xarxa.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Amb `db`, restablir la contrasenya requereix l’URL públic complet a `$url_base`, amb protocol, servidor i camí. Si falta, s’amaga l’enllaç i les sol·licituds tornen a l’inici de sessió.
 

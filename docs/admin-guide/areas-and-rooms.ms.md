@@ -51,4 +51,4 @@ Perubahan kepada jadual waktu langsung boleh menjejaskan cara tempahan sedia ada
 
 MRBS boleh memaparkan lajur pangkalan data tambahan pada bilik. Medan tersuai memerlukan perubahan skema dan konfigurasi untuk label atau pilihan pemilihan.
 
-Sandarkan pangkalan data dahulu dan ikut peraturan medan tersuai dalam dokumen [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) asal untuk MRBS 1.13.3.
+Sandarkan pangkalan data dahulu dan ikut peraturan medan tersuai dalam dokumen [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) asal untuk MRBS 1.14.0.

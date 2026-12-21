@@ -33,10 +33,11 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "replace-this-password";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+Deseu `$db_login` i `$db_password` en un fitxer fora de l’arrel web. Incloeu-lo a [`config.inc.php`](../getting-started/installation.md) amb un camí absolut.
 
 [Restableix la contrasenya](../authentication/database.md) · `db` / `$url_base`
 

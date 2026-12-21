@@ -31,7 +31,7 @@ Persoanele de contact din zonă și din sală pot primi notificări și, în fun
 
 ## Restricționați capabilitățile
 
-MRBS 1.13.3 include setări pentru restricționarea:
+MRBS 1.14.0 include setări pentru restricționarea:
 
 - accesul publicului;
 - cine poate crea rezervări;

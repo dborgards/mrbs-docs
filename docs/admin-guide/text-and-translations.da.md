@@ -44,14 +44,18 @@ Sprogstrenge kan indeholde `printf`-markører såsom `%s`, `%d` eller positionsf
 
 Bevar også tilsigtede HTML-fragmenter, betydningen af tegnsætningen og omgivende mellemrum. Test om muligt strenge med antal på nul, én og flere.
 
-Brug MessageFormatter med `other` til flertal. Uden `intl` er kun `one` for 1 og `other` tilgængelige. Ældre tilpasninger med `sprintf` virker stadig.
+Brug MessageFormatter med `other` til flertal. Uden `intl` er kun `one` for 1 og `other` tilgængelige.
+
+Beskeder om bookinggrænser, antal tilmeldte og nulstilling af adgangskoder bruger nu MessageFormatter. Ældre `sprintf`-mønstre i `$vocab_override` virker stadig, men giver en advarsel om forældet syntaks ved navngivne værdier.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Vælg sprog under drift
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Tjek fuldstændigheden
 
-`checklang.php` sammenligner sprogfiler med `lang.en`. For en udviklingsforekomst skal du placere eller beholde den i webbiblioteket MRBS og åbne:
+Fjern alle gamle kopier af `checklang.php` fra webmappen.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Kør `check_language.php` på en testkopi. Kun administratorer på listen i `$auth['check_language_users']` har adgang.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Uden et sprogvalg viser værktøjet alle installerede sprogfiler. Den valgfrie opdateringsfunktion skriver til filer og kræver derfor skriveadgang. Brug den ikke i produktionen, og gennemgå altid de genererede ændringer. Begræns eller fjern udviklingsværktøjet fra en offentlig installation, når kontrollen er afsluttet.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-Syntakskontrol og `checklang.php` fanger forskellige problemer: brug begge.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Vælg sprog, og lav en prøvekørsel af filopdateringen. Se efter dublerede nøgler, før du gemmer ændringerne. Ved opdateringen gemmes originalen som `lang.xx.old`.
 
 ## Oversæt hjælpesiden i applikationen
 
@@ -150,7 +158,7 @@ Engelsk er dokumentationens reservesprog. Filerne påvirker hverken MRBS-applika
 2. Hold en liste over lokalt vedligeholdte sprog- og FAQ-filer.
 3. Sammenlign en ny `lang.en` med den tidligere version for tilføjede eller ændrede tokens.
 4. Kør `php -l` på hver ændret sprogfil.
-5. Kør `checklang.php` på en ikke-offentlig udviklingsinstallation.
+5. Kør `check_language.php` på en ikke-offentlig udviklingsinstallation.
 6. Gennemgå ofte stillede spørgsmål separat.
 7. Test alle aktive sprog før implementering.
 

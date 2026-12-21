@@ -14,9 +14,27 @@ Rencanakan peningkatan MRBS seiring perubahan aplikasi dan basis data.
 
     Jangan menimpa instalasi dan menganggap perubahan lokal akan bertahan. Bandingkan konfigurasi Anda dengan sampel baru dan terapkan kembali penggantian yang disengaja.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[Catatan rilis MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Catatan rilis MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Hapus semua salinan lama `checklang.php` dari direktori web. Jalankan [`check_language.php`](../admin-guide/text-and-translations.md) pada salinan uji. Hanya administrator yang tercantum di `$auth['check_language_users']` yang dapat mengaksesnya.
+- Metode [`config`](../authentication/index.md) tidak lagi menyertakan akun contoh. Tentukan pengguna Anda sendiri di `$auth['user']` dalam berkas `config.inc.php`.
+- Secara default, autentikasi [LDAP](../authentication/ldap.md) dengan kata sandi memerlukan LDAPS atau StartTLS. Jika StartTLS gagal, koneksi selalu ditolak.
+- Secara default, [POP3](../authentication/external.md#pop3) dengan USER/PASS memerlukan koneksi terenkripsi.
+- Secara default, [SMTP](../admin-guide/email.md) dengan autentikasi memerlukan TLS. Jika `$smtp_settings['secure']` kosong, STARTTLS digunakan.
+
+!!! warning
+
+    Biarkan pengecualian ini nonaktif. Jika diaktifkan, kata sandi dapat terlihat di jaringan.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Untuk `db`, atur `$url_base` ke URL publik lengkap dengan protokol, host, dan jalur agar pengguna dapat mengatur ulang kata sandi. Jika tidak, tautan disembunyikan dan permintaan kembali ke halaman masuk.
 

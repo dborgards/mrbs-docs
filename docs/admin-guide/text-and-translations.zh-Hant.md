@@ -44,14 +44,18 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 也保留刻意的 HTML 片段、標點符號語意和周圍的空格。如果適用，測試字串的計數為零、一和多。
 
-請使用 MessageFormatter 處理複數，並在每個模式中加入 `other`。沒有 `intl` 時，僅支援用於 1 的 `one` 和其餘情況的 `other`。舊版的 `sprintf` 自訂文字仍然有效。
+請使用 MessageFormatter 處理複數，並在每個模式中加入 `other`。沒有 `intl` 時，僅支援用於 1 的 `one` 和其餘情況的 `other`。
+
+預約限制、報名人數和密碼重設訊息現在使用 MessageFormatter。`$vocab_override` 中舊的 `sprintf` 格式仍可使用，但傳入具名參數時會出現淘汰警告。
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## 選擇介面語言
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### 檢查完整性
 
-`checklang.php` 將語言檔案與`lang.en` 進行比較。對於開發實例，請將其放置或保留在MRBSWeb目錄中並開啟：
+請從網站目錄中移除所有舊版 `checklang.php` 檔案。
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+請在測試用的副本上執行 `check_language.php`。只有列在 `$auth['check_language_users']` 中的管理員才能使用此工具。
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-如果沒有語言選擇，它會提供所有已安裝的語言檔案。可選的更新功能會寫入文件，因此需要寫入存取權限；避免在生產中出現這種情況並審查生成的變更。檢查完成後，從公共部署限製或刪除此開發實用程式。
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-語法檢查和 `checklang.php` 捕捉不同的問題：同時使用。
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+請選取語言並先模擬更新檔案，檢查是否有重複的索引鍵，再儲存變更。實際更新時，原始檔案會備份為 `lang.xx.old`。
 
 ## 翻譯應用程式內說明頁面
 
@@ -150,7 +158,7 @@ docs/admin-guide/custom-fields.es.md
 2. 保留本地維護的語言和常見問題解答文件的清單。
 3. 將新的 `lang.en` 與先前的版本進行比較，以了解已新增或變更的令牌。
 4. 在每個更改的語言檔案上運行 `php -l`。
-5. 在受限開發實例上運行 `checklang.php`。
+5. 在受限開發實例上運行 `check_language.php`。
 6. 單獨查看常見問題變更。
 7. 在部署之前測試所有活動語言。
 

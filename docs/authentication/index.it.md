@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS distingue tra utenti anonimi, utenti autenticati e amministratori. L'autenticazione stabilisce l'identità; la configurazione e il metodo scelto determinano il livello di accesso.
 
-## Metodi disponibili in 1.13.3
+## Metodi disponibili in 1.14.0
 
 | Metodo | Utilizzare quando |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS distingue tra utenti anonimi, utenti autenticati e amministratori. L'autent
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Non è richiesta alcuna verifica delle credenziali |
+
+Il metodo `config` non include più account di esempio. Definisci i tuoi utenti in `$auth['user']` nel file `config.inc.php`.
+
+Per impostazione predefinita, [POP3](external.md#pop3) con USER/PASS richiede una connessione cifrata.
 
 !!! warning
 

@@ -13,10 +13,10 @@ $auth["session"] = "php";
 
 Διαμορφώστε τους διακομιστές καταλόγου, την έκδοση πρωτοκόλλου, την ασφάλεια μεταφοράς, το διακεκριμένο όνομα βάσης και τα φίλτρα αναζήτησης στο `config.inc.php`. Αντιγράψτε τις σχετικές ρυθμίσεις LDAP από το `systemdefaults.inc.php` πριν τις αλλάξετε.
 
-Προτιμήστε την κρυπτογραφημένη μεταφορά:
+Η σύνδεση LDAP με κωδικό πρόσβασης απαιτεί από προεπιλογή LDAPS ή StartTLS. Αν αποτύχει το StartTLS, η σύνδεση απορρίπτεται πάντα.
 
-- LDAPS, όπου υποστηρίζεται· ή
-- LDAP με StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Εγκαταστήστε και επαληθεύστε την αλυσίδα πιστοποιητικών του διακομιστή καταλόγου. Μην απενεργοποιήσετε την επαλήθευση για να επιλύσετε ένα πρόβλημα πιστοποιητικού.
 
@@ -30,7 +30,7 @@ $auth["session"] = "php";
 - έναν απενεργοποιημένο λογαριασμό· και
 - ένα όνομα χρήστη που περιέχει έγκυρους χαρακτήρες που δεν είναι ASCII, εάν υπάρχουν.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Ομάδες και διαχειριστές

@@ -44,14 +44,18 @@ Taalreeksen kunnen `printf`-markeringen bevatten, zoals `%s`, `%d`, of positione
 
 Bewaar ook opzettelijke HTML-fragmenten, interpunctie-semantiek en omringende spaties. Test tekenreeksen met tellingen van nul, één en veel, waar van toepassing.
 
-Gebruik MessageFormatter met `other` voor meervouden. Zonder `intl` zijn alleen `one` voor 1 en `other` beschikbaar. Eerdere aanpassingen met `sprintf` blijven werken.
+Gebruik MessageFormatter met `other` voor meervouden. Zonder `intl` zijn alleen `one` voor 1 en `other` beschikbaar.
+
+Boekingslimieten, aantallen deelnemers en wachtwoordherstel gebruiken nu MessageFormatter. Oude `sprintf`-patronen in `$vocab_override` werken nog, maar geven bij benoemde waarden een waarschuwing over verouderde syntaxis.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Selecteer de taal van de gebruikersinterface
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Controleer de volledigheid
 
-`checklang.php` vergelijkt taalbestanden met `lang.en`. Voor een ontwikkelingsinstantie plaatst of bewaart u deze in de webmap MRBS en opent u:
+Verwijder oude kopieën van `checklang.php` uit de webmap.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Voer `check_language.php` uit op een testkopie. Alleen beheerders die in `$auth['check_language_users']` staan, hebben toegang.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Zonder taalselectie biedt het alle geïnstalleerde taalbestanden aan. De optionele updatefunctie schrijft bestanden en vereist daarom schrijftoegang; vermijd dat bij productie en beoordeling gegenereerde wijzigingen optreden. Beperk of verwijder dit ontwikkelingshulpprogramma uit een openbare implementatie wanneer de controle is voltooid.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-Syntaxiscontrole en `checklang.php` vangen verschillende problemen op: gebruik beide.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Kies de taal en simuleer de bestandsupdate. Controleer op dubbele sleutels voordat u de wijzigingen opslaat. Bij de update wordt het origineel bewaard als `lang.xx.old`.
 
 ## Vertaal de Help-pagina van de toepassing
 
@@ -150,7 +158,7 @@ Engels is de fallback voor documentatie. Deze bestanden hebben geen invloed op d
 2. Houd een lijst bij van lokaal onderhouden taal- en FAQ-bestanden.
 3. Vergelijk een nieuwe `lang.en` met de vorige versie voor toegevoegde of gewijzigde tokens.
 4. Voer `php -l` uit op elk gewijzigd taalbestand.
-5. Voer `checklang.php` uit op een beperkt ontwikkelingsexemplaar.
+5. Voer `check_language.php` uit op een beperkt ontwikkelingsexemplaar.
 6. Bekijk de wijzigingen in de veelgestelde vragen afzonderlijk.
 7. Test alle actieve talen vóór implementatie.
 

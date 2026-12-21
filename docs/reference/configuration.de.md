@@ -1,8 +1,8 @@
 # Konfigurationsreferenz
 
-Diese Seite ordnet häufige Aufgaben den Einstellungsgruppen von MRBS 1.13.3 zu.
+Diese Seite ordnet häufige Aufgaben den Einstellungsgruppen von MRBS 1.14.0 zu.
 Maßgeblich bleiben Vorgaben und Kommentare in
-`web/systemdefaults.inc.php` und `web/areadefaults.inc.php` der Version 1.13.3.
+`web/systemdefaults.inc.php` und `web/areadefaults.inc.php` der Version 1.14.0.
 
 ## Kerneinstellungen
 
@@ -55,6 +55,10 @@ Anmeldung.
 | `db` · Passwort zurücksetzen | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Standardmäßig aktualisiert die erste Anfrage nach 24 Stunden das Benutzerprofil.
 Das Intervall 0 deaktiviert die Prüfung. Beim internen PHP-Handler entfällt die
@@ -69,6 +73,7 @@ Verschlüsselung der Sitzungsdaten durch MRBS.
 | Standardempfänger | `$mail_settings['recipients']` |
 | Buchungsereignisse | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP-Verbindung | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | iCalendar anhängen | `$mail_settings['icalendar']` |
 
 ## Berichte und Export

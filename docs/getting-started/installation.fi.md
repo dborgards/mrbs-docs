@@ -4,14 +4,14 @@ MRBS-asennuksessa on kolme osaa: sovellustiedostot, tietokantataulukot ja sivust
 
 ## 1. Asenna sovellustiedostot
 
-Lataa MRBS 1.13.3 ja pura se verkkopalvelimen julkisen hakemiston ulkopuolelle. Julkaise `web/`-hakemiston sisältö URL-osoitteessa, jossa MRBS:n on tarkoitus olla käytettävissä.
+Lataa MRBS 1.14.0 ja pura se verkkopalvelimen julkisen hakemiston ulkopuolelle. Julkaise `web/`-hakemiston sisältö URL-osoitteessa, jossa MRBS:n on tarkoitus olla käytettävissä.
 
 Esimerkiksi:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Tallenna `$db_login` ja `$db_password` tiedostoon verkkojuuren ulkopuolelle. Lataa tiedosto kohdassa `config.inc.php` käyttäen absoluuttista polkua.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Käytä PostgreSQL:n kanssa:
@@ -74,7 +83,7 @@ Käytä PostgreSQL:n kanssa:
 $dbsys = "pgsql";
 ```
 
-Pidä `config.inc.php` vain verkkopalvelintilin ja luotettujen järjestelmänvalvojien luettavissa, koska se sisältää tunnistetiedot.
+Anna molempien tiedostojen lukuoikeus vain verkkopalvelimen käyttäjätilille ja luotetuille ylläpitäjille.
 
 Kun käytössä on `db`, salasanan palautus edellyttää, että `$url_base` sisältää koko julkisen URL-osoitteen protokollasta palvelinnimeen ja polkuun. Muuten linkki piilotetaan ja pyynnöt ohjataan kirjautumissivulle.
 

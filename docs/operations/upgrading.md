@@ -17,9 +17,34 @@ Plan an MRBS upgrade as an application and database change.
     Compare your configuration with the new sample and reapply intentional
     overrides.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3 release notes](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0 release notes](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Remove any old copy of `checklang.php` from the web directory. Run
+  [`check_language.php`](../admin-guide/text-and-translations.md) on a test copy.
+  Only administrators listed in `$auth['check_language_users']` can use it.
+- [`config`](../authentication/index.md) no longer includes sample accounts.
+  Define your own users in `$auth['user']` in `config.inc.php`.
+- [LDAP](../authentication/ldap.md) password binds now require LDAPS or StartTLS
+  by default. If StartTLS fails, the connection is always rejected.
+- [POP3](../authentication/external.md#pop3) USER/PASS now requires an encrypted
+  connection by default.
+- Authenticated [SMTP](../admin-guide/email.md) requires TLS by default. An empty
+  `$smtp_settings['secure']` selects STARTTLS.
+
+!!! warning
+
+    Keep these exceptions disabled. Enabling them can expose passwords on the
+    network.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 With `db`, password reset requires the full public URL in `$url_base`, including
 scheme, host and installation path. Otherwise the login form hides the link and

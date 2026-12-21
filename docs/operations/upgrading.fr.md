@@ -16,9 +16,37 @@ Planifier une mise à niveau MRBS comme un changement d’application et de base
     survivront. Comparer la configuration au nouvel exemple et réappliquer les
     substitutions voulues.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[Notes de version MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Notes de version MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Supprimer toute ancienne copie de `checklang.php` du répertoire web. Exécuter
+  [`check_language.php`](../admin-guide/text-and-translations.md) sur une copie de
+  test. Seuls les administrateurs figurant dans `$auth['check_language_users']` y
+  ont accès.
+- Avec [`config`](../authentication/index.md), il n’y a plus de comptes d’exemple.
+  Définir ses propres comptes dans `$auth['user']` dans le fichier
+  `config.inc.php`.
+- Par défaut, une authentification [LDAP](../authentication/ldap.md) par mot de
+  passe exige LDAPS ou StartTLS. En cas d’échec de StartTLS, la connexion est
+  toujours refusée.
+- [POP3](../authentication/external.md#pop3) avec USER/PASS exige par défaut une
+  connexion chiffrée.
+- Par défaut, [SMTP](../admin-guide/email.md) avec authentification exige TLS. Si
+  `$smtp_settings['secure']` est vide, STARTTLS est utilisé.
+
+!!! warning
+
+    Laisser ces exceptions désactivées. Les activer risque d’exposer les mots de
+    passe sur le réseau.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Avec `db`, la réinitialisation du mot de passe exige une URL publique complète
 dans `$url_base`, avec protocole, hôte et chemin d’installation. Sinon le lien

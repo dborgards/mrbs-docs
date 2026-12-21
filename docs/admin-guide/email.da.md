@@ -4,7 +4,7 @@ MRBS kan underrette administratorer, kontaktpersoner for lokaler, den der har op
 
 ## Vælg en afsendelsesmetode
 
-MRBS 1.13.3 understøtter PHP mail, Sendmail, qmail og SMTP. SMTP er normalt den nemmeste løsning at diagnosticere og sikre.
+MRBS 1.14.0 understøtter PHP mail, Sendmail, qmail og SMTP. SMTP er normalt den nemmeste løsning at diagnosticere og sikre.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+SMTP med godkendelse kræver som standard TLS. Hvis `$smtp_settings['secure']` er tom, bruges STARTTLS.
 
 Offentliggør ikke legitimationsoplysninger til e-mail.
 

@@ -31,7 +31,7 @@ I contatti di area e sala possono ricevere notifiche e, a seconda della policy, 
 
 ## Limitare le capacità
 
-MRBS 1.13.3 include le impostazioni per limitare:
+MRBS 1.14.0 include le impostazioni per limitare:
 
 - accesso del pubblico;
 - chi può creare prenotazioni;

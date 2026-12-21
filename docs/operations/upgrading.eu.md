@@ -14,9 +14,27 @@ Planifikatu MRBSren bertsio-berritzea aplikazioaren eta datu-basearen aldaketa g
 
     Ez gainidatzi instalazioa tokiko aldaketak berez mantenduko direla pentsatuz. Konparatu konfigurazioa adibide berriarekin, eta aplikatu berriro nahita egindako gainidazketak.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3 bertsioaren oharrak](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0 bertsioaren oharrak](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Kendu `checklang.php` fitxategiaren kopia zaharrak web-direktoriotik. Exekutatu [`check_language.php`](../admin-guide/text-and-translations.md) probako kopia batean. `$auth['check_language_users']` zerrendako administratzaileek soilik dute sarbidea.
+- [`config`](../authentication/index.md) metodoak jada ez dakar adibideko konturik. Zehaztu zure erabiltzaileak `config.inc.php` fitxategiko `$auth['user']` aldagaian.
+- Pasahitz bidezko [LDAP](../authentication/ldap.md) autentifikazioak LDAPS edo StartTLS behar du lehenespenez. StartTLS negoziazioak huts egiten badu, konexioa beti baztertzen da.
+- [POP3](../authentication/external.md#pop3) bidezko USER/PASS autentifikazioak konexio zifratua behar du lehenespenez.
+- Autentifikazioa erabiltzen duen [SMTP](../admin-guide/email.md) konexioak TLS behar du lehenespenez. `$smtp_settings['secure']` hutsik badago, STARTTLS erabiltzen da.
+
+!!! warning
+
+    Utzi salbuespen hauek desgaituta. Gaituz gero, pasahitzak sarean agerian gera daitezke.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 `db` erabiltzean, pasahitza berrezartzeko, ezarri URL publiko osoa `$url_base` aldagaian, protokoloa, ostalaria eta bidea barne. Bestela, esteka ezkutatu eta eskaerak saioa hasteko orrira bideratzen dira.
 

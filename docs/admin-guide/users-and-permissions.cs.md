@@ -31,7 +31,7 @@ Kontaktní osoby oblastí a místností mohou přijímat oznámení a podle nast
 
 ## Omezení oprávnění
 
-MRBS 1.13.3 obsahuje nastavení pro omezení:
+MRBS 1.14.0 obsahuje nastavení pro omezení:
 
 - veřejný přístup;
 - kdo může vytvářet rezervace;

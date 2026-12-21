@@ -29,7 +29,7 @@ Når godkjenning er aktivert, vurderer ansvarlige administratorer bestillinger f
 
 ## Administratoradferd
 
-Administratorer omgår tradisjonelt noen retningslinjer. MRBS 1.13.3 inkluderer konfigurasjon som krever at administratorer også følger bestillingsreglene.
+Administratorer omgår tradisjonelt noen retningslinjer. MRBS 1.14.0 inkluderer konfigurasjon som krever at administratorer også følger bestillingsreglene.
 
 Bruk denne når policyen representerer en reell drifts- eller sikkerhetsbegrensning i stedet for en bekvemmelighetsregel.
 

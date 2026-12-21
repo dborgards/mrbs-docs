@@ -1,6 +1,6 @@
 # 설정 참조
 
-이 페이지는 일반적인 작업을 MRBS 1.13.3의 관련 설정 그룹에 매핑합니다. 신뢰할 수 있는 기본값과 자세한 설명은 1.13.3 릴리스의 `web/systemdefaults.inc.php` 및 `web/areadefaults.inc.php`에 남아 있습니다.
+이 페이지는 일반적인 작업을 MRBS 1.14.0의 관련 설정 그룹에 매핑합니다. 신뢰할 수 있는 기본값과 자세한 설명은 1.14.0 릴리스의 `web/systemdefaults.inc.php` 및 `web/areadefaults.inc.php`에 남아 있습니다.
 
 ## 핵심 설정
 
@@ -50,6 +50,10 @@
 | `db` · 비밀번호 재설정 | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 24시간이 지난 후 첫 요청에서 프로필을 갱신합니다. 간격을 0으로 설정하면 갱신을 끕니다. PHP 내부 처리기를 사용하면 MRBS가 세션을 암호화하지 않습니다.
 
@@ -62,6 +66,7 @@
 | 기본 수신자 | `$mail_settings['recipients']` |
 | 예약 이벤트 | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP 연결 | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | iCalendar 첨부 | `$mail_settings['icalendar']` |
 
 ## 보고서 및 내보내기

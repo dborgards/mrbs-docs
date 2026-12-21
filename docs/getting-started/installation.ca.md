@@ -4,14 +4,14 @@ Una instal·lació d'MRBS consta de tres parts: els fitxers de l'aplicació, les
 
 ## 1. Instal·leu els fitxers de l'aplicació
 
-Baixeu MRBS 1.13.3 i descomprimiu-lo fora de l'arrel web. Publiqueu el contingut del directori `web/` a l'URL on vulgueu oferir MRBS.
+Baixeu MRBS 1.14.0 i descomprimiu-lo fora de l'arrel web. Publiqueu el contingut del directori `web/` a l'URL on vulgueu oferir MRBS.
 
 Per exemple:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Deseu `$db_login` i `$db_password` en un fitxer fora de l’arrel web. Incloeu-lo a `config.inc.php` amb un camí absolut.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Per a PostgreSQL, utilitzeu:
@@ -74,7 +83,7 @@ Per a PostgreSQL, utilitzeu:
 $dbsys = "pgsql";
 ```
 
-Com que conté credencials, limiteu la lectura de `config.inc.php` al compte del servidor web i als administradors de confiança.
+Limiteu la lectura de tots dos fitxers al compte del servidor web i als administradors de confiança.
 
 Amb `db`, restablir la contrasenya requereix l’URL públic complet a `$url_base`, amb protocol, servidor i camí. Si falta, s’amaga l’enllaç i les sol·licituds tornen a l’inici de sessió.
 

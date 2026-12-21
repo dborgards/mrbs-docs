@@ -47,7 +47,7 @@ autres réglages.
 - Contrôler kiosque et rapports publics dans chaque contexte.
 - Documenter les préfixes contre une maintenance croisée accidentelle.
 
-L’intégration MRBS 1.13.3 ne prend pas en charge l’authentification WordPress
+L’intégration MRBS 1.14.0 ne prend pas en charge l’authentification WordPress
 multisite.
 
 [Réinitialisation du mot de passe](../authentication/database.md) · `$url_base` →

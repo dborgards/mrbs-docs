@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS erottaa toisistaan todentamattomat käyttäjät, todennetut käyttäjät ja järjestelmänvalvojat. Todennus vahvistaa henkilöllisyyden; määritykset tai valittu todennusmenetelmä ratkaisevat käyttöoikeustason.
 
-## Käytettävissä olevat menetelmät kohdassa 1.13.3
+## Käytettävissä olevat menetelmät kohdassa 1.14.0
 
 | Menetelmä | Käytä milloin |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS erottaa toisistaan todentamattomat käyttäjät, todennetut käyttäjät ja
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Tunnuksia ei vaadita |
+
+Menetelmä `config` ei enää sisällä esimerkkitilejä. Määritä omat käyttäjät tiedoston `config.inc.php` kohdassa `$auth['user']`.
+
+[POP3](external.md#pop3):n USER/PASS-todennus vaatii oletuksena salatun yhteyden.
 
 !!! warning
 

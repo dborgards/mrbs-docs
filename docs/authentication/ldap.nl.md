@@ -13,10 +13,10 @@ De extensie PHP LDAP moet geïnstalleerd zijn.
 
 Configureer de directoryservers, de protocolversie, de transportbeveiliging, de unieke basisnaam en de zoekfilters in `config.inc.php`. Kopieer de relevante instellingen LDAP uit `systemdefaults.inc.php` voordat u deze wijzigt.
 
-Geef de voorkeur aan gecodeerd transport:
+Voor LDAP-aanmelding met een wachtwoord is standaard LDAPS of StartTLS vereist. Als StartTLS mislukt, wordt de verbinding altijd geweigerd.
 
-- LDAPS waar ondersteund; of
-- LDAP met StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Installeer en verifieer de certificaatketen van de directoryserver. Schakel verificatie niet uit om een ​​certificaatprobleem te omzeilen.
 
@@ -30,7 +30,7 @@ De inlognaam wordt gevonden met behulp van het geconfigureerde gebruikersattribu
 - een uitgeschakeld account; en
 - een gebruikersnaam die geldige niet-ASCII-tekens bevat, indien van toepassing.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Groepen en beheerders

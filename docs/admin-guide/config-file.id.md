@@ -75,11 +75,12 @@ $url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
-$db_login = 'mrbs';
-$db_password = 'replace-this-password';
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
+
+Simpan `$db_login` dan `$db_password` dalam berkas di luar direktori akar web. Muat berkas tersebut dari [`config.inc.php`](../getting-started/installation.md) menggunakan jalur absolut.
 
 Gunakan zona waktu di mana ruangan berada. Ini dapat berbeda dari zona waktu server.
 

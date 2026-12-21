@@ -75,11 +75,12 @@ $url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
-$db_login = 'mrbs';
-$db_password = 'replace-this-password';
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
+
+請將 `$db_login` 和 `$db_password` 儲存在網站根目錄以外的檔案中，並在 [`config.inc.php`](../getting-started/installation.md) 中使用絕對路徑載入該檔案。
 
 使用會議室／設備所在的時區。它可能與伺服器時區不同。
 

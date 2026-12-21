@@ -1,6 +1,25 @@
-# Σημειώσεις έκδοσης MRBS 1.13.3
+# Σημειώσεις έκδοσης MRBS 1.14.0
 
-[Αναβάθμιση](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Αναβάθμιση](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
+
+- Η έκδοση διορθώνει ευπάθειες XSS στα μηνύματα εισαγωγής ημερολογίου και στην προβολή εκτύπωσης του DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- Η μέθοδος [`config`](../authentication/index.md) δεν περιλαμβάνει πλέον ενδεικτικούς λογαριασμούς. Ορίστε τους δικούς σας χρήστες στο `$auth['user']` του αρχείου `config.inc.php`.
+  [GHSA-jvcm-rprf-v8w7](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-jvcm-rprf-v8w7)
+- Η σύνδεση [LDAP](../authentication/ldap.md) με κωδικό πρόσβασης απαιτεί από προεπιλογή LDAPS ή StartTLS. Αν αποτύχει το StartTLS, η σύνδεση απορρίπτεται πάντα.
+  [GHSA-hrcp-5jwx-32hx](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-hrcp-5jwx-32hx) · [GHSA-xggv-4m88-cf5m](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-xggv-4m88-cf5m)
+- Το [POP3](../authentication/external.md#pop3) με USER/PASS απαιτεί από προεπιλογή κρυπτογραφημένη σύνδεση.
+  [GHSA-956r-34r9-jw6q](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-956r-34r9-jw6q) · [GHSA-42hc-9jg8-4w97](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42hc-9jg8-4w97)
+- Το [SMTP](../admin-guide/email.md) με έλεγχο ταυτότητας απαιτεί από προεπιλογή TLS. Αν το `$smtp_settings['secure']` είναι κενό, χρησιμοποιείται STARTTLS.
+  [GHSA-4f28-36q2-hxv8](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-4f28-36q2-hxv8)
+- Αφαιρέστε όλα τα παλιά αντίγραφα του `checklang.php` από τον κατάλογο του ιστοτόπου. Εκτελέστε το [`check_language.php`](../admin-guide/text-and-translations.md) σε δοκιμαστικό αντίγραφο. Πρόσβαση έχουν μόνο οι διαχειριστές που αναφέρονται στο `$auth['check_language_users']`.
+  [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+- Docker · `MRBS_CHECK_LANGUAGE_USERS` → `$auth['check_language_users']`
+- Τα μηνύματα για όρια κρατήσεων, αριθμό εγγεγραμμένων και επαναφορά κωδικού χρησιμοποιούν πλέον MessageFormatter. Τα παλιά πρότυπα `sprintf` στο `$vocab_override` εξακολουθούν να λειτουργούν, αλλά με ονομαστικές τιμές εμφανίζουν προειδοποίηση για παρωχημένη σύνταξη.
+- Αποθηκεύστε τα `$db_login` και `$db_password` σε αρχείο εκτός του ριζικού καταλόγου του ιστοτόπου. Συμπεριλάβετέ το στο [`config.inc.php`](../admin-guide/config-file.md) με απόλυτη διαδρομή.
+- Guzzle 7.19.1 · Promises 2.6.2 · PSR-7 2.13.8
 
 ## [1.13.3](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.13.3) · 2026-12-12
 

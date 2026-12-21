@@ -43,7 +43,7 @@ Webstedets konfiguration kan også ændre tema, autentificering, mail og andre i
 - Bekræft kiosktilstand og offentlige rapporter i hver webstedskontekst.
 - Dokumentér tabelpræfikserne for at undgå utilsigtet vedligeholdelse på tværs af websteder.
 
-MRBS 1.13.3-integrationen understøtter ikke autentificering via WordPress Multisite.
+MRBS 1.14.0-integrationen understøtter ikke autentificering via WordPress Multisite.
 
 [Nulstilling af adgangskode](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

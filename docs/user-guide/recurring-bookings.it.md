@@ -32,7 +32,7 @@ Ogni occorrenza generata viene controllata. Una serie può fallire quando:
 - la serie supera il numero massimo di voci configurato; o
 - la data di fine richiesta non rientra nella finestra di prenotazione consentita.
 
-Per impostazione predefinita, MRBS 1.13.3 genera al massimo 366 voci. Gli amministratori possono modificare `$max_rep_entrys`, ma è opportuno mantenere un limite ragionevole per evitare serie involontariamente molto lunghe.
+Per impostazione predefinita, MRBS 1.14.0 genera al massimo 366 voci. Gli amministratori possono modificare `$max_rep_entrys`, ma è opportuno mantenere un limite ragionevole per evitare serie involontariamente molto lunghe.
 
 ## Modificare o eliminare una serie
 

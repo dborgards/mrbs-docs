@@ -13,10 +13,10 @@ $auth["session"] = "php";
 
 在 `config.inc.php` 中設定目錄伺服器、協定版本、傳輸安全性、基本可分辨名稱和搜尋過濾器。在更改之前，從 `systemdefaults.inc.php` 複製相關的 LDAP 設定。
 
-首選加密傳輸：
+依預設，LDAP 密碼驗證需要 LDAPS 或 StartTLS。若 StartTLS 協商失敗，系統一律拒絕連線。
 
-- 支持 LDAPS；或
-- LDAP 使用 StartTLS。
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 安裝並驗證目錄伺服器的憑證鏈。不要禁用驗證來解決證書問題。
 
@@ -30,7 +30,7 @@ $auth["session"] = "php";
 - 禁用帳戶；和
 - 包含有效非 ASCII 字元的使用者名稱（如果適用）。
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## 群組和管理員

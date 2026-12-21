@@ -31,7 +31,7 @@ A terület és a szoba kapcsolattartói értesítéseket kaphatnak, és a szabá
 
 ## Korlátozza a képességeket
 
-MRBS 1.13.3 tartalmazza a korlátozási beállításokat:
+MRBS 1.14.0 tartalmazza a korlátozási beállításokat:
 
 - nyilvános hozzáférés;
 - ki tud foglalásokat létrehozni;

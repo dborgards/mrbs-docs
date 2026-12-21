@@ -14,9 +14,27 @@ Planeje uma atualização MRBS como uma alteração no aplicativo e no banco de 
 
     Não substitua a instalação e presuma que as alterações locais sobreviverão. Compare sua configuração com a nova amostra e reaplique substituições intencionais.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[Notas de versão do MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Notas de versão do MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Remova todas as cópias antigas de `checklang.php` do diretório web. Execute [`check_language.php`](../admin-guide/text-and-translations.md) em uma cópia de teste. Somente os administradores listados em `$auth['check_language_users']` têm acesso.
+- O método [`config`](../authentication/index.md) não inclui mais contas de exemplo. Cadastre seus usuários em `$auth['user']` no arquivo `config.inc.php`.
+- Por padrão, a autenticação [LDAP](../authentication/ldap.md) com senha exige LDAPS ou StartTLS. Se o StartTLS falhar, a conexão será sempre recusada.
+- Por padrão, o [POP3](../authentication/external.md#pop3) com USER/PASS exige uma conexão criptografada.
+- Por padrão, o [SMTP](../admin-guide/email.md) autenticado exige TLS. Se `$smtp_settings['secure']` estiver vazio, será usado STARTTLS.
+
+!!! warning
+
+    Mantenha essas exceções desativadas. Ativá-las pode expor senhas na rede.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Com `db`, para redefinir a senha, informe em `$url_base` a URL pública completa com protocolo, host e caminho. Caso contrário, o link fica oculto e as solicitações voltam à página de login.
 

@@ -44,14 +44,18 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 ยังรักษาส่วนย่อย HTML ความหมายเครื่องหมายวรรคตอน และช่องว่างโดยรอบที่ตั้งใจไว้ด้วย ทดสอบสตริงที่มีการนับศูนย์ หนึ่ง และหลายเมื่อเกี่ยวข้อง
 
-ใช้ MessageFormatter พร้อม `other` สำหรับรูปพหูพจน์ หากไม่มี `intl` จะใช้ได้เพียง `one` สำหรับ 1 และ `other` การปรับแต่งเดิมด้วย `sprintf` ยังใช้ได้
+ใช้ MessageFormatter พร้อม `other` สำหรับรูปพหูพจน์ หากไม่มี `intl` จะใช้ได้เพียง `one` สำหรับ 1 และ `other`
+
+ข้อความเกี่ยวกับขีดจำกัดการจอง จำนวนผู้ลงทะเบียน และการรีเซ็ตรหัสผ่านใช้ MessageFormatter แล้ว รูปแบบ `sprintf` เดิมใน `$vocab_override` ยังใช้งานได้ แต่จะแสดงคำเตือนว่าเลิกแนะนำให้ใช้รูปแบบนี้เมื่อส่งค่าที่มีชื่อ
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## เลือกภาษาของส่วนติดต่อ
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### ตรวจสอบความสมบูรณ์
 
-`checklang.php` เปรียบเทียบไฟล์ภาษากับ `lang.en` สำหรับอินสแตนซ์การพัฒนา ให้วางหรือเก็บไว้ในไดเร็กทอรีเว็บ MRBS แล้วเปิด:
+ลบสำเนาเก่าทั้งหมดของ `checklang.php` ออกจากไดเรกทอรีเว็บ
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+เรียกใช้ `check_language.php` ในสำเนาสำหรับทดสอบ เฉพาะผู้ดูแลระบบที่มีชื่ออยู่ใน `$auth['check_language_users']` เท่านั้นที่เข้าถึงได้
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-หากไม่มีการเลือกภาษา ระบบจะนำเสนอไฟล์ภาษาที่ติดตั้งทั้งหมด ฟังก์ชันอัพเดตเสริมจะเขียนไฟล์ ดังนั้นจึงต้องมีสิทธิ์ในการเขียน หลีกเลี่ยงสิ่งนั้นในการผลิตและตรวจสอบการเปลี่ยนแปลงที่สร้างขึ้น จำกัดหรือลบยูทิลิตี้การพัฒนานี้ออกจากการใช้งานสาธารณะเมื่อการตรวจสอบเสร็จสิ้น
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-การตรวจสอบไวยากรณ์และ `checklang.php` พบปัญหาที่แตกต่างกัน: ใช้ทั้งสองอย่าง
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+เลือกภาษาแล้วจำลองการอัปเดตไฟล์โดยไม่เขียนข้อมูล ตรวจสอบคีย์ซ้ำก่อนบันทึกการเปลี่ยนแปลง เมื่ออัปเดตจริง ระบบจะเก็บไฟล์ต้นฉบับไว้ในชื่อ `lang.xx.old`
 
 ## แปลหน้าความช่วยเหลือในแอปพลิเคชัน
 
@@ -150,7 +158,7 @@ docs/admin-guide/custom-fields.es.md
 2. เก็บรายการภาษาและไฟล์คำถามที่พบบ่อยที่ดูแลในท้องถิ่น
 3. เปรียบเทียบ `lang.en` ใหม่กับเวอร์ชันก่อนหน้าสำหรับโทเค็นที่เพิ่มหรือเปลี่ยนแปลง
 4. เรียกใช้ `php -l` กับทุกไฟล์ภาษาที่เปลี่ยนแปลง
-5. เรียกใช้ `checklang.php` บนอินสแตนซ์การพัฒนาแบบจำกัด
+5. เรียกใช้ `check_language.php` บนอินสแตนซ์การพัฒนาแบบจำกัด
 6. ตรวจสอบการเปลี่ยนแปลงคำถามที่พบบ่อยแยกกัน
 7. ทดสอบภาษาที่ใช้งานทั้งหมดก่อนที่จะปรับใช้
 

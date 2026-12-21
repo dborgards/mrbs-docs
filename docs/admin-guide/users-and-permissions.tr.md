@@ -31,7 +31,7 @@ Bölge ve oda kişileri bildirim alabilir ve politikaya bağlı olarak kaynaklar
 
 ## Yetenekleri kısıtla
 
-MRBS 1.13.3, kısıtlamaya yönelik ayarları içerir:
+MRBS 1.14.0, kısıtlamaya yönelik ayarları içerir:
 
 - kamu erişimi;
 - kimler rezervasyon oluşturabilir;

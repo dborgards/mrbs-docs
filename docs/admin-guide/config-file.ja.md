@@ -75,11 +75,12 @@ $url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
-$db_login = 'mrbs';
-$db_password = 'replace-this-password';
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
+
+`$db_login` と `$db_password` は Web ルートの外にあるファイルに保存し、[`config.inc.php`](../getting-started/installation.md) から絶対パスで読み込んでください。
 
 部屋が位置するタイムゾーンを使用してください。サーバーのタイムゾーンとは異なる場合があります。
 

@@ -19,7 +19,7 @@ I report possono essere filtrati per:
 - descrizione o altri campi di prenotazione; e
 - campi personalizzati aggiunti al database.
 
-Il periodo di report predefinito è di 60 giorni in MRBS 1.13.3.
+Il periodo di report predefinito è di 60 giorni in MRBS 1.14.0.
 
 ## Esportazione
 

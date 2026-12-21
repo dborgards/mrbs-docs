@@ -33,10 +33,13 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "remplacer-ce-mot-de-passe";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+Enregistrer `$db_login` et `$db_password` dans un fichier hors de la racine web.
+L’inclure dans [`config.inc.php`](../getting-started/installation.md) avec un
+chemin absolu.
 
 [Réinitialisation du mot de passe](../authentication/database.md) · `db` / `$url_base`
 

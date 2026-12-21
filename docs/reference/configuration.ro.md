@@ -1,6 +1,6 @@
 # Referință de configurare
 
-Această pagină asociază sarcinile uzuale cu grupurile de setări relevante din MRBS 1.13.3. Valorile implicite oficiale și explicațiile detaliate se află în `web/systemdefaults.inc.php` și `web/areadefaults.inc.php` din versiunea 1.13.3.
+Această pagină asociază sarcinile uzuale cu grupurile de setări relevante din MRBS 1.14.0. Valorile implicite oficiale și explicațiile detaliate se află în `web/systemdefaults.inc.php` și `web/areadefaults.inc.php` din versiunea 1.14.0.
 
 ## Setări de bază
 
@@ -50,6 +50,10 @@ Eliminați `$clipped`. Vizualizarea lunară folosește în continuare `$clipped_
 | `db` · Resetarea parolei | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Prima cerere după 24 de ore actualizează profilul. Intervalul 0 dezactivează verificarea. Cu gestionarul intern PHP, MRBS nu criptează sesiunile.
 
@@ -62,6 +66,7 @@ Prima cerere după 24 de ore actualizează profilul. Intervalul 0 dezactivează 
 | Destinatari impliciti | `$mail_settings['recipients']` |
 | Rezervarea evenimentelor | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP conexiune | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Atașați iCalendar | `$mail_settings['icalendar']` |
 
 ## Rapoarte și export

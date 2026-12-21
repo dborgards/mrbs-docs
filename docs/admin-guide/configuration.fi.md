@@ -33,10 +33,11 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "replace-this-password";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+Tallenna `$db_login` ja `$db_password` tiedostoon verkkojuuren ulkopuolelle. Lataa tiedosto kohdassa [`config.inc.php`](../getting-started/installation.md) käyttäen absoluuttista polkua.
 
 [Salasanan palautus](../authentication/database.md) · `db` / `$url_base`
 

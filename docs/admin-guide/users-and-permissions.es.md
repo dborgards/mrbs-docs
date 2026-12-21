@@ -38,7 +38,7 @@ administración de todo el sistema.
 
 ## Restringir capacidades
 
-MRBS 1.13.3 permite limitar:
+MRBS 1.14.0 permite limitar:
 
 - acceso público;
 - quién puede crear reservas;

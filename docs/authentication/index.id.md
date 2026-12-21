@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS membedakan pengguna yang belum diautentikasi, pengguna yang telah diautentikasi, dan administrator. Autentikasi memverifikasi identitas; konfigurasi atau metode yang dipilih menentukan tingkat akses.
 
-## Metode yang tersedia di 1.13.3
+## Metode yang tersedia di 1.14.0
 
 | Metode | Gunakan kapan |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS membedakan pengguna yang belum diautentikasi, pengguna yang telah diautenti
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Tidak diperlukan verifikasi kredensial |
+
+Metode `config` tidak lagi menyertakan akun contoh. Tentukan pengguna Anda sendiri di `$auth['user']` dalam berkas `config.inc.php`.
+
+Secara default, [POP3](external.md#pop3) dengan USER/PASS memerlukan koneksi terenkripsi.
 
 !!! warning
 

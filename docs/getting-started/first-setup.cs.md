@@ -50,7 +50,7 @@ Po dokončení ověření testovací rezervaci smažte.
 
 Jako správce otevřete stránku **Nápověda** a ověřte, že:
 
-- MRBS uvádí verzi 1.13.3;
+- MRBS uvádí verzi 1.14.0;
 - očekávaný databázový systém je připojen;
 - zamýšlené metody ověřování a relace jsou aktivní;
 - čas serveru a časové pásmo místnosti jsou správné; a

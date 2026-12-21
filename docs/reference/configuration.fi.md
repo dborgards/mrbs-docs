@@ -1,6 +1,6 @@
 # Määritysviite
 
-Tämä sivu yhdistää yleiset tehtävät MRBS 1.13.3:n asiaankuuluviin asetusryhmiin. Viralliset oletusarvot ja yksityiskohtaiset kommentit ovat version 1.13.3 tiedostoissa `web/systemdefaults.inc.php` ja `web/areadefaults.inc.php`.
+Tämä sivu yhdistää yleiset tehtävät MRBS 1.14.0:n asiaankuuluviin asetusryhmiin. Viralliset oletusarvot ja yksityiskohtaiset kommentit ovat version 1.14.0 tiedostoissa `web/systemdefaults.inc.php` ja `web/areadefaults.inc.php`.
 
 ## Perusasetukset
 
@@ -50,6 +50,10 @@ Poista `$clipped`. Kuukausinäkymä käyttää edelleen asetusta `$clipped_month
 | `db` · Salasanan palautus | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Ensimmäinen pyyntö 24 tunnin jälkeen päivittää profiilin. Arvo 0 poistaa päivityksen käytöstä. Kun käytössä on PHP:n sisäinen käsittelijä, MRBS ei salaa istuntotietoja.
 
@@ -62,6 +66,7 @@ Ensimmäinen pyyntö 24 tunnin jälkeen päivittää profiilin. Arvo 0 poistaa p
 | Oletusvastaanottajat | `$mail_settings['recipients']` |
 | Varaustapahtumat, joista ilmoitetaan | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP-yhteys | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Liitä iCalendar | `$mail_settings['icalendar']` |
 
 ## Raportit ja vienti

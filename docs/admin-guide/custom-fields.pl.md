@@ -1,6 +1,6 @@
 # Pola niestandardowe
 
-MRBS 1.13.3 wykrywa dodatkowe kolumny bazy danych i może używać ich jako pól rezerwacji, pokoi oraz użytkowników. Pola niestandardowe są więc rozszerzeniem schematu; sama konfiguracja nie tworzy kolumn automatycznie.
+MRBS 1.14.0 wykrywa dodatkowe kolumny bazy danych i może używać ich jako pól rezerwacji, pokoi oraz użytkowników. Pola niestandardowe są więc rozszerzeniem schematu; sama konfiguracja nie tworzy kolumn automatycznie.
 
 !!! warning „Najpierw wykonaj kopię zapasową”
 
@@ -66,7 +66,7 @@ Obie instrukcje działają z MySQL i PostgreSQL. Przed otwarciem formularza reze
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-W wersji MRBS 1.13.3 podczas tworzenia nowego wiersza używana jest domyślna baza danych. Wybieraj wartości domyślne celowo, zwłaszcza w przypadku obowiązkowych pól i pól wyboru.
+W wersji MRBS 1.14.0 podczas tworzenia nowego wiersza używana jest domyślna baza danych. Wybieraj wartości domyślne celowo, zwłaszcza w przypadku obowiązkowych pól i pól wyboru.
 
 ## Nadaj polu przetłumaczoną etykietę
 

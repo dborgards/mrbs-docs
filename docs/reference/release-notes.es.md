@@ -1,6 +1,39 @@
-# Notas de MRBS 1.13.3
+# Notas de MRBS 1.14.0
 
-[Actualización](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Actualización](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
+
+- Esta versión corrige fallos de XSS en los mensajes de importación de calendarios
+  y en la vista de impresión de DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- El método [`config`](../authentication/index.md) ya no incluye cuentas de
+  ejemplo. Defina sus propios usuarios en `$auth['user']` en el archivo
+  `config.inc.php`.
+  [GHSA-jvcm-rprf-v8w7](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-jvcm-rprf-v8w7)
+- Por defecto, la autenticación [LDAP](../authentication/ldap.md) con contraseña
+  requiere LDAPS o StartTLS. Si falla StartTLS, siempre se rechaza la conexión.
+  [GHSA-hrcp-5jwx-32hx](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-hrcp-5jwx-32hx) · [GHSA-xggv-4m88-cf5m](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-xggv-4m88-cf5m)
+- [POP3](../authentication/external.md#pop3) con USER/PASS requiere por defecto
+  una conexión cifrada.
+  [GHSA-956r-34r9-jw6q](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-956r-34r9-jw6q) · [GHSA-42hc-9jg8-4w97](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42hc-9jg8-4w97)
+- [SMTP](../admin-guide/email.md) con autenticación requiere TLS por defecto. Si
+  `$smtp_settings['secure']` está vacío, se usa STARTTLS.
+  [GHSA-4f28-36q2-hxv8](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-4f28-36q2-hxv8)
+- Elimine cualquier copia antigua de `checklang.php` del directorio web. Ejecute
+  [`check_language.php`](../admin-guide/text-and-translations.md) en una copia de
+  prueba. Solo pueden acceder los administradores incluidos en
+  `$auth['check_language_users']`.
+  [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+- Docker · `MRBS_CHECK_LANGUAGE_USERS` → `$auth['check_language_users']`
+- Los límites de reserva, el número de inscritos y el restablecimiento de
+  contraseñas ahora usan MessageFormatter. Los formatos antiguos de `sprintf` en
+  `$vocab_override` siguen funcionando, pero generan un aviso de obsolescencia al
+  recibir valores con nombre.
+- Guarde `$db_login` y `$db_password` en un archivo fuera de la raíz web.
+  Inclúyalo en [`config.inc.php`](../admin-guide/config-file.md) con una ruta
+  absoluta.
+- Guzzle 7.19.1 · Promises 2.6.2 · PSR-7 2.13.8
 
 ## [1.13.3](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.13.3) · 2026-12-12
 

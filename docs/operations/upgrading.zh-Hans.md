@@ -14,9 +14,27 @@
 
     不要覆盖安装并假设本地更改将保留。将您的配置与新示例进行比较并重新应用有意覆盖。
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3 发行说明](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0 发行说明](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- 请从网站目录中删除所有旧版 `checklang.php` 文件。 请在测试副本上运行 [`check_language.php`](../admin-guide/text-and-translations.md)。只有列在 `$auth['check_language_users']` 中的管理员才能使用此工具。
+- [`config`](../authentication/index.md) 不再提供示例账户。请在 `config.inc.php` 的 `$auth['user']` 中自行定义用户。
+- 默认情况下，[LDAP](../authentication/ldap.md) 密码认证需要 LDAPS 或 StartTLS。如果 StartTLS 协商失败，系统始终会拒绝连接。
+- 默认情况下，[POP3](../authentication/external.md#pop3) 的 USER/PASS 认证需要加密连接。
+- 默认情况下，启用认证的 [SMTP](../admin-guide/email.md) 需要 TLS。如果 `$smtp_settings['secure']` 为空，系统将使用 STARTTLS。
+
+!!! warning
+
+    请保持以下例外选项处于关闭状态。启用这些选项可能导致密码在网络传输过程中泄露。
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 使用 `db` 时，必须在 `$url_base` 中设置包含协议、主机名和安装路径的完整公共 URL 才能重置密码。否则登录页会隐藏链接，重置请求也会返回登录页。
 

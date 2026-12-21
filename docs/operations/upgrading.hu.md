@@ -14,9 +14,27 @@ Tervezze meg az MRBS frissítést alkalmazás- és adatbázismódosításként.
 
     Ne írja felül a telepítést, és feltételezze, hogy a helyi változtatások fennmaradnak. Hasonlítsa össze konfigurációját az új mintával, és alkalmazza újra a szándékos felülbírálásokat.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3 kiadási megjegyzések](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0 kiadási megjegyzések](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Távolítsa el a `checklang.php` régi példányait a webkönyvtárból. Futtassa a [`check_language.php`](../admin-guide/text-and-translations.md) fájlt egy tesztpéldányon. Csak az `$auth['check_language_users']` listában szereplő rendszergazdák férhetnek hozzá.
+- A [`config`](../authentication/index.md) módszer már nem tartalmaz mintafiókokat. Adja meg saját felhasználóit a `config.inc.php` fájl `$auth['user']` beállításában.
+- A jelszavas [LDAP](../authentication/ldap.md)-hitelesítés alapértelmezés szerint LDAPS vagy StartTLS használatát igényli. Sikertelen StartTLS esetén a rendszer mindig elutasítja a kapcsolatot.
+- A [POP3](../authentication/external.md#pop3) USER/PASS hitelesítés alapértelmezés szerint titkosított kapcsolatot igényel.
+- A hitelesített [SMTP](../admin-guide/email.md) alapértelmezés szerint TLS-t igényel. Ha a `$smtp_settings['secure']` értéke üres, a rendszer STARTTLS-t használ.
+
+!!! warning
+
+    Hagyja kikapcsolva ezeket a kivételeket. Bekapcsolásukkal a jelszavak láthatóvá válhatnak a hálózaton.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 A `db` használatakor a jelszó visszaállításához az `$url_base` értéke a teljes nyilvános URL legyen protokollal, gépnévvel és útvonallal. Máskülönben a hivatkozás eltűnik, és a kérés a bejelentkezéshez irányít.
 

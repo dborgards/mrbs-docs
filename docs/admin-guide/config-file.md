@@ -85,11 +85,13 @@ $url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
-$db_login = 'mrbs';
-$db_password = 'replace-this-password';
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
+
+Store `$db_login` and `$db_password` in a file outside the web root. Load it from
+[`config.inc.php`](../getting-started/installation.md) using an absolute path.
 
 Use the timezone where the rooms are located. It can differ from the server
 timezone.

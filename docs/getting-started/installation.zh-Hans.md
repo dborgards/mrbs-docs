@@ -4,14 +4,14 @@ MRBS 安装包含三个部分：应用程序文件、数据库表和站点配置
 
 ## 1.安装应用程序文件
 
-下载 MRBS 1.13.3，并将其解压到 Web 服务器公共文档根目录之外。把 `web/` 目录的内容发布到计划提供 MRBS 服务的 URL。
+下载 MRBS 1.14.0，并将其解压到 Web 服务器公共文档根目录之外。把 `web/` 目录的内容发布到计划提供 MRBS 服务的 URL。
 
 例如：
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+请将 `$db_login` 和 `$db_password` 保存在网站根目录之外的文件中，并在 `config.inc.php` 中使用绝对路径加载该文件。
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 对于 PostgreSQL，请使用：
@@ -74,7 +83,7 @@ $db_tbl_prefix = "mrbs_";
 $dbsys = "pgsql";
 ```
 
-保持 `config.inc.php` 只能由 Web 服务器帐户和受信任的管理员读取，因为它包含凭据。
+仅允许 Web 服务器账户和受信任的管理员读取这两个文件。
 
 使用 `db` 时，必须在 `$url_base` 中设置包含协议、主机名和安装路径的完整公共 URL 才能重置密码。否则登录页会隐藏链接，重置请求也会返回登录页。
 

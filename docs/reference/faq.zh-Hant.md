@@ -1,12 +1,12 @@
 # 常見問題
 
-本 FAQ 彙整了 MRBS 已開啟和已關閉支援 issues 中反覆出現的問題。答案已針對 MRBS 1.13.3 核實；舊的解決方法不會只因曾在某個 issue 中出現就被收錄。
+本 FAQ 彙整了 MRBS 已開啟和已關閉支援 issues 中反覆出現的問題。答案已針對 MRBS 1.14.0 核實；舊的解決方法不會只因曾在某個 issue 中出現就被收錄。
 
 ## 如何選擇此常見問題解答
 
 該審查涵蓋至少帶有以下標籤之一的問題：`Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, 和`custom view help`。
 
-截至 2026 年 7 月 26 日，僅`support request`標籤就包含 3,076 個 issue：1,590 個尚未關閉，1,486 個已關閉。許多是導入的歷史案例、一次性自訂、功能請求或沒有確認答案的問題。以下僅包含重複出現的問題以及對 1.13.3 仍然有用的答案。問題連結提供出處，而不是目前設定參考的替代品。
+截至 2026 年 7 月 26 日，僅`support request`標籤就包含 3,076 個 issue：1,590 個尚未關閉，1,486 個已關閉。許多是導入的歷史案例、一次性自訂、功能請求或沒有確認答案的問題。以下僅包含重複出現的問題以及對 1.14.0 仍然有用的答案。問題連結提供出處，而不是目前設定參考的替代品。
 
 ## 安裝與診斷
 
@@ -150,7 +150,7 @@ $mail_settings['booker'] = true;
 
 ### MRBS 能否在預約開始前五分鐘寄送電子郵件提醒預約人？
 
-不能。MRBS 1.13.3 可以在建立、變更或刪除預約時[寄送電子郵件通知](../admin-guide/email.md)。`$mail_settings['booker']` 用來指定預約人是否接收通知，無法排定開始前的提醒。`$reminders_enabled` 和 `$reminder_interval` 決定使用者能否提醒管理員處理待核准的預約，以及多久可以提醒一次。
+不能。MRBS 1.14.0 可以在建立、變更或刪除預約時[寄送電子郵件通知](../admin-guide/email.md)。`$mail_settings['booker']` 用來指定預約人是否接收通知，無法排定開始前的提醒。`$reminders_enabled` 和 `$reminder_interval` 決定使用者能否提醒管理員處理待核准的預約，以及多久可以提醒一次。
 
 對於指定開始時間的預約，可以自訂 cron 工作，每分鐘檢查即將開始的預約。請分別處理週期性預約中的每一次預約。郵件伺服器接受郵件後，請記錄該筆預約的 ID 和開始時間。這些資料應與 MRBS 用於核准流程的 `reminded` 欄位分開儲存。
 
@@ -176,7 +176,7 @@ $mail_settings['booker'] = true;
 
 請使用 `Europe/Berlin` 等 IANA 時區。`$force_strftime` 只會變更日期格式。
 
-[故障排除](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
+[故障排除](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
 
 ### 如何自訂或翻譯幫助頁面和介面文字？
 
@@ -214,7 +214,7 @@ $report_open_rooms = [];
 
 不需要。諸如將附加會議室／設備文字插入特定日曆佈局、連結其他獨立預訂、新增存取等級或替換主題架構等請求可能需要更改程式碼。在應用支援問題的補丁之前：
 
-- 檢查1.13.3是否已有設定或擴充點；
+- 檢查1.14.0是否已有設定或擴充點；
 - 將更改保留在生成文件和供應商文件之外；
 - 新增對建立、編輯、刪除、隱私和權限的測試；和
 - 記錄下定制以便下次升級。

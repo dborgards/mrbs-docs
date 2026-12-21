@@ -4,7 +4,7 @@ MRBS יכול להודיע למנהלי מערכת, אנשי קשר בחדר, י
 
 ## בחירת מנגנון השליחה
 
-MRBS 1.13.3 תומך בפונקציית הדואר של PHP, ב-Sendmail, ב-qmail וב-SMTP. בדרך כלל SMTP הוא המנגנון הקל ביותר לאבחון ולאבטחה.
+MRBS 1.14.0 תומך בפונקציית הדואר של PHP, ב-Sendmail, ב-qmail וב-SMTP. בדרך כלל SMTP הוא המנגנון הקל ביותר לאבחון ולאבטחה.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+כברירת מחדל, SMTP עם אימות מחייב TLS. אם `$smtp_settings['secure']` ריק, נעשה שימוש ב־STARTTLS.
 
 אל תפרסם אישורי דואר.
 

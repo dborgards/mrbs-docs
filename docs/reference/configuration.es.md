@@ -1,6 +1,6 @@
 # Referencia de configuración
 
-Esta página relaciona tareas habituales con ajustes de MRBS 1.13.3. Los valores
+Esta página relaciona tareas habituales con ajustes de MRBS 1.14.0. Los valores
 y comentarios autorizados siguen en `web/systemdefaults.inc.php` y
 `web/areadefaults.inc.php` de esa versión.
 
@@ -54,6 +54,10 @@ Eliminar `$clipped`. La vista mensual sigue usando `$clipped_month`.
 | `db` · Restablecer contraseña | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 De forma predeterminada, la primera solicitud después de 24 horas actualiza el
 perfil. El intervalo 0 desactiva la comprobación. Con el gestor interno de PHP,
@@ -68,6 +72,7 @@ MRBS no cifra las sesiones.
 | Destinatarios predeterminados | `$mail_settings['recipients']` |
 | Eventos de reserva | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | Conexión SMTP | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Adjuntar iCalendar | `$mail_settings['icalendar']` |
 
 ## Informes y exportación

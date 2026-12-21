@@ -1,6 +1,6 @@
 # ผู้ให้บริการข้อมูลประจำตัวภายนอก
 
-MRBS 1.13.3 สามารถเชื่อมต่อกับระบบจัดการข้อมูลประจำตัวที่มีอยู่ได้หลายแบบ ควรเลือกวิธีที่องค์กรของคุณใช้งานและดูแลอยู่แล้ว
+MRBS 1.14.0 สามารถเชื่อมต่อกับระบบจัดการข้อมูลประจำตัวที่มีอยู่ได้หลายแบบ ควรเลือกวิธีที่องค์กรของคุณใช้งานและดูแลอยู่แล้ว
 
 ## CAS
 
@@ -69,7 +69,18 @@ $auth['prog'] = '/usr/local/bin/check-netware';
 $auth['params'] = ['Server A'];
 ```
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+
+## POP3
+
+โดยค่าเริ่มต้น POP3 แบบ USER/PASS ต้องใช้การเชื่อมต่อที่เข้ารหัส
+
+```php
+$auth['type'] = 'pop3';
+$pop3_host = 'ssl://pop3.example.org';
+$pop3_port = 995;
+$pop3_allow_insecure_auth = false;
+```
 
 ## รายการตรวจสอบการเปิดตัว
 

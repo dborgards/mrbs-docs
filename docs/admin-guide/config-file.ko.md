@@ -75,11 +75,12 @@ $url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
-$db_login = 'mrbs';
-$db_password = 'replace-this-password';
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
+
+`$db_login` 및 `$db_password` 값을 웹 루트 외부의 파일에 저장하세요. [`config.inc.php`](../getting-started/installation.md) 파일에서 절대 경로로 불러오세요.
 
 회의실이 위치한 시간대를 사용하세요. 서버 시간대와 다를 수 있습니다.
 

@@ -29,7 +29,7 @@ Apabila kelulusan didayakan, pentadbir yang bertanggungjawab menyemak tempahan s
 
 ## Tingkah laku pentadbir
 
-Pentadbir biasanya memintas beberapa dasar. MRBS 1.13.3 termasuk konfigurasi untuk menghendaki pentadbir mematuhi dasar tempahan juga.
+Pentadbir biasanya memintas beberapa dasar. MRBS 1.14.0 termasuk konfigurasi untuk menghendaki pentadbir mematuhi dasar tempahan juga.
 
 Gunakan ini apabila dasar mewakili kekangan operasi atau keselamatan sebenar dan bukannya peraturan kemudahan.
 

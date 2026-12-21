@@ -33,10 +33,11 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "replace-this-password";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+เก็บ `$db_login` และ `$db_password` ไว้ในไฟล์นอกไดเรกทอรีรากของเว็บ แล้วโหลดไฟล์จาก [`config.inc.php`](../getting-started/installation.md) โดยใช้เส้นทางแบบเต็ม
 
 [รีเซ็ตรหัสผ่าน](../authentication/database.md) · `db` / `$url_base`
 

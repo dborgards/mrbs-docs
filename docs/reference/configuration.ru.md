@@ -1,6 +1,6 @@
 # Справочник по конфигурации
 
-На этой странице типовые задачи сопоставлены с соответствующими группами настроек MRBS 1.13.3. Официальные значения по умолчанию и подробные комментарии находятся в файлах `web/systemdefaults.inc.php` и `web/areadefaults.inc.php` версии 1.13.3.
+На этой странице типовые задачи сопоставлены с соответствующими группами настроек MRBS 1.14.0. Официальные значения по умолчанию и подробные комментарии находятся в файлах `web/systemdefaults.inc.php` и `web/areadefaults.inc.php` версии 1.14.0.
 
 ## Основные настройки
 
@@ -50,6 +50,10 @@
 | `db` · Сброс пароля | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Первый запрос через 24 часа обновляет профиль. Интервал 0 отключает обновление. При использовании встроенного обработчика PHP система MRBS не шифрует данные сеансов.
 
@@ -62,6 +66,7 @@
 | Получатели по умолчанию | `$mail_settings['recipients']` |
 | Бронирование мероприятий | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP соединение | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Прикрепить iCalendar | `$mail_settings['icalendar']` |
 
 ## Отчеты и экспорт

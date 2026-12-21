@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBSk saioa hasi ez duten bisitariak, autentifikatutako erabiltzaileak eta administratzaileak bereizten ditu. Autentifikazioak identitatea ezartzen du; konfigurazioak edo hautatutako metodoak sarbide-maila zehazten du.
 
-## Eskuragarri dauden metodoak 1.13.3
+## Eskuragarri dauden metodoak 1.14.0
 
 | Metodoa | Erabili noiz |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBSk saioa hasi ez duten bisitariak, autentifikatutako erabiltzaileak eta admin
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Ez da kredentzial egiaztapenik behar |
+
+`config` metodoak jada ez dakar adibideko konturik. Zehaztu zure erabiltzaileak `config.inc.php` fitxategiko `$auth['user']` aldagaian.
+
+[POP3](external.md#pop3) bidezko USER/PASS autentifikazioak konexio zifratua behar du lehenespenez.
 
 !!! warning
 

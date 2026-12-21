@@ -75,11 +75,12 @@ $url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
-$db_login = 'mrbs';
-$db_password = 'replace-this-password';
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
+
+Zapisz `$db_login` i `$db_password` w pliku poza katalogiem głównym witryny. Wczytaj plik w [`config.inc.php`](../getting-started/installation.md) za pomocą ścieżki bezwzględnej.
 
 Użyj strefy czasowej, w której znajdują się pokoje. Może różnić się od strefy czasowej serwera.
 

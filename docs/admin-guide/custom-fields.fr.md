@@ -1,6 +1,6 @@
 # Champs personnalisés
 
-MRBS 1.13.3 détecte les colonnes supplémentaires de la base de données et les
+MRBS 1.14.0 détecte les colonnes supplémentaires de la base de données et les
 utilise comme champs de réservations, de salles ou d’utilisateurs. Il s’agit
 donc d’extensions du schéma : la configuration ne crée pas les colonnes.
 
@@ -75,7 +75,7 @@ définitions obtenues sont identiques avant d’ouvrir le formulaire.
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-MRBS 1.13.3 applique la valeur par défaut de la base aux nouveaux
+MRBS 1.14.0 applique la valeur par défaut de la base aux nouveaux
 enregistrements. La choisir avec soin, surtout pour les champs obligatoires et
 les cases à cocher.
 

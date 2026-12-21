@@ -51,4 +51,4 @@ Alterações em um horário em tempo real podem afetar a forma como as reservas 
 
 MRBS pode exibir colunas adicionais do banco de dados nas salas. Os campos personalizados exigem uma alteração de esquema e configuração de rótulos ou opções de seleção.
 
-Faça backup do banco de dados primeiro e siga as regras de campo personalizado no documento [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) original para MRBS 1.13.3.
+Faça backup do banco de dados primeiro e siga as regras de campo personalizado no documento [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) original para MRBS 1.14.0.

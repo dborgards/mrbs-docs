@@ -29,7 +29,7 @@ När godkännande är aktiverat granskar ansvariga administratörer bokningar in
 
 ## Administratörens beteende
 
-Administratörer kringgår traditionellt vissa policyer. MRBS 1.13.3 innehåller konfiguration som kräver att administratörer också följer bokningspolicyn.
+Administratörer kringgår traditionellt vissa policyer. MRBS 1.14.0 innehåller konfiguration som kräver att administratörer också följer bokningspolicyn.
 
 Använd detta när policyn representerar en verklig drifts- eller säkerhetsbegränsning snarare än en bekvämlighetsregel.
 

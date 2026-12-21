@@ -51,4 +51,4 @@
 
 MRBS יכול להציג עמודות נוספות של מסד נתונים בחדרים. שדות מותאמים אישית דורשים שינוי סכימה ותצורה עבור תוויות או אפשרויות בחירה.
 
-גבה תחילה את מסד הנתונים ופעל לפי כללי השדה המותאמים אישית במסמך המקורי [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) עבור MRBS 1.13.3.
+גבה תחילה את מסד הנתונים ופעל לפי כללי השדה המותאמים אישית במסמך המקורי [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) עבור MRBS 1.14.0.

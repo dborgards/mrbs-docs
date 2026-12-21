@@ -1,12 +1,12 @@
 # Domande frequenti
 
-Queste domande frequenti riassumono i quesiti ricorrenti emersi nelle segnalazioni di supporto MRBS, sia aperte sia chiuse. Le risposte sono state verificate rispetto a MRBS 1.13.3: una vecchia soluzione alternativa non viene inclusa soltanto perché è comparsa in una segnalazione.
+Queste domande frequenti riassumono i quesiti ricorrenti emersi nelle segnalazioni di supporto MRBS, sia aperte sia chiuse. Le risposte sono state verificate rispetto a MRBS 1.14.0: una vecchia soluzione alternativa non viene inclusa soltanto perché è comparsa in una segnalazione.
 
 ## Come è stata selezionata questa FAQ
 
 La revisione ha riguardato questioni che riportano almeno una di queste etichette: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, e `custom view help`.
 
-Al 26 luglio 2026, la sola etichetta `support request` comprendeva 3.076 segnalazioni: 1.590 aperte e 1.486 chiuse. Molte riguardano casi storici importati, personalizzazioni una tantum, richieste di funzionalità o domande prive di una risposta confermata. Di seguito sono riportate soltanto le domande ricorrenti la cui risposta è ancora utile per la versione 1.13.3. I collegamenti alle segnalazioni indicano la provenienza delle informazioni, ma non sostituiscono la documentazione della configurazione corrente.
+Al 26 luglio 2026, la sola etichetta `support request` comprendeva 3.076 segnalazioni: 1.590 aperte e 1.486 chiuse. Molte riguardano casi storici importati, personalizzazioni una tantum, richieste di funzionalità o domande prive di una risposta confermata. Di seguito sono riportate soltanto le domande ricorrenti la cui risposta è ancora utile per la versione 1.14.0. I collegamenti alle segnalazioni indicano la provenienza delle informazioni, ma non sostituiscono la documentazione della configurazione corrente.
 
 ## Installazione e diagnosi
 
@@ -150,7 +150,7 @@ Vedi [segnalazione #3795](https://github.com/meeting-room-booking-system/mrbs-co
 
 ### MRBS può inviare un’e-mail a chi ha prenotato cinque minuti prima dell’inizio della prenotazione?
 
-No. MRBS 1.13.3 può [inviare notifiche via e-mail](../admin-guide/email.md) alla creazione, modifica o eliminazione di una prenotazione. `$mail_settings['booker']` indica se includere tra i destinatari chi ha prenotato, ma non programma un promemoria prima dell’inizio. `$reminders_enabled` e `$reminder_interval` stabiliscono se e con quale frequenza gli utenti possono ricordare agli amministratori che ci sono prenotazioni in attesa di approvazione.
+No. MRBS 1.14.0 può [inviare notifiche via e-mail](../admin-guide/email.md) alla creazione, modifica o eliminazione di una prenotazione. `$mail_settings['booker']` indica se includere tra i destinatari chi ha prenotato, ma non programma un promemoria prima dell’inizio. `$reminders_enabled` e `$reminder_interval` stabiliscono se e con quale frequenza gli utenti possono ricordare agli amministratori che ci sono prenotazioni in attesa di approvazione.
 
 Per le prenotazioni con un orario di inizio, un processo cron personalizzato può controllare ogni minuto le prenotazioni imminenti. Gestire separatamente ogni occorrenza di una serie. Quando il servizio di posta accetta il messaggio, salvare l’ID della voce e l’ora di inizio separatamente dal campo `reminded`, che MRBS usa per le approvazioni.
 
@@ -176,7 +176,7 @@ Controlla, in ordine:
 
 Usare un fuso IANA come `Europe/Berlin`. L’opzione `$force_strftime` cambia solo il formato della data.
 
-[Risoluzione dei problemi](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
+[Risoluzione dei problemi](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
 
 ### Come posso personalizzare o tradurre la pagina della Guida e il testo dell'interfaccia?
 
@@ -214,7 +214,7 @@ Crea le tabelle di ciascun sito con gli script dello schema MRBS e applica il re
 
 No. Richieste quali l'inserimento di testo aggiuntivo per la sala in un particolare layout del calendario, il collegamento di prenotazioni altrimenti indipendenti, l'aggiunta di livelli di accesso o la sostituzione dell'architettura del tema potrebbero richiedere modifiche al codice. Prima di applicare una patch da un problema di supporto:
 
-- verificare se 1.13.3 ha già un punto di impostazione o di estensione;
+- verificare se 1.14.0 ha già un punto di impostazione o di estensione;
 - mantenere la modifica al di fuori dei file generati e dei fornitori;
 - aggiungere test per creazione, modifica, eliminazione, privacy e autorizzazioni; e
 - registrare la personalizzazione per il prossimo aggiornamento.

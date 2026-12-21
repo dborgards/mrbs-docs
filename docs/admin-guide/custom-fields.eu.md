@@ -1,6 +1,6 @@
 # Eremu pertsonalizatuak
 
-MRBS 1.13.3-k datu-baseko zutabe gehigarriak aurki ditzake eta erreserbak, gelak eta erabiltzaileak egiteko eremu gisa erabil ditzake. Eremu pertsonalizatuak, beraz, eskema luzapenak dira, ez zutabeak automatikoki sortzen dituzten ezarpenak.
+MRBS 1.14.0-k datu-baseko zutabe gehigarriak aurki ditzake eta erreserbak, gelak eta erabiltzaileak egiteko eremu gisa erabil ditzake. Eremu pertsonalizatuak, beraz, eskema luzapenak dira, ez zutabeak automatikoki sortzen dituzten ezarpenak.
 
 !!! warning "Babeskopia egin lehenik"
 
@@ -66,7 +66,7 @@ Bi adierazpenek MySQL eta PostgreSQLrekin funtzionatzen dute. Egiaztatu bi taule
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-MRBS 1.13.3-n, datu-basearen lehenetsia erabiltzen da errenkada berri bat sortzen denean. Aukeratu lehenetsiak nahita, batez ere derrigorrezko eremu eta kontrol-laukietarako.
+MRBS 1.14.0-n, datu-basearen lehenetsia erabiltzen da errenkada berri bat sortzen denean. Aukeratu lehenetsiak nahita, batez ere derrigorrezko eremu eta kontrol-laukietarako.
 
 ## Eman eremuari etiketa itzulia
 

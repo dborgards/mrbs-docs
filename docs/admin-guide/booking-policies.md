@@ -35,7 +35,7 @@ bookings are visible to the right people.
 
 ## Administrator behavior
 
-Administrators traditionally bypass some policies. MRBS 1.13.3 includes
+Administrators traditionally bypass some policies. MRBS 1.14.0 includes
 configuration to require administrators to obey booking policy as well.
 
 Use this when policy represents a real operational or safety constraint rather

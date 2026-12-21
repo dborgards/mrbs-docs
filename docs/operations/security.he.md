@@ -4,9 +4,16 @@
 
 ## שמרו על התוכנה עדכנית
 
-בייבוא לוח שנה MRBS מקודד את שמות הקבצים לפני הצגתם למניעת XSS.
+הגרסה מתקנת פרצות XSS בהודעות ייבוא לוח שנה ובתצוגת ההדפסה של DataTables.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [הערות המהדורה של MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    הסירו את כל העותקים הישנים של `checklang.php` מתיקיית האתר.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [הערות המהדורה של MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 שמור את PHP, מסד הנתונים, שרת האינטרנט ומערכת ההפעלה בתוך מחזורי החיים של הספקים הנתמכים.
 

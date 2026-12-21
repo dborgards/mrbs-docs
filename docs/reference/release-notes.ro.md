@@ -1,6 +1,25 @@
-# Note de lansare pentru MRBS 1.13.3
+# Note de lansare pentru MRBS 1.14.0
 
-[Actualizare](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Actualizare](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
+
+- Această versiune remediază vulnerabilități XSS în mesajele de import al calendarelor și în vizualizarea pentru imprimare din DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- Metoda [`config`](../authentication/index.md) nu mai include conturi de exemplu. Definiți utilizatorii proprii în `$auth['user']` din fișierul `config.inc.php`.
+  [GHSA-jvcm-rprf-v8w7](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-jvcm-rprf-v8w7)
+- Autentificarea [LDAP](../authentication/ldap.md) cu parolă necesită implicit LDAPS sau StartTLS. Dacă StartTLS eșuează, conexiunea este întotdeauna respinsă.
+  [GHSA-hrcp-5jwx-32hx](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-hrcp-5jwx-32hx) · [GHSA-xggv-4m88-cf5m](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-xggv-4m88-cf5m)
+- [POP3](../authentication/external.md#pop3) cu USER/PASS necesită implicit o conexiune criptată.
+  [GHSA-956r-34r9-jw6q](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-956r-34r9-jw6q) · [GHSA-42hc-9jg8-4w97](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42hc-9jg8-4w97)
+- [SMTP](../admin-guide/email.md) cu autentificare necesită implicit TLS. Dacă `$smtp_settings['secure']` este gol, se utilizează STARTTLS.
+  [GHSA-4f28-36q2-hxv8](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-4f28-36q2-hxv8)
+- Ștergeți toate copiile vechi ale fișierului `checklang.php` din directorul web. Rulați [`check_language.php`](../admin-guide/text-and-translations.md) pe o copie de test. Numai administratorii enumerați în `$auth['check_language_users']` au acces.
+  [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+- Docker · `MRBS_CHECK_LANGUAGE_USERS` → `$auth['check_language_users']`
+- Mesajele despre limitele rezervărilor, numărul de înscriși și resetarea parolei folosesc acum MessageFormatter. Formatele vechi `sprintf` din `$vocab_override` funcționează în continuare, dar la primirea unor valori denumite apare un avertisment privind sintaxa învechită.
+- Salvați `$db_login` și `$db_password` într-un fișier din afara directorului rădăcină al site-ului. Includeți-l în [`config.inc.php`](../admin-guide/config-file.md) folosind o cale absolută.
+- Guzzle 7.19.1 · Promises 2.6.2 · PSR-7 2.13.8
 
 ## [1.13.3](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.13.3) · 2026-12-12
 

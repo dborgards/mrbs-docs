@@ -18,7 +18,7 @@ MRBS recognizes unknown users, authenticated users, and administrators.
 Authentication establishes identity; configuration or the selected backend
 determines the access level.
 
-## Available methods in 1.13.3
+## Available methods in 1.14.0
 
 | Method | Use when |
 | --- | --- |
@@ -36,6 +36,12 @@ determines the access level.
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | No credential verification is required |
+
+`config` no longer includes sample accounts. Define your own users in
+`$auth['user']` in `config.inc.php`.
+
+[POP3](external.md#pop3) USER/PASS now requires an encrypted connection by
+default.
 
 !!! warning
 

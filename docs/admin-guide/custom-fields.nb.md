@@ -1,6 +1,6 @@
 # Egendefinerte felt
 
-MRBS 1.13.3 kan oppdage flere databasekolonner og bruke dem som felt for bestillinger, rom og brukere. Egendefinerte felt er derfor skjemautvidelser, ikke innstillinger som oppretter kolonner automatisk.
+MRBS 1.14.0 kan oppdage flere databasekolonner og bruke dem som felt for bestillinger, rom og brukere. Egendefinerte felt er derfor skjemautvidelser, ikke innstillinger som oppretter kolonner automatisk.
 
 !!! warning "Sikkerhetskopier først"
 
@@ -66,7 +66,7 @@ Begge utsagnene fungerer med MySQL og PostgreSQL. Bekreft de resulterende defini
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-I MRBS 1.13.3 brukes databasestandarden når en ny rad opprettes. Velg standardverdier med vilje, spesielt for obligatoriske felt og avmerkingsbokser.
+I MRBS 1.14.0 brukes databasestandarden når en ny rad opprettes. Velg standardverdier med vilje, spesielt for obligatoriske felt og avmerkingsbokser.
 
 ## Gi feltet en oversatt etikett
 

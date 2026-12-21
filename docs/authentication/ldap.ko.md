@@ -13,10 +13,10 @@ PHP LDAP 확장 프로그램을 설치해야 합니다.
 
 `config.inc.php`에서 디렉터리 서버, 프로토콜 버전, 전송 보안, 기본 고유 이름 및 검색 필터를 설정합니다. 변경하기 전에 `systemdefaults.inc.php`에서 관련 LDAP 설정을 복사하세요.
 
-암호화된 전송 선호:
+LDAP 비밀번호 인증에는 기본적으로 LDAPS 또는 StartTLS가 필요합니다. StartTLS가 실패하면 항상 연결을 거부합니다.
 
-- 지원되는 경우 LDAPS 또는
-- LDAP StartTLS를 사용하세요.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 디렉터리 서버의 인증서 체인을 설치하고 확인합니다. 인증서 문제를 해결하기 위해 확인을 비활성화하지 마십시오.
 
@@ -30,7 +30,7 @@ PHP LDAP 확장 프로그램을 설치해야 합니다.
 - 비활성화된 계정 그리고
 - 해당되는 경우 유효한 비ASCII 문자가 포함된 사용자 이름입니다.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## 그룹 및 관리자

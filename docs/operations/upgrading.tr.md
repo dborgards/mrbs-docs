@@ -14,9 +14,27 @@ MRBS yükseltmesini hem uygulama hem de veritabanı değişikliği olarak ele al
 
     Kurulumun üzerine yazmayın ve yerel değişikliklerin geçerli olacağını varsayın. Yapılandırmanızı yeni örnekle karşılaştırın ve kasıtlı geçersiz kılmaları yeniden uygulayın.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3 sürüm notları](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0 sürüm notları](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Web dizinindeki eski `checklang.php` kopyalarını kaldırın. [`check_language.php`](../admin-guide/text-and-translations.md) dosyasını bir test kopyasında çalıştırın. Yalnızca `$auth['check_language_users']` listesinde yer alan yöneticiler erişebilir.
+- [`config`](../authentication/index.md) yöntemi artık örnek hesap içermez. Kendi kullanıcılarınızı `config.inc.php` dosyasında `$auth['user']` ile tanımlayın.
+- Parolayla [LDAP](../authentication/ldap.md) kimlik doğrulaması varsayılan olarak LDAPS veya StartTLS gerektirir. StartTLS başarısız olursa bağlantı her zaman reddedilir.
+- [POP3](../authentication/external.md#pop3) USER/PASS işlemi varsayılan olarak şifreli bağlantı gerektirir.
+- Kimlik doğrulamalı [SMTP](../admin-guide/email.md) varsayılan olarak TLS gerektirir. `$smtp_settings['secure']` boşsa STARTTLS kullanılır.
+
+!!! warning
+
+    Bu istisnaları devre dışı bırakın. Etkinleştirirseniz parolalar ağda açığa çıkabilir.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 `db` ile parola sıfırlamak için `$url_base` değerine protokol, sunucu adı ve yolu içeren tam genel URL’yi girin. Aksi halde bağlantı gizlenir ve istekler giriş sayfasına yönlendirilir.
 

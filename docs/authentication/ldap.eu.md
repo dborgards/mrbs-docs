@@ -13,10 +13,10 @@ PHP LDAP luzapena instalatu behar da.
 
 Konfiguratu direktorio-zerbitzariak, protokoloaren bertsioa, garraio-segurtasuna, oinarrizko izen bereizgarria eta bilaketa-iragazkiak `config.inc.php`-n. Kopiatu dagokion LDAP ezarpenak `systemdefaults.inc.php`-tik aldatu aurretik.
 
-Nahiago enkriptatutako garraioa:
+Pasahitz bidezko LDAP autentifikazioak LDAPS edo StartTLS behar du lehenespenez. StartTLS negoziazioak huts egiten badu, konexioa beti baztertzen da.
 
-- LDAPS onartzen den tokian; edo
-- LDAP StartTLS-rekin.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Instalatu eta egiaztatu direktorio-zerbitzariaren ziurtagiri-katea. Ez desgaitu egiaztapena ziurtagiri-arazo bati aurre egiteko.
 
@@ -30,7 +30,7 @@ Saioa hasteko izena konfiguratutako erabiltzaile-atributua eta iragazkia erabili
 - desgaitutako kontu bat; eta
 - ASCII ez diren karaktere baliozkoak dituen erabiltzaile-izena, hala badagokio.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Taldeak eta administratzaileak

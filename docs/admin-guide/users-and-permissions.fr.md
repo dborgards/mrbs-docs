@@ -38,7 +38,7 @@ sans accorder l’administration de tout le système.
 
 ## Restreindre les capacités
 
-MRBS 1.13.3 permet de limiter :
+MRBS 1.14.0 permet de limiter :
 
 - l’accès public ;
 - les personnes autorisées à réserver ;

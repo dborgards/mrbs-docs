@@ -4,7 +4,7 @@ MRBSk administratzaileei, geletako kontaktuei, erreserben sortzaileei eta beste 
 
 ## Aukeratu bidalketa-metodoa
 
-MRBS 1.13.3 bertsioak PHP mail, Sendmail, qmail eta SMTP bidalketa-metodoak onartzen ditu. SMTP izan ohi da diagnostikatzeko eta babesteko aukerarik errazena.
+MRBS 1.14.0 bertsioak PHP mail, Sendmail, qmail eta SMTP bidalketa-metodoak onartzen ditu. SMTP izan ohi da diagnostikatzeko eta babesteko aukerarik errazena.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+Autentifikazioa erabiltzen duen SMTP konexioak TLS behar du lehenespenez. `$smtp_settings['secure']` hutsik badago, STARTTLS erabiltzen da.
 
 Ez argitaratu posta-kredentzialak.
 

@@ -43,7 +43,7 @@ Sivuston määritykset voivat myös ohittaa teeman, todennuksen, sähköpostin j
 - Tarkista kioskitila ja julkiset raportit kussakin sivustokontekstissa.
 - Dokumentoi taulukoiden etuliitteet, jotta ylläpitotoimet eivät vahingossa kohdistu väärään sivustoon.
 
-WordPressin usean sivuston todennusta ei tueta MRBS 1.13.3 -integraatiossa.
+WordPressin usean sivuston todennusta ei tueta MRBS 1.14.0 -integraatiossa.
 
 [Salasanan palautus](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

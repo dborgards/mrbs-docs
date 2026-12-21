@@ -1,6 +1,25 @@
-# Poznámky k vydání MRBS 1.13.3
+# Poznámky k vydání MRBS 1.14.0
 
-[Aktualizace](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Aktualizace](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
+
+- Tato verze opravuje chyby XSS ve zprávách při importu kalendáře a v tiskovém náhledu DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- Metoda [`config`](../authentication/index.md) už neobsahuje ukázkové účty. V souboru `config.inc.php` nastavte vlastní uživatele v `$auth['user']`.
+  [GHSA-jvcm-rprf-v8w7](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-jvcm-rprf-v8w7)
+- Přihlášení k [LDAP](../authentication/ldap.md) pomocí hesla ve výchozím nastavení vyžaduje LDAPS nebo StartTLS. Při selhání StartTLS se připojení vždy odmítne.
+  [GHSA-hrcp-5jwx-32hx](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-hrcp-5jwx-32hx) · [GHSA-xggv-4m88-cf5m](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-xggv-4m88-cf5m)
+- [POP3](../authentication/external.md#pop3) s USER/PASS ve výchozím nastavení vyžaduje šifrované spojení.
+  [GHSA-956r-34r9-jw6q](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-956r-34r9-jw6q) · [GHSA-42hc-9jg8-4w97](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42hc-9jg8-4w97)
+- [SMTP](../admin-guide/email.md) s ověřováním ve výchozím nastavení vyžaduje TLS. Je-li `$smtp_settings['secure']` prázdné, použije se STARTTLS.
+  [GHSA-4f28-36q2-hxv8](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-4f28-36q2-hxv8)
+- Odstraňte z webového adresáře staré kopie `checklang.php`. Spusťte [`check_language.php`](../admin-guide/text-and-translations.md) na testovací kopii. Přístup mají jen správci uvedení v `$auth['check_language_users']`.
+  [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+- Docker · `MRBS_CHECK_LANGUAGE_USERS` → `$auth['check_language_users']`
+- Zprávy o limitech rezervací, počtu přihlášených a obnovení hesla nyní používají MessageFormatter. Starší vzory `sprintf` v `$vocab_override` stále fungují, ale u pojmenovaných hodnot vyvolají upozornění na zastaralou syntaxi.
+- Uložte `$db_login` a `$db_password` do souboru mimo kořenový adresář webu. Načtěte jej v [`config.inc.php`](../admin-guide/config-file.md) pomocí absolutní cesty.
+- Guzzle 7.19.1 · Promises 2.6.2 · PSR-7 2.13.8
 
 ## [1.13.3](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.13.3) · 2026-12-12
 

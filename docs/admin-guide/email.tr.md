@@ -4,7 +4,7 @@ Bir rezervasyon değiştiğinde MRBS yöneticilere, oda sorumlularına, rezervas
 
 ## Gönderim yöntemini seçin
 
-MRBS 1.13.3 e-postayı PHP mail, Sendmail, qmail veya SMTP üzerinden gönderebilir. SMTP genellikle sorun gidermesi ve güvenli yapılandırması en kolay seçenektir.
+MRBS 1.14.0 e-postayı PHP mail, Sendmail, qmail veya SMTP üzerinden gönderebilir. SMTP genellikle sorun gidermesi ve güvenli yapılandırması en kolay seçenektir.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+Kimlik doğrulamalı SMTP varsayılan olarak TLS gerektirir. `$smtp_settings['secure']` boşsa STARTTLS kullanılır.
 
 Posta kimlik bilgilerini yayınlamayın.
 

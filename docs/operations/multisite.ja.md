@@ -43,7 +43,7 @@ $db_tbl_prefix = 'example_';
 - 各サイトのコンテキストでキオスク モードとパブリック レポートを確認します。
 - 偶発的なクロスサイトメンテナンスを避けるために、テーブルのプレフィックスを文書化します。
 
-WordPress マルチサイト認証は、MRBS 1.13.3 統合ではサポートされていません。
+WordPress マルチサイト認証は、MRBS 1.14.0 統合ではサポートされていません。
 
 [パスワードのリセット](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

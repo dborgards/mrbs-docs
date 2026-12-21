@@ -39,7 +39,7 @@ work without granting system-wide administration.
 
 ## Restrict capabilities
 
-MRBS 1.13.3 includes settings for restricting:
+MRBS 1.14.0 includes settings for restricting:
 
 - public access;
 - who can create bookings;

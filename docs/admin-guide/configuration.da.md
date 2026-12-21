@@ -33,10 +33,11 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "replace-this-password";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+Gem `$db_login` og `$db_password` i en fil uden for webroden. Indlæs den i [`config.inc.php`](../getting-started/installation.md) med en absolut sti.
 
 [Nulstilling af adgangskode](../authentication/database.md) · `db` / `$url_base`
 

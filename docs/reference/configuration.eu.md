@@ -1,6 +1,6 @@
 # Konfigurazioaren erreferentzia
 
-Orrialde honek ohiko zereginak MRBS 1.13.3 bertsioaren ezarpen-taldeekin lotzen ditu. Balio lehenetsi autoritatiboak eta azalpen zehatzak 1.13.3 bertsioaren `web/systemdefaults.inc.php` eta `web/areadefaults.inc.php` fitxategietan daude.
+Orrialde honek ohiko zereginak MRBS 1.14.0 bertsioaren ezarpen-taldeekin lotzen ditu. Balio lehenetsi autoritatiboak eta azalpen zehatzak 1.14.0 bertsioaren `web/systemdefaults.inc.php` eta `web/areadefaults.inc.php` fitxategietan daude.
 
 ## Oinarrizko ezarpenak
 
@@ -50,6 +50,10 @@ Kendu `$clipped`. Hileko ikuspegiak `$clipped_month` erabiltzen jarraitzen du.
 | `db` · Pasahitza berrezarri | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 24 orduren ondorengo lehen eskaerak profila eguneratzen du. 0 tarteak eguneratzea desgaitzen du. PHP barne-kudeatzailearekin MRBS sistemak ez ditu saioak zifratzen.
 
@@ -62,6 +66,7 @@ Kendu `$clipped`. Hileko ikuspegiak `$clipped_month` erabiltzen jarraitzen du.
 | Hartzaileak lehenetsiak | `$mail_settings['recipients']` |
 | Erreserba-gertaerak | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP konexioa | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Erantsi iCalendar | `$mail_settings['icalendar']` |
 
 ## Txostenak eta esportazioa

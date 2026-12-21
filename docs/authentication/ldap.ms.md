@@ -13,10 +13,10 @@ Sambungan PHP LDAP mesti dipasang.
 
 Konfigurasikan pelayan direktori, versi protokol, keselamatan sambungan, nama terbilang asas dan penapis carian dalam `config.inc.php`. Salin tetapan LDAP yang berkaitan daripada `systemdefaults.inc.php` sebelum menukarnya.
 
-Lebih suka sambungan yang disulitkan:
+Secara lalai, pengesahan LDAP dengan kata laluan memerlukan LDAPS atau StartTLS. Jika StartTLS gagal, sambungan sentiasa ditolak.
 
-- LDAPS jika disokong; atau
-- LDAP dengan StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Pasang dan sahkan rantaian sijil pelayan direktori. Jangan lumpuhkan pengesahan untuk menyelesaikan masalah sijil.
 
@@ -30,7 +30,7 @@ Nama log masuk terletak menggunakan atribut dan penapis pengguna yang ditetapkan
 - akaun yang dilumpuhkan; dan
 - nama pengguna yang mengandungi aksara bukan ASCII yang sah, jika berkenaan.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Kumpulan dan pentadbir

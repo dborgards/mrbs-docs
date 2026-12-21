@@ -29,7 +29,7 @@ Ha a jóváhagyás engedélyezve van, a felelős adminisztrátorok felülvizsgá
 
 ## Rendszergazda viselkedése
 
-A rendszergazdák hagyományosan megkerülhetnek bizonyos szabályokat. Az MRBS 1.13.3 olyan beállítást is tartalmaz, amely a rendszergazdáktól is megköveteli a foglalási szabályzat betartását.
+A rendszergazdák hagyományosan megkerülhetnek bizonyos szabályokat. Az MRBS 1.14.0 olyan beállítást is tartalmaz, amely a rendszergazdáktól is megköveteli a foglalási szabályzat betartását.
 
 Használja ezt, ha a házirend valódi működési vagy biztonsági korlátozást jelent, nem pedig kényelmi szabályt.
 

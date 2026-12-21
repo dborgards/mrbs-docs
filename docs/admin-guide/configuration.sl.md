@@ -33,10 +33,11 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "replace-this-password";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+Shranite `$db_login` in `$db_password` v datoteko zunaj korenskega imenika spletnega mesta. Vključite jo v [`config.inc.php`](../getting-started/installation.md) z absolutno potjo.
 
 [Ponastavitev gesla](../authentication/database.md) · `db` / `$url_base`
 

@@ -1,6 +1,6 @@
 # Configuratiereferentie
 
-Deze pagina wijst algemene taken toe aan de relevante instellingengroep in MRBS 1.13.3. De gezaghebbende standaardwaarden en gedetailleerde opmerkingen blijven in `web/systemdefaults.inc.php` en `web/areadefaults.inc.php` uit release 1.13.3.
+Deze pagina wijst algemene taken toe aan de relevante instellingengroep in MRBS 1.14.0. De gezaghebbende standaardwaarden en gedetailleerde opmerkingen blijven in `web/systemdefaults.inc.php` en `web/areadefaults.inc.php` uit release 1.14.0.
 
 ## Kerninstellingen
 
@@ -50,6 +50,10 @@ Verwijder `$clipped`. De maandweergave gebruikt nog steeds `$clipped_month`.
 | `db` · Wachtwoord opnieuw instellen | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Het eerste verzoek na 24 uur vernieuwt het profiel. Interval 0 schakelt dit uit. Met de interne PHP-handler versleutelt MRBS de sessiegegevens niet.
 
@@ -62,6 +66,7 @@ Het eerste verzoek na 24 uur vernieuwt het profiel. Interval 0 schakelt dit uit.
 | Standaardontvangers | `$mail_settings['recipients']` |
 | Evenementen boeken | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP-verbinding | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Voeg iCalendar toe | `$mail_settings['icalendar']` |
 
 ## Rapporten en exporteren

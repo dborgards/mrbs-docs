@@ -4,7 +4,7 @@
 
 ## 選擇傳送方式
 
-MRBS 1.13.3 可透過 PHP mail、Sendmail、qmail 或 SMTP 傳送郵件。SMTP 通常最容易排除問題並進行安全設定。
+MRBS 1.14.0 可透過 PHP mail、Sendmail、qmail 或 SMTP 傳送郵件。SMTP 通常最容易排除問題並進行安全設定。
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+依預設，啟用驗證的 SMTP 需要 TLS。若 `$smtp_settings['secure']` 為空，系統會使用 STARTTLS。
 
 不要發布郵件憑證。
 

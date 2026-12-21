@@ -16,10 +16,11 @@ Configure servidores, versión, seguridad, DN base y filtros en
 `config.inc.php`. Copie primero los valores LDAP pertinentes de
 `systemdefaults.inc.php`.
 
-Prefiera transporte cifrado:
+Por defecto, la autenticación LDAP con contraseña requiere LDAPS o StartTLS. Si
+falla StartTLS, siempre se rechaza la conexión.
 
-- LDAPS cuando sea compatible; o
-- LDAP con StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Instale y verifique la cadena de certificados. No desactive la verificación
 para sortear un problema.
@@ -40,7 +41,7 @@ Directory. Comprobar el filtro de usuarios y la pertenencia a grupos por separad
 La aplicación escapa el nombre de usuario según se use en el filtro o en el nombre
 distinguido.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grupos y administradores

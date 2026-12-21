@@ -1,6 +1,6 @@
 # 外部アイデンティティプロバイダー
 
-MRBS 1.13.3 は、いくつかの既存の ID システムと統合できます。組織によってすでに運用およびサポートされている方法を優先します。
+MRBS 1.14.0 は、いくつかの既存の ID システムと統合できます。組織によってすでに運用およびサポートされている方法を優先します。
 
 ## CAS
 
@@ -69,7 +69,18 @@ $auth['prog'] = '/usr/local/bin/check-netware';
 $auth['params'] = ['Server A'];
 ```
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+
+## POP3
+
+POP3 の USER/PASS 認証には、既定で暗号化された接続が必要です。
+
+```php
+$auth['type'] = 'pop3';
+$pop3_host = 'ssl://pop3.example.org';
+$pop3_port = 995;
+$pop3_allow_insecure_auth = false;
+```
 
 ## 展開チェックリスト
 

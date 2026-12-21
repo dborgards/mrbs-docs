@@ -13,10 +13,10 @@ PHP LDAP 拡張機能をインストールする必要があります。
 
 `config.inc.php` で、ディレクトリ サーバー、プロトコル バージョン、通信のセキュリティ、ベース識別名、および検索フィルターを設定します。変更する前に、関連する LDAP 設定を `systemdefaults.inc.php` からコピーしてください。
 
-暗号化された通信を優先します:
+LDAP のパスワード認証には、既定で LDAPS または StartTLS が必要です。StartTLS に失敗した場合は必ず接続を拒否します。
 
-- LDAPS がサポートされている場合。
-- LDAP StartTLS を使用。
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 ディレクトリ サーバーの証明書チェーンをインストールして確認します。証明書の問題を回避するために検証を無効にしないでください。
 
@@ -30,7 +30,7 @@ PHP LDAP 拡張機能をインストールする必要があります。
 - 無効化されたアカウント。
 - 有効な非 ASCII 文字を含むユーザー名 (該当する場合)。
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## グループと管理者

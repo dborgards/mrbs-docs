@@ -4,9 +4,16 @@
 
 ## ให้ซอฟต์แวร์เป็นปัจจุบัน
 
-เมื่อนำเข้าปฏิทิน MRBS จะเข้ารหัสอักขระพิเศษในชื่อไฟล์ก่อนแสดงเพื่อป้องกัน XSS
+รุ่นนี้แก้ไขช่องโหว่ XSS ในข้อความระหว่างนำเข้าปฏิทินและในมุมมองการพิมพ์ของ DataTables
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 บันทึกประจำรุ่น](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    ลบสำเนาเก่าทั้งหมดของ `checklang.php` ออกจากไดเรกทอรีเว็บ
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0 บันทึกประจำรุ่น](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 เก็บ PHP ซึ่งเป็นฐานข้อมูล เว็บเซิร์ฟเวอร์ และระบบปฏิบัติการไว้ในวงจรชีวิตของผู้จำหน่ายที่รองรับ
 

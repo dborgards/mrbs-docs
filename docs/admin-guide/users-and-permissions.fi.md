@@ -31,7 +31,7 @@ Alueen ja huoneiden yhteyshenkilöt voivat vastaanottaa ilmoituksia ja käytänn
 
 ## Rajoita ominaisuuksia
 
-MRBS 1.13.3 sisältää rajoitusasetukset:
+MRBS 1.14.0 sisältää rajoitusasetukset:
 
 - julkinen pääsy;
 - kuka voi tehdä varauksia;

@@ -19,7 +19,7 @@ Rapporter kan filtreres efter:
 - beskrivelse eller andre reservationsfelter; og
 - tilpassede felter tilføjet til databasen.
 
-Standardrapporteringsperioden er 60 dage i MRBS 1.13.3.
+Standardrapporteringsperioden er 60 dage i MRBS 1.14.0.
 
 ## Eksporter
 

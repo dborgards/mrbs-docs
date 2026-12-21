@@ -4,7 +4,7 @@ MRBS voi ilmoittaa järjestelmänvalvojille, huoneiden yhteyshenkilöille, varau
 
 ## Valitse lähetystapa
 
-MRBS 1.13.3 tukee PHP:n mail-toimintoa, Sendmailia, qmailia ja SMTP:tä. SMTP:n toiminta on yleensä helpointa selvittää ja suojata.
+MRBS 1.14.0 tukee PHP:n mail-toimintoa, Sendmailia, qmailia ja SMTP:tä. SMTP:n toiminta on yleensä helpointa selvittää ja suojata.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+Todennettu SMTP vaatii oletuksena TLS-salauksen. Jos `$smtp_settings['secure']` on tyhjä, käytössä on STARTTLS.
 
 Älä julkaise sähköpostin tunnistetietoja.
 

@@ -4,7 +4,7 @@ MRBS dapat memberi tahu administrator, kontak ruangan, pembuat pemesanan, dan pe
 
 ## Pilih metode pengiriman
 
-MRBS 1.13.3 mendukung fungsi mail PHP, Sendmail, qmail, dan SMTP. SMTP biasanya merupakan pilihan yang paling mudah didiagnosis dan diamankan.
+MRBS 1.14.0 mendukung fungsi mail PHP, Sendmail, qmail, dan SMTP. SMTP biasanya merupakan pilihan yang paling mudah didiagnosis dan diamankan.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+Secara default, SMTP dengan autentikasi memerlukan TLS. Jika `$smtp_settings['secure']` kosong, STARTTLS digunakan.
 
 Jangan publikasikan kredensial email.
 

@@ -32,7 +32,7 @@ Vsak ustvarjen pojav se preveri. Serija lahko spodleti, ko:
 - serija presega konfigurirano največje število vnosov; oz
 - zahtevani končni datum je izven dovoljenega roka za rezervacijo.
 
-MRBS 1.13.3 je privzeto največ 366 generiranih vnosov. Skrbniki lahko spremenijo `$max_rep_entrys`, vendar morajo upoštevati praktično omejitev, da preprečijo nenamerne velike serije.
+MRBS 1.14.0 je privzeto največ 366 generiranih vnosov. Skrbniki lahko spremenijo `$max_rep_entrys`, vendar morajo upoštevati praktično omejitev, da preprečijo nenamerne velike serije.
 
 ## Spremenite ali izbrišite serijo
 

@@ -32,7 +32,7 @@ Jokainen luotu esiintymä tarkistetaan. Sarja voi epäonnistua, kun:
 - sarja ylittää määritetyn merkintöjen enimmäismäärän; tai
 - pyydetty lopetuspäivä on sallitun varausikkunan ulkopuolella.
 
-MRBS 1.13.3 luo oletusarvoisesti enintään 366 varausta sarjaa kohden. Järjestelmänvalvojat voivat muuttaa asetusta `$max_rep_entrys`, mutta kohtuullinen raja kannattaa säilyttää, jotta vahingossa ei synny erittäin suuria sarjoja.
+MRBS 1.14.0 luo oletusarvoisesti enintään 366 varausta sarjaa kohden. Järjestelmänvalvojat voivat muuttaa asetusta `$max_rep_entrys`, mutta kohtuullinen raja kannattaa säilyttää, jotta vahingossa ei synny erittäin suuria sarjoja.
 
 ## Muuta tai poista sarja
 

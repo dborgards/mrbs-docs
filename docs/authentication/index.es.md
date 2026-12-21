@@ -16,7 +16,7 @@ MRBS distingue usuarios desconocidos, autenticados y administradores. La
 autenticación establece la identidad; el backend o la configuración asignan el
 nivel.
 
-## Métodos disponibles en 1.13.3
+## Métodos disponibles en 1.14.0
 
 | Método | Cuándo usarlo |
 | --- | --- |
@@ -33,6 +33,11 @@ nivel.
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | No se desea verificar credenciales |
+
+El método `config` ya no incluye cuentas de ejemplo. Defina sus propios usuarios
+en `$auth['user']` en el archivo `config.inc.php`.
+
+[POP3](external.md#pop3) con USER/PASS requiere por defecto una conexión cifrada.
 
 !!! warning
 

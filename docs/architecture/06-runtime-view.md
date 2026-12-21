@@ -66,7 +66,7 @@ Opening the form does not reserve the room. A second writer waits for the
 first transaction to finish, then sees the committed bookings when checking
 availability. The editor locks both the old and new rooms for a move. If
 deleting the original entry fails, the transaction rolls back the replacement.
-See [BookingLocks.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/BookingLocks.php).
+See [BookingLocks.php](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/BookingLocks.php).
 
 ## Scenario 3: authenticate
 
@@ -102,6 +102,6 @@ During bootstrap, upgrade logic compares the stored schema version with the
 application's expected version. If migration is necessary, an administrator
 may supply a database account able to alter the schema. Upgrade steps modify
 tables and record the new version before ordinary operation continues.
-The stock 1.12.2 and 1.13.3 schemas both use `db_version = 82` and
+The stock 1.13.3 and 1.14.0 schemas both use `db_version = 82` and
 `local_db_version = 1`. Sites with custom migrations should also check their
 local version before deployment.

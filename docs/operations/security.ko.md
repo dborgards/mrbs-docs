@@ -4,9 +4,16 @@
 
 ## 소프트웨어를 최신 상태로 유지
 
-캘린더를 가져올 때 MRBS는 XSS 방지를 위해 파일 이름을 이스케이프한 후 표시합니다.
+이 버전에서는 캘린더 가져오기 메시지와 DataTables 인쇄 화면의 XSS 취약점을 수정했습니다.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 릴리스 노트](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    웹 디렉터리에 남아 있는 이전 `checklang.php` 사본을 모두 삭제하세요.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0 릴리스 노트](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 PHP, 데이터베이스, 웹 서버 및 운영 체제를 지원되는 공급업체 수명 주기 내에서 유지하세요.
 

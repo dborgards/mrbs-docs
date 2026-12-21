@@ -4,9 +4,16 @@
 
 ## Διατηρήστε το λογισμικό ενημερωμένο
 
-Κατά την εισαγωγή ημερολογίου το MRBS κωδικοποιεί τα ονόματα αρχείων πριν από την εμφάνιση για προστασία από XSS.
+Η έκδοση διορθώνει ευπάθειες XSS στα μηνύματα εισαγωγής ημερολογίου και στην προβολή εκτύπωσης του DataTables.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Σημειώσεις έκδοσης MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    Αφαιρέστε όλα τα παλιά αντίγραφα του `checklang.php` από τον κατάλογο του ιστοτόπου.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [Σημειώσεις έκδοσης MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 Διατηρείτε την PHP, τη βάση δεδομένων, τον διακομιστή ιστού και το λειτουργικό σύστημα σε εκδόσεις που εξακολουθούν να υποστηρίζονται από τους προμηθευτές τους.
 

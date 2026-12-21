@@ -4,14 +4,14 @@ O instalare MRBS are trei componente: fișierele aplicației, tabelele bazei de 
 
 ## 1. Instalați fișierele aplicației
 
-Descărcați MRBS 1.13.3 și dezarhivați-l în afara rădăcinii documentelor web. Publicați conținutul directorului `web/` la adresa la care doriți să fie disponibil MRBS.
+Descărcați MRBS 1.14.0 și dezarhivați-l în afara rădăcinii documentelor web. Publicați conținutul directorului `web/` la adresa la care doriți să fie disponibil MRBS.
 
 De exemplu:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Salvați `$db_login` și `$db_password` într-un fișier din afara directorului rădăcină al site-ului. Includeți-l în `config.inc.php` folosind o cale absolută.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Pentru PostgreSQL, utilizați:
@@ -74,7 +83,7 @@ Pentru PostgreSQL, utilizați:
 $dbsys = "pgsql";
 ```
 
-Păstrați `config.inc.php` lizibil numai de contul de server web și de administratorii de încredere, deoarece conține acreditări.
+Permiteți citirea ambelor fișiere doar contului serverului web și administratorilor de încredere.
 
 Pentru `db`, resetarea parolei necesită în `$url_base` adresa URL publică completă, cu protocol, gazdă și cale. Altfel, linkul este ascuns, iar cererile revin la autentificare.
 

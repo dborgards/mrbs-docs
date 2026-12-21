@@ -75,11 +75,12 @@ $url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
-$db_login = 'mrbs';
-$db_password = 'replace-this-password';
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
+
+Salva `$db_login` e `$db_password` in un file esterno alla radice web. Includilo in [`config.inc.php`](../getting-started/installation.md) con un percorso assoluto.
 
 Utilizza il fuso orario in cui si trovano le sale. Può differire dal fuso orario del server.
 

@@ -12,6 +12,8 @@ Configuration is layered:
 
 Internal configuration validates combinations and maps selected legacy
 variables to current equivalents.
+The [installation example](../getting-started/installation.md) loads database
+credentials from a file outside the web root using an absolute path.
 
 ## Identity and authorization
 
@@ -22,6 +24,12 @@ ownership, administrator, privacy, and policy rules.
 The approval handler checks the booking's room and creator on the server.
 Booking administrators may request more information. A non-administrator
 can send an approval reminder only for a booking they created.
+
+The `config` backend starts with an empty user list. LDAP password binds
+require LDAPS or StartTLS by default. A failed StartTLS negotiation stops the
+connection even if the site permits unencrypted binds. By default, the POP3
+backend checks for an encrypted stream before sending USER/PASS.
+See the [upgrade guide](../operations/upgrading.md) for the relevant settings.
 
 ## Persistence and transactions
 
@@ -56,9 +64,14 @@ make timezone selection an integrity concern, not only presentation.
 Language catalogues supply user-facing vocabulary. `MRBS\Language` and
 `MRBS\Intl` encapsulate locale selection, formatting, collation, and fallbacks
 when optional PHP extensions are unavailable.
-Duration and pending-booking messages use MessageFormatter patterns.
-The fallback distinguishes only one from other. Test overrides in each
-deployed locale, especially where ICU supports more plural forms.
+MessageFormatter patterns cover booking limits, durations, pending bookings,
+registration counts and password resets. The plural fallback distinguishes
+only `one` from `other`. Test [local overrides](../admin-guide/text-and-translations.md)
+with named arguments and the plural forms of each deployed locale.
+
+The language checker requires both administrator privileges and membership
+in `$auth['check_language_users']`. The list is empty by default. A dry run
+reports proposed file changes without writing to the language directory.
 
 ## Error handling and logging
 
@@ -71,6 +84,9 @@ expose sensitive context.
 Application workflows enqueue messages and the queue flushes during request
 shutdown. Backend selection, recipients, privacy of message detail, and
 transport security are configuration concerns.
+With SMTP authentication enabled, the mailer defaults to STARTTLS when
+`$smtp_settings['secure']` is empty. If the server cannot negotiate STARTTLS,
+the mailer stops before sending credentials.
 
 ## Security
 
@@ -79,8 +95,9 @@ Input must be validated for its target context:
 - SQL through parameters and database abstractions;
 - HTML and JavaScript through context-specific escaping;
 - redirect targets through allowlisting and normalization;
-- uploaded files through server-side MIME detection and HTML escaping of
-  displayed names;
+- calendar imports through server-side MIME detection and HTML escaping of
+  file names, progress messages, booking policy errors and upload limits;
+- printed tables through escaping of editable content in the DataTables print view;
 - CSV text through a leading apostrophe for formula-like prefixes;
 - remote imports through destination restrictions;
 - password reset links through a configured absolute base URL;

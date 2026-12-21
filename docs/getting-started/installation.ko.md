@@ -4,14 +4,14 @@ MRBS 설치는 애플리케이션 파일, 데이터베이스 테이블, 사이�
 
 ## 1. 애플리케이션 파일 설치
 
-MRBS 1.13.3를 다운로드하여 웹 서버의 공개 디렉터리 밖에 압축을 풉니다. MRBS를 제공할 URL에 `web/` 디렉터리의 내용을 게시하세요.
+MRBS 1.14.0를 다운로드하여 웹 서버의 공개 디렉터리 밖에 압축을 풉니다. MRBS를 제공할 URL에 `web/` 디렉터리의 내용을 게시하세요.
 
 예를 들면:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+`$db_login` 및 `$db_password` 값을 웹 루트 외부의 파일에 저장하세요. `config.inc.php` 파일에서 절대 경로로 불러오세요.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 PostgreSQL의 경우 다음을 사용하세요.
@@ -74,7 +83,7 @@ PostgreSQL의 경우 다음을 사용하세요.
 $dbsys = "pgsql";
 ```
 
-`config.inc.php`에는 자격 증명이 포함되어 있으므로 웹 서버 계정과 신뢰할 수 있는 관리자만 읽을 수 있도록 유지하세요.
+웹 서버 계정과 신뢰할 수 있는 관리자에게만 두 파일의 읽기 권한을 부여하세요.
 
 `db`에서 비밀번호를 재설정하려면 `$url_base`에 프로토콜, 호스트, 경로를 포함한 전체 공개 URL을 설정하세요. 그렇지 않으면 링크가 숨겨지고 요청 시 로그인 화면으로 돌아갑니다.
 

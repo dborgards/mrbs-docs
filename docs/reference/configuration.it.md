@@ -1,6 +1,6 @@
 # Riferimento alla configurazione
 
-Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in MRBS 1.13.3. I valori predefiniti autorevoli e i commenti dettagliati rimangono in `web/systemdefaults.inc.php` e `web/areadefaults.inc.php` dalla versione 1.13.3.
+Questa pagina mappa le attività comuni al gruppo di impostazione pertinente in MRBS 1.14.0. I valori predefiniti autorevoli e i commenti dettagliati rimangono in `web/systemdefaults.inc.php` e `web/areadefaults.inc.php` dalla versione 1.14.0.
 
 ## Impostazioni principali
 
@@ -50,6 +50,10 @@ Rimuovere `$clipped`. La vista mensile usa ancora `$clipped_month`.
 | `db` · Reimpostazione della password | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 La prima richiesta dopo 24 ore aggiorna il profilo. L’intervallo 0 disattiva il controllo. Con il gestore interno di PHP, MRBS non cifra le sessioni.
 
@@ -62,6 +66,7 @@ La prima richiesta dopo 24 ore aggiorna il profilo. L’intervallo 0 disattiva i
 | Destinatari predefiniti | `$mail_settings['recipients']` |
 | Prenotazione eventi | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP connessione | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Allega iCalendar | `$mail_settings['icalendar']` |
 
 ## Rapporti ed esportazione

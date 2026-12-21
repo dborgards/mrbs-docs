@@ -13,10 +13,10 @@ Należy zainstalować rozszerzenie PHP LDAP.
 
 Skonfiguruj serwery katalogowe, wersję protokołu, bezpieczeństwo transportu, podstawową nazwę wyróżniającą i filtry wyszukiwania w `config.inc.php`. Skopiuj odpowiednie ustawienia LDAP z `systemdefaults.inc.php` przed ich zmianą.
 
-Preferuj transport szyfrowany:
+Logowanie do LDAP przy użyciu hasła domyślnie wymaga LDAPS lub StartTLS. W razie niepowodzenia StartTLS połączenie jest zawsze odrzucane.
 
-- LDAPS, jeśli jest obsługiwany; lub
-- LDAP z StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Zainstaluj i sprawdź łańcuch certyfikatów serwera katalogowego. Nie wyłączaj weryfikacji, aby obejść problem z certyfikatem.
 
@@ -30,7 +30,7 @@ Nazwa logowania jest lokalizowana przy użyciu skonfigurowanego atrybutu użytko
 - wyłączone konto; i
 - nazwę użytkownika zawierającą prawidłowe znaki spoza zestawu ASCII, jeśli ma to zastosowanie.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grupy i administratorzy

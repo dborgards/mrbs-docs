@@ -49,4 +49,4 @@ W przypadku braku tłumaczenia strona powraca do języka angielskiego. Tłumacze
 
 ## Zakres
 
-To drzewo dokumentacji dotyczy wersji MRBS 1.13.3. Zmiany opisujące późniejszą wersję muszą aktualizować widoczny zakres wersji lub zostać opracowane w zestawie dokumentacji dla tej wersji.
+To drzewo dokumentacji dotyczy wersji MRBS 1.14.0. Zmiany opisujące późniejszą wersję muszą aktualizować widoczny zakres wersji lub zostać opracowane w zestawie dokumentacji dla tej wersji.

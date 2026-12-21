@@ -13,10 +13,10 @@ $auth["session"] = "php";
 
 在 `config.inc.php` 中配置目录服务器、协议版本、传输安全性、基本可分辨名称和搜索过滤器。在更改之前，从 `systemdefaults.inc.php` 复制相关的 LDAP 设置。
 
-首选加密传输：
+默认情况下，LDAP 密码认证需要 LDAPS 或 StartTLS。如果 StartTLS 协商失败，系统始终会拒绝连接。
 
-- 支持 LDAPS；或
-- LDAP 使用 StartTLS。
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 安装并验证目录服务器的证书链。不要禁用验证来解决证书问题。
 
@@ -30,7 +30,7 @@ $auth["session"] = "php";
 - 禁用帐户；和
 - 包含有效非 ASCII 字符的用户名（如果适用）。
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## 群组和管理员

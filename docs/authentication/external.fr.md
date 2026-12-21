@@ -1,6 +1,6 @@
 # Fournisseurs d’identité externes
 
-MRBS 1.13.3 s’intègre à plusieurs systèmes d’identité. Préférer celui que
+MRBS 1.14.0 s’intègre à plusieurs systèmes d’identité. Préférer celui que
 l’organisation exploite et prend déjà en charge.
 
 ## CAS
@@ -85,7 +85,18 @@ $auth['prog'] = '/usr/local/bin/check-netware';
 $auth['params'] = ['Server A'];
 ```
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+
+## POP3
+
+POP3 avec USER/PASS exige par défaut une connexion chiffrée.
+
+```php
+$auth['type'] = 'pop3';
+$pop3_host = 'ssl://pop3.example.org';
+$pop3_port = 995;
+$pop3_allow_insecure_auth = false;
+```
 
 ## Liste de déploiement
 

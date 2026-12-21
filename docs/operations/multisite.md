@@ -47,7 +47,7 @@ settings.
 - Verify kiosk mode and public reports in each site context.
 - Document table prefixes to avoid accidental cross-site maintenance.
 
-WordPress multisite authentication is not supported by the MRBS 1.13.3
+WordPress multisite authentication is not supported by the MRBS 1.14.0
 integration.
 
 [Password reset](../authentication/database.md) · `$url_base` →

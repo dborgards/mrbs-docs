@@ -31,7 +31,7 @@ Kenalan lokasi dan bilik boleh menerima pemberitahuan dan, bergantung pada dasar
 
 ## Hadkan keupayaan
 
-MRBS 1.13.3 termasuk tetapan untuk menyekat:
+MRBS 1.14.0 termasuk tetapan untuk menyekat:
 
 - akses awam;
 - yang boleh membuat tempahan;

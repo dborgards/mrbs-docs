@@ -14,9 +14,27 @@ Rancang peningkatan MRBS sebagai aplikasi dan perubahan pangkalan data.
 
     Jangan tulis ganti pemasangan dan anggap perubahan setempat akan bertahan. Bandingkan konfigurasi anda dengan sampel baharu dan gunakan semula penggantian yang disengajakan.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[Nota keluaran untuk MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Nota keluaran untuk MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Alih keluar semua salinan lama `checklang.php` daripada direktori web. Jalankan [`check_language.php`](../admin-guide/text-and-translations.md) pada salinan ujian. Hanya pentadbir yang disenaraikan dalam `$auth['check_language_users']` dibenarkan mengaksesnya.
+- Kaedah [`config`](../authentication/index.md) tidak lagi menyertakan akaun contoh. Tetapkan pengguna anda sendiri dalam `$auth['user']` di dalam fail `config.inc.php`.
+- Secara lalai, pengesahan [LDAP](../authentication/ldap.md) dengan kata laluan memerlukan LDAPS atau StartTLS. Jika StartTLS gagal, sambungan sentiasa ditolak.
+- Secara lalai, [POP3](../authentication/external.md#pop3) dengan USER/PASS memerlukan sambungan yang disulitkan.
+- Secara lalai, [SMTP](../admin-guide/email.md) dengan pengesahan memerlukan TLS. Jika `$smtp_settings['secure']` kosong, STARTTLS digunakan.
+
+!!! warning
+
+    Biarkan pengecualian ini dinyahdayakan. Mengaktifkannya boleh mendedahkan kata laluan pada rangkaian.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Bagi `db`, tetapkan `$url_base` kepada URL awam lengkap dengan protokol, hos dan laluan untuk menetapkan semula kata laluan. Jika tidak, pautan disembunyikan dan permintaan kembali ke halaman log masuk.
 

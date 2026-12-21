@@ -19,7 +19,7 @@ Os relatórios podem ser filtrados por:
 - descrição ou outros campos de reserva; e
 - campos personalizados adicionados ao banco de dados.
 
-O período de relatório padrão é de 60 dias em MRBS 1.13.3.
+O período de relatório padrão é de 60 dias em MRBS 1.14.0.
 
 ## Exportar
 

@@ -13,10 +13,10 @@ PHP LDAP uzantısının yüklenmesi gerekir.
 
 `config.inc.php`'de dizin sunucularını, protokol sürümünü, aktarım güvenliğini, temel ayırt edici adı ve arama filtrelerini yapılandırın. İlgili LDAP ayarlarını değiştirmeden önce `systemdefaults.inc.php`'den kopyalayın.
 
-Şifreli aktarımı tercih edin:
+Parolayla LDAP kimlik doğrulaması varsayılan olarak LDAPS veya StartTLS gerektirir. StartTLS başarısız olursa bağlantı her zaman reddedilir.
 
-- Desteklendiği yerde LDAPS; veya
-- LDAP StartTLS ile.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Dizin sunucusunun sertifika zincirini kurun ve doğrulayın. Sertifika sorununu çözmek için doğrulamayı devre dışı bırakmayın.
 
@@ -30,7 +30,7 @@ Oturum açma adı, yapılandırılmış kullanıcı özelliği ve filtre kullan�
 - devre dışı bırakılmış bir hesap; ve
 - Varsa geçerli ASCII olmayan karakterler içeren bir kullanıcı adı.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Gruplar ve yöneticiler

@@ -1,6 +1,6 @@
 # Referència de configuració
 
-Aquesta pàgina relaciona les tasques habituals amb els grups de configuració corresponents d'MRBS 1.13.3. Els valors predeterminats i els comentaris detallats de la versió es troben a `web/systemdefaults.inc.php` i `web/areadefaults.inc.php`.
+Aquesta pàgina relaciona les tasques habituals amb els grups de configuració corresponents d'MRBS 1.14.0. Els valors predeterminats i els comentaris detallats de la versió es troben a `web/systemdefaults.inc.php` i `web/areadefaults.inc.php`.
 
 ## Configuració bàsica
 
@@ -50,6 +50,10 @@ Suprimiu `$clipped`. La vista mensual encara fa servir `$clipped_month`.
 | `db` · Restableix la contrasenya | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 La primera petició després de 24 hores actualitza el perfil. L’interval 0 ho desactiva. Amb el gestor intern de PHP, MRBS no xifra les sessions.
 
@@ -62,6 +66,7 @@ La primera petició després de 24 hores actualitza el perfil. L’interval 0 ho
 | Destinataris per defecte | `$mail_settings['recipients']` |
 | Esdeveniments de reserva | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | Connexió SMTP | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Adjunta iCalendar | `$mail_settings['icalendar']` |
 
 ## Informes i exportació

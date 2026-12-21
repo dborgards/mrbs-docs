@@ -31,7 +31,7 @@ Oblastné a miestne kontakty môžu dostávať upozornenia a v závislosti od pr
 
 ## Obmedzte schopnosti
 
-MRBS 1.13.3 obsahuje nastavenia na obmedzenie:
+MRBS 1.14.0 obsahuje nastavenia na obmedzenie:
 
 - verejný prístup;
 - kto môže vytvárať rezervácie;

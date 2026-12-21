@@ -43,7 +43,7 @@ Konfigurace webu může také změnit nastavení vzhledu, ověřování, pošty 
 - Ověřte režim kiosku a veřejné sestavy v kontextu každého webu.
 - Zdokumentujte předpony tabulek, aby při údržbě nedošlo k záměně webů.
 
-Integrace MRBS 1.13.3 nepodporuje ověřování prostřednictvím sítě webů WordPress Multisite.
+Integrace MRBS 1.14.0 nepodporuje ověřování prostřednictvím sítě webů WordPress Multisite.
 
 [Obnova hesla](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

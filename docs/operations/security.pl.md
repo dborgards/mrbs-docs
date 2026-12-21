@@ -4,9 +4,16 @@ Bezpieczeństwo zależy od serwera WWW, PHP, bazy danych, konfiguracji MRBS oraz
 
 ## Dbaj o aktualność oprogramowania
 
-Przy imporcie kalendarza MRBS koduje nazwy plików przed wyświetleniem, aby zapobiec atakom XSS.
+Ta wersja usuwa luki XSS w komunikatach importu kalendarza i w widoku wydruku DataTables.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS Informacje o wersji 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    Usuń z katalogu witryny wszystkie stare kopie `checklang.php`.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [MRBS Informacje o wersji 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 Zachowaj PHP, bazę danych, serwer WWW i system operacyjny w ramach cyklów życia obsługiwanych dostawców.
 

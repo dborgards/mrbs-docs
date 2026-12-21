@@ -31,7 +31,7 @@ Kontak area dan ruangan dapat menerima pemberitahuan dan, bergantung pada kebija
 
 ## Batasi kemampuan
 
-MRBS 1.13.3 mencakup pengaturan untuk membatasi:
+MRBS 1.14.0 mencakup pengaturan untuk membatasi:
 
 - akses publik;
 - siapa yang dapat membuat pemesanan;

@@ -31,7 +31,7 @@ Els contactes de l'àrea i de l'aula poden rebre notificacions i, segons la pol�
 
 ## Restringir les capacitats
 
-MRBS 1.13.3 inclou paràmetres per restringir:
+MRBS 1.14.0 inclou paràmetres per restringir:
 
 - accés públic;
 - qui pot crear reserves;

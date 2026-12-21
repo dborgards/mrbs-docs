@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS skiljer mellan okända användare, autentiserade användare och administratörer. Autentiseringen fastställer identiteten, medan konfigurationen och den valda metoden avgör åtkomstnivån.
 
-## Tillgängliga metoder i 1.13.3
+## Tillgängliga metoder i 1.14.0
 
 | Metod | Använd när |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS skiljer mellan okända användare, autentiserade användare och administrat
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Ingen behörighetsverifiering krävs |
+
+Metoden `config` innehåller inte längre exempelkonton. Ange egna användare i `$auth['user']` i `config.inc.php`.
+
+[POP3](external.md#pop3) med USER/PASS kräver som standard en krypterad anslutning.
 
 !!! warning
 

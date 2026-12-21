@@ -32,7 +32,7 @@ Cada ocorrência gerada é verificada. Uma série pode falhar quando:
 - a série ultrapassa o número máximo de entradas configurado; ou
 - a data de fim solicitada está fora da janela de reserva permitida.
 
-MRBS O padrão 1.13.3 é um máximo de 366 entradas geradas. Os administradores podem alterar `$max_rep_entrys`, mas devem manter um limite prático para evitar grandes séries acidentais.
+MRBS O padrão 1.14.0 é um máximo de 366 entradas geradas. Os administradores podem alterar `$max_rep_entrys`, mas devem manter um limite prático para evitar grandes séries acidentais.
 
 ## Alterar ou eliminar uma série
 

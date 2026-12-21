@@ -3,7 +3,7 @@
 [Read the manual](https://docs.mrbs.onl/) · [Report a documentation issue](https://github.com/dborgards/mrbs-docs/issues)
 
 This community-maintained manual covers **Meeting Room Booking System
-(MRBS) 1.13.3**. It explains how to install MRBS, make bookings, manage
+(MRBS) 1.14.0**. It explains how to install MRBS, make bookings, manage
 rooms and users, configure authentication, and run and upgrade a site.
 The [MRBS project](https://github.com/meeting-room-booking-system/mrbs-code)
 maintains the application and its release documentation.

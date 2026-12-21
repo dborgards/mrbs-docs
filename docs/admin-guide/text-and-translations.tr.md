@@ -44,14 +44,18 @@ Dil dizeleri `%s`, `%d` gibi `printf` işaretlerini veya `%1$d` gibi konumsal fo
 
 Ayrıca kasıtlı HTML parçalarını, noktalama işaretlerinin anlamlarını ve çevresindeki boşlukları da koruyun. Uygun olduğu yerde sıfır, bir ve çok sayımlarıyla dizeleri test edin.
 
-Çoğul biçimler için `other` içeren MessageFormatter kalıpları kullanın. `intl` olmadan yalnızca 1 için `one` ve diğerleri için `other` kullanılabilir. Eski `sprintf` özelleştirmeleri çalışmaya devam eder.
+Çoğul biçimler için `other` içeren MessageFormatter kalıpları kullanın. `intl` olmadan yalnızca 1 için `one` ve diğerleri için `other` kullanılabilir.
+
+Rezervasyon sınırları, kayıtlı kişi sayısı ve parola sıfırlama iletileri artık MessageFormatter kullanır. `$vocab_override` içindeki eski `sprintf` kalıpları çalışmaya devam eder, ancak adlandırılmış değerlerde eski söz dizimi uyarısı verilir.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Arayüz dilini seçin
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Eksiksizliğini kontrol edin
 
-`checklang.php` dil dosyalarını `lang.en` ile karşılaştırır. Bir geliştirme örneği için, onu MRBS web dizinine yerleştirin veya saklayın ve açın:
+Web dizinindeki eski `checklang.php` kopyalarını kaldırın.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+`check_language.php` dosyasını bir test kopyasında çalıştırın. Yalnızca `$auth['check_language_users']` listesinde yer alan yöneticiler erişebilir.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Dil seçimi olmadan, kurulu tüm dil dosyalarını sunar. İsteğe bağlı güncelleme işlevi dosyaları yazar ve bu nedenle yazma erişimi gerektirir; Üretimde ve oluşturulan değişikliklerin gözden geçirilmesinde bundan kaçının. Denetim tamamlandığında bu geliştirme yardımcı programını genel dağıtımdan kısıtlayın veya kaldırın.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-Sözdizimi kontrolü ve `checklang.php` farklı sorunları yakalar: ikisini de kullanın.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Dili seçin ve dosya güncellemesini yazmadan deneyin. Değişiklikleri kaydetmeden önce yinelenen anahtarları denetleyin. Güncelleme sırasında özgün dosya `lang.xx.old` olarak saklanır.
 
 ## Uygulama içi Yardım sayfasını çevirin
 
@@ -150,7 +158,7 @@ docs/admin-guide/custom-fields.es.md
 2. Yerel olarak tutulan dil ve SSS dosyalarının bir listesini tutun.
 3. Eklenen veya değiştirilen jetonlar için yeni `lang.en`'yi önceki sürümle karşılaştırın.
 4. Değiştirilen her dil dosyasında `php -l` komutunu çalıştırın.
-5. Kısıtlı bir geliştirme örneğinde `checklang.php` komutunu çalıştırın.
+5. Kısıtlı bir geliştirme örneğinde `check_language.php` komutunu çalıştırın.
 6. SSS değişikliklerini ayrı ayrı inceleyin.
 7. Dağıtımdan önce tüm etkin dilleri test edin.
 

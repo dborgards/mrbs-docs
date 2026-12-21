@@ -1,12 +1,12 @@
 # Często zadawane pytania
 
-To FAQ podsumowuje pytania powtarzające się w otwartych i zamkniętych zgłoszeniach pomocy dotyczących MRBS. Odpowiedzi zweryfikowano dla MRBS 1.13.3; starego obejścia nie uwzględniono tylko dlatego, że kiedyś pojawiło się w jednym zgłoszeniu.
+To FAQ podsumowuje pytania powtarzające się w otwartych i zamkniętych zgłoszeniach pomocy dotyczących MRBS. Odpowiedzi zweryfikowano dla MRBS 1.14.0; starego obejścia nie uwzględniono tylko dlatego, że kiedyś pojawiło się w jednym zgłoszeniu.
 
 ## Jak wybrano to FAQ
 
 Przeglądem objęto zgłoszenia opatrzone co najmniej jedną z następujących etykiet: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, i `custom view help`.
 
-26 lipca 2026 r. sama etykieta `support request` obejmowała 3076 zgłoszeń: 1590 otwartych i 1486 zamkniętych. Wiele z nich to zaimportowane zgłoszenia historyczne, jednorazowe dostosowania, prośby o nowe funkcje albo pytania bez potwierdzonej odpowiedzi. Poniżej zamieszczono tylko powtarzające się pytania, na które odpowiedź pozostaje przydatna w wersji 1.13.3. Łącza do zgłoszeń wskazują źródło informacji, lecz nie zastępują bieżącej dokumentacji konfiguracji.
+26 lipca 2026 r. sama etykieta `support request` obejmowała 3076 zgłoszeń: 1590 otwartych i 1486 zamkniętych. Wiele z nich to zaimportowane zgłoszenia historyczne, jednorazowe dostosowania, prośby o nowe funkcje albo pytania bez potwierdzonej odpowiedzi. Poniżej zamieszczono tylko powtarzające się pytania, na które odpowiedź pozostaje przydatna w wersji 1.14.0. Łącza do zgłoszeń wskazują źródło informacji, lecz nie zastępują bieżącej dokumentacji konfiguracji.
 
 ## Instalacja i diagnostyka
 
@@ -150,7 +150,7 @@ Zobacz [zgłoszenie #3795](https://github.com/meeting-room-booking-system/mrbs-c
 
 ### Czy MRBS może wysłać e-mail do osoby rezerwującej pięć minut przed rozpoczęciem rezerwacji?
 
-Nie. MRBS 1.13.3 może [wysyłać powiadomienia e-mail](../admin-guide/email.md) po utworzeniu, zmianie lub usunięciu rezerwacji. Opcja `$mail_settings['booker']` określa, czy osoba rezerwująca otrzyma powiadomienie, ale nie planuje przypomnienia przed rozpoczęciem rezerwacji. Ustawienia `$reminders_enabled` i `$reminder_interval` określają, czy i jak często użytkownicy mogą przypominać administratorom o rezerwacjach oczekujących na zatwierdzenie.
+Nie. MRBS 1.14.0 może [wysyłać powiadomienia e-mail](../admin-guide/email.md) po utworzeniu, zmianie lub usunięciu rezerwacji. Opcja `$mail_settings['booker']` określa, czy osoba rezerwująca otrzyma powiadomienie, ale nie planuje przypomnienia przed rozpoczęciem rezerwacji. Ustawienia `$reminders_enabled` i `$reminder_interval` określają, czy i jak często użytkownicy mogą przypominać administratorom o rezerwacjach oczekujących na zatwierdzenie.
 
 W przypadku rezerwacji z określoną godziną rozpoczęcia własne zadanie cron może co minutę sprawdzać nadchodzące rezerwacje. Każdy termin w serii obsługuj osobno. Po przyjęciu wiadomości przez serwer pocztowy zapisz identyfikator wpisu i czas rozpoczęcia oddzielnie od pola `reminded`, którego MRBS używa przy zatwierdzaniu rezerwacji.
 
@@ -176,7 +176,7 @@ Sprawdź w kolejności:
 
 Użyj strefy IANA, np. `Europe/Berlin`. Ustawienie `$force_strftime` zmienia tylko formatowanie daty.
 
-[Rozwiązywanie problemów](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
+[Rozwiązywanie problemów](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
 
 ### Jak dostosować lub przetłumaczyć stronę pomocy i tekst interfejsu?
 
@@ -214,7 +214,7 @@ Twórz tabele każdej witryny za pomocą skryptów schematu MRBS i konsekwentnie
 
 Nie. Żądania takie jak wstawienie dodatkowego tekstu pokoju do określonego układu kalendarza, połączenie niezależnych rezerwacji, dodanie poziomów dostępu lub zmiana architektury motywu mogą wymagać zmian w kodzie. Przed zastosowaniem łatki wynikającej z problemu ze wsparciem:
 
-- sprawdź, czy wersja 1.13.3 ma już punkt ustawienia lub rozszerzenia;
+- sprawdź, czy wersja 1.14.0 ma już punkt ustawienia lub rozszerzenia;
 - przechowuj zmiany poza plikami wygenerowanymi i plikami dostawcy;
 - dodaj testy dotyczące tworzenia, edytowania, usuwania, prywatności i uprawnień; i
 - zapisz dostosowanie do następnej aktualizacji.

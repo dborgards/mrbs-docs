@@ -1,6 +1,6 @@
 # הפניה לתצורה
 
-דף זה ממפה משימות נפוצות לקבוצת ההגדרות הרלוונטית ב-MRBS 1.13.3. ברירות המחדל המוסמכות וההערות המפורטות נשארות ב-`web/systemdefaults.inc.php` וב-`web/areadefaults.inc.php` מהגרסה 1.13.3.
+דף זה ממפה משימות נפוצות לקבוצת ההגדרות הרלוונטית ב-MRBS 1.14.0. ברירות המחדל המוסמכות וההערות המפורטות נשארות ב-`web/systemdefaults.inc.php` וב-`web/areadefaults.inc.php` מהגרסה 1.14.0.
 
 ## הגדרות ליבה
 
@@ -50,6 +50,10 @@
 | `db` · איפוס סיסמה | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 הבקשה הראשונה אחרי 24 שעות מרעננת את הפרופיל. ערך 0 מבטל את הרענון. בשימוש במנגנון הפנימי של PHP אין הצפנה של נתוני ההפעלה בידי MRBS.
 
@@ -62,6 +66,7 @@
 | נמעני ברירת מחדל | `$mail_settings['recipients']` |
 | אירועי הזמנה הגורמים לשליחת הודעה | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | חיבור SMTP | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | צרף את iCalendar | `$mail_settings['icalendar']` |
 
 ## דוחות וייצוא

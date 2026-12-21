@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS razlikuje neznane uporabnike, prijavljene uporabnike in skrbnike. Preverjanje pristnosti določi identiteto, konfiguracija in izbrana metoda pa raven dostopa.
 
-## Metode, ki so na voljo v 1.13.3
+## Metode, ki so na voljo v 1.14.0
 
 | Metoda | Uporabite kdaj |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS razlikuje neznane uporabnike, prijavljene uporabnike in skrbnike. Preverjan
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Preverjanje poverilnice ni potrebno |
+
+Metoda `config` ne vključuje več vzorčnih računov. V datoteki `config.inc.php` vnesite svoje uporabnike v `$auth['user']`.
+
+[POP3](external.md#pop3) z USER/PASS privzeto zahteva šifrirano povezavo.
 
 !!! warning
 

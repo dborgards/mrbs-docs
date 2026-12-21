@@ -1,12 +1,12 @@
 # Vanliga frågor
 
-Denna FAQ sammanfattar återkommande frågor från öppna och stängda supportärenden för MRBS. Svaren har kontrollerats för MRBS 1.13.3; en gammal lösning tas inte med enbart för att den en gång förekom i ett ärende.
+Denna FAQ sammanfattar återkommande frågor från öppna och stängda supportärenden för MRBS. Svaren har kontrollerats för MRBS 1.14.0; en gammal lösning tas inte med enbart för att den en gång förekom i ett ärende.
 
 ## Hur denna FAQ valdes
 
 Granskningen omfattade problem med minst en av dessa etiketter: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, och `custom view help`.
 
-Den 26 juli 2026 omfattade enbart etiketten `support request` 3 076 ärenden: 1 590 öppna och 1 486 stängda. Många är importerade historiska fall, engångsanpassningar, funktionsförfrågningar eller frågor utan ett bekräftat svar. Endast återkommande frågor med ett svar som fortfarande är användbart för 1.13.3 ingår nedan. Länkarna till ärendena dokumenterar ursprunget men ersätter inte den aktuella konfigurationsreferensen.
+Den 26 juli 2026 omfattade enbart etiketten `support request` 3 076 ärenden: 1 590 öppna och 1 486 stängda. Många är importerade historiska fall, engångsanpassningar, funktionsförfrågningar eller frågor utan ett bekräftat svar. Endast återkommande frågor med ett svar som fortfarande är användbart för 1.14.0 ingår nedan. Länkarna till ärendena dokumenterar ursprunget men ersätter inte den aktuella konfigurationsreferensen.
 
 ## Installation och diagnos
 
@@ -150,7 +150,7 @@ Se [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issues
 
 ### Kan MRBS skicka e-post till den som bokat fem minuter innan bokningen börjar?
 
-Nej. MRBS 1.13.3 kan [skicka e-postaviseringar](../admin-guide/email.md) när en bokning skapas, ändras eller tas bort. `$mail_settings['booker']` styr om den som bokat får en avisering. Inställningen schemalägger ingen påminnelse före start. `$reminders_enabled` och `$reminder_interval` styr om och hur ofta användare kan påminna administratörer om bokningar som väntar på godkännande.
+Nej. MRBS 1.14.0 kan [skicka e-postaviseringar](../admin-guide/email.md) när en bokning skapas, ändras eller tas bort. `$mail_settings['booker']` styr om den som bokat får en avisering. Inställningen schemalägger ingen påminnelse före start. `$reminders_enabled` och `$reminder_interval` styr om och hur ofta användare kan påminna administratörer om bokningar som väntar på godkännande.
 
 För bokningar med klockslag kan ett eget cron-jobb kontrollera kommande bokningar varje minut. Hantera varje tillfälle i en serie separat. När e-postservern har tagit emot meddelandet sparar du postens ID och starttid separat från fältet `reminded`, som MRBS använder vid godkännanden.
 
@@ -176,7 +176,7 @@ Kontrollera, i ordning:
 
 Använd en IANA-tidszon som `Europe/Berlin`. Inställningen `$force_strftime` ändrar bara datumformatet.
 
-[Felsökning](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
+[Felsökning](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
 
 ### Hur anpassar eller översätter jag hjälpsidan och gränssnittstexten?
 
@@ -214,7 +214,7 @@ Skapa varje webbplatss tabeller med MRBS schemaskripten och använd dess prefix 
 
 Nej. Förfrågningar som att infoga ytterligare rumstext i en viss kalenderlayout, länka i övrigt oberoende bokningar, lägga till åtkomstnivåer eller byta ut temaarkitekturen kan kräva kodändringar. Innan du applicerar en patch från ett supportproblem:
 
-- kontrollera om 1.13.3 redan har en inställnings- eller förlängningspunkt;
+- kontrollera om 1.14.0 redan har en inställnings- eller förlängningspunkt;
 - hålla ändringen utanför genererade och leverantörsfiler;
 - lägga till tester för att skapa, redigera, ta bort, sekretess och behörigheter; och
 - spela in anpassningen för nästa uppgradering.

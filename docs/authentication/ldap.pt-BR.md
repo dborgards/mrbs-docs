@@ -13,10 +13,10 @@ A extensão PHP LDAP deve ser instalada.
 
 Configure os servidores de diretório, versão do protocolo, segurança de transporte, nome distinto base e filtros de pesquisa em `config.inc.php`. Copie as configurações LDAP relevantes de `systemdefaults.inc.php` antes de alterá-las.
 
-Prefira transporte criptografado:
+Por padrão, a autenticação LDAP com senha exige LDAPS ou StartTLS. Se o StartTLS falhar, a conexão será sempre recusada.
 
-- LDAPS quando suportado; ou
-- LDAP com StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Instale e verifique a cadeia de certificados do servidor de diretório. Não desative a verificação para solucionar um problema de certificado.
 
@@ -30,7 +30,7 @@ O nome de login é localizado usando o atributo e o filtro do usuário configura
 - uma conta desativada; e
 - um nome de usuário contendo caracteres não ASCII válidos, se aplicável.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grupos e administradores

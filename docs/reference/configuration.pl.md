@@ -1,6 +1,6 @@
 # Informacje o konfiguracji
 
-Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.13.3. Wiarygodne wartości domyślne i szczegółowe komentarze pozostają w `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` z wersji 1.13.3.
+Ta strona przypisuje typowe zadania do odpowiedniej grupy ustawień w MRBS 1.14.0. Wiarygodne wartości domyślne i szczegółowe komentarze pozostają w `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` z wersji 1.14.0.
 
 ## Podstawowe ustawienia
 
@@ -50,6 +50,10 @@ Usuń `$clipped`. Widok miesiąca nadal używa `$clipped_month`.
 | `db` · Resetowanie hasła | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Pierwsze żądanie po 24 godzinach odświeża profil. Interwał 0 wyłącza odświeżanie. Przy wewnętrznej obsłudze sesji przez PHP system MRBS nie szyfruje danych sesji.
 
@@ -62,6 +66,7 @@ Pierwsze żądanie po 24 godzinach odświeża profil. Interwał 0 wyłącza odś
 | Domyślni odbiorcy | `$mail_settings['recipients']` |
 | Rezerwacja wydarzeń | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | Połączenie SMTP | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Dołącz iCalendar | `$mail_settings['icalendar']` |
 
 ## Raporty i eksport

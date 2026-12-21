@@ -31,7 +31,7 @@ Område- og lokalekontakter kan modtage meddelelser og, afhængigt af reglerne, 
 
 ## Begræns rettigheder
 
-MRBS 1.13.3 indeholder indstillinger for begrænsning af:
+MRBS 1.14.0 indeholder indstillinger for begrænsning af:
 
 - offentlig adgang;
 - hvem kan oprette bookinger;

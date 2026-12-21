@@ -43,7 +43,7 @@ A configuração do site pode também substituir o tema, a autenticação, o ema
 - Verifique o modo quiosque e os relatórios públicos em cada contexto do site.
 - Documente os prefixos da tabela para evitar a manutenção acidental entre sites.
 
-A autenticação multisite do WordPress não é suportada pela integração MRBS 1.13.3.
+A autenticação multisite do WordPress não é suportada pela integração MRBS 1.14.0.
 
 [Redefinição de palavra-passe](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

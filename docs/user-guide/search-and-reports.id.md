@@ -19,7 +19,7 @@ Laporan dapat disaring berdasarkan:
 - deskripsi atau kolom pemesanan lainnya; dan
 - bidang khusus ditambahkan ke database.
 
-Periode laporan default adalah 60 hari di MRBS 1.13.3.
+Periode laporan default adalah 60 hari di MRBS 1.14.0.
 
 ## Ekspor
 

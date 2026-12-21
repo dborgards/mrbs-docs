@@ -50,7 +50,7 @@ Elimina la prenotazione di prova una volta completata la verifica.
 
 Come amministratore, apri **Help** e conferma:
 
-- MRBS riporta la versione 1.13.3;
+- MRBS riporta la versione 1.14.0;
 - il sistema di database previsto è connesso;
 - le modalità di autenticazione e di sessione previste siano attive;
 - l'ora del server e il fuso orario della sala sono corretti; e

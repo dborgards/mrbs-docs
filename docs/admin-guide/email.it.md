@@ -4,7 +4,7 @@ MRBS può avvisare gli amministratori, i contatti delle sale, i creatori delle p
 
 ## Scegli un metodo di invio
 
-MRBS 1.13.3 supporta la funzione mail di PHP, Sendmail, qmail e SMTP. SMTP è in genere l'opzione più semplice da diagnosticare e proteggere.
+MRBS 1.14.0 supporta la funzione mail di PHP, Sendmail, qmail e SMTP. SMTP è in genere l'opzione più semplice da diagnosticare e proteggere.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+SMTP con autenticazione richiede TLS per impostazione predefinita. Se `$smtp_settings['secure']` è vuoto, viene usato STARTTLS.
 
 Non pubblicare credenziali di posta.
 

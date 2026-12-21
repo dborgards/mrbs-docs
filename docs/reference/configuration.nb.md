@@ -1,6 +1,6 @@
 # Konfigurasjonsreferanse
 
-Denne siden kartlegger vanlige oppgaver til den relevante innstillingsgruppen i MRBS 1.13.3. De autoritative standardinnstillingene og de detaljerte kommentarene forblir i `web/systemdefaults.inc.php` og `web/areadefaults.inc.php` fra 1.13.3-utgivelsen.
+Denne siden kartlegger vanlige oppgaver til den relevante innstillingsgruppen i MRBS 1.14.0. De autoritative standardinnstillingene og de detaljerte kommentarene forblir i `web/systemdefaults.inc.php` og `web/areadefaults.inc.php` fra 1.14.0-utgivelsen.
 
 ## Kjerneinnstillinger
 
@@ -50,6 +50,10 @@ Fjern `$clipped`. Månedsvisningen bruker fortsatt `$clipped_month`.
 | `db` · Tilbakestill passord | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Første forespørsel etter 24 timer oppdaterer profilen. Intervallet 0 slår av kontrollen. Med den interne PHP-behandleren krypterer ikke MRBS øktdata.
 
@@ -62,6 +66,7 @@ Første forespørsel etter 24 timer oppdaterer profilen. Intervallet 0 slår av 
 | Standard mottakere | `$mail_settings['recipients']` |
 | Bestilling av arrangementer | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP tilkobling | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Legg ved iCalendar | `$mail_settings['icalendar']` |
 
 ## Rapporter og eksport

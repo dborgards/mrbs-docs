@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS reconeix usuaris desconeguts, usuaris autenticats i administradors. L'autenticació estableix la identitat; la configuració o el sistema seleccionat determina el nivell d'accés.
 
-## Mètodes disponibles a la versió 1.13.3
+## Mètodes disponibles a la versió 1.14.0
 
 | Mètode | Quan convé utilitzar-lo |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS reconeix usuaris desconeguts, usuaris autenticats i administradors. L'auten
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | No es requereix cap verificació de credencials |
+
+El mètode `config` ja no inclou comptes d’exemple. Definiu els vostres usuaris a `$auth['user']` dins de `config.inc.php`.
+
+[POP3](external.md#pop3) amb USER/PASS requereix per defecte una connexió xifrada.
 
 !!! warning
 

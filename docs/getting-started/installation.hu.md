@@ -4,14 +4,14 @@ Az MRBS telepítés három részből áll: alkalmazásfájlokból, adatbázistá
 
 ## 1. Telepítse az alkalmazásfájlokat
 
-Töltse le az MRBS 1.13.3-es kiadást, és csomagolja ki a webgyökéren kívül. Tegye közzé a `web/` könyvtár tartalmát azon az URL-címen, ahol az MRBS elérhetőnek kell lennie.
+Töltse le az MRBS 1.14.0-s kiadást, és csomagolja ki a webgyökéren kívül. Tegye közzé a `web/` könyvtár tartalmát azon az URL-címen, ahol az MRBS elérhetőnek kell lennie.
 
 Például:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Mentse a `$db_login` és `$db_password` értékét a webes gyökérkönyvtáron kívüli fájlba. A `config.inc.php` fájlban abszolút elérési úttal töltse be.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 A PostgreSQL esetén használja:
@@ -74,7 +83,7 @@ A PostgreSQL esetén használja:
 $dbsys = "pgsql";
 ```
 
-A `config.inc.php` csak a webszerver-fiók és a megbízható rendszergazdák számára legyen olvasható, mert hitelesítő adatokat tartalmaz.
+Mindkét fájlhoz csak a webszerver fiókjának és a megbízható rendszergazdáknak adjon olvasási jogot.
 
 A `db` használatakor a jelszó visszaállításához az `$url_base` értéke a teljes nyilvános URL legyen protokollal, gépnévvel és útvonallal. Máskülönben a hivatkozás eltűnik, és a kérés a bejelentkezéshez irányít.
 

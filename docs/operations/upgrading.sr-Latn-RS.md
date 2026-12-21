@@ -14,9 +14,27 @@ Nadogradnju MRBS tretirajte kao promenu i aplikacije i baze podataka.
 
     Nemojte zameniti instalaciju i pretpostaviti da će lokalne promene preživeti. Uporedite svoju konfiguraciju sa novim uzorkom i ponovo primenite namerne zamene.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3 beleške o izdanju](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0 beleške o izdanju](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Uklonite stare kopije datoteke `checklang.php` iz veb direktorijuma. Pokrenite [`check_language.php`](../admin-guide/text-and-translations.md) na probnoj kopiji. Pristup imaju samo administratori navedeni u `$auth['check_language_users']`.
+- Metod [`config`](../authentication/index.md) više ne sadrži probne naloge. Definišite svoje korisnike u `$auth['user']` u datoteci `config.inc.php`.
+- Prijava na [LDAP](../authentication/ldap.md) pomoću lozinke podrazumevano zahteva LDAPS ili StartTLS. Ako StartTLS ne uspe, veza se uvek odbija.
+- [POP3](../authentication/external.md#pop3) sa USER/PASS podrazumevano zahteva šifrovanu vezu.
+- [SMTP](../admin-guide/email.md) sa autentifikacijom podrazumevano zahteva TLS. Ako je `$smtp_settings['secure']` prazno, koristi se STARTTLS.
+
+!!! warning
+
+    Ostavite ove izuzetke isključene. Ako ih uključite, lozinke mogu biti vidljive na mreži.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Za resetovanje lozinke uz `db` unesite u `$url_base` punu javnu URL adresu sa protokolom, imenom servera i putanjom. U suprotnom se veza skriva, a zahtevi vraćaju na prijavu.
 

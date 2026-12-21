@@ -63,11 +63,14 @@ $url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
-$db_login = 'mrbs';
-$db_password = 'remplacer-ce-mot-de-passe';
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
+
+Enregistrer `$db_login` et `$db_password` dans un fichier hors de la racine web.
+L’inclure dans [`config.inc.php`](../getting-started/installation.md) avec un
+chemin absolu.
 
 Pour PostgreSQL, utiliser `$dbsys = 'pgsql';`. Le préfixe doit correspondre au
 schéma installé. `127.0.0.1` force une connexion TCP MySQL lorsque `localhost`

@@ -4,7 +4,7 @@ MRBS může při změně rezervace upozornit správce, kontaktní osoby místnos
 
 ## Volba způsobu odesílání
 
-MRBS 1.13.3 podporuje funkci PHP mail, Sendmail, qmail a SMTP. SMTP se obvykle nejsnáze diagnostikuje a zabezpečuje.
+MRBS 1.14.0 podporuje funkci PHP mail, Sendmail, qmail a SMTP. SMTP se obvykle nejsnáze diagnostikuje a zabezpečuje.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+SMTP s ověřováním ve výchozím nastavení vyžaduje TLS. Je-li `$smtp_settings['secure']` prázdné, použije se STARTTLS.
 
 Přihlašovací údaje k poštovnímu serveru nezveřejňujte.
 

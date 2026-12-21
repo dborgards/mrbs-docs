@@ -32,7 +32,7 @@ Minden generált előfordulást ellenőriznek. Egy sorozat meghiúsulhat, ha:
 - a sorozat meghaladja a bejegyzések konfigurált maximális számát; vagy
 - a kért befejezési dátum kívül esik a megengedett foglalási ablakon.
 
-Az MRBS 1.13.3 alapértelmezés szerint legfeljebb 366 foglalást hoz létre egy sorozatban. A rendszergazdák módosíthatják az `$max_rep_entrys` beállítást, de célszerű gyakorlati korlátot hagyni a véletlenül létrehozott nagy sorozatok elkerülésére.
+Az MRBS 1.14.0 alapértelmezés szerint legfeljebb 366 foglalást hoz létre egy sorozatban. A rendszergazdák módosíthatják az `$max_rep_entrys` beállítást, de célszerű gyakorlati korlátot hagyni a véletlenül létrehozott nagy sorozatok elkerülésére.
 
 ## Sorozat módosítása vagy törlése
 

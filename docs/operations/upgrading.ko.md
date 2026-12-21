@@ -14,9 +14,27 @@
 
     설치를 덮어쓰지 말고 로컬 변경 사항이 유지된다고 가정하십시오. 설정을 새 샘플과 비교하고 의도적인 재정의를 다시 적용하세요.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3 릴리스 노트](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0 릴리스 노트](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- 웹 디렉터리에 남아 있는 이전 `checklang.php` 사본을 모두 삭제하세요. 테스트용 복사본에서 [`check_language.php`](../admin-guide/text-and-translations.md) 파일을 실행하세요. `$auth['check_language_users']` 목록에 있는 관리자만 접근할 수 있습니다.
+- [`config`](../authentication/index.md) 방식에서 더 이상 예제 계정을 제공하지 않습니다. `config.inc.php` 파일의 `$auth['user']` 항목에 사용자를 직접 등록하세요.
+- [LDAP](../authentication/ldap.md) 비밀번호 인증에는 기본적으로 LDAPS 또는 StartTLS가 필요합니다. StartTLS가 실패하면 항상 연결을 거부합니다.
+- [POP3](../authentication/external.md#pop3) USER/PASS 인증에는 기본적으로 암호화된 연결이 필요합니다.
+- 인증을 사용하는 [SMTP](../admin-guide/email.md)에는 기본적으로 TLS가 필요합니다. `$smtp_settings['secure']` 값이 비어 있으면 STARTTLS를 사용합니다.
+
+!!! warning
+
+    다음 예외 설정은 비활성화된 상태로 두세요. 활성화하면 네트워크에서 비밀번호가 노출될 수 있습니다.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 `db`에서 비밀번호를 재설정하려면 `$url_base`에 프로토콜, 호스트, 경로를 포함한 전체 공개 URL을 설정하세요. 그렇지 않으면 링크가 숨겨지고 요청 시 로그인 화면으로 돌아갑니다.
 

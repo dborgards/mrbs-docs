@@ -35,7 +35,7 @@ visibles para las personas adecuadas.
 
 ## Comportamiento de administradores
 
-Tradicionalmente los administradores omiten algunas políticas. MRBS 1.13.3
+Tradicionalmente los administradores omiten algunas políticas. MRBS 1.14.0
 puede obligarlos también a cumplirlas.
 
 Úselo cuando la política represente una restricción operativa o de seguridad,

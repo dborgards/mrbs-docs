@@ -44,14 +44,18 @@ Jazykové reťazce môžu obsahovať značky `printf`, ako napríklad `%s`, `%d`
 
 Zachovajte tiež zámerné fragmenty HTML, sémantiku interpunkcie a okolité medzery. V prípade potreby testujte reťazce s nulou, jednotkou a mnohými.
 
-Pre množné číslo použite MessageFormatter s možnosťou `other`. Bez `intl` sú dostupné len `one` pre 1 a `other`. Staršie úpravy s `sprintf` fungujú naďalej.
+Pre množné číslo použite MessageFormatter s možnosťou `other`. Bez `intl` sú dostupné len `one` pre 1 a `other`.
+
+Správy o limitoch rezervácií, počte prihlásených a obnovení hesla teraz používajú MessageFormatter. Staršie vzory `sprintf` v `$vocab_override` naďalej fungujú, ale pri pomenovaných hodnotách vyvolajú upozornenie na zastaranú syntax.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Vyberte jazyk spustenia
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Skontrolujte úplnosť
 
-`checklang.php` porovnáva jazykové súbory s `lang.en`. V prípade vývojovej inštancie ju umiestnite alebo ponechajte vo webovom adresári MRBS a otvorte:
+Odstráňte z webového adresára staré kópie `checklang.php`.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Spustite `check_language.php` na testovacej kópii. Prístup majú iba správcovia uvedení v `$auth['check_language_users']`.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Bez výberu jazyka ponúka všetky nainštalované jazykové súbory. Voliteľná funkcia aktualizácie zapisuje súbory, a preto vyžaduje prístup na zápis; vyhnite sa tomu pri výrobe a skontrolujte vygenerované zmeny. Po dokončení kontroly obmedzte alebo odstráňte tento vývojový nástroj z verejného nasadenia.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-Kontrola syntaxe a `checklang.php` zachytávajú rôzne problémy: použite oboje.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Vyberte jazyk a spustite skúšobnú aktualizáciu súborov bez zápisu. Pred uložením zmien skontrolujte duplicitné kľúče. Pri aktualizácii sa originál uloží ako `lang.xx.old`.
 
 ## Preložte stránku pomocníka v aplikácii
 
@@ -150,7 +158,7 @@ Záložnou dokumentáciou je angličtina. Tieto súbory neovplyvňujú používa
 2. Uchovávajte si zoznam lokálne udržiavaných jazykových súborov a súborov FAQ.
 3. Porovnajte nový `lang.en` s predchádzajúcou verziou pre pridané alebo zmenené tokeny.
 4. Spustite `php -l` na každý zmenený jazykový súbor.
-5. Spustite `checklang.php` na obmedzenej vývojovej inštancii.
+5. Spustite `check_language.php` na obmedzenej vývojovej inštancii.
 6. Skontrolujte zmeny v častých otázkach samostatne.
 7. Pred nasadením otestujte všetky aktívne jazyky.
 

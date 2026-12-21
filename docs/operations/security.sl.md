@@ -4,9 +4,16 @@ Varnost sistema je odvisna od spletnega strežnika, PHP, podatkovne zbirke, konf
 
 ## Naj bo programska oprema posodobljena
 
-Pri uvozu koledarja MRBS pred prikazom kodira imena datotek za zaščito pred XSS.
+Ta različica odpravlja ranljivosti XSS v sporočilih pri uvozu koledarja in v pogledu za tiskanje v DataTables.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS Opombe ob izdaji 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    Iz spletnega imenika odstranite stare kopije datoteke `checklang.php`.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [MRBS Opombe ob izdaji 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 Ohranite PHP, bazo podatkov, spletni strežnik in operacijski sistem znotraj podprtih življenjskih ciklov prodajalca.
 

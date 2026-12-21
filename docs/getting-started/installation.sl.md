@@ -4,14 +4,14 @@ Namestitev MRBS sestavljajo trije deli: datoteke aplikacije, tabele podatkovne z
 
 ## 1. Namestite datoteke aplikacije
 
-Prenesite izdajo MRBS 1.13.3 in jo razpakirajte zunaj spletnega korena. Objavite vsebino njegovega imenika `web/` na naslovu URL, kjer bi moral biti na voljo MRBS.
+Prenesite izdajo MRBS 1.14.0 in jo razpakirajte zunaj spletnega korena. Objavite vsebino njegovega imenika `web/` na naslovu URL, kjer bi moral biti na voljo MRBS.
 
 Na primer:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Shranite `$db_login` in `$db_password` v datoteko zunaj korenskega imenika spletnega mesta. Vključite jo v `config.inc.php` z absolutno potjo.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Za PostgreSQL uporabite:
@@ -74,7 +83,7 @@ Za PostgreSQL uporabite:
 $dbsys = "pgsql";
 ```
 
-`config.inc.php` naj bo berljiv le za račun spletnega strežnika in zaupanja vredne skrbnike, ker vsebuje poverilnice.
+Branje obeh datotek dovolite samo računu spletnega strežnika in zaupanja vrednim skrbnikom.
 
 Za ponastavitev gesla pri `db` v `$url_base` vnesite celoten javni URL s protokolom, gostiteljem in potjo. Sicer se povezava skrije, zahteve pa se preusmerijo na prijavo.
 

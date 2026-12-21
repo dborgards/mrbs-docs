@@ -1,6 +1,6 @@
 # Eigene Felder
 
-MRBS 1.13.3 erkennt zusätzliche Datenbankspalten und verwendet sie als Felder
+MRBS 1.14.0 erkennt zusätzliche Datenbankspalten und verwendet sie als Felder
 für Buchungen, Räume und Benutzer. Eigene Felder sind deshalb
 Schemaerweiterungen; Konfigurationswerte legen die Spalten nicht automatisch an.
 
@@ -76,7 +76,7 @@ Buchungsformulars prüfen, ob beide Spalten wirklich identisch definiert sind.
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-MRBS 1.13.3 verwendet beim Erstellen neuer Datensätze die Datenbankvorgabe.
+MRBS 1.14.0 verwendet beim Erstellen neuer Datensätze die Datenbankvorgabe.
 Vorgabewerte sind daher besonders bei Pflicht- und Kontrollfeldern bewusst zu
 wählen.
 

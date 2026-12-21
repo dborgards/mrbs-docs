@@ -4,14 +4,14 @@ Een MRBS-installatie bestaat uit drie onderdelen: applicatiebestanden, databaset
 
 ## 1. Installeer de applicatiebestanden
 
-Download de release MRBS 1.13.3 en pak deze uit buiten de webroot. Publiceer de inhoud van de map `web/` op de URL waar MRBS beschikbaar zou moeten zijn.
+Download de release MRBS 1.14.0 en pak deze uit buiten de webroot. Publiceer de inhoud van de map `web/` op de URL waar MRBS beschikbaar zou moeten zijn.
 
 Bijvoorbeeld:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Bewaar `$db_login` en `$db_password` in een bestand buiten de webroot. Laad het in `config.inc.php` via een absoluut pad.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Gebruik voor PostgreSQL:
@@ -74,7 +83,7 @@ Gebruik voor PostgreSQL:
 $dbsys = "pgsql";
 ```
 
-Houd `config.inc.php` alleen leesbaar voor het webserveraccount en vertrouwde beheerders, omdat het inloggegevens bevat.
+Geef alleen het webserveraccount en vertrouwde beheerders leesrechten voor beide bestanden.
 
 Bij `db` vereist wachtwoordherstel de volledige openbare URL in `$url_base`, inclusief protocol, host en pad. Anders verdwijnt de link en gaan aanvragen terug naar de aanmeldpagina.
 

@@ -4,14 +4,14 @@ Instalace MRBS se skládá ze tří částí: souborů aplikace, databázových 
 
 ## 1. Nainstalujte soubory aplikace
 
-Stáhněte MRBS 1.13.3 a rozbalte jej mimo kořenový adresář webu. Obsah adresáře `web/` zpřístupněte na adrese URL, na které má být MRBS dostupné.
+Stáhněte MRBS 1.14.0 a rozbalte jej mimo kořenový adresář webu. Obsah adresáře `web/` zpřístupněte na adrese URL, na které má být MRBS dostupné.
 
 Například:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Uložte `$db_login` a `$db_password` do souboru mimo kořenový adresář webu. Načtěte jej v `config.inc.php` pomocí absolutní cesty.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Pro PostgreSQL použijte:
@@ -74,7 +83,7 @@ Pro PostgreSQL použijte:
 $dbsys = "pgsql";
 ```
 
-Soubor `config.inc.php` obsahuje přihlašovací údaje, a proto jej smí číst pouze účet webového serveru a důvěryhodní správci.
+Čtení obou souborů povolte pouze účtu webového serveru a důvěryhodným správcům.
 
 Pro obnovu hesla u `db` zadejte do `$url_base` úplnou veřejnou adresu URL včetně protokolu, hostitele a cesty. Jinak odkaz zmizí a žádosti se přesměrují na přihlášení.
 

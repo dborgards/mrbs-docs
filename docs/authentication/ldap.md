@@ -16,10 +16,11 @@ Configure the directory servers, protocol version, transport security, base
 distinguished name, and search filters in `config.inc.php`. Copy the relevant
 LDAP settings from `systemdefaults.inc.php` before changing them.
 
-Prefer encrypted transport:
+LDAP password binds now require LDAPS or StartTLS by default. If StartTLS fails,
+the connection is always rejected.
 
-- LDAPS where supported; or
-- LDAP with StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Install and verify the directory server's certificate chain. Do not disable
 verification to work around a certificate problem.
@@ -39,7 +40,7 @@ After upgrading, test a search account against your actual directory, including
 non-AD servers. Check the user filter and group membership separately. The
 application escapes usernames for the filter and distinguished name contexts.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Groups and administrators

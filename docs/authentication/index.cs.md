@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS rozlišuje nepřihlášené uživatele, ověřené uživatele a správce. Ověřování určí identitu, zatímco konfigurace nebo zvolený systém určuje úroveň přístupu.
 
-## Dostupné metody v 1.13.3
+## Dostupné metody v 1.14.0
 
 | Metoda | Použijte, když |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS rozlišuje nepřihlášené uživatele, ověřené uživatele a správce. O
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Nevyžaduje se žádné ověření přihlašovacích údajů |
+
+Metoda `config` už neobsahuje ukázkové účty. V souboru `config.inc.php` nastavte vlastní uživatele v `$auth['user']`.
+
+[POP3](external.md#pop3) s USER/PASS ve výchozím nastavení vyžaduje šifrované spojení.
 
 !!! warning
 

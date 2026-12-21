@@ -18,7 +18,7 @@ MRBS kennt unbekannte, angemeldete und administrative Benutzer.
 Authentifizierung stellt die Identität fest; Konfiguration oder Backend
 bestimmen die Zugriffsstufe.
 
-## Verfügbare Methoden in 1.13.3
+## Verfügbare Methoden in 1.14.0
 
 | Methode | Geeignet wenn |
 | --- | --- |
@@ -35,6 +35,12 @@ bestimmen die Zugriffsstufe.
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Absichtlich keine Zugangsdaten geprüft werden |
+
+Bei `config` entfallen die Beispielkonten. Eigene Benutzer in `config.inc.php`
+unter `$auth['user']` eintragen.
+
+[POP3](external.md#pop3) mit USER/PASS erfordert standardmäßig eine verschlüsselte
+Verbindung.
 
 !!! warning
 

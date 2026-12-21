@@ -43,7 +43,7 @@ Siteconfiguratie kan ook thema-, authenticatie-, e-mail- en andere instellingen 
 - Controleer de kioskmodus en openbare rapporten in elke sitecontext.
 - Documenteer tabelvoorvoegsels om onbedoeld onderhoud tussen locaties te voorkomen.
 
-WordPress multisite-authenticatie wordt niet ondersteund door de MRBS 1.13.3-integratie.
+WordPress multisite-authenticatie wordt niet ondersteund door de MRBS 1.14.0-integratie.
 
 [Wachtwoord opnieuw instellen](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

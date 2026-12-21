@@ -1,6 +1,6 @@
 # Αναφορά διαμόρφωσης
 
-Αυτή η σελίδα αντιστοιχίζει κοινές εργασίες στη σχετική ομάδα ρυθμίσεων στο MRBS 1.13.3. Οι έγκυρες προεπιλογές και τα λεπτομερή σχόλια παραμένουν στα `web/systemdefaults.inc.php` και `web/areadefaults.inc.php` από την έκδοση 1.13.3.
+Αυτή η σελίδα αντιστοιχίζει κοινές εργασίες στη σχετική ομάδα ρυθμίσεων στο MRBS 1.14.0. Οι έγκυρες προεπιλογές και τα λεπτομερή σχόλια παραμένουν στα `web/systemdefaults.inc.php` και `web/areadefaults.inc.php` από την έκδοση 1.14.0.
 
 ## Βασικές ρυθμίσεις
 
@@ -50,6 +50,10 @@
 | `db` · Επαναφορά κωδικού πρόσβασης | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Το πρώτο αίτημα μετά από 24 ώρες ανανεώνει το προφίλ. Το διάστημα 0 απενεργοποιεί την ανανέωση. Με τον εσωτερικό χειριστή PHP το MRBS δεν κρυπτογραφεί τις συνεδρίες.
 
@@ -62,6 +66,7 @@
 | Προεπιλεγμένοι παραλήπτες | `$mail_settings['recipients']` |
 | Συμβάντα κρατήσεων | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP σύνδεση | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Επισυνάψτε το iCalendar | `$mail_settings['icalendar']` |
 
 ## Αναφορές και εξαγωγή

@@ -1,6 +1,6 @@
 # Konfigurációs hivatkozás
 
-Ez az oldal a gyakori feladatokat az MRBS 1.13.3 megfelelő beállításcsoportjaihoz rendeli. A mérvadó alapértékeket és részletes megjegyzéseket az 1.13.3-es kiadás `web/systemdefaults.inc.php` és `web/areadefaults.inc.php` fájljai tartalmazzák.
+Ez az oldal a gyakori feladatokat az MRBS 1.14.0 megfelelő beállításcsoportjaihoz rendeli. A mérvadó alapértékeket és részletes megjegyzéseket az 1.14.0-s kiadás `web/systemdefaults.inc.php` és `web/areadefaults.inc.php` fájljai tartalmazzák.
 
 ## Alapbeállítások
 
@@ -50,6 +50,10 @@ Távolítsa el a `$clipped` beállítást. A havi nézet továbbra is a `$clippe
 | `db` · Jelszó visszaállítása | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 A 24 óra utáni első kérés frissíti a profilt. A 0 érték kikapcsolja a frissítést. A PHP belső kezelőjével az MRBS nem titkosítja a munkameneteket.
 
@@ -62,6 +66,7 @@ A 24 óra utáni első kérés frissíti a profilt. A 0 érték kikapcsolja a fr
 | Alapértelmezett címzettek | `$mail_settings['recipients']` |
 | Foglalási események | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP kapcsolat | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | iCalendar csatolása | `$mail_settings['icalendar']` |
 
 ## Jelentések és exportálás

@@ -13,10 +13,10 @@ PHP:n LDAP-laajennuksen on oltava asennettuna.
 
 Määritä hakemistopalvelimet, protokollaversio, siirtosuojaus, perus-DN ja hakusuodattimet tiedostossa `config.inc.php`. Kopioi tarvittavat LDAP-asetukset tiedostosta `systemdefaults.inc.php` ennen niiden muuttamista.
 
-Suosi salattua siirtoa:
+Salasanalla tehtävä LDAP-todennus vaatii oletuksena LDAPS- tai StartTLS-yhteyden. Jos StartTLS epäonnistuu, yhteys hylätään aina.
 
-- LDAPS, jos tuettu; tai
-- LDAP StartTLS:llä.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Asenna ja tarkista hakemistopalvelimen varmenneketju. Älä poista vahvistusta käytöstä varmenneongelman kiertämiseksi.
 
@@ -30,7 +30,7 @@ Kirjautumisnimi löytyy määritetyn käyttäjän määritteen ja suodattimen av
 - käytöstä poistettu tili; ja
 - käyttäjänimi, joka sisältää kelvollisia ei-ASCII-merkkejä, jos mahdollista.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Ryhmät ja ylläpitäjät

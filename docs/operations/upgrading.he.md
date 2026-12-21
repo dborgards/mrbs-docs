@@ -14,9 +14,27 @@
 
     אין להחליף את ההתקנה ולהניח שהשינויים המקומיים ישרדו. השווה את התצורה שלך עם הדוגמה החדשה והחל מחדש דחיקות מכוונות.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[הערות המהדורה של MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[הערות המהדורה של MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- הסירו את כל העותקים הישנים של `checklang.php` מתיקיית האתר. הפעילו את [`check_language.php`](../admin-guide/text-and-translations.md) בעותק לבדיקה. הגישה מותרת רק למנהלי מערכת שמופיעים ברשימה `$auth['check_language_users']`.
+- שיטת [`config`](../authentication/index.md) אינה כוללת עוד חשבונות לדוגמה. הגדירו משתמשים משלכם במערך `$auth['user']` בקובץ `config.inc.php`.
+- כברירת מחדל, אימות [LDAP](../authentication/ldap.md) באמצעות סיסמה מחייב LDAPS או StartTLS. אם StartTLS נכשל, החיבור תמיד נדחה.
+- כברירת מחדל, [POP3](../authentication/external.md#pop3) עם USER/PASS מחייב חיבור מוצפן.
+- כברירת מחדל, [SMTP](../admin-guide/email.md) עם אימות מחייב TLS. אם `$smtp_settings['secure']` ריק, נעשה שימוש ב־STARTTLS.
+
+!!! warning
+
+    השאירו את החריגים האלה מושבתים. הפעלתם עלולה לחשוף סיסמאות ברשת.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 בשיטת `db` יש להגדיר ב־`$url_base` כתובת ציבורית מלאה עם פרוטוקול, שם שרת ונתיב לאיפוס הסיסמה. אחרת הקישור מוסתר ובקשות איפוס חוזרות לדף הכניסה.
 

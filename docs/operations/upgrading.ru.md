@@ -14,9 +14,27 @@
 
     Не перезаписывайте установку и предполагайте, что локальные изменения сохранятся. Сравните свою конфигурацию с новым образцом и повторно примените намеренные переопределения.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[Примечания к выпуску MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Примечания к выпуску MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Удалите из веб-каталога все старые копии `checklang.php`. Запустите [`check_language.php`](../admin-guide/text-and-translations.md) на тестовой копии. Доступ разрешён только администраторам из списка `$auth['check_language_users']`.
+- Метод [`config`](../authentication/index.md) больше не содержит примеров учётных записей. Укажите своих пользователей в `$auth['user']` в файле `config.inc.php`.
+- По умолчанию для входа в [LDAP](../authentication/ldap.md) с паролем требуется LDAPS или StartTLS. При сбое StartTLS соединение всегда отклоняется.
+- Для [POP3](../authentication/external.md#pop3) с USER/PASS по умолчанию требуется зашифрованное соединение.
+- Для [SMTP](../admin-guide/email.md) с аутентификацией по умолчанию требуется TLS. Если значение `$smtp_settings['secure']` пусто, используется STARTTLS.
+
+!!! warning
+
+    Оставьте эти исключения отключёнными. Иначе пароли могут передаваться по сети в открытом виде.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Для сброса пароля при использовании `db` укажите в `$url_base` полный публичный URL с протоколом, именем сервера и путём. Иначе ссылка скрыта, а запросы перенаправляются на страницу входа.
 

@@ -1,6 +1,6 @@
 # 配置参考
 
-本页将常见任务对应到 MRBS 1.13.3 的相关设置组。正式的默认值和详细注释位于 1.13.3 版本的 `web/systemdefaults.inc.php` 和 `web/areadefaults.inc.php` 中。
+本页将常见任务对应到 MRBS 1.14.0 的相关设置组。正式的默认值和详细注释位于 1.14.0 版本的 `web/systemdefaults.inc.php` 和 `web/areadefaults.inc.php` 中。
 
 ## 核心设置
 
@@ -50,6 +50,10 @@
 | `db` · 密码重置 | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 24 小时后的首次请求会刷新用户资料。将间隔设为 0 可关闭此功能。使用 PHP 内置处理程序时，MRBS 不会加密会话数据。
 
@@ -62,6 +66,7 @@
 | 默认收件人 | `$mail_settings['recipients']` |
 | 预订活动 | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP 连接 | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | 附加 iCalendar | `$mail_settings['icalendar']` |
 
 ## 报告和导出

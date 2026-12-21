@@ -43,7 +43,7 @@ Konfiguracija spletnega mesta lahko tudi preglasi temo, preverjanje pristnosti, 
 - Preverite način kioska in javna poročila v kontekstu vsakega mesta.
 - Predpone mize za dokumente, da se izognete nenamernemu vzdrževanju na drugem mestu.
 
-Integracija MRBS 1.13.3 ne podpira avtentikacije WordPress na več mestih.
+Integracija MRBS 1.14.0 ne podpira avtentikacije WordPress na več mestih.
 
 [Ponastavitev gesla](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

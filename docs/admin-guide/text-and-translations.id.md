@@ -44,14 +44,18 @@ String bahasa dapat berisi penanda `printf` seperti `%s`, `%d`, atau bentuk posi
 
 Pertahankan juga fragmen HTML yang disengaja, semantik tanda baca, dan spasi di sekitarnya. Uji string dengan jumlah nol, satu, dan banyak jika memungkinkan.
 
-Gunakan MessageFormatter dengan `other` untuk bentuk jamak. Tanpa `intl`, hanya tersedia `one` untuk 1 dan `other`. Penyesuaian lama dengan `sprintf` tetap berfungsi.
+Gunakan MessageFormatter dengan `other` untuk bentuk jamak. Tanpa `intl`, hanya tersedia `one` untuk 1 dan `other`.
+
+Pesan tentang batas pemesanan, jumlah pendaftar, dan pengaturan ulang kata sandi kini menggunakan MessageFormatter. Pola `sprintf` lama di `$vocab_override` tetap berfungsi, tetapi memicu peringatan sintaks usang saat menerima nilai bernama.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Pilih bahasa antarmuka
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Periksa kelengkapan
 
-`checklang.php` membandingkan file bahasa dengan `lang.en`. Untuk contoh pengembangan, letakkan atau simpan di direktori web MRBS dan buka:
+Hapus semua salinan lama `checklang.php` dari direktori web.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Jalankan `check_language.php` pada salinan uji. Hanya administrator yang tercantum di `$auth['check_language_users']` yang dapat mengaksesnya.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Tanpa pilihan bahasa, ia menawarkan semua file bahasa yang diinstal. Fungsi pembaruan opsional menulis file dan karenanya memerlukan akses tulis; hindari hal itu pada produksi dan tinjau perubahan yang dihasilkan. Batasi atau hapus utilitas pengembangan ini dari penerapan publik ketika pemeriksaan selesai.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-Pemeriksaan sintaksis dan `checklang.php` menangkap masalah yang berbeda: gunakan keduanya.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Pilih bahasa dan simulasikan pembaruan berkas. Periksa kunci duplikat sebelum menyimpan perubahan. Saat pembaruan, berkas asli disimpan sebagai `lang.xx.old`.
 
 ## Terjemahkan halaman Bantuan dalam aplikasi
 
@@ -150,7 +158,7 @@ Bahasa Inggris menjadi bahasa cadangan dokumentasi. File-file ini tidak memengar
 2. Simpan daftar file bahasa dan FAQ yang dikelola secara lokal.
 3. Bandingkan `lang.en` baru dengan versi sebelumnya untuk token yang ditambahkan atau diubah.
 4. Jalankan `php -l` pada setiap file bahasa yang diubah.
-5. Jalankan `checklang.php` pada instance pengembangan terbatas.
+5. Jalankan `check_language.php` pada instance pengembangan terbatas.
 6. Tinjau perubahan FAQ secara terpisah.
 7. Uji semua bahasa aktif sebelum penerapan.
 

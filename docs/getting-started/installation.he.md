@@ -4,14 +4,14 @@
 
 ## 1. התקן את קבצי היישום
 
-הורד את מהדורת MRBS 1.13.3 וחלץ אותה מחוץ לתיקייה הציבורית של שרת האינטרנט. פרסם את תוכן הספרייה `web/` בכתובת שבה MRBS אמור להיות זמין.
+הורד את מהדורת MRBS 1.14.0 וחלץ אותה מחוץ לתיקייה הציבורית של שרת האינטרנט. פרסם את תוכן הספרייה `web/` בכתובת שבה MRBS אמור להיות זמין.
 
 לדוגמה:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+שמרו את `$db_login` ואת `$db_password` בקובץ מחוץ לתיקיית השורש של האתר. טענו אותו מתוך `config.inc.php` באמצעות נתיב מוחלט.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 עבור PostgreSQL, השתמש ב:
@@ -74,7 +83,7 @@ $db_tbl_prefix = "mrbs_";
 $dbsys = "pgsql";
 ```
 
-שמור על `config.inc.php` קריא רק על ידי חשבון שרת האינטרנט ומנהלי מערכת מהימנים מכיוון שהוא מכיל אישורים.
+אפשרו רק לחשבון שרת האינטרנט ולמנהלי מערכת מהימנים לקרוא את שני הקבצים.
 
 בשיטת `db` יש להגדיר ב־`$url_base` כתובת ציבורית מלאה עם פרוטוקול, שם שרת ונתיב לאיפוס הסיסמה. אחרת הקישור מוסתר ובקשות איפוס חוזרות לדף הכניסה.
 

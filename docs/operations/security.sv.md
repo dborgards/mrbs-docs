@@ -4,9 +4,16 @@ Systemets säkerhet beror på webbservern, PHP, databasen, MRBS-konfigurationen 
 
 ## Håll programvaran aktuell
 
-Vid kalenderimport kodar MRBS filnamnen före visning för att förhindra XSS.
+Den här versionen åtgärdar XSS-brister i meddelanden vid kalenderimport och i utskriftsvyn i DataTables.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Versionsinformation för MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    Ta bort gamla kopior av `checklang.php` från webbkatalogen.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [Versionsinformation för MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 Håll PHP, databasen, webbservern och operativsystemet inom leverantörens livscykler som stöds.
 

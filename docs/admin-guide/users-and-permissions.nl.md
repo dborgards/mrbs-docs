@@ -31,7 +31,7 @@ Gebouw- en ruimtecontacten kunnen meldingen ontvangen en, afhankelijk van het be
 
 ## Beperk mogelijkheden
 
-MRBS 1.13.3 bevat instellingen voor het beperken van:
+MRBS 1.14.0 bevat instellingen voor het beperken van:
 
 - publieke toegang;
 - wie boekingen kan aanmaken;

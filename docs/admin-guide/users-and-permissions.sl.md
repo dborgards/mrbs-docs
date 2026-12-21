@@ -31,7 +31,7 @@ Kontakti področij in sob lahko prejemajo obvestila in, odvisno od politike, upr
 
 ## Omejite zmogljivosti
 
-MRBS 1.13.3 vključuje nastavitve za omejevanje:
+MRBS 1.14.0 vključuje nastavitve za omejevanje:
 
 - javni dostop;
 - kdo lahko ustvari rezervacije;

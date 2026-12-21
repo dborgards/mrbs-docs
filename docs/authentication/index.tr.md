@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS bilinmeyen kullanıcıları, kimliği doğrulanmış kullanıcıları ve yöneticileri ayırır. Kimlik doğrulama kullanıcının kimliğini belirler; yapılandırma ve seçilen yöntem ise erişim düzeyini belirler.
 
-## 1.13.3'deki mevcut yöntemler
+## 1.14.0'deki mevcut yöntemler
 
 | Yöntem | Ne zaman kullan |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS bilinmeyen kullanıcıları, kimliği doğrulanmış kullanıcıları ve y�
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Kimlik bilgisi doğrulaması gerekmez |
+
+`config` yöntemi artık örnek hesap içermez. Kendi kullanıcılarınızı `config.inc.php` dosyasında `$auth['user']` ile tanımlayın.
+
+[POP3](external.md#pop3) USER/PASS işlemi varsayılan olarak şifreli bağlantı gerektirir.
 
 !!! warning
 

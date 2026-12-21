@@ -1,6 +1,25 @@
-# MRBS 1.13.3 リリースノート
+# MRBS 1.14.0 リリースノート
 
-[アップグレード中](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[アップグレード中](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
+
+- このバージョンでは、カレンダーのインポート時のメッセージと DataTables の印刷画面で発生する XSS の脆弱性を修正しました。
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- [`config`](../authentication/index.md) のサンプルアカウントは廃止されました。`config.inc.php` の `$auth['user']` に利用者を登録してください。
+  [GHSA-jvcm-rprf-v8w7](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-jvcm-rprf-v8w7)
+- [LDAP](../authentication/ldap.md) のパスワード認証には、既定で LDAPS または StartTLS が必要です。StartTLS に失敗した場合は必ず接続を拒否します。
+  [GHSA-hrcp-5jwx-32hx](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-hrcp-5jwx-32hx) · [GHSA-xggv-4m88-cf5m](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-xggv-4m88-cf5m)
+- [POP3](../authentication/external.md#pop3) の USER/PASS 認証には、既定で暗号化された接続が必要です。
+  [GHSA-956r-34r9-jw6q](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-956r-34r9-jw6q) · [GHSA-42hc-9jg8-4w97](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42hc-9jg8-4w97)
+- 認証付き [SMTP](../admin-guide/email.md) では既定で TLS が必要です。`$smtp_settings['secure']` が空の場合は STARTTLS を使用します。
+  [GHSA-4f28-36q2-hxv8](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-4f28-36q2-hxv8)
+- Web ディレクトリに残っている古い `checklang.php` を削除してください。 テスト用のコピーで [`check_language.php`](../admin-guide/text-and-translations.md) を実行します。`$auth['check_language_users']` に登録されている管理者だけが利用できます。
+  [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+- Docker · `MRBS_CHECK_LANGUAGE_USERS` → `$auth['check_language_users']`
+- 予約制限、登録人数、パスワードのリセットに関するメッセージは MessageFormatter を使うようになりました。`$vocab_override` の従来の `sprintf` 形式も引き続き使えますが、名前付きの値を渡すと非推奨の警告が出ます。
+- `$db_login` と `$db_password` は Web ルートの外にあるファイルに保存し、[`config.inc.php`](../admin-guide/config-file.md) から絶対パスで読み込んでください。
+- Guzzle 7.19.1 · Promises 2.6.2 · PSR-7 2.13.8
 
 ## [1.13.3](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.13.3) · 2026-12-12
 

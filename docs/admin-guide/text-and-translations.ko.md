@@ -44,14 +44,18 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 또한 의도적인 HTML 조각, 구두점 의미 및 주변 공백을 보존합니다. 해당되는 경우 0, 1 및 다수의 개수로 문자열을 테스트합니다.
 
-복수형에는 MessageFormatter를 사용하고 `other`를 포함하세요. `intl`이 없으면 1에 해당하는 `one`과 `other`만 지원합니다. 기존 `sprintf` 재정의도 작동합니다.
+복수형에는 MessageFormatter를 사용하고 `other`를 포함하세요. `intl`이 없으면 1에 해당하는 `one`과 `other`만 지원합니다.
+
+예약 제한, 등록 인원 및 비밀번호 재설정 메시지에 이제 MessageFormatter를 사용합니다. `$vocab_override`의 기존 `sprintf` 형식도 계속 작동하지만 이름이 지정된 값을 전달하면 사용 중단 경고가 표시됩니다.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## 인터페이스 언어 선택
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### 완전성 확인
 
-`checklang.php`는 언어 파일을 `lang.en`와 비교합니다. 개발 인스턴스의 경우 MRBS 웹 디렉토리에 배치하거나 보관하고 다음을 엽니다.
+웹 디렉터리에 남아 있는 이전 `checklang.php` 사본을 모두 삭제하세요.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+테스트용 복사본에서 `check_language.php` 파일을 실행하세요. `$auth['check_language_users']` 목록에 있는 관리자만 접근할 수 있습니다.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-언어를 선택하지 않으면 설치된 모든 언어 파일이 제공됩니다. 선택적 업데이트 기능은 파일을 쓰기 때문에 쓰기 액세스가 필요합니다. 프로덕션에서는 이를 피하고 생성된 변경 사항을 검토하세요. 확인이 완료되면 공용 배포에서 이 개발 유틸리티를 제한하거나 제거합니다.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-구문 검사와 `checklang.php` 다른 문제 포착: 둘 다 사용하세요.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+언어를 선택하고 먼저 파일에 쓰지 않고 업데이트를 시험 실행하세요. 변경 사항을 저장하기 전에 중복 키를 확인하세요. 실제로 업데이트하면 원본이 `lang.xx.old` 파일로 저장됩니다.
 
 ## 애플리케이션 내 도움말 페이지 번역
 
@@ -150,7 +158,7 @@ docs/admin-guide/custom-fields.es.md
 2. 로컬로 유지 관리되는 언어 및 FAQ 파일 목록을 유지하십시오.
 3. 추가되거나 변경된 토큰에 대해 새 `lang.en`를 이전 버전과 비교하세요.
 4. 변경된 모든 언어 파일에 대해 `php -l`를 실행하세요.
-5. 제한된 개발 인스턴스에서 `checklang.php`를 실행하세요.
+5. 제한된 개발 인스턴스에서 `check_language.php`를 실행하세요.
 6. FAQ 변경사항을 별도로 검토하세요.
 7. 배포하기 전에 모든 활성 언어를 테스트하십시오.
 

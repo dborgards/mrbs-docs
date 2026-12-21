@@ -32,7 +32,7 @@ Sortutako agerraldi bakoitza egiaztatzen da. Serie batek huts egin dezake:
 - serieak konfiguratutako gehienezko sarrera-kopurua gainditzen du; edo
 - eskatutako amaiera-data baimendutako erreserba-leihotik kanpo dago.
 
-MRBS 1.13.3 bertsioak, lehenespenez, gehienez 366 sarrera sortzea onartzen du. Administratzaileek `$max_rep_entrys` alda dezakete, baina muga praktiko bat mantendu behar dute ustekabeko serie handiak saihesteko.
+MRBS 1.14.0 bertsioak, lehenespenez, gehienez 366 sarrera sortzea onartzen du. Administratzaileek `$max_rep_entrys` alda dezakete, baina muga praktiko bat mantendu behar dute ustekabeko serie handiak saihesteko.
 
 ## Aldatu edo ezabatu serie bat
 

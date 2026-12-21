@@ -16,10 +16,11 @@ Configurer serveurs, version du protocole, sécurité du transport, DN de base e
 filtres dans `config.inc.php`. Copier les réglages LDAP pertinents depuis
 `systemdefaults.inc.php` avant de les modifier.
 
-Préférer un transport chiffré :
+Par défaut, une authentification LDAP par mot de passe exige LDAPS ou StartTLS. En
+cas d’échec de StartTLS, la connexion est toujours refusée.
 
-- LDAPS s’il est pris en charge ;
-- LDAP avec StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Installer et vérifier la chaîne de certificats de l’annuaire. Ne pas désactiver
 la vérification pour contourner un problème.
@@ -40,7 +41,7 @@ sans Active Directory. Vérifier séparément le filtre et l’appartenance aux
 groupes. L’application échappe le nom d’utilisateur selon le contexte du filtre ou
 du nom distinctif.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Groupes et administrateurs

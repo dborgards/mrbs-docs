@@ -4,7 +4,7 @@ MRBS pode notificar administradores, contatos de sala, criadores de reservas e o
 
 ## Escolha um método de envio
 
-O MRBS 1.13.3 oferece envio por PHP mail, Sendmail, qmail e SMTP. Em geral, SMTP é a opção mais fácil de diagnosticar e configurar com segurança.
+O MRBS 1.14.0 oferece envio por PHP mail, Sendmail, qmail e SMTP. Em geral, SMTP é a opção mais fácil de diagnosticar e configurar com segurança.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+Por padrão, o SMTP autenticado exige TLS. Se `$smtp_settings['secure']` estiver vazio, será usado STARTTLS.
 
 Não publique credenciais de email.
 

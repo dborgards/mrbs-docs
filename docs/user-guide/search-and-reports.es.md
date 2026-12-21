@@ -22,7 +22,7 @@ Se pueden filtrar por:
 - descripción u otros campos; y
 - campos personalizados añadidos a la base.
 
-En MRBS 1.13.3 el periodo predeterminado es de 60 días.
+En MRBS 1.14.0 el periodo predeterminado es de 60 días.
 
 ## Exportación
 

@@ -13,10 +13,10 @@ A PHP LDAP bővítményt telepíteni kell.
 
 Állítsa be a címtárszervereket, a protokollverziót, az átvitel biztonságát, az alap-DN-t és a keresési szűrőket a `config.inc.php` fájlban. Módosítás előtt másolja át a szükséges LDAP-beállításokat a `systemdefaults.inc.php` fájlból.
 
-Titkosított átvitel előnyben részesítése:
+A jelszavas LDAP-hitelesítés alapértelmezés szerint LDAPS vagy StartTLS használatát igényli. Sikertelen StartTLS esetén a rendszer mindig elutasítja a kapcsolatot.
 
-- LDAPS, ahol támogatott; vagy
-- LDAP StartTLS-szel.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Telepítse és ellenőrizze a címtárkiszolgáló tanúsítványláncát. Ne tiltsa le az ellenőrzést a tanúsítványprobléma megkerülése érdekében.
 
@@ -30,7 +30,7 @@ A bejelentkezési név a konfigurált felhasználói attribútum és szűrő has
 - letiltott fiók; és
 - adott esetben érvényes, nem ASCII karaktereket tartalmazó felhasználónév.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Csoportok és rendszergazdák

@@ -33,10 +33,11 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "replace-this-password";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+Gorde `$db_login` eta `$db_password` web-erroaren kanpoko fitxategi batean. Kargatu fitxategia [`config.inc.php`](../getting-started/installation.md) fitxategitik bide absolutua erabiliz.
 
 [Pasahitza berrezarri](../authentication/database.md) · `db` / `$url_base`
 

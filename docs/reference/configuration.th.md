@@ -1,6 +1,6 @@
 # การอ้างอิงการกำหนดค่า
 
-หน้านี้เชื่อมโยงงานทั่วไปกับกลุ่มการตั้งค่าที่เกี่ยวข้องใน MRBS 1.13.3 ค่าเริ่มต้นอย่างเป็นทางการและคำอธิบายโดยละเอียดอยู่ใน `web/systemdefaults.inc.php` และ `web/areadefaults.inc.php` ของรุ่น 1.13.3
+หน้านี้เชื่อมโยงงานทั่วไปกับกลุ่มการตั้งค่าที่เกี่ยวข้องใน MRBS 1.14.0 ค่าเริ่มต้นอย่างเป็นทางการและคำอธิบายโดยละเอียดอยู่ใน `web/systemdefaults.inc.php` และ `web/areadefaults.inc.php` ของรุ่น 1.14.0
 
 ## การตั้งค่าหลัก
 
@@ -50,6 +50,10 @@
 | `db` · รีเซ็ตรหัสผ่าน | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 คำขอแรกหลังจาก 24 ชั่วโมงจะรีเฟรชโปรไฟล์ ตั้งช่วงเวลาเป็น 0 เพื่อปิดการรีเฟรช เมื่อใช้ตัวจัดการภายในของ PHP ระบบ MRBS จะไม่เข้ารหัสข้อมูลเซสชัน
 
@@ -62,6 +66,7 @@
 | ผู้รับเริ่มต้น | `$mail_settings['recipients']` |
 | กิจกรรมการจอง | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP การเชื่อมต่อ | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | แนบ iCalendar | `$mail_settings['icalendar']` |
 
 ## รายงานและส่งออก

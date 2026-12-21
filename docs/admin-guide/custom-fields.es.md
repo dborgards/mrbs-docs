@@ -1,6 +1,6 @@
 # Campos personalizados
 
-MRBS 1.13.3 detecta columnas adicionales de la base de datos y las utiliza como
+MRBS 1.14.0 detecta columnas adicionales de la base de datos y las utiliza como
 campos de reservas, salas o usuarios. Por tanto, son extensiones del esquema:
 la configuración no crea las columnas automáticamente.
 
@@ -74,7 +74,7 @@ formulario, comprobar que las definiciones resultantes sean idénticas.
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-MRBS 1.13.3 aplica el valor predeterminado de la base de datos a los registros
+MRBS 1.14.0 aplica el valor predeterminado de la base de datos a los registros
 nuevos. Hay que elegirlo con cuidado, sobre todo en campos obligatorios y
 casillas.
 

@@ -1,6 +1,6 @@
 # Vlastné polia
 
-MRBS 1.13.3 dokáže rozpoznať ďalšie databázové stĺpce a použiť ich ako polia rezervácií, miestností a používateľov. Vlastné polia sú preto rozšírením schémy, nie nastavením, ktoré automaticky vytvorí stĺpce.
+MRBS 1.14.0 dokáže rozpoznať ďalšie databázové stĺpce a použiť ich ako polia rezervácií, miestností a používateľov. Vlastné polia sú preto rozšírením schémy, nie nastavením, ktoré automaticky vytvorí stĺpce.
 
 !!! warning "Najprv zálohujte"
 
@@ -66,7 +66,7 @@ Oba príkazy fungujú s MySQL a PostgreSQL. Pred otvorením rezervačného formu
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-V MRBS 1.13.3 sa pri vytváraní nového riadku použije predvolená hodnota databázy. Zámerne vyberte predvolené hodnoty, najmä pre povinné polia a začiarkavacie políčka.
+V MRBS 1.14.0 sa pri vytváraní nového riadku použije predvolená hodnota databázy. Zámerne vyberte predvolené hodnoty, najmä pre povinné polia a začiarkavacie políčka.
 
 ## Dajte poliu preložený štítok
 

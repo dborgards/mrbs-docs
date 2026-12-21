@@ -31,7 +31,7 @@ Kontakti u oblasti i prostoriji mogu da primaju obaveštenja i, u zavisnosti od 
 
 ## Ograničite mogućnosti
 
-MRBS 1.13.3 uključuje podešavanja za ograničavanje:
+MRBS 1.14.0 uključuje podešavanja za ograničavanje:
 
 - javni pristup;
 - ko može da kreira rezervacije;

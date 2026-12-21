@@ -43,7 +43,7 @@ Gunearen konfigurazioak gaia, autentifikazioa, posta eta bestelako ezarpenak gai
 - Egiaztatu kiosko modua eta txosten publikoak gune bakoitzean.
 - Dokumentatu taulen aurrizkiak, nahi gabe beste gune batean mantentze-lanak ez egiteko.
 
-MRBS 1.13.3 bertsioaren WordPress integrazioak ez du gune anitzeko autentifikazioa onartzen.
+MRBS 1.14.0 bertsioaren WordPress integrazioak ez du gune anitzeko autentifikazioa onartzen.
 
 [Pasahitza berrezarri](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

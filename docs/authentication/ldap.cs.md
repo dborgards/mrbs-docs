@@ -13,10 +13,10 @@ Musí být nainstalováno rozšíření LDAP pro PHP.
 
 V souboru `config.inc.php` nastavte adresářové servery, verzi protokolu, zabezpečení přenosu, základní rozlišovací název (DN) a vyhledávací filtry. Příslušná nastavení LDAP nejprve zkopírujte ze souboru `systemdefaults.inc.php`.
 
-Preferujte šifrovaný přenos:
+Přihlášení k LDAP pomocí hesla ve výchozím nastavení vyžaduje LDAPS nebo StartTLS. Při selhání StartTLS se připojení vždy odmítne.
 
-- LDAPS tam, kde je podporován; nebo
-- LDAP pomocí StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Nainstalujte a ověřte řetězec certifikátů adresářového serveru. Pokud chcete vyřešit problém s certifikátem, nezakazujte ověřování.
 
@@ -30,7 +30,7 @@ Přihlašovací jméno se vyhledává podle nastaveného atributu uživatele a f
 - deaktivovaný účet; a
 - uživatelské jméno obsahující platné jiné znaky než ASCII, je-li to vhodné.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Skupiny a správci

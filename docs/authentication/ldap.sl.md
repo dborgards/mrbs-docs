@@ -13,10 +13,10 @@ Nameščena mora biti razširitev PHP LDAP.
 
 Konfigurirajte imeniške strežnike, različico protokola, varnost prenosa, osnovno razločevalno ime in iskalne filtre v `config.inc.php`. Kopirajte ustrezne nastavitve LDAP iz `systemdefaults.inc.php`, preden jih spremenite.
 
-Raje šifriran prenos:
+Prijava v LDAP z geslom privzeto zahteva LDAPS ali StartTLS. Če StartTLS ne uspe, se povezava vedno zavrne.
 
-- LDAPS, kjer je podprt; oz
-- LDAP z StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Namestite in preverite verigo potrdil imeniškega strežnika. Ne onemogočite preverjanja, da bi se izognili težavi s potrdilom.
 
@@ -30,7 +30,7 @@ Prijavno ime se najde s pomočjo konfiguriranega uporabniškega atributa in filt
 - onemogočen račun; in
 - uporabniško ime, ki vsebuje veljavne znake, ki niso ASCII, če je primerno.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Skupine in skrbniki

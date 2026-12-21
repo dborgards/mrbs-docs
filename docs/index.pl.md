@@ -6,7 +6,7 @@ hide:
 
 # Rezerwacja sal konferencyjnych bez papierowych formularzy
 
-MRBS to bezpłatna aplikacja internetowa służąca do rezerwacji sal konferencyjnych i innych współdzielonych zasobów. Niniejsza instrukcja dotyczy **MRBS 1.13.3**.
+MRBS to bezpłatna aplikacja internetowa służąca do rezerwacji sal konferencyjnych i innych współdzielonych zasobów. Niniejsza instrukcja dotyczy **MRBS 1.14.0**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS to bezpłatna aplikacja internetowa służąca do rezerwacji sal konferency
 
     1. Przeczytaj [przewodnik aktualizacji](operations/upgrading.md).
     2. Utwórz kopię zapasową bazy danych i konfiguracji.
-    3. Przejrzyj [informacje o wersji 1.13.3](reference/release-notes.md).
+    3. Przejrzyj [informacje o wersji 1.14.0](reference/release-notes.md).
 
 === „Muszę coś skonfigurować”
 
@@ -64,7 +64,7 @@ MRBS to bezpłatna aplikacja internetowa służąca do rezerwacji sal konferency
 
 !!! info „Dokumentacja specyficzna dla wydania”
 
-    W tej instrukcji opisano MRBS 1.13.3. Ustawienia i zachowanie w gałęzi rozwojowej lub w starszych wersjach mogą się różnić.
+    W tej instrukcji opisano MRBS 1.14.0. Ustawienia i zachowanie w gałęzi rozwojowej lub w starszych wersjach mogą się różnić.
 
 ## Co zapewnia MRBS
 

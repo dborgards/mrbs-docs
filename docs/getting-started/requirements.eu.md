@@ -1,6 +1,6 @@
 # Baldintzak
 
-MRBS 1.13.3 PHP aplikazio bat da, MySQL, MariaDB edo PostgreSQL datu-basea erabiltzen duena. Prestatu aplikazio-zerbitzaria eta datu-basea fitxategiak instalatu aurretik.
+MRBS 1.14.0 PHP aplikazio bat da, MySQL, MariaDB edo PostgreSQL datu-basea erabiltzen duena. Prestatu aplikazio-zerbitzaria eta datu-basea fitxategiak instalatu aurretik.
 
 ## Onartutako plataforma
 
@@ -16,9 +16,9 @@ MRBS PHP-k onartzen duen edozein web zerbitzaritan exekutatu daiteke. Apache, ng
 
 !!! note "Bertsio-esparrua"
 
-    Hauek dira MRBS 1.13.3-rekin argitaratutako baldintzak. Zure sistema eragileak eta datu-baseen hornitzaileak onartzen diren bertsio berriak ezar ditzakete.
+    Hauek dira MRBS 1.14.0-rekin argitaratutako baldintzak. Zure sistema eragileak eta datu-baseen hornitzaileak onartzen diren bertsio berriak ezar ditzakete.
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
 
 ## PHP luzapenak
 

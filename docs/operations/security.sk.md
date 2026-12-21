@@ -4,9 +4,16 @@ Bezpečnosť systému závisí od webového servera, PHP, databázy, konfigurác
 
 ## Udržujte softvér aktuálny
 
-Pri importe kalendára MRBS pred zobrazením ošetrí názvy súborov proti útokom XSS.
+Táto verzia opravuje chyby XSS v správach pri importe kalendára a v náhľade tlače DataTables.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Poznámky k vydaniu MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    Odstráňte z webového adresára staré kópie `checklang.php`.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [Poznámky k vydaniu MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 Udržujte PHP, databázu, webový server a operačný systém v rámci podporovaných životných cyklov dodávateľov.
 

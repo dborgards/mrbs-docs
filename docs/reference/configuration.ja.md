@@ -1,6 +1,6 @@
 # 設定リファレンス
 
-このページでは、一般的なタスクを MRBS 1.13.3 の関連設定グループにマッピングします。正式なデフォルトと詳細なコメントは、1.13.3 リリースの `web/systemdefaults.inc.php` および `web/areadefaults.inc.php` に残ります。
+このページでは、一般的なタスクを MRBS 1.14.0 の関連設定グループにマッピングします。正式なデフォルトと詳細なコメントは、1.14.0 リリースの `web/systemdefaults.inc.php` および `web/areadefaults.inc.php` に残ります。
 
 ## コア設定
 
@@ -50,6 +50,10 @@
 | `db` · パスワードのリセット | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 24 時間経過後の最初のリクエストでプロファイルを更新します。間隔を 0 にすると無効になります。PHP 内蔵ハンドラーでは MRBS によるセッション暗号化は行われません。
 
@@ -62,6 +66,7 @@
 | デフォルトの受信者 | `$mail_settings['recipients']` |
 | イベントの予約 | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP接続 | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | iCalendarを添付する | `$mail_settings['icalendar']` |
 
 ## レポートとエクスポート

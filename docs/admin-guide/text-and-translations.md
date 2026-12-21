@@ -53,15 +53,20 @@ Also preserve deliberate HTML fragments, punctuation semantics, and surrounding
 spaces. Test strings with counts of zero, one, and many where applicable.
 
 Use MessageFormatter for plurals. Include `other` in every pattern. Without
-`intl`, only `one` for 1 and `other` are available. Older `sprintf` overrides
-still work.
+`intl`, only `one` for 1 and `other` are available.
+
+Booking limits, registration counts and password resets now use MessageFormatter.
+In `$vocab_override`, legacy `sprintf` patterns still work but trigger a
+deprecation warning when passed named values.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Select the runtime language
 
@@ -121,19 +126,22 @@ site override takes precedence.
 
 ### Check completeness
 
-`checklang.php` compares language files with `lang.en`. For a development
-instance, place or keep it in the MRBS web directory and open:
+Remove any old copy of `checklang.php` from the web directory.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Run `check_language.php` on a test copy. Only administrators listed in
+`$auth['check_language_users']` can use it.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Without a language selection it offers all installed language files. The
-optional update function writes files and therefore requires write access;
-avoid that on production and review generated changes. Restrict or remove this
-development utility from a public deployment when the check is complete.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-Syntax checking and `checklang.php` catch different problems: use both.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Select the language and preview the file update with a dry run. Check for
+duplicate keys before writing changes. An actual update saves the original as
+`lang.xx.old`.
 
 ## Translate the in-application Help page
 
@@ -177,7 +185,7 @@ application UI or its Help page.
 2. Keep a list of locally maintained language and FAQ files.
 3. Compare a new `lang.en` with the previous version for added or changed tokens.
 4. Run `php -l` on every changed language file.
-5. Run `checklang.php` on a restricted development instance.
+5. Run `check_language.php` on a restricted development instance.
 6. Review FAQ changes separately.
 7. Test all active languages before deployment.
 

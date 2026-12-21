@@ -4,9 +4,16 @@ A biztonság a webszervertől, PHP, adatbázistól, MRBS konfigurációtól és 
 
 ## Tartsa naprakészen a szoftvert
 
-Naptárimportáláskor az MRBS megjelenítés előtt kódolja a fájlneveket az XSS elkerülésére.
+A kiadás javítja a naptárimportálás üzeneteiben és a DataTables nyomtatási nézetében előforduló XSS-hibákat.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 kiadási megjegyzések](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    Távolítsa el a `checklang.php` régi példányait a webkönyvtárból.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0 kiadási megjegyzések](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 Tartsa a PHP, az adatbázist, a webszervert és az operációs rendszert a támogatott szállítói életciklusokon belül.
 

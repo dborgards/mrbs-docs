@@ -19,7 +19,7 @@ Laporan boleh ditapis oleh:
 - penerangan atau medan tempahan lain; dan
 - medan tersuai ditambahkan pada pangkalan data.
 
-Tempoh laporan lalai ialah 60 hari dalam MRBS 1.13.3.
+Tempoh laporan lalai ialah 60 hari dalam MRBS 1.14.0.
 
 ## Eksport
 

@@ -4,9 +4,16 @@ Tietoturva muodostuu verkkopalvelimen, PHP:n, tietokannan, MRBS-määritysten ja
 
 ## Pidä ohjelmisto ajan tasalla
 
-Kalenterin tuonnissa MRBS koodaa tiedostonimet ennen näyttämistä XSS-hyökkäysten torjumiseksi.
+Versio korjaa XSS-haavoittuvuuksia kalenterin tuontiviesteissä ja DataTables-tulostusnäkymässä.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3:n julkaisutiedot](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    Poista tiedoston `checklang.php` vanhat kopiot verkkohakemistosta.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0:n julkaisutiedot](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 Pidä PHP, tietokanta, verkkopalvelin ja käyttöjärjestelmä valmistajiensa tuetun elinkaaren piirissä.
 

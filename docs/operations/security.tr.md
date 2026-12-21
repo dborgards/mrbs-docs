@@ -4,9 +4,16 @@ Sistemin güvenliği web sunucusuna, PHP'ye, veritabanına, MRBS yapılandırmas
 
 ## Yazılımı güncel tutun
 
-Takvim içe aktarılırken MRBS, XSS saldırılarını önlemek için dosya adlarını görüntülemeden önce kodlar.
+Bu sürüm, takvim içe aktarma iletilerindeki ve DataTables yazdırma görünümündeki XSS açıklarını giderir.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 sürüm notları](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    Web dizinindeki eski `checklang.php` kopyalarını kaldırın.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0 sürüm notları](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 PHP veritabanını, web sunucusunu ve işletim sistemini desteklenen satıcı yaşam döngüleri dahilinde tutun.
 

@@ -14,9 +14,27 @@
 
     インストールを上書きしないでください。ローカルでの変更はそのまま残ると想定してください。設定を新しいサンプルと比較し、意図的なオーバーライドを再適用します。
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3 リリースノート](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0 リリースノート](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Web ディレクトリに残っている古い `checklang.php` を削除してください。 テスト用のコピーで [`check_language.php`](../admin-guide/text-and-translations.md) を実行します。`$auth['check_language_users']` に登録されている管理者だけが利用できます。
+- [`config`](../authentication/index.md) のサンプルアカウントは廃止されました。`config.inc.php` の `$auth['user']` に利用者を登録してください。
+- [LDAP](../authentication/ldap.md) のパスワード認証には、既定で LDAPS または StartTLS が必要です。StartTLS に失敗した場合は必ず接続を拒否します。
+- [POP3](../authentication/external.md#pop3) の USER/PASS 認証には、既定で暗号化された接続が必要です。
+- 認証付き [SMTP](../admin-guide/email.md) では既定で TLS が必要です。`$smtp_settings['secure']` が空の場合は STARTTLS を使用します。
+
+!!! warning
+
+    次の例外設定は無効のままにしてください。有効にすると、ネットワーク上でパスワードが漏れるおそれがあります。
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 `db` でパスワードを再設定するには、`$url_base` にプロトコル、ホスト名、パスを含む完全な公開 URL を設定します。未設定の場合はリンクが非表示になり、再設定を開くとログイン画面に戻ります。
 

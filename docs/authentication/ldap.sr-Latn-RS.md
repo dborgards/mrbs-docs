@@ -13,10 +13,10 @@ Mora se instalirati ekstenzija PHP LDAP.
 
 Konfigurišite servere direktorijuma, verziju protokola, bezbednost transporta, osnovno razlikovno ime i filtere za pretragu u `config.inc.php`. Kopirajte relevantna podešavanja LDAP sa `systemdefaults.inc.php` pre nego što ih promenite.
 
-Dajte prednost šifrovanom transportu:
+Prijava na LDAP pomoću lozinke podrazumevano zahteva LDAPS ili StartTLS. Ako StartTLS ne uspe, veza se uvek odbija.
 
-- LDAPS gde je podržan; ili
-- LDAP sa StartTLS-om.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Instalirajte i proverite lanac sertifikata servera direktorijuma. Nemojte onemogućavati verifikaciju da biste zaobišli problem sa sertifikatom.
 
@@ -30,7 +30,7 @@ Ime za prijavu se nalazi pomoću konfigurisanog korisničkog atributa i filtera.
 - onemogućen nalog; i
 - korisničko ime koje sadrži važeće znakove koji nisu ASCII, ako je primenljivo.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grupe i administratori

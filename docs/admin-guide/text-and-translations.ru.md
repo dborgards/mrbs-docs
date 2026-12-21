@@ -44,14 +44,18 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 Также сохраняйте намеренно фрагменты HTML, семантику пунктуации и окружающие пробелы. Тестовые строки со счетчиками нуля, единицы и многих, где это применимо.
 
-Для множественного числа используйте MessageFormatter с вариантом `other`. Без `intl` доступны лишь `one` для 1 и `other`. Старые переопределения с `sprintf` продолжают работать.
+Для множественного числа используйте MessageFormatter с вариантом `other`. Без `intl` доступны лишь `one` для 1 и `other`.
+
+Для сообщений о лимитах бронирования, числе участников и сбросе пароля теперь используется MessageFormatter. Старые шаблоны `sprintf` в `$vocab_override` продолжают работать, но при передаче именованных значений появляется предупреждение об устаревшем синтаксисе.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Выберите язык выполнения
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Проверить комплектность
 
-`checklang.php` сравнивает языковые файлы с `lang.en`. Для экземпляра разработки поместите или сохраните его в веб-каталоге MRBS и откройте:
+Удалите из веб-каталога все старые копии `checklang.php`.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Запустите `check_language.php` на тестовой копии. Доступ разрешён только администраторам из списка `$auth['check_language_users']`.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Без выбора языка предлагает все установленные языковые файлы. Дополнительная функция обновления записывает файлы и поэтому требует доступа для записи; избегайте этого при производстве и просмотрите внесенные изменения. Ограничьте или удалите эту утилиту разработки из общедоступного развертывания после завершения проверки.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-Проверка синтаксиса и `checklang.php` выявляют разные проблемы: используйте обе.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Выберите язык и запустите пробное обновление файлов без записи. Перед сохранением проверьте, нет ли повторяющихся ключей. При обновлении оригинал сохраняется как `lang.xx.old`.
 
 ## Перевести страницу справки в приложении
 
@@ -150,7 +158,7 @@ docs/admin-guide/custom-fields.es.md
 2. Сохраняйте список локально поддерживаемых языков и файлов часто задаваемых вопросов.
 3. Сравните новую версию `lang.en` с предыдущей версией на наличие добавленных или измененных токенов.
 4. Запустите `php -l` для каждого измененного языкового файла.
-5. Запустите `checklang.php` на экземпляре с ограниченным доступом к разработке.
+5. Запустите `check_language.php` на экземпляре с ограниченным доступом к разработке.
 6. Просмотрите изменения в FAQ отдельно.
 7. Перед развертыванием протестируйте все активные языки.
 

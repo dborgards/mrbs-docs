@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS rozróżnia użytkowników anonimowych, uwierzytelnionych i administratorów. Uwierzytelnianie ustala tożsamość, a konfiguracja i wybrana metoda uwierzytelniania określają poziom dostępu.
 
-## Dostępne metody w 1.13.3
+## Dostępne metody w 1.14.0
 
 | Metoda | Użyj kiedy |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS rozróżnia użytkowników anonimowych, uwierzytelnionych i administratoró
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Nie jest wymagana żadna weryfikacja danych uwierzytelniających |
+
+Metoda `config` nie zawiera już przykładowych kont. Zdefiniuj własnych użytkowników w `$auth['user']` w pliku `config.inc.php`.
+
+[POP3](external.md#pop3) z USER/PASS domyślnie wymaga szyfrowanego połączenia.
 
 !!! warning
 

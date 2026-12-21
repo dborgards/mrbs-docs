@@ -1,6 +1,6 @@
 # Aangepaste velden
 
-MRBS 1.13.3 herkent extra databasekolommen en gebruikt die als velden voor boekingen, ruimtes en gebruikers. Aangepaste velden zijn dus uitbreidingen van het schema; de configuratie maakt de kolommen niet automatisch aan.
+MRBS 1.14.0 herkent extra databasekolommen en gebruikt die als velden voor boekingen, ruimtes en gebruikers. Aangepaste velden zijn dus uitbreidingen van het schema; de configuratie maakt de kolommen niet automatisch aan.
 
 !!! warning "Eerst een back-up maken"
 
@@ -66,7 +66,7 @@ Beide uitspraken werken met MySQL en PostgreSQL. Controleer de resulterende defi
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-In MRBS 1.13.3 wordt de databasestandaard gebruikt wanneer een nieuwe rij wordt gemaakt. Kies bewust voor standaardwaarden, vooral voor verplichte velden en selectievakjes.
+In MRBS 1.14.0 wordt de databasestandaard gebruikt wanneer een nieuwe rij wordt gemaakt. Kies bewust voor standaardwaarden, vooral voor verplichte velden en selectievakjes.
 
 ## Geef het veld een vertaald label
 

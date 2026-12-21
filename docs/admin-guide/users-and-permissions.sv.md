@@ -31,7 +31,7 @@ Områdes- och rumskontakter kan ta emot aviseringar och, beroende på policy, ha
 
 ## Begränsa kapaciteten
 
-MRBS 1.13.3 innehåller inställningar för att begränsa:
+MRBS 1.14.0 innehåller inställningar för att begränsa:
 
 - allmänhetens tillgång;
 - vem kan skapa bokningar;

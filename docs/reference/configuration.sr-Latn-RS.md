@@ -1,6 +1,6 @@
 # Referenca za konfiguraciju
 
-Ova stranica povezuje uobičajene zadatke sa odgovarajućim grupama podešavanja u MRBS 1.13.3. Zvanične podrazumevane vrednosti i detaljni komentari nalaze se u datotekama `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` iz verzije 1.13.3.
+Ova stranica povezuje uobičajene zadatke sa odgovarajućim grupama podešavanja u MRBS 1.14.0. Zvanične podrazumevane vrednosti i detaljni komentari nalaze se u datotekama `web/systemdefaults.inc.php` i `web/areadefaults.inc.php` iz verzije 1.14.0.
 
 ## Osnovna podešavanja
 
@@ -50,6 +50,10 @@ Uklonite `$clipped`. Mesečni prikaz i dalje koristi `$clipped_month`.
 | `db` · Resetovanje lozinke | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Prvi zahtev posle 24 sata osvežava profil. Interval 0 isključuje osvežavanje. Uz interni PHP mehanizam MRBS ne šifruje podatke sesije.
 
@@ -62,6 +66,7 @@ Prvi zahtev posle 24 sata osvežava profil. Interval 0 isključuje osvežavanje.
 | Podrazumevani primaoci | `$mail_settings['recipients']` |
 | Rezervacija događaja | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP veza | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Priložite iCalendar | `$mail_settings['icalendar']` |
 
 ## Izveštaji i izvoz

@@ -49,4 +49,4 @@ installation.es.md
 
 ## Področje uporabe
 
-To drevo dokumentacije je namenjeno MRBS 1.13.3. Spremembe, ki opisujejo poznejšo izdajo, morajo posodobiti vidni obseg različice ali pa jih je treba razviti v kompletu dokumentacije za to izdajo.
+To drevo dokumentacije je namenjeno MRBS 1.14.0. Spremembe, ki opisujejo poznejšo izdajo, morajo posodobiti vidni obseg različice ali pa jih je treba razviti v kompletu dokumentacije za to izdajo.

@@ -19,7 +19,7 @@ Rapporter kan filtreras efter:
 - beskrivning eller andra bokningsfält; och
 - anpassade fält som lagts till i databasen.
 
-Standardrapportperioden är 60 dagar i MRBS 1.13.3.
+Standardrapportperioden är 60 dagar i MRBS 1.14.0.
 
 ## Exportera
 

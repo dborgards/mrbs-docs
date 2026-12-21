@@ -14,9 +14,27 @@
 
     Μην αντικαταστήσετε απλώς την υπάρχουσα εγκατάσταση θεωρώντας ότι οι τοπικές αλλαγές θα διατηρηθούν. Συγκρίνετε τη διαμόρφωσή σας με το νέο υπόδειγμα και εφαρμόστε ξανά, συνειδητά, τις απαραίτητες τοπικές ρυθμίσεις.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[Σημειώσεις έκδοσης MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Σημειώσεις έκδοσης MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Αφαιρέστε όλα τα παλιά αντίγραφα του `checklang.php` από τον κατάλογο του ιστοτόπου. Εκτελέστε το [`check_language.php`](../admin-guide/text-and-translations.md) σε δοκιμαστικό αντίγραφο. Πρόσβαση έχουν μόνο οι διαχειριστές που αναφέρονται στο `$auth['check_language_users']`.
+- Η μέθοδος [`config`](../authentication/index.md) δεν περιλαμβάνει πλέον ενδεικτικούς λογαριασμούς. Ορίστε τους δικούς σας χρήστες στο `$auth['user']` του αρχείου `config.inc.php`.
+- Η σύνδεση [LDAP](../authentication/ldap.md) με κωδικό πρόσβασης απαιτεί από προεπιλογή LDAPS ή StartTLS. Αν αποτύχει το StartTLS, η σύνδεση απορρίπτεται πάντα.
+- Το [POP3](../authentication/external.md#pop3) με USER/PASS απαιτεί από προεπιλογή κρυπτογραφημένη σύνδεση.
+- Το [SMTP](../admin-guide/email.md) με έλεγχο ταυτότητας απαιτεί από προεπιλογή TLS. Αν το `$smtp_settings['secure']` είναι κενό, χρησιμοποιείται STARTTLS.
+
+!!! warning
+
+    Αφήστε αυτές τις εξαιρέσεις απενεργοποιημένες. Η ενεργοποίησή τους μπορεί να εκθέσει τους κωδικούς πρόσβασης στο δίκτυο.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Με `db`, η επαναφορά κωδικού απαιτεί στο `$url_base` πλήρες δημόσιο URL με πρωτόκολλο, όνομα διακομιστή και διαδρομή. Διαφορετικά ο σύνδεσμος κρύβεται και τα αιτήματα επιστρέφουν στη σύνδεση.
 

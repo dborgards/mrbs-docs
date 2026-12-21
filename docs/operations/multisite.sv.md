@@ -43,7 +43,7 @@ Webbplatskonfigurationen kan också åsidosätta tema, autentisering, e-post och
 - Verifiera kioskläge och offentliga rapporter i varje platssammanhang.
 - Dokumenttabellsprefix för att undvika oavsiktligt underhåll på flera ställen.
 
-WordPress multisite-autentisering stöds inte av MRBS 1.13.3-integrationen.
+WordPress multisite-autentisering stöds inte av MRBS 1.14.0-integrationen.
 
 [Lösenordsåterställning](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

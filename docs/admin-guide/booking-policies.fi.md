@@ -29,7 +29,7 @@ Kun hyväksyntä on käytössä, vastuulliset ylläpitäjät tarkistavat varauks
 
 ## Järjestelmänvalvojan käyttäytyminen
 
-Järjestelmänvalvojat ohittavat perinteisesti jotkin käytännöt. MRBS 1.13.3 sisältää määrityksen, joka edellyttää myös järjestelmänvalvojien noudattavan varauskäytäntöjä.
+Järjestelmänvalvojat ohittavat perinteisesti jotkin käytännöt. MRBS 1.14.0 sisältää määrityksen, joka edellyttää myös järjestelmänvalvojien noudattavan varauskäytäntöjä.
 
 Käytä asetusta, kun käytäntö on todellinen toiminnallinen tai turvallisuuteen liittyvä rajoitus eikä vain käyttömukavuutta parantava sääntö.
 

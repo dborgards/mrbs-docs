@@ -31,7 +31,7 @@ Eremuko eta gelako kontaktuek jakinarazpenak jaso ditzakete eta, politikaren ara
 
 ## Gaitasunak mugatu
 
-MRBS 1.13.3-k mugatzeko ezarpenak biltzen ditu:
+MRBS 1.14.0-k mugatzeko ezarpenak biltzen ditu:
 
 - sarbide publikoa;
 - nork sor ditzakeen erreserbak;

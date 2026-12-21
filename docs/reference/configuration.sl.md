@@ -1,6 +1,6 @@
 # Referenca konfiguracije
 
-Ta stran povezuje pogosta opravila z ustreznimi skupinami nastavitev MRBS 1.13.3. Uradne privzete vrednosti in podrobni komentarji so v datotekah `web/systemdefaults.inc.php` in `web/areadefaults.inc.php` različice 1.13.3.
+Ta stran povezuje pogosta opravila z ustreznimi skupinami nastavitev MRBS 1.14.0. Uradne privzete vrednosti in podrobni komentarji so v datotekah `web/systemdefaults.inc.php` in `web/areadefaults.inc.php` različice 1.14.0.
 
 ## Osnovne nastavitve
 
@@ -50,6 +50,10 @@ Odstranite `$clipped`. Mesečni pogled še vedno uporablja `$clipped_month`.
 | `db` · Ponastavitev gesla | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Prva zahteva po 24 urah osveži profil. Interval 0 izklopi osveževanje. Z notranjim upravljalnikom PHP sistem MRBS ne šifrira sej.
 
@@ -62,6 +66,7 @@ Prva zahteva po 24 urah osveži profil. Interval 0 izklopi osveževanje. Z notra
 | Privzeti prejemniki | `$mail_settings['recipients']` |
 | Rezervacija dogodkov | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP povezava | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Pripni iCalendar | `$mail_settings['icalendar']` |
 
 ## Poročila in izvoz

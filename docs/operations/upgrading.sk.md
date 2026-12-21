@@ -14,9 +14,27 @@ Aktualizáciu MRBS považujte za zmenu aplikácie aj databázy.
 
     Neprepisujte inštaláciu a predpokladajte, že lokálne zmeny prežijú. Porovnajte svoju konfiguráciu s novou vzorkou a znova použite úmyselné prepísania.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[Poznámky k vydaniu MRBS 1.13.3](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[Poznámky k vydaniu MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Odstráňte z webového adresára staré kópie `checklang.php`. Spustite [`check_language.php`](../admin-guide/text-and-translations.md) na testovacej kópii. Prístup majú iba správcovia uvedení v `$auth['check_language_users']`.
+- Metóda [`config`](../authentication/index.md) už neobsahuje vzorové účty. V súbore `config.inc.php` nastavte vlastných používateľov v `$auth['user']`.
+- Prihlásenie do [LDAP](../authentication/ldap.md) pomocou hesla predvolene vyžaduje LDAPS alebo StartTLS. Ak StartTLS zlyhá, spojenie sa vždy odmietne.
+- [POP3](../authentication/external.md#pop3) s USER/PASS predvolene vyžaduje šifrované spojenie.
+- [SMTP](../admin-guide/email.md) s overením predvolene vyžaduje TLS. Ak je `$smtp_settings['secure']` prázdne, použije sa STARTTLS.
+
+!!! warning
+
+    Tieto výnimky nechajte vypnuté. Ich zapnutie môže odhaliť heslá pri prenose cez sieť.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Na obnovenie hesla pri `db` nastavte v `$url_base` úplnú verejnú adresu URL s protokolom, hostiteľom a cestou. Inak sa odkaz skryje a požiadavky sa presmerujú na prihlásenie.
 

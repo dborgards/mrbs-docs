@@ -58,7 +58,7 @@ Delete the test booking when verification is complete.
 
 As an administrator, open **Help** and confirm:
 
-- MRBS reports version 1.13.3;
+- MRBS reports version 1.14.0;
 - the expected database system is connected;
 - the intended authentication and session methods are active;
 - the server time and room timezone are correct; and

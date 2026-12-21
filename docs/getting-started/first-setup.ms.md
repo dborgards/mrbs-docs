@@ -50,7 +50,7 @@ Padamkan tempahan ujian apabila pengesahan selesai.
 
 Sebagai pentadbir, buka **Help** dan sahkan:
 
-- MRBS melaporkan versi 1.13.3;
+- MRBS melaporkan versi 1.14.0;
 - sistem pangkalan data yang dijangka disambungkan;
 - kaedah pengesahan dan sesi yang dimaksudkan adalah aktif;
 - masa pelayan dan zon waktu bilik adalah betul; dan

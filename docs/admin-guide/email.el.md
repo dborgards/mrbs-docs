@@ -4,7 +4,7 @@
 
 ## Επιλέξτε μέθοδο αποστολής
 
-Το MRBS 1.13.3 υποστηρίζει PHP mail, Sendmail, qmail και SMTP. Το SMTP είναι συνήθως η ευκολότερη επιλογή για διάγνωση και ασφαλή ρύθμιση.
+Το MRBS 1.14.0 υποστηρίζει PHP mail, Sendmail, qmail και SMTP. Το SMTP είναι συνήθως η ευκολότερη επιλογή για διάγνωση και ασφαλή ρύθμιση.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+Το SMTP με έλεγχο ταυτότητας απαιτεί από προεπιλογή TLS. Αν το `$smtp_settings['secure']` είναι κενό, χρησιμοποιείται STARTTLS.
 
 Μην δημοσιεύετε διαπιστευτήρια αλληλογραφίας.
 

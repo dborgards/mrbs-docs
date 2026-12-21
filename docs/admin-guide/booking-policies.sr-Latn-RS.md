@@ -29,7 +29,7 @@ Kada je odobrenje omogućeno, odgovorni administratori pregledaju rezervacije pr
 
 ## Ponašanje administratora
 
-Administratori tradicionalno zaobilaze neke politike. MRBS 1.13.3 uključuje konfiguraciju koja zahteva i da se administratori pridržavaju politike rezervacije.
+Administratori tradicionalno zaobilaze neke politike. MRBS 1.14.0 uključuje konfiguraciju koja zahteva i da se administratori pridržavaju politike rezervacije.
 
 Koristite ovo kada politika predstavlja stvarno operativno ili sigurnosno ograničenje, a ne pravilo pogodnosti.
 

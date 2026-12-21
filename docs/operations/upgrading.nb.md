@@ -14,9 +14,27 @@ Planlegg en MRBS-oppgradering som en applikasjons- og databaseendring.
 
     Ikke overskriv installasjonen og anta at lokale endringer vil overleve. Sammenlign konfigurasjonen din med den nye prøven og bruk tilsiktede overstyringer på nytt.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3 versjonsnotater](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0 versjonsnotater](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Fjern gamle kopier av `checklang.php` fra webkatalogen. Kjør [`check_language.php`](../admin-guide/text-and-translations.md) på en testkopi. Bare administratorer som står i `$auth['check_language_users']`, har tilgang.
+- Metoden [`config`](../authentication/index.md) har ikke lenger eksempelkontoer. Legg inn egne brukere i `$auth['user']` i `config.inc.php`.
+- [LDAP](../authentication/ldap.md)-pålogging med passord krever som standard LDAPS eller StartTLS. Hvis StartTLS mislykkes, avvises tilkoblingen alltid.
+- [POP3](../authentication/external.md#pop3) med USER/PASS krever som standard en kryptert tilkobling.
+- [SMTP](../admin-guide/email.md) med autentisering krever som standard TLS. Hvis `$smtp_settings['secure']` er tom, brukes STARTTLS.
+
+!!! warning
+
+    La disse unntakene være deaktivert. Ellers kan passord bli synlige på nettverket.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Med `db` krever tilbakestilling av passord en fullstendig offentlig URL i `$url_base` med protokoll, vert og sti. Ellers skjules lenken og forespørsler sendes tilbake til innlogging.
 

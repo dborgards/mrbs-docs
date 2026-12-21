@@ -6,7 +6,7 @@ hide:
 
 # Rezervácia zasadacích miestností bez papiera
 
-MRBS je bezplatná webová aplikácia na rezerváciu zasadacích miestností a iných zdieľaných zdrojov. Táto príručka sa vzťahuje na **MRBS 1.13.3**.
+MRBS je bezplatná webová aplikácia na rezerváciu zasadacích miestností a iných zdieľaných zdrojov. Táto príručka sa vzťahuje na **MRBS 1.14.0**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS je bezplatná webová aplikácia na rezerváciu zasadacích miestností a i
 
     1. Prečítajte si [sprievodcu inováciou](operations/upgrading.md).
     2. Zálohujte databázu aj konfiguráciu.
-    3. Pozrite si [poznámky k vydaniu 1.13.3](reference/release-notes.md).
+    3. Pozrite si [poznámky k vydaniu 1.14.0](reference/release-notes.md).
 
 === "Potrebujem niečo nakonfigurovať"
 
@@ -64,7 +64,7 @@ MRBS je bezplatná webová aplikácia na rezerváciu zasadacích miestností a i
 
 !!! info "Dokumentácia špecifická pre vydanie"
 
-    Táto príručka popisuje MRBS 1.13.3. Nastavenia a správanie vo vývojovej vetve alebo v starších vydaniach sa môžu líšiť.
+    Táto príručka popisuje MRBS 1.14.0. Nastavenia a správanie vo vývojovej vetve alebo v starších vydaniach sa môžu líšiť.
 
 ## Čo poskytuje MRBS
 

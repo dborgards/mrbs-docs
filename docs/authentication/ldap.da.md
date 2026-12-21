@@ -13,10 +13,10 @@ PHP-udvidelsen LDAP skal være installeret.
 
 Konfigurer katalogservere, protokolversion, transportsikkerhed, basis-DN og søgefiltre i `config.inc.php`. Kopiér de relevante LDAP-indstillinger fra `systemdefaults.inc.php`, før du ændrer dem.
 
-Foretræk krypteret transport:
+LDAP-login med adgangskode kræver som standard LDAPS eller StartTLS. Hvis StartTLS mislykkes, afvises forbindelsen altid.
 
-- LDAPS hvor understøttet; eller
-- LDAP med StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Installer og bekræft katalogserverens certifikatkæde. Deaktiver ikke verifikation for at omgå et certifikatproblem.
 
@@ -30,7 +30,7 @@ Login-navnet findes ved hjælp af den konfigurerede brugerattribut og det konfig
 - en deaktiveret konto; og
 - et brugernavn, der indeholder gyldige ikke-ASCII-tegn, hvis det er relevant.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grupper og administratorer

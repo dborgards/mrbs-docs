@@ -51,4 +51,4 @@ Zmeny v aktuálnom cestovnom poriadku môžu ovplyvniť spôsob zobrazenia exist
 
 MRBS môže zobraziť ďalšie stĺpce databázy v miestnostiach. Vlastné polia vyžadujú zmenu schémy a konfiguráciu štítkov alebo možností výberu.
 
-Najprv zálohujte databázu a postupujte podľa pravidiel pre vlastné polia v pôvodnom dokumente [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) pre MRBS 1.13.3.
+Najprv zálohujte databázu a postupujte podľa pravidiel pre vlastné polia v pôvodnom dokumente [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) pre MRBS 1.14.0.

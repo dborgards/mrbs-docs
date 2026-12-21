@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS mengenali pengguna yang tidak dikenali, pengguna yang disahkan dan pentadbir. Pengesahan mewujudkan identiti; konfigurasi atau kaedah pengesahan yang dipilih menentukan tahap akses.
 
-## Kaedah yang tersedia dalam 1.13.3
+## Kaedah yang tersedia dalam 1.14.0
 
 | Kaedah | Gunakan apabila |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS mengenali pengguna yang tidak dikenali, pengguna yang disahkan dan pentadbi
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Tiada pengesahan kelayakan diperlukan |
+
+Kaedah `config` tidak lagi menyertakan akaun contoh. Tetapkan pengguna anda sendiri dalam `$auth['user']` di dalam fail `config.inc.php`.
+
+Secara lalai, [POP3](external.md#pop3) dengan USER/PASS memerlukan sambungan yang disulitkan.
 
 !!! warning
 

@@ -20,5 +20,5 @@ This documentation license does not change the licensing of:
 - names, logos, or trademarks.
 
 [cc-by-sa]: https://creativecommons.org/licenses/by-sa/4.0/
-[gpl]: https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/COPYING
-[third-party]: https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LICENSE
+[gpl]: https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/COPYING
+[third-party]: https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LICENSE

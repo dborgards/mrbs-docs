@@ -50,7 +50,7 @@ Slet testbookingen, når verifikationen er fuldført.
 
 Åbn **Hjælp** som administrator, og kontrollér:
 
-- MRBS rapporterer version 1.13.3;
+- MRBS rapporterer version 1.14.0;
 - det forventede databasesystem er forbundet;
 - de tilsigtede autentificerings- og sessionsmetoder er aktive;
 - servertiden og rummets tidszone er korrekte; og

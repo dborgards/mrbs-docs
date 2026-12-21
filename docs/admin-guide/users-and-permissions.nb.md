@@ -31,7 +31,7 @@ Område- og romkontakter kan motta varsler og, avhengig av retningslinjer, admin
 
 ## Begrense evner
 
-MRBS 1.13.3 inkluderer innstillinger for å begrense:
+MRBS 1.14.0 inkluderer innstillinger for å begrense:
 
 - offentlig tilgang;
 - hvem som kan opprette bestillinger;

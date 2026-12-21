@@ -53,6 +53,6 @@ natürliche Fachbegriffe der Zielsprache.
 
 ## Umfang
 
-Diese Dokumentation beschreibt MRBS 1.13.3. Änderungen für spätere Versionen
+Diese Dokumentation beschreibt MRBS 1.14.0. Änderungen für spätere Versionen
 müssen den sichtbaren Versionsumfang aktualisieren oder in der passenden
 Dokumentation entwickelt werden.

@@ -33,10 +33,11 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "replace-this-password";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+Uložte `$db_login` a `$db_password` do súboru mimo koreňového adresára webu. Načítajte ho v [`config.inc.php`](../getting-started/installation.md) pomocou absolútnej cesty.
 
 [Obnovenie hesla](../authentication/database.md) · `db` / `$url_base`
 

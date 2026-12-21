@@ -44,14 +44,18 @@ Kielimerkkijonot voivat sisältää `printf`-muotoilumääreitä, kuten `%s` ja 
 
 Säilytä myös tarkoitukselliset HTML-katkelmat, välimerkkien merkitys ja ympäröivät välilyönnit. Testaa määrää ilmaisevat tekstit tarvittaessa arvoilla nolla, yksi ja monta.
 
-Käytä monikkomuotoihin MessageFormatter-malleja, joissa on `other`. Ilman `intl`-laajennusta käytössä ovat vain `one` luvulle 1 ja `other`. Vanhat `sprintf`-muutokset toimivat edelleen.
+Käytä monikkomuotoihin MessageFormatter-malleja, joissa on `other`. Ilman `intl`-laajennusta käytössä ovat vain `one` luvulle 1 ja `other`.
+
+Varausrajoja, ilmoittautuneiden määrää ja salasanan palautusta koskevissa viesteissä käytetään nyt MessageFormatter-malleja. Asetuksen `$vocab_override` vanhat `sprintf`-mallit toimivat edelleen, mutta nimetyt arvot aiheuttavat varoituksen vanhentuneesta syntaksista.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Valitse käyttöliittymän kieli
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Tarkista täydellisyys
 
-`checklang.php` vertaa kielitiedostoja tiedostoon `lang.en`. Sijoita tai säilytä apuohjelma MRBS:n verkkohakemistossa vain kehitysasennuksessa ja avaa:
+Poista tiedoston `checklang.php` vanhat kopiot verkkohakemistosta.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Suorita `check_language.php` testikopiossa. Vain luettelossa `$auth['check_language_users']` mainitut ylläpitäjät voivat käyttää sitä.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Ilman kielivalintaa apuohjelma näyttää kaikki asennetut kielitiedostot. Valinnainen päivitystoiminto kirjoittaa tiedostoihin ja tarvitsee siksi kirjoitusoikeuden. Älä käytä sitä tuotannossa, ja tarkista sen tekemät muutokset. Estä julkinen pääsy kehitysapuohjelmaan tai poista se, kun tarkistus on valmis.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-Syntaksin tarkistus ja `checklang.php` havaitsevat erilaiset ongelmat: käytä molempia.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Valitse kieli ja tee tiedostopäivityksen koeajo. Tarkista päällekkäiset avaimet ennen muutosten tallentamista. Päivitys tallentaa alkuperäisen nimellä `lang.xx.old`.
 
 ## Käännä sovelluksen sisäinen ohjesivu
 
@@ -150,7 +158,7 @@ Englanti toimii dokumentaation varakielenä. Nämä tiedostot eivät vaikuta MRB
 2. Pidä luetteloa paikallisesti ylläpidetyistä kieli- ja UKK-tiedostoista.
 3. Vertaa uutta `lang.en`-tiedostoa aiempaan versioon ja etsi lisätyt tai muutetut tunnukset.
 4. Suorita `php -l` jokaisessa muuttuneessa kielitiedostossa.
-5. Suorita `checklang.php` suojatussa kehitysasennuksessa.
+5. Suorita `check_language.php` suojatussa kehitysasennuksessa.
 6. Tarkista UKK-muutokset erikseen.
 7. Testaa kaikki aktiiviset kielet ennen käyttöönottoa.
 

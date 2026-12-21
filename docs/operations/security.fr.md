@@ -5,10 +5,17 @@ et du fournisseur d’identité.
 
 ## Maintenir les logiciels
 
-Lors de l’import d’un calendrier, MRBS échappe les noms de fichiers avant de les
-afficher pour empêcher les injections de script (XSS).
+Cette version corrige des failles XSS dans les messages d’importation de
+calendriers et dans la vue d’impression de DataTables.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Notes de version MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    Supprimer toute ancienne copie de `checklang.php` du répertoire web.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [Notes de version MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 Maintenir PHP, base, serveur web et système dans leurs cycles de support.
 

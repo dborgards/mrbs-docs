@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS 區分未知使用者、已通過驗證的使用者和管理員。身分驗證確定使用者身分；設定和所選方法決定存取等級。
 
-## 1.13.3中可用的方法
+## 1.14.0中可用的方法
 
 | 方法 | 使用時 |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS 區分未知使用者、已通過驗證的使用者和管理員。身分驗
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | 無需憑證驗證 |
+
+`config` 不再提供範例帳號。請在 `config.inc.php` 的 `$auth['user']` 中自行設定使用者。
+
+依預設，[POP3](external.md#pop3) 的 USER/PASS 驗證需要加密連線。
 
 !!! warning
 

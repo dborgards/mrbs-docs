@@ -4,7 +4,7 @@ MRBS kan varsle administratorer, romkontakter, bestillingsskapere og andre motta
 
 ## Velg sendemetode
 
-MRBS 1.13.3 støtter PHP mail, Sendmail, qmail og SMTP. SMTP er vanligvis det enkleste alternativet å feilsøke og sikre.
+MRBS 1.14.0 støtter PHP mail, Sendmail, qmail og SMTP. SMTP er vanligvis det enkleste alternativet å feilsøke og sikre.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+SMTP med autentisering krever som standard TLS. Hvis `$smtp_settings['secure']` er tom, brukes STARTTLS.
 
 Ikke publiser e-postlegitimasjon.
 

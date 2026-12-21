@@ -13,10 +13,10 @@ Ekstensi LDAP untuk PHP harus dipasang.
 
 Konfigurasikan server direktori, versi protokol, keamanan transmisi, DN dasar, dan filter pencarian di `config.inc.php`. Salin pengaturan LDAP yang relevan dari `systemdefaults.inc.php` sebelum mengubahnya.
 
-Utamakan transmisi terenkripsi:
+Secara default, autentikasi LDAP dengan kata sandi memerlukan LDAPS atau StartTLS. Jika StartTLS gagal, koneksi selalu ditolak.
 
-- LDAPS jika didukung; atau
-- LDAP dengan StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Instal dan verifikasi rantai sertifikat server direktori. Jangan nonaktifkan verifikasi untuk mengatasi masalah sertifikat.
 
@@ -30,7 +30,7 @@ Nama login ditemukan menggunakan atribut dan filter pengguna yang dikonfigurasi.
 - akun yang dinonaktifkan; dan
 - nama pengguna yang berisi karakter non-ASCII yang valid, jika berlaku.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grup dan administrator

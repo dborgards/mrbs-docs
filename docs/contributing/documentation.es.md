@@ -52,6 +52,6 @@ código, nombres de ajustes, avisos y enlaces, usando términos naturales.
 
 ## Alcance
 
-Esta documentación corresponde a MRBS 1.13.3. Los cambios de versiones
+Esta documentación corresponde a MRBS 1.14.0. Los cambios de versiones
 posteriores deben actualizar el alcance visible o desarrollarse en su
 documentación correspondiente.

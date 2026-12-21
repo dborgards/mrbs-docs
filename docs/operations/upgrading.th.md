@@ -14,9 +14,27 @@
 
     อย่าเขียนทับการติดตั้ง และถือว่าการเปลี่ยนแปลงภายในเครื่องจะยังคงอยู่ เปรียบเทียบการกำหนดค่าของคุณกับตัวอย่างใหม่ และใช้การแทนที่โดยเจตนาอีกครั้ง
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3 บันทึกประจำรุ่น](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0 บันทึกประจำรุ่น](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- ลบสำเนาเก่าทั้งหมดของ `checklang.php` ออกจากไดเรกทอรีเว็บ เรียกใช้ [`check_language.php`](../admin-guide/text-and-translations.md) ในสำเนาสำหรับทดสอบ เฉพาะผู้ดูแลระบบที่มีชื่ออยู่ใน `$auth['check_language_users']` เท่านั้นที่เข้าถึงได้
+- วิธี [`config`](../authentication/index.md) ไม่มีบัญชีตัวอย่างอีกต่อไป ให้กำหนดผู้ใช้ของคุณเองใน `$auth['user']` ในไฟล์ `config.inc.php`
+- โดยค่าเริ่มต้น การยืนยันตัวตน [LDAP](../authentication/ldap.md) ด้วยรหัสผ่านต้องใช้ LDAPS หรือ StartTLS หาก StartTLS ล้มเหลว ระบบจะปฏิเสธการเชื่อมต่อเสมอ
+- โดยค่าเริ่มต้น [POP3](../authentication/external.md#pop3) แบบ USER/PASS ต้องใช้การเชื่อมต่อที่เข้ารหัส
+- โดยค่าเริ่มต้น [SMTP](../admin-guide/email.md) ที่มีการยืนยันตัวตนต้องใช้ TLS หาก `$smtp_settings['secure']` ว่าง ระบบจะใช้ STARTTLS
+
+!!! warning
+
+    ปิดข้อยกเว้นเหล่านี้ไว้ หากเปิดใช้ รหัสผ่านอาจรั่วไหลในเครือข่ายได้
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 เมื่อใช้ `db` ให้กำหนด URL สาธารณะแบบเต็มรวมโปรโตคอล โฮสต์ และเส้นทางใน `$url_base` เพื่อรีเซ็ตรหัสผ่าน มิฉะนั้นลิงก์จะถูกซ่อนและคำขอจะกลับไปยังหน้าเข้าสู่ระบบ
 

@@ -4,14 +4,14 @@ Uma instalação MRBS tem três partes: ficheiros de aplicação, tabelas de bas
 
 ## 1. Instale os ficheiros da aplicação
 
-Descarregue a versão MRBS 1.13.3 e descomprima-a fora da raiz da web. Publique o conteúdo do seu diretório `web/` no URL onde MRBS deve estar disponível.
+Descarregue a versão MRBS 1.14.0 e descomprima-a fora da raiz da web. Publique o conteúdo do seu diretório `web/` no URL onde MRBS deve estar disponível.
 
 Por exemplo:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Guarde `$db_login` e `$db_password` num ficheiro fora da raiz web. Inclua-o em `config.inc.php` através de um caminho absoluto.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Para PostgreSQL, utilize:
@@ -74,7 +83,7 @@ Para PostgreSQL, utilize:
 $dbsys = "pgsql";
 ```
 
-Mantenha `config.inc.php` legível apenas pela conta do servidor web e administradores fidedignos porque contém credenciais.
+Apenas a conta do servidor web e os administradores de confiança devem poder ler ambos os ficheiros.
 
 Com `db`, a reposição da palavra-passe exige o URL público completo em `$url_base`, incluindo protocolo, servidor e caminho. Caso contrário, a ligação fica oculta e os pedidos regressam ao início de sessão.
 

@@ -47,7 +47,7 @@ ajustes.
 - Verificar quiosco e informes públicos en cada contexto.
 - Documentar prefijos para evitar mantenimiento cruzado accidental.
 
-La integración MRBS 1.13.3 no admite autenticación multisitio de WordPress.
+La integración MRBS 1.14.0 no admite autenticación multisitio de WordPress.
 
 [Restablecer contraseña](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

@@ -6,7 +6,7 @@ hide:
 
 # Rezervacija sejnih sob brez papirja
 
-MRBS je brezplačna spletna aplikacija za rezervacijo sejnih sob in drugih skupnih virov. Ta priročnik zajema **MRBS 1.13.3**.
+MRBS je brezplačna spletna aplikacija za rezervacijo sejnih sob in drugih skupnih virov. Ta priročnik zajema **MRBS 1.14.0**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS je brezplačna spletna aplikacija za rezervacijo sejnih sob in drugih skupn
 
     1. Preberite [vodnik za nadgradnjo](operations/upgrading.md).
     2. Varnostno kopirajte bazo podatkov in konfiguracijo.
-    3. Preglejte [opombe ob izdaji 1.13.3](reference/release-notes.md).
+    3. Preglejte [opombe ob izdaji 1.14.0](reference/release-notes.md).
 
 === "Nekaj moram konfigurirati"
 
@@ -64,7 +64,7 @@ MRBS je brezplačna spletna aplikacija za rezervacijo sejnih sob in drugih skupn
 
 !!! info "Dokumentacija za izdajo"
 
-    Ta priročnik opisuje MRBS 1.13.3. Nastavitve in vedenje v razvojni veji ali v starejših izdajah se lahko razlikujejo.
+    Ta priročnik opisuje MRBS 1.14.0. Nastavitve in vedenje v razvojni veji ali v starejših izdajah se lahko razlikujejo.
 
 ## Kaj ponuja MRBS
 

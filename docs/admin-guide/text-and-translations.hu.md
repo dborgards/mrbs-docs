@@ -44,14 +44,18 @@ A nyelvi karakterláncok tartalmazhatnak `printf` jelölőket, például `%s`, `
 
 Őrizze meg a szándékos HTML-részleteket, az írásjelek jelentését és a környező szóközöket is. A mennyiséget tartalmazó szövegeket szükség esetén nulla, egy és több értékkel is tesztelje.
 
-A többes számhoz használjon MessageFormatter-mintát `other` ággal. Az `intl` nélkül csak az 1-hez tartozó `one` és az `other` érhető el. A régi `sprintf` felülírások továbbra is működnek.
+A többes számhoz használjon MessageFormatter-mintát `other` ággal. Az `intl` nélkül csak az 1-hez tartozó `one` és az `other` érhető el.
+
+A foglalási korlátok, a jelentkezők száma és a jelszó-visszaállítás üzenetei mostantól MessageFormatter-mintákat használnak. A `$vocab_override` régi `sprintf` mintái továbbra is működnek, de nevesített értékek esetén figyelmeztetés jelenik meg az elavult szintaxisról.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Válassza ki a felület nyelvét
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Ellenőrizze a teljességet
 
-`checklang.php` összehasonlítja a nyelvi fájlokat a `lang.en` fájllal. Fejlesztési példány esetén helyezze el vagy tartsa meg az MRBS webkönyvtárban, és nyissa meg:
+Távolítsa el a `checklang.php` régi példányait a webkönyvtárból.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Futtassa a `check_language.php` fájlt egy tesztpéldányon. Csak az `$auth['check_language_users']` listában szereplő rendszergazdák férhetnek hozzá.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Nyelvválasztás nélkül az összes telepített nyelvi fájlt kínálja. Az opcionális frissítési funkció fájlokat ír, ezért írási hozzáférést igényel; kerülje el ezt a gyártás során, és tekintse át a generált változtatásokat. Ha az ellenőrzés befejeződött, korlátozza vagy távolítsa el ezt a fejlesztői segédprogramot a nyilvános telepítésből.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-A szintaktikai ellenőrzés és a `checklang.php` különböző problémák észlelése: mindkettőt használja.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Válassza ki a nyelvet, és próbálja ki a fájlfrissítést írás nélkül. Mentés előtt ellenőrizze az ismétlődő kulcsokat. Frissítéskor az eredeti fájl `lang.xx.old` néven marad meg.
 
 ## Fordítsa le az alkalmazáson belüli súgóoldalt
 
@@ -150,7 +158,7 @@ Az angol a dokumentáció tartaléknyelve. Ezek a fájlok nem befolyásolják az
 2. Vezessen listát a helyileg karbantartott nyelvi és GYIK-fájlokról.
 3. Hasonlítsa össze az új `lang.en`-t az előző verzióval a hozzáadott vagy módosított tokenek tekintetében.
 4. Futtassa az `php -l` parancsot minden megváltozott nyelvi fájlon.
-5. Futtassa az `checklang.php` kódot egy korlátozott fejlesztési példányon.
+5. Futtassa az `check_language.php` kódot egy korlátozott fejlesztési példányon.
 6. Tekintse át külön a GYIK módosításait.
 7. Tesztelje az összes aktív nyelvet a telepítés előtt.
 

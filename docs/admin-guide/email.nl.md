@@ -4,7 +4,7 @@ MRBS kan beheerders, ruimtecontacten, makers van boekingen en andere ontvangers 
 
 ## Kies een verzendmethode
 
-MRBS 1.13.3 ondersteunt PHP mail, Sendmail, qmail en SMTP. SMTP is doorgaans de eenvoudigste optie om problemen mee vast te stellen en de verbinding te beveiligen.
+MRBS 1.14.0 ondersteunt PHP mail, Sendmail, qmail en SMTP. SMTP is doorgaans de eenvoudigste optie om problemen mee vast te stellen en de verbinding te beveiligen.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+SMTP met authenticatie vereist standaard TLS. Als `$smtp_settings['secure']` leeg is, wordt STARTTLS gebruikt.
 
 Publiceer geen e-mailreferenties.
 

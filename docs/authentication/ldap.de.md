@@ -16,10 +16,11 @@ Verzeichnisserver, Protokollversion, Transportsicherheit, Basis-DN und
 Suchfilter werden in `config.inc.php` konfiguriert. Relevante LDAP-Vorgaben aus
 `systemdefaults.inc.php` übernehmen und dann anpassen.
 
-Verschlüsselten Transport bevorzugen:
+Für die LDAP-Anmeldung mit Passwort ist standardmäßig LDAPS oder StartTLS
+erforderlich. Schlägt StartTLS fehl, bricht der Verbindungsaufbau immer ab.
 
-- LDAPS, sofern unterstützt; oder
-- LDAP mit StartTLS.
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 Zertifikatskette des Verzeichnisservers installieren und prüfen. Die Prüfung
 nicht als Umgehung eines Zertifikatsproblems abschalten.
@@ -40,7 +41,7 @@ ohne Active Directory. Benutzerfilter und Gruppenzugehörigkeit getrennt prüfen
 Die Anwendung maskiert Benutzernamen passend zum Suchfilter und zum Distinguished
 Name.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Gruppen und Administratoren

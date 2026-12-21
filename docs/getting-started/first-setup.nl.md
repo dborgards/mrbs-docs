@@ -50,7 +50,7 @@ Verwijder de testboeking wanneer de verificatie is voltooid.
 
 Open als beheerder **Help** en bevestig:
 
-- MRBS rapporteert versie 1.13.3;
+- MRBS rapporteert versie 1.14.0;
 - het verwachte databasesysteem is aangesloten;
 - de beoogde authenticatie- en sessiemethoden zijn actief;
 - de servertijd en de tijdzone van de ruimte zijn correct; en

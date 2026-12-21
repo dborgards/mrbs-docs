@@ -19,7 +19,7 @@ Prehľady je možné filtrovať podľa:
 - popis alebo iné rezervačné polia; a
 - vlastné polia pridané do databázy.
 
-Predvolené obdobie prehľadu je 60 dní v MRBS 1.13.3.
+Predvolené obdobie prehľadu je 60 dní v MRBS 1.14.0.
 
 ## Exportovať
 

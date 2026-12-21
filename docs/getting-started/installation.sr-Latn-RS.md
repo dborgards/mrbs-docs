@@ -4,14 +4,14 @@ MRBS instalacija ima tri dela: datoteke aplikacije, tabele baze podataka i konfi
 
 ## 1. Instalirajte datoteke aplikacije
 
-Preuzmite izdanje MRBS 1.13.3 i raspakujte ga van korena veba. Objavite sadržaj njegovog direktorijuma `web/` na URL adresi gde bi MRBS trebalo da bude dostupno.
+Preuzmite izdanje MRBS 1.14.0 i raspakujte ga van korena veba. Objavite sadržaj njegovog direktorijuma `web/` na URL adresi gde bi MRBS trebalo da bude dostupno.
 
 na primer:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Sačuvajte `$db_login` i `$db_password` u datoteci izvan osnovnog direktorijuma veb lokacije. Uključite je u `config.inc.php` pomoću apsolutne putanje.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Za PostgreSQL koristite:
@@ -74,7 +83,7 @@ Za PostgreSQL koristite:
 $dbsys = "pgsql";
 ```
 
-Neka `config.inc.php` bude čitljiv samo od strane naloga veb servera i pouzdanih administratora jer sadrži akreditive.
+Dozvolite čitanje obe datoteke samo nalogu veb servera i administratorima od poverenja.
 
 Za resetovanje lozinke uz `db` unesite u `$url_base` punu javnu URL adresu sa protokolom, imenom servera i putanjom. U suprotnom se veza skriva, a zahtevi vraćaju na prijavu.
 

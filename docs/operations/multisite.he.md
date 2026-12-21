@@ -43,7 +43,7 @@ $db_tbl_prefix = 'example_';
 - אמת מצב קיוסק ודוחות ציבוריים בכל הקשר של אתר.
 - תעד את קידומות הטבלאות כדי למנוע פעולות תחזוקה מקריות בין אתרים.
 
-אימות WordPress Multisite אינו נתמך בשילוב עם MRBS 1.13.3.
+אימות WordPress Multisite אינו נתמך בשילוב עם MRBS 1.14.0.
 
 [איפוס סיסמה](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

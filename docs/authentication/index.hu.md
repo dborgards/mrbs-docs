@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 Az MRBS megkülönbözteti a nem hitelesített felhasználókat, a hitelesített felhasználókat és a rendszergazdákat. A hitelesítés igazolja a személyazonosságot; a konfiguráció vagy a kiválasztott hitelesítési mód határozza meg a hozzáférési szintet.
 
-## Elérhető módszerek az 1.13.3
+## Elérhető módszerek az 1.14.0
 
 | Módszer | Használja mikor |
 | --- | --- |
@@ -34,6 +34,10 @@ Az MRBS megkülönbözteti a nem hitelesített felhasználókat, a hitelesített
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Nincs szükség hitelesítő adatok ellenőrzésére |
+
+A `config` módszer már nem tartalmaz mintafiókokat. Adja meg saját felhasználóit a `config.inc.php` fájl `$auth['user']` beállításában.
+
+A [POP3](external.md#pop3) USER/PASS hitelesítés alapértelmezés szerint titkosított kapcsolatot igényel.
 
 !!! warning
 

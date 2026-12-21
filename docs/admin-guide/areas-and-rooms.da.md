@@ -51,4 +51,4 @@ Periodetilstand erstatter klokkeslæt med navngivne tidsrum, for eksempel lektio
 
 MRBS kan vise yderligere databasekolonner for lokaler. Brugerdefinerede felter kræver en skemaændring og konfiguration af betegnelser eller valgmuligheder.
 
-Sikkerhedskopier først databasen og følg reglerne for brugerdefinerede felter i det originale [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md) dokument for MRBS 1.13.3.
+Sikkerhedskopier først databasen og følg reglerne for brugerdefinerede felter i det originale [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) dokument for MRBS 1.14.0.

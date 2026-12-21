@@ -55,15 +55,21 @@ significativa y los espacios necesarios. Probar los textos con cero, uno y
 varios elementos.
 
 Usar MessageFormatter para los plurales e incluir `other` en cada patrón. Sin
-`intl` solo se dispone de `one` para 1 y `other`. Las sustituciones antiguas con
-`sprintf` siguen funcionando.
+`intl` solo se dispone de `one` para 1 y `other`.
+
+Los límites de reserva, el número de inscritos y el restablecimiento de
+contraseñas ahora usan MessageFormatter. Los formatos antiguos de `sprintf` en
+`$vocab_override` siguen funcionando, pero generan un aviso de obsolescencia al
+recibir valores con nombre.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Elegir el idioma de ejecución
 
@@ -123,20 +129,22 @@ sustituciones locales tienen prioridad.
 
 ### Comprobar que está completo
 
-`checklang.php` compara los idiomas con `lang.en`. En una instancia de
-desarrollo, el script se encuentra en el directorio web de MRBS:
+Elimine cualquier copia antigua de `checklang.php` del directorio web.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Ejecute `check_language.php` en una copia de prueba. Solo pueden acceder los
+administradores incluidos en `$auth['check_language_users']`.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Sin selección ofrece todos los idiomas instalados. La función opcional de
-actualización escribe archivos y necesita permisos de escritura; no debe
-usarse en producción y sus cambios deben revisarse. Al terminar, proteger o
-retirar esta herramienta de cualquier sitio público.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-La validación sintáctica y `checklang.php` detectan problemas distintos; se
-deben usar ambas.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Seleccione el idioma y simule la actualización de los archivos. Revise las claves
+duplicadas antes de guardar los cambios. La actualización guarda el original como
+`lang.xx.old`.
 
 ## Traducir la ayuda de la aplicación
 
@@ -179,7 +187,7 @@ modifican la interfaz MRBS ni su página de ayuda.
 2. Inventariar los archivos de idioma y FAQ mantenidos localmente.
 3. Comparar el `lang.en` nuevo y el anterior para detectar claves añadidas o modificadas.
 4. Ejecutar `php -l` en cada archivo de idioma cambiado.
-5. Ejecutar `checklang.php` en una instancia de desarrollo protegida.
+5. Ejecutar `check_language.php` en una instancia de desarrollo protegida.
 6. Revisar por separado los cambios de FAQ.
 7. Probar todos los idiomas activos antes del despliegue.
 

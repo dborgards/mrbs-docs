@@ -4,14 +4,14 @@ Bir MRBS kurulumu üç bölümden oluşur: uygulama dosyaları, veritabanı tabl
 
 ## 1. Uygulama dosyalarını yükleyin
 
-MRBS 1.13.3 sürümünü indirin ve arşivi web sunucusunun herkese açık belge kökünün dışında açın. `web/` dizininin içeriğini MRBS'nin erişilebilir olacağı adreste yayımlayın.
+MRBS 1.14.0 sürümünü indirin ve arşivi web sunucusunun herkese açık belge kökünün dışında açın. `web/` dizininin içeriğini MRBS'nin erişilebilir olacağı adreste yayımlayın.
 
 Örneğin:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+`$db_login` ve `$db_password` değerlerini web kök dizininin dışındaki bir dosyada saklayın. Dosyayı `config.inc.php` içinden mutlak yol kullanarak yükleyin.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 PostgreSQL için şunu kullanın:
@@ -74,7 +83,7 @@ PostgreSQL için şunu kullanın:
 $dbsys = "pgsql";
 ```
 
-`config.inc.php` kimlik bilgilerini içerdiğinden yalnızca web sunucusu hesabı ve güvenilir yöneticiler tarafından okunabilir durumda tutun.
+Her iki dosya için okuma iznini yalnızca web sunucusu hesabına ve güvenilir yöneticilere verin.
 
 `db` ile parola sıfırlamak için `$url_base` değerine protokol, sunucu adı ve yolu içeren tam genel URL’yi girin. Aksi halde bağlantı gizlenir ve istekler giriş sayfasına yönlendirilir.
 

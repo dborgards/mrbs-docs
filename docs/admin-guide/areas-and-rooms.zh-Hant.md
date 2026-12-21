@@ -51,4 +51,4 @@
 
 MRBS可以在會議室／設備上顯示附加的資料庫列。自訂欄位需要更改架構以及標籤或選擇選項的設定。
 
-請先備份資料庫，並依照MRBS 1.13.3原[`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/INSTALL.md)文件中的自訂欄位規則進行操作。
+請先備份資料庫，並依照MRBS 1.14.0原[`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md)文件中的自訂欄位規則進行操作。

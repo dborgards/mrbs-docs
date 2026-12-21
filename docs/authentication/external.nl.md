@@ -1,6 +1,6 @@
 # Externe identiteitsproviders
 
-MRBS 1.13.3 kan met verschillende bestaande identiteitssystemen worden geïntegreerd. Kies bij voorkeur de methode die uw organisatie al gebruikt en ondersteunt.
+MRBS 1.14.0 kan met verschillende bestaande identiteitssystemen worden geïntegreerd. Kies bij voorkeur de methode die uw organisatie al gebruikt en ondersteunt.
 
 ## CAS
 
@@ -69,7 +69,18 @@ $auth['prog'] = '/usr/local/bin/check-netware';
 $auth['params'] = ['Server A'];
 ```
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+
+## POP3
+
+POP3 met USER/PASS vereist standaard een versleutelde verbinding.
+
+```php
+$auth['type'] = 'pop3';
+$pop3_host = 'ssl://pop3.example.org';
+$pop3_port = 995;
+$pop3_allow_insecure_auth = false;
+```
 
 ## Controlelijst voor uitrol
 

@@ -4,14 +4,14 @@ En MRBS-installasjon har tre deler: applikasjonsfiler, databasetabeller og steds
 
 ## 1. Installer programfilene
 
-Last ned MRBS 1.13.3-utgivelsen og pakk den ut utenfor webroten. Publiser innholdet i katalogen `web/` på URL-en der MRBS skal være tilgjengelig.
+Last ned MRBS 1.14.0-utgivelsen og pakk den ut utenfor webroten. Publiser innholdet i katalogen `web/` på URL-en der MRBS skal være tilgjengelig.
 
 For eksempel:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Lagre `$db_login` og `$db_password` i en fil utenfor nettroten. Last den inn i `config.inc.php` med en absolutt sti.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 For PostgreSQL, bruk:
@@ -74,7 +83,7 @@ For PostgreSQL, bruk:
 $dbsys = "pgsql";
 ```
 
-Hold `config.inc.php` lesbar kun for nettserverkontoen og pålitelige administratorer fordi den inneholder legitimasjon.
+Gi bare webserverkontoen og betrodde administratorer lesetilgang til begge filene.
 
 Med `db` krever tilbakestilling av passord en fullstendig offentlig URL i `$url_base` med protokoll, vert og sti. Ellers skjules lenken og forespørsler sendes tilbake til innlogging.
 

@@ -19,7 +19,7 @@ Rapoartele pot fi filtrate după:
 - descriere sau alte câmpuri de rezervare; şi
 - câmpuri personalizate adăugate la baza de date.
 
-Perioada implicită de raportare este de 60 de zile în MRBS 1.13.3.
+Perioada implicită de raportare este de 60 de zile în MRBS 1.14.0.
 
 ## Exportați
 

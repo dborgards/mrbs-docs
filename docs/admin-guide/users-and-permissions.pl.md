@@ -31,7 +31,7 @@ Osoby kontaktowe dotyczące obszaru i pokoju mogą otrzymywać powiadomienia i, 
 
 ## Ogranicz możliwości
 
-MRBS 1.13.3 zawiera ustawienia ograniczające:
+MRBS 1.14.0 zawiera ustawienia ograniczające:
 
 - dostęp publiczny;
 - kto może tworzyć rezerwacje;

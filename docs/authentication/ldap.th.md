@@ -13,10 +13,10 @@ $auth["session"] = "php";
 
 กำหนดค่าเซิร์ฟเวอร์ไดเร็กทอรี เวอร์ชันโปรโตคอล ความปลอดภัยของการขนส่ง ชื่อเฉพาะฐาน และตัวกรองการค้นหาใน `config.inc.php` คัดลอกการตั้งค่า LDAP ที่เกี่ยวข้องจาก `systemdefaults.inc.php` ก่อนที่จะทำการเปลี่ยนแปลง
 
-ต้องการการขนส่งที่เข้ารหัส:
+โดยค่าเริ่มต้น การยืนยันตัวตน LDAP ด้วยรหัสผ่านต้องใช้ LDAPS หรือ StartTLS หาก StartTLS ล้มเหลว ระบบจะปฏิเสธการเชื่อมต่อเสมอ
 
-- LDAPS ที่รองรับ; หรือ
-- LDAP พร้อม StartTLS
+- LDAPS · `$ldap_host = 'ldaps://ldap.example.org';`
+- StartTLS · `$ldap_host = 'ldap://ldap.example.org';` · `$ldap_tls = true;`
 
 ติดตั้งและตรวจสอบห่วงโซ่ใบรับรองของเซิร์ฟเวอร์ไดเรกทอรี อย่าปิดใช้งานการตรวจสอบเพื่อแก้ไขปัญหาใบรับรอง
 
@@ -30,7 +30,7 @@ $auth["session"] = "php";
 - บัญชีที่ถูกปิดใช้งาน และ
 - ชื่อผู้ใช้ที่มีอักขระที่ไม่ใช่ ASCII ที่ถูกต้อง ถ้ามี
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## กลุ่มและผู้ดูแลระบบ

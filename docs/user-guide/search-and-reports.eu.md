@@ -19,7 +19,7 @@ Txostenak honela iragazi daitezke:
 - deskribapena edo beste erreserba eremuak; eta
 - datu-baseari gehitutako eremu pertsonalizatuak.
 
-MRBS 1.13.3 bertsioan, txostenaren aldi lehenetsia 60 egunekoa da.
+MRBS 1.14.0 bertsioan, txostenaren aldi lehenetsia 60 egunekoa da.
 
 ## Esportatu
 

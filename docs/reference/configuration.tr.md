@@ -1,6 +1,6 @@
 # Yapılandırma referansı
 
-Bu sayfa, sık yapılan işleri MRBS 1.13.3'deki ilgili ayar gruplarıyla eşleştirir. Resmî varsayılan değerler ve ayrıntılı açıklamalar 1.13.3 sürümündeki `web/systemdefaults.inc.php` ve `web/areadefaults.inc.php` dosyalarındadır.
+Bu sayfa, sık yapılan işleri MRBS 1.14.0'deki ilgili ayar gruplarıyla eşleştirir. Resmî varsayılan değerler ve ayrıntılı açıklamalar 1.14.0 sürümündeki `web/systemdefaults.inc.php` ve `web/areadefaults.inc.php` dosyalarındadır.
 
 ## Temel ayarlar
 
@@ -50,6 +50,10 @@ Bu sayfa, sık yapılan işleri MRBS 1.13.3'deki ilgili ayar gruplarıyla eşle�
 | `db` · Şifre sıfırlama | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 24 saatten sonraki ilk istek profili yeniler. Aralık 0 olursa yenileme kapanır. Dahili PHP işleyicisi kullanılırken MRBS oturum verilerini şifrelemez.
 
@@ -62,6 +66,7 @@ Bu sayfa, sık yapılan işleri MRBS 1.13.3'deki ilgili ayar gruplarıyla eşle�
 | Varsayılan alıcılar | `$mail_settings['recipients']` |
 | Rezervasyon etkinlikleri | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP bağlantı | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | iCalendar'ı ekleyin | `$mail_settings['icalendar']` |
 
 ## Raporlar ve dışa aktarma

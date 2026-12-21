@@ -37,10 +37,12 @@ $url_base = "https://example.org/mrbs";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
-$db_login = "mrbs";
-$db_password = "replace-this-password";
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = "mrbs_";
 ```
+
+Store `$db_login` and `$db_password` in a file outside the web root. Load it from
+[`config.inc.php`](../getting-started/installation.md) using an absolute path.
 
 [Password reset](../authentication/database.md) · `db` / `$url_base`
 

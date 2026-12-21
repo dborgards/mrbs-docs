@@ -16,7 +16,7 @@ $auth["type"] = "db";
 
 MRBS razlikuje nepoznate korisnike, prijavljene korisnike i administratore. Autentifikacija utvrđuje identitet, a konfiguracija i izabrani metod određuju nivo pristupa.
 
-## Dostupne metode u 1.13.3
+## Dostupne metode u 1.14.0
 
 | Metod | Koristite kada |
 | --- | --- |
@@ -34,6 +34,10 @@ MRBS razlikuje nepoznate korisnike, prijavljene korisnike i administratore. Aute
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Nije potrebna verifikacija akreditiva |
+
+Metod `config` više ne sadrži probne naloge. Definišite svoje korisnike u `$auth['user']` u datoteci `config.inc.php`.
+
+[POP3](external.md#pop3) sa USER/PASS podrazumevano zahteva šifrovanu vezu.
 
 !!! warning
 

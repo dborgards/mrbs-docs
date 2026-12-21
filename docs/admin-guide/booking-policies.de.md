@@ -37,7 +37,7 @@ prüfen, dass die richtigen Personen ausstehende Buchungen sehen.
 
 ## Verhalten von Administratoren
 
-Administratoren umgehen traditionell einige Regeln. MRBS 1.13.3 kann sie
+Administratoren umgehen traditionell einige Regeln. MRBS 1.14.0 kann sie
 ebenfalls zur Einhaltung der Buchungsregeln verpflichten.
 
 Nutzen Sie dies, wenn die Regel eine echte Betriebs- oder Sicherheitsvorgabe

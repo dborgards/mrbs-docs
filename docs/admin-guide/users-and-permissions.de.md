@@ -39,7 +39,7 @@ delegieren, ohne systemweite Administration zu vergeben.
 
 ## Möglichkeiten einschränken
 
-MRBS 1.13.3 bietet Einstellungen zur Einschränkung von:
+MRBS 1.14.0 bietet Einstellungen zur Einschränkung von:
 
 - öffentlichem Zugriff;
 - Berechtigung zum Erstellen von Buchungen;

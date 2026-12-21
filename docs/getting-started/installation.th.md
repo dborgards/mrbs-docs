@@ -4,14 +4,14 @@
 
 ## 1. ติดตั้งไฟล์แอปพลิเคชัน
 
-ดาวน์โหลด MRBS 1.13.3 และแตกไฟล์ไว้นอกไดเรกทอรีเอกสารสาธารณะของเว็บเซิร์ฟเวอร์ จากนั้นเผยแพร่เนื้อหาในไดเรกทอรี `web/` ที่ URL ที่ต้องการให้ MRBS ใช้งานได้
+ดาวน์โหลด MRBS 1.14.0 และแตกไฟล์ไว้นอกไดเรกทอรีเอกสารสาธารณะของเว็บเซิร์ฟเวอร์ จากนั้นเผยแพร่เนื้อหาในไดเรกทอรี `web/` ที่ URL ที่ต้องการให้ MRBS ใช้งานได้
 
 ตัวอย่างเช่น:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+เก็บ `$db_login` และ `$db_password` ไว้ในไฟล์นอกไดเรกทอรีรากของเว็บ แล้วโหลดไฟล์จาก `config.inc.php` โดยใช้เส้นทางแบบเต็ม
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 สำหรับ PostgreSQL ให้ใช้:
@@ -74,7 +83,7 @@ $db_tbl_prefix = "mrbs_";
 $dbsys = "pgsql";
 ```
 
-ทำให้ `config.inc.php` สามารถอ่านได้โดยบัญชีเว็บเซิร์ฟเวอร์และผู้ดูแลระบบที่เชื่อถือได้เท่านั้น เนื่องจากมีข้อมูลรับรอง
+ให้สิทธิ์อ่านทั้งสองไฟล์เฉพาะบัญชีเว็บเซิร์ฟเวอร์และผู้ดูแลระบบที่เชื่อถือได้เท่านั้น
 
 เมื่อใช้ `db` ให้กำหนด URL สาธารณะแบบเต็มรวมโปรโตคอล โฮสต์ และเส้นทางใน `$url_base` เพื่อรีเซ็ตรหัสผ่าน มิฉะนั้นลิงก์จะถูกซ่อนและคำขอจะกลับไปยังหน้าเข้าสู่ระบบ
 

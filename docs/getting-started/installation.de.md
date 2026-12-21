@@ -5,13 +5,13 @@ lokalen Konfiguration.
 
 ## 1. Anwendungsdateien installieren
 
-Das Release MRBS 1.13.3 außerhalb des Webroots entpacken und nur den Inhalt des
+Das Release MRBS 1.14.0 außerhalb des Webroots entpacken und nur den Inhalt des
 Verzeichnisses `web/` veröffentlichen:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -58,9 +58,19 @@ $url_base = "https://raeume.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+`$db_login` und `$db_password` in einer Datei außerhalb des Webroots speichern.
+Die Datei in `config.inc.php` über einen absoluten Pfad einbinden.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "dieses-passwort-ersetzen";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Für PostgreSQL verwenden:
@@ -69,8 +79,8 @@ Für PostgreSQL verwenden:
 $dbsys = "pgsql";
 ```
 
-`config.inc.php` enthält Zugangsdaten und darf nur für das Webserverkonto und
-vertrauenswürdige Administratoren lesbar sein.
+Leserechte für beide Dateien nur dem Webserverkonto und vertrauenswürdigen
+Administratoren erteilen.
 
 Bei `db` setzt die Passwortwiederherstellung die vollständige öffentliche URL in
 `$url_base` voraus, einschließlich Protokoll, Host und Installationspfad. Sonst

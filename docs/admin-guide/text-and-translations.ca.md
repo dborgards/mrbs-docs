@@ -44,14 +44,18 @@ Les cadenes traduïbles poden contenir marcadors de `printf`, com ara `%s` i `%d
 
 Preserveu també els fragments HTML deliberats, la semàntica de puntuació i els espais circumdants. Proveu les cadenes amb recomptes de zero, un i molts si escau.
 
-Feu servir MessageFormatter amb `other` per als plurals. Sense `intl` només hi ha `one` per a 1 i `other`. Les substitucions amb `sprintf` continuen funcionant.
+Feu servir MessageFormatter amb `other` per als plurals. Sense `intl` només hi ha `one` per a 1 i `other`.
+
+Els límits de reserva, el recompte d’inscrits i el restabliment de contrasenyes ara fan servir MessageFormatter. Els formats antics de `sprintf` a `$vocab_override` encara funcionen, però generen un avís d’obsolescència amb valors amb nom.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Seleccioneu l'idioma d'execució
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Comproveu la integritat
 
-`checklang.php` compara fitxers d'idioma amb `lang.en`. Per a una instància de desenvolupament, col·loqueu-la o mantingueu-la al directori web MRBS i obriu:
+Elimineu qualsevol còpia antiga de `checklang.php` del directori web.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Executeu `check_language.php` en una còpia de prova. Només hi poden accedir els administradors inclosos a `$auth['check_language_users']`.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Si no seleccioneu cap llengua, l'eina mostra tots els fitxers instal·lats. La funció d'actualització opcional modifica fitxers i, per tant, necessita permisos d'escriptura; no la utilitzeu en producció i reviseu sempre els canvis generats. Quan acabeu la comprovació, restringiu o suprimiu aquesta utilitat de desenvolupament dels desplegaments públics.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-La comprovació de sintaxi i `checklang.php` detecten problemes diferents; utilitzeu totes dues.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Trieu l’idioma i simuleu l’actualització dels fitxers. Reviseu les claus duplicades abans de desar els canvis. L’actualització desa l’original com a `lang.xx.old`.
 
 ## Traducció de la pàgina d'ajuda de l'aplicació
 
@@ -150,7 +158,7 @@ L'anglès és el text de referència de la documentació. Aquests fitxers no afe
 2. Manteniu una llista d'idiomes locals i fitxers de preguntes freqüents.
 3. Compareu el nou `lang.en` amb la versió anterior per identificar les claus afegides o modificades.
 4. Executeu `php -l` per a cada fitxer de llengua modificat.
-5. Executeu `checklang.php` en una instància de desenvolupament amb accés restringit.
+5. Executeu `check_language.php` en una instància de desenvolupament amb accés restringit.
 6. Reviseu els canvis de les PMF per separat.
 7. Proveu tots els idiomes actius abans del desplegament.
 

@@ -1,7 +1,7 @@
 # Frequently asked questions
 
 This FAQ condenses recurring questions from open and closed MRBS support
-issues. The answers have been checked against MRBS 1.13.3; an old workaround
+issues. The answers have been checked against MRBS 1.14.0; an old workaround
 is not included merely because it once appeared in an issue.
 
 ## How this FAQ was selected
@@ -14,7 +14,7 @@ The review covered issues carrying at least one of these labels:
 On 26 July 2026, the `support request` label alone contained 3,076 issues:
 1,590 open and 1,486 closed. Many are imported historical cases, one-off
 customizations, feature requests, or questions without a confirmed answer.
-Only recurring questions with an answer that is still useful for 1.13.3 are
+Only recurring questions with an answer that is still useful for 1.14.0 are
 included below. Issue links provide provenance, not a replacement for the
 current configuration reference.
 
@@ -242,7 +242,7 @@ and [Email notifications](../admin-guide/email.md).
 
 ### Can MRBS email the booker five minutes before a booking starts?
 
-No. MRBS 1.13.3 can [notify the booker](../admin-guide/email.md) when a
+No. MRBS 1.14.0 can [notify the booker](../admin-guide/email.md) when a
 booking is created, changed or deleted. Setting `$mail_settings['booker']`
 does not schedule a reminder before the start.
 `$reminders_enabled` and `$reminder_interval` control how users can remind
@@ -283,7 +283,7 @@ Check, in order:
 Use an IANA zone such as `Europe/Berlin`. The setting `$force_strftime` changes
 date formatting only. It cannot correct a timezone offset.
 
-[Troubleshooting](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
+[Troubleshooting](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
 
 ### How do I customize or translate the Help page and interface text?
 
@@ -340,7 +340,7 @@ layout, linking otherwise independent bookings, adding access levels, or
 replacing the theme architecture may require code changes. Before applying a
 patch from a support issue:
 
-- check whether 1.13.3 already has a setting or extension point;
+- check whether 1.14.0 already has a setting or extension point;
 - keep the change outside generated and vendor files;
 - add tests for create, edit, delete, privacy, and permissions; and
 - record the customization for the next upgrade.

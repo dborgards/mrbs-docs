@@ -75,11 +75,12 @@ $url_base = "https://example.org/mrbs";
 $dbsys = 'mysql';
 $db_host = 'localhost';
 $db_database = 'mrbs';
-$db_login = 'mrbs';
-$db_password = 'replace-this-password';
+require '/etc/mrbs/database-secrets.php';
 $db_tbl_prefix = 'mrbs_';
 $db_persist = false;
 ```
+
+Bewaar `$db_login` en `$db_password` in een bestand buiten de webroot. Laad het in [`config.inc.php`](../getting-started/installation.md) via een absoluut pad.
 
 Gebruik de tijdzone waar de ruimtes zich bevinden. Deze kan verschillen van de tijdzone van de server.
 

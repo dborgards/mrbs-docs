@@ -2,7 +2,7 @@
 
 Esta página resume preguntas recurrentes de incidencias de soporte de MRBS,
 tanto abiertas como cerradas. Las respuestas se han comprobado con MRBS
-1.13.3; una solución antigua no se incluye solo porque apareciera alguna vez
+1.14.0; una solución antigua no se incluye solo porque apareciera alguna vez
 en una incidencia.
 
 ## Selección de las preguntas
@@ -16,7 +16,7 @@ El 26 de julio de 2026, solo la etiqueta `support request` contenía
 3.076 incidencias: 1.590 abiertas y 1.486 cerradas. Muchas son casos
 históricos importados, personalizaciones puntuales, peticiones de funciones o
 preguntas sin respuesta confirmada. Aquí solo se incluyen preguntas
-recurrentes cuya respuesta sigue siendo útil para la versión 1.13.3. Los
+recurrentes cuya respuesta sigue siendo útil para la versión 1.14.0. Los
 enlaces a incidencias indican la procedencia; no sustituyen a la referencia de
 configuración actual.
 
@@ -254,7 +254,7 @@ y [Notificaciones por correo](../admin-guide/email.md).
 
 ### ¿Puede MRBS enviar un correo a quien hizo la reserva cinco minutos antes de que empiece?
 
-No. MRBS 1.13.3 puede
+No. MRBS 1.14.0 puede
 [enviar notificaciones por correo](../admin-guide/email.md) al crear, modificar
 o eliminar una reserva. La opción `$mail_settings['booker']` permite incluir
 entre los destinatarios a quien hizo la reserva, pero no programa un
@@ -303,7 +303,7 @@ Comprobar, en este orden:
 Usar una zona IANA como `Europe/Madrid`. El ajuste `$force_strftime` solo cambia
 el formato de la fecha y no corrige el desfase horario.
 
-[Solución de problemas](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/web/systemdefaults.inc.php)
+[Solución de problemas](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
 
 ### ¿Cómo personalizo o traduzco la Ayuda y los textos de la interfaz?
 
@@ -362,7 +362,7 @@ independientes, añadir niveles de acceso o sustituir la arquitectura de temas
 puede requerir cambios de código. Antes de aplicar un parche de una incidencia
 de soporte:
 
-- comprobar si 1.13.3 ya ofrece un ajuste o punto de extensión;
+- comprobar si 1.14.0 ya ofrece un ajuste o punto de extensión;
 - mantener el cambio fuera de archivos generados y bibliotecas de terceros;
 - probar creación, edición, eliminación, privacidad y permisos; y
 - documentar la personalización para la siguiente actualización.

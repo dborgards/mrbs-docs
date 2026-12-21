@@ -5,7 +5,7 @@ recipients when bookings change.
 
 ## Choose a backend
 
-MRBS 1.13.3 supports PHP mail, Sendmail, qmail, and SMTP backends. SMTP is
+MRBS 1.14.0 supports PHP mail, Sendmail, qmail, and SMTP backends. SMTP is
 usually the easiest option to diagnose and secure.
 
 ```php
@@ -18,6 +18,9 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+Authenticated SMTP requires TLS by default. An empty `$smtp_settings['secure']`
+selects STARTTLS.
 
 Do not publish mail credentials.
 

@@ -1,6 +1,6 @@
 # Referência de configuração
 
-Esta página mapeia tarefas comuns para o grupo de configurações relevante em MRBS 1.13.3. Os padrões oficiais e comentários detalhados permanecem em `web/systemdefaults.inc.php` e `web/areadefaults.inc.php` da versão 1.13.3.
+Esta página mapeia tarefas comuns para o grupo de configurações relevante em MRBS 1.14.0. Os padrões oficiais e comentários detalhados permanecem em `web/systemdefaults.inc.php` e `web/areadefaults.inc.php` da versão 1.14.0.
 
 ## Configurações principais
 
@@ -50,6 +50,10 @@ Remova `$clipped`. A visualização mensal ainda usa `$clipped_month`.
 | `db` · Redefinição de senha | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 A primeira solicitação após 24 horas atualiza o perfil. O intervalo 0 desativa essa verificação. Com o manipulador interno do PHP, o MRBS não criptografa as sessões.
 
@@ -62,6 +66,7 @@ A primeira solicitação após 24 horas atualiza o perfil. O intervalo 0 desativ
 | Destinatários padrão | `$mail_settings['recipients']` |
 | Reserva de eventos | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP conexão | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Anexar iCalendar | `$mail_settings['icalendar']` |
 
 ## Relatórios e exportação

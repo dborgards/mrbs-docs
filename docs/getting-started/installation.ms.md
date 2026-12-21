@@ -4,14 +4,14 @@ Pemasangan MRBS mempunyai tiga bahagian: fail aplikasi, jadual pangkalan data da
 
 ## 1. Pasang fail aplikasi
 
-Muat turun keluaran MRBS 1.13.3 dan buka bungkusannya di luar direktori awam pelayan web. Terbitkan kandungan direktori `web/`nya di URL di mana MRBS sepatutnya tersedia.
+Muat turun keluaran MRBS 1.14.0 dan buka bungkusannya di luar direktori awam pelayan web. Terbitkan kandungan direktori `web/`nya di URL di mana MRBS sepatutnya tersedia.
 
 Contohnya:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -63,9 +63,18 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Simpan `$db_login` dan `$db_password` dalam fail di luar direktori akar web. Muatkan fail itu daripada `config.inc.php` menggunakan laluan mutlak.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Untuk PostgreSQL, gunakan:
@@ -74,7 +83,7 @@ Untuk PostgreSQL, gunakan:
 $dbsys = "pgsql";
 ```
 
-Pastikan `config.inc.php` hanya boleh dibaca oleh akaun pelayan web dan pentadbir yang dipercayai kerana ia mengandungi bukti kelayakan.
+Benarkan hanya akaun pelayan web dan pentadbir yang dipercayai membaca kedua-dua fail.
 
 Bagi `db`, tetapkan `$url_base` kepada URL awam lengkap dengan protokol, hos dan laluan untuk menetapkan semula kata laluan. Jika tidak, pautan disembunyikan dan permintaan kembali ke halaman log masuk.
 

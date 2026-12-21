@@ -16,7 +16,7 @@ MRBS distingue visiteurs inconnus, utilisateurs authentifiés et
 administrateurs. L’authentification établit l’identité ; le backend ou la
 configuration fixe le niveau.
 
-## Méthodes disponibles dans 1.13.3
+## Méthodes disponibles dans 1.14.0
 
 | Méthode | Cas d’utilisation |
 | --- | --- |
@@ -33,6 +33,11 @@ configuration fixe le niveau.
 | `crypt` | `$auth['crypt']['passwd_file']` |
 | `idcheck` | mod_idcheck (`remote_user`) |
 | `none` | Aucune vérification n’est volontairement requise |
+
+Avec `config`, il n’y a plus de comptes d’exemple. Définir ses propres comptes
+dans `$auth['user']` dans le fichier `config.inc.php`.
+
+[POP3](external.md#pop3) avec USER/PASS exige par défaut une connexion chiffrée.
 
 !!! warning
 

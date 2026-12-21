@@ -31,7 +31,7 @@ Os contatos de áreas e salas podem receber notificações e, dependendo da pol�
 
 ## Restringir capacidades
 
-MRBS 1.13.3 inclui configurações para restringir:
+MRBS 1.14.0 inclui configurações para restringir:
 
 - acesso público;
 - quem pode criar reservas;

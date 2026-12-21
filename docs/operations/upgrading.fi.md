@@ -14,9 +14,27 @@ Suunnittele MRBS-päivitys sovelluksen ja tietokannan muutoksena.
 
     Älä korvaa vanhaa asennusta olettaen, että paikalliset muutokset säilyvät. Vertaa asetuksiasi uuteen mallitiedostoon ja ota tarkoitukselliset ohitukset uudelleen käyttöön.
 
-## 1.12.x → 1.13.3
+## 1.13.x → 1.14.0
 
-[MRBS 1.13.3:n julkaisutiedot](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/UPGRADE.md)
+[MRBS 1.14.0:n julkaisutiedot](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+
+- Poista tiedoston `checklang.php` vanhat kopiot verkkohakemistosta. Suorita [`check_language.php`](../admin-guide/text-and-translations.md) testikopiossa. Vain luettelossa `$auth['check_language_users']` mainitut ylläpitäjät voivat käyttää sitä.
+- Menetelmä [`config`](../authentication/index.md) ei enää sisällä esimerkkitilejä. Määritä omat käyttäjät tiedoston `config.inc.php` kohdassa `$auth['user']`.
+- Salasanalla tehtävä [LDAP](../authentication/ldap.md)-todennus vaatii oletuksena LDAPS- tai StartTLS-yhteyden. Jos StartTLS epäonnistuu, yhteys hylätään aina.
+- [POP3](../authentication/external.md#pop3):n USER/PASS-todennus vaatii oletuksena salatun yhteyden.
+- Todennettu [SMTP](../admin-guide/email.md) vaatii oletuksena TLS-salauksen. Jos `$smtp_settings['secure']` on tyhjä, käytössä on STARTTLS.
+
+!!! warning
+
+    Pidä nämä poikkeukset pois käytöstä. Muuten salasanat voivat näkyä verkossa.
+
+    ```php
+    $ldap_allow_insecure_auth = false;
+    $pop3_allow_insecure_auth = false;
+    $smtp_settings['allow_insecure_auth'] = false;
+    ```
+
+## 1.12.x → 1.13.x
 
 Kun käytössä on `db`, salasanan palautus edellyttää, että `$url_base` sisältää koko julkisen URL-osoitteen protokollasta palvelinnimeen ja polkuun. Muuten linkki piilotetaan ja pyynnöt ohjataan kirjautumissivulle.
 

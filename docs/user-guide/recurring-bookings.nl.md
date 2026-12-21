@@ -32,7 +32,7 @@ Elke gegenereerde gebeurtenis wordt gecontroleerd. Een serie kan mislukken als:
 - de serie overschrijdt het geconfigureerde maximale aantal vermeldingen; of
 - de gevraagde einddatum valt buiten het toegestane boekingsvenster.
 
-MRBS 1.13.3 is standaard ingesteld op maximaal 366 gegenereerde vermeldingen. Beheerders kunnen `$max_rep_entrys` wijzigen, maar moeten een praktische limiet aanhouden om onbedoelde grote reeksen te voorkomen.
+MRBS 1.14.0 is standaard ingesteld op maximaal 366 gegenereerde vermeldingen. Beheerders kunnen `$max_rep_entrys` wijzigen, maar moeten een praktische limiet aanhouden om onbedoelde grote reeksen te voorkomen.
 
 ## Wijzig of verwijder een serie
 

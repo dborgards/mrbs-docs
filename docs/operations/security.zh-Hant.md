@@ -4,9 +4,16 @@
 
 ## 保持軟體最新
 
-匯入行事曆時，MRBS 會先將檔名中的特殊字元轉義再顯示，以防範跨網站指令碼攻擊（XSS）。
+此版本修正了匯入行事曆時的訊息和 DataTables 列印檢視中的 XSS 漏洞。
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [MRBS 1.13.3 發行說明](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    請從網站目錄中移除所有舊版 `checklang.php` 檔案。
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0 發行說明](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 將PHP、資料庫、Web 伺服器和作業系統保持在支援的供應商生命週期內。
 

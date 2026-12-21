@@ -44,14 +44,18 @@ $vocab_override['en']['type.C'] = 'Customer booking';
 
 Διατηρήστε επίσης τα σκόπιμα αποσπάσματα HTML, τη σημασία της στίξης και τα κενά στην αρχή ή στο τέλος. Όπου χρειάζεται, δοκιμάστε τις συμβολοσειρές για μηδενικό, ένα και περισσότερα στοιχεία.
 
-Για πληθυντικούς χρησιμοποιήστε MessageFormatter με `other`. Χωρίς `intl` υπάρχουν μόνο `one` για 1 και `other`. Οι παλιές προσαρμογές με `sprintf` λειτουργούν ακόμη.
+Για πληθυντικούς χρησιμοποιήστε MessageFormatter με `other`. Χωρίς `intl` υπάρχουν μόνο `one` για 1 και `other`.
+
+Τα μηνύματα για όρια κρατήσεων, αριθμό εγγεγραμμένων και επαναφορά κωδικού χρησιμοποιούν πλέον MessageFormatter. Τα παλιά πρότυπα `sprintf` στο `$vocab_override` εξακολουθούν να λειτουργούν, αλλά με ονομαστικές τιμές εμφανίζουν προειδοποίηση για παρωχημένη σύνταξη.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Επιλέξτε τη γλώσσα χρόνου εκτέλεσης
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Ελέγξτε την πληρότητα
 
-Το `checklang.php` συγκρίνει τα αρχεία γλώσσας με το `lang.en`. Για παράδειγμα ανάπτυξης, τοποθετήστε ή διατηρήστε το στον κατάλογο ιστού MRBS και ανοίξτε:
+Αφαιρέστε όλα τα παλιά αντίγραφα του `checklang.php` από τον κατάλογο του ιστοτόπου.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Εκτελέστε το `check_language.php` σε δοκιμαστικό αντίγραφο. Πρόσβαση έχουν μόνο οι διαχειριστές που αναφέρονται στο `$auth['check_language_users']`.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Χωρίς επιλογή γλώσσας, εμφανίζει όλα τα εγκατεστημένα αρχεία γλώσσας. Η προαιρετική λειτουργία ενημέρωσης τροποποιεί αρχεία και, επομένως, απαιτεί δικαιώματα εγγραφής. Αποφύγετέ την στην παραγωγή και ελέγχετε τις αλλαγές που δημιουργεί. Μετά την ολοκλήρωση του ελέγχου, περιορίστε την πρόσβαση σε αυτό το βοηθητικό πρόγραμμα ανάπτυξης ή αφαιρέστε το από τη δημόσια εγκατάσταση.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-Ο έλεγχος σύνταξης και το `checklang.php` εντοπίζουν διαφορετικά προβλήματα· χρησιμοποιήστε και τα δύο.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Επιλέξτε γλώσσα και προσομοιώστε την ενημέρωση των αρχείων. Ελέγξτε για διπλότυπα κλειδιά πριν αποθηκεύσετε τις αλλαγές. Η ενημέρωση διατηρεί το αρχικό αρχείο ως `lang.xx.old`.
 
 ## Μεταφράστε τη σελίδα βοήθειας εντός της εφαρμογής
 
@@ -150,7 +158,7 @@ docs/admin-guide/custom-fields.es.md
 2. Διατηρήστε μια λίστα με αρχεία γλώσσας και συχνών ερωτήσεων που διατηρούνται τοπικά.
 3. Συγκρίνετε ένα νέο `lang.en` με την προηγούμενη έκδοση για πρόσθετα ή αλλαγμένα διακριτικά.
 4. Εκτελέστε το `php -l` σε κάθε αρχείο αλλαγμένης γλώσσας.
-5. Εκτελέστε το `checklang.php` σε μια παρουσία περιορισμένης ανάπτυξης.
+5. Εκτελέστε το `check_language.php` σε μια παρουσία περιορισμένης ανάπτυξης.
 6. Ελέγξτε τις αλλαγές συχνών ερωτήσεων ξεχωριστά.
 7. Δοκιμάστε όλες τις ενεργές γλώσσες πριν από την ανάπτυξη.
 

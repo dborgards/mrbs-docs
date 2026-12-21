@@ -4,9 +4,16 @@ Keamanan bergantung pada server web, PHP, database, konfigurasi MRBS, dan penyed
 
 ## Selalu perbarui perangkat lunak
 
-Saat mengimpor kalender, MRBS mengodekan nama berkas sebelum menampilkannya untuk mencegah XSS.
+Versi ini memperbaiki celah XSS pada pesan impor kalender dan tampilan cetak DataTables.
 
-[GHSA-8qjw-vcf5-8xfp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-8qjw-vcf5-8xfp) · [Catatan rilis MRBS 1.13.3](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/SECURITY.md)
+[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+
+!!! warning
+
+    Hapus semua salinan lama `checklang.php` dari direktori web.
+    [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
+
+[1.13.x → 1.14.0](upgrading.md) · [Catatan rilis MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
 
 Simpan PHP, database, server web, dan sistem operasi dalam siklus hidup vendor yang didukung.
 

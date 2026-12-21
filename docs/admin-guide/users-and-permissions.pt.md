@@ -31,7 +31,7 @@ Os contactos de áreas e salas podem receber notificações e, dependendo da pol
 
 ## Restringir capacidades
 
-MRBS 1.13.3 inclui definições para restringir:
+MRBS 1.14.0 inclui definições para restringir:
 
 - acesso público;
 - quem pode criar reservas;

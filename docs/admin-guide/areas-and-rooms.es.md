@@ -59,4 +59,4 @@ MRBS puede mostrar columnas adicionales de la tabla de salas. Se requiere
 cambiar el esquema y configurar etiquetas u opciones.
 
 Haga una copia de la base y siga [Campos personalizados](custom-fields.md) para
-MRBS 1.13.3.
+MRBS 1.14.0.

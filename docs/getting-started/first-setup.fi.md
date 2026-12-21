@@ -50,7 +50,7 @@ Poista testivaraus, kun vahvistus on valmis.
 
 Avaa järjestelmänvalvojana **Ohje** ja vahvista:
 
-- MRBS ilmoittaa versioksi 1.13.3;
+- MRBS ilmoittaa versioksi 1.14.0;
 - odotettu tietokantajärjestelmä on kytketty;
 - aiotut todennus- ja istuntomenetelmät ovat aktiivisia;
 - palvelimen aika ja huoneen aikavyöhyke ovat oikein; ja

@@ -5,13 +5,13 @@ datos y configuración local.
 
 ## 1. Instalar los archivos
 
-Descomprimir MRBS 1.13.3 fuera de la raíz web y publicar únicamente el
+Descomprimir MRBS 1.14.0 fuera de la raíz web y publicar únicamente el
 contenido de `web/`:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -56,9 +56,19 @@ $url_base = "https://salas.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Guarde `$db_login` y `$db_password` en un archivo fuera de la raíz web. Inclúyalo
+en `config.inc.php` con una ruta absoluta.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "sustituir-esta-contraseña";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Para PostgreSQL, use:
@@ -67,8 +77,8 @@ Para PostgreSQL, use:
 $dbsys = "pgsql";
 ```
 
-Proteja `config.inc.php`, ya que contiene secretos y solo debe ser legible por
-la cuenta del servidor web y administradores de confianza.
+Limite la lectura de ambos archivos a la cuenta del servidor web y a los
+administradores de confianza.
 
 Con `db`, para restablecer la contraseña se necesita la URL pública completa en
 `$url_base`, incluidos el protocolo, el servidor y la ruta de instalación. De lo

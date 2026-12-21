@@ -49,4 +49,4 @@ När en översättning saknas faller webbplatsen tillbaka till engelska. En öve
 
 ## Omfattning
 
-Detta dokumentationsträd är inriktat på MRBS 1.13.3. Ändringar som beskriver en senare version måste uppdatera det synliga versionsomfånget eller utvecklas i dokumentationsuppsättningen för den versionen.
+Detta dokumentationsträd är inriktat på MRBS 1.14.0. Ändringar som beskriver en senare version måste uppdatera det synliga versionsomfånget eller utvecklas i dokumentationsuppsättningen för den versionen.

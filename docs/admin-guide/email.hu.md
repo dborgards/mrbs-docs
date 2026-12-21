@@ -4,7 +4,7 @@ Az MRBS értesítheti az adminisztrátorokat, a szobák kapcsolattartóit, a fog
 
 ## Válasszon levélküldési módot
 
-Az MRBS 1.13.3 a PHP mail funkcióját, a Sendmailt, a qmailt és az SMTP-t támogatja. Az SMTP általában a legkönnyebben diagnosztizálható és biztonságossá tehető megoldás.
+Az MRBS 1.14.0 a PHP mail funkcióját, a Sendmailt, a qmailt és az SMTP-t támogatja. Az SMTP általában a legkönnyebben diagnosztizálható és biztonságossá tehető megoldás.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -16,6 +16,8 @@ $smtp_settings['secure'] = 'tls';
 $smtp_settings['username'] = 'mrbs@example.org';
 $smtp_settings['password'] = 'replace-this-password';
 ```
+
+A hitelesített SMTP alapértelmezés szerint TLS-t igényel. Ha a `$smtp_settings['secure']` értéke üres, a rendszer STARTTLS-t használ.
 
 Ne tegye közzé a levél hitelesítő adatait.
 

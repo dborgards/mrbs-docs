@@ -5,15 +5,15 @@ site configuration.
 
 ## 1. Install the application files
 
-Download the MRBS 1.13.3 release and unpack it outside the web root. Publish
+Download the MRBS 1.14.0 release and unpack it outside the web root. Publish
 the contents of its `web/` directory at the URL where MRBS should be available.
 
 For example:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -69,9 +69,19 @@ $url_base = "https://rooms.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Store `$db_login` and `$db_password` in a file outside the web root. Load it from
+`config.inc.php` using an absolute path.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "replace-this-password";
-$db_tbl_prefix = "mrbs_";
 ```
 
 For PostgreSQL, use:
@@ -80,8 +90,8 @@ For PostgreSQL, use:
 $dbsys = "pgsql";
 ```
 
-Keep `config.inc.php` readable only by the web-server account and trusted
-administrators because it contains credentials.
+Grant read access to both files only to the web server account and trusted
+administrators.
 
 With `db`, password reset requires the full public URL in `$url_base`, including
 scheme, host and installation path. Otherwise the login form hides the link and

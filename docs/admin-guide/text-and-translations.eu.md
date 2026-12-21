@@ -44,14 +44,18 @@ Hizkuntza-kateek `printf` markatzaileak izan ditzakete, hala nola `%s`, `%d`, ed
 
 Era berean, gorde nahita HTML zatiak, puntuazio-semantika eta inguruko espazioak. Probatu kateak zero, bat eta askoren zenbaketarekin, hala badagokio.
 
-Pluraletarako erabili MessageFormatter eta sartu `other`. `intl` gabe `one` (1) eta `other` bakarrik daude. `sprintf` bidezko egokitzapen zaharrek ere funtzionatzen dute.
+Pluraletarako erabili MessageFormatter eta sartu `other`. `intl` gabe `one` (1) eta `other` bakarrik daude.
+
+Erreserba-mugei, izen-emate kopuruari eta pasahitza berrezartzeari buruzko mezuek MessageFormatter erabiltzen dute orain. `$vocab_override` aldagaiko `sprintf` eredu zaharrek funtzionatzen dute oraindik, baina izendun balioekin sintaxi zaharkituaren abisua ematen dute.
 
 ```php
 $vocab_override['en']['duration_hours'] =
     '{0, plural, one {# hour} other {# hours}}';
+$vocab_override['en']['type_not_allowed'] =
+    'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.13.3/message_formatter_categories.php)
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
 
 ## Hautatu exekuzio-denborako hizkuntza
 
@@ -102,15 +106,19 @@ MRBS · `$vocab_override` → `lang.xx` → `$default_language_tokens` → `lang
 
 ### Egiaztatu osotasuna
 
-`checklang.php` tresnak hizkuntza-fitxategiak `lang.en` fitxategiarekin alderatzen ditu. Garapen-instalazio batean, jarri edo mantendu MRBSren web-direktorioan eta ireki:
+Kendu `checklang.php` fitxategiaren kopia zaharrak web-direktoriotik.
 
-```text
-https://example.invalid/mrbs/checklang.php?lang[]=xx
+Exekutatu `check_language.php` probako kopia batean. `$auth['check_language_users']` zerrendako administratzaileek soilik dute sarbidea.
+
+```php
+$auth['check_language_users'] = ['alice', 'bob'];
 ```
 
-Hizkuntzarik hautatzen ez bada, instalatutako hizkuntza-fitxategi guztiak eskaintzen ditu. Aukerako eguneratze-funtzioak fitxategiak aldatzen ditu eta, beraz, idazteko baimena behar du; ez erabili produkzioan, eta berrikusi sortutako aldaketak. Egiaztapena amaitzean, mugatu tresna horretarako sarbidea edo kendu instalazio publikotik.
+Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-Sintaxi-egiaztapenak eta `checklang.php` tresnak arazo desberdinak hautematen dituzte; erabili biak.
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+
+Aukeratu hizkuntza eta simulatu fitxategien eguneratzea. Aldaketak gorde aurretik, bilatu gako bikoiztuak. Eguneratzeak jatorrizkoa `lang.xx.old` izenarekin gordetzen du.
 
 ## Itzuli aplikazioko Laguntza orria
 
@@ -150,7 +158,7 @@ Ingelesa dokumentazioaren ordezkoa da. Fitxategi hauek ez diote eragiten MRBS ap
 2. Gorde lokalean mantentzen diren hizkuntza eta FAQ fitxategien zerrenda.
 3. Konparatu `lang.en` berri bat aurreko bertsioarekin gehitutako edo aldatutako tokenetarako.
 4. Exekutatu `php -l` aldatutako hizkuntza-fitxategi guztietan.
-5. Exekutatu `checklang.php` garapen mugatuko instantzia batean.
+5. Exekutatu `check_language.php` garapen mugatuko instantzia batean.
 6. Berrikusi ohiko aldaketak bereizita.
 7. Probatu hizkuntza aktibo guztiak zabaldu aurretik.
 

@@ -1,6 +1,6 @@
 # Odkaz na konfiguráciu
 
-Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MRBS 1.13.3. Oficiálne predvolené hodnoty a podrobné komentáre nájdete v súboroch `web/systemdefaults.inc.php` a `web/areadefaults.inc.php` verzie 1.13.3.
+Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MRBS 1.14.0. Oficiálne predvolené hodnoty a podrobné komentáre nájdete v súboroch `web/systemdefaults.inc.php` a `web/areadefaults.inc.php` verzie 1.14.0.
 
 ## Nastavenia jadra
 
@@ -50,6 +50,10 @@ Odstráňte `$clipped`. Mesačné zobrazenie stále používa `$clipped_month`.
 | `db` · Obnovenie hesla | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`config`](../authentication/index.md) | `$auth['user'] = []` |
+| [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
+| [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |
+| [`check_language.php`](../admin-guide/text-and-translations.md) | `$auth['check_language_users'] = []`, `MRBS_CHECK_LANGUAGE_USERS` (Docker) |
 
 Prvá požiadavka po 24 hodinách obnoví profil. Interval 0 obnovenie vypne. Pri použití interného správcu PHP systém MRBS nešifruje údaje relácie.
 
@@ -62,6 +66,7 @@ Prvá požiadavka po 24 hodinách obnoví profil. Interval 0 obnovenie vypne. Pr
 | Predvolení príjemcovia | `$mail_settings['recipients']` |
 | Rezervácia podujatí | `$mail_settings['on_new']`, `on_change`, `on_delete` |
 | SMTP pripojenie | `$smtp_settings` |
+| [SMTP](../admin-guide/email.md) | `$smtp_settings['secure']`, `$smtp_settings['allow_insecure_auth'] = false` |
 | Pripojte iCalendar | `$mail_settings['icalendar']` |
 
 ## Prehľady a export

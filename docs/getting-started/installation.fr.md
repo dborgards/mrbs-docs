@@ -5,13 +5,13 @@ base de données et la configuration locale.
 
 ## 1. Installer les fichiers
 
-Décompresser MRBS 1.13.3 hors de la racine web et ne publier que le contenu du
+Décompresser MRBS 1.14.0 hors de la racine web et ne publier que le contenu du
 dossier `web/` :
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.13.3.tar.gz -o mrbs-1.13.3.tar.gz
-tar -xzf mrbs-1.13.3.tar.gz
-cd mrbs-code-1.13.3
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
+tar -xzf mrbs-1.14.0.tar.gz
+cd mrbs-code-1.14.0
 cp -R web /var/www/mrbs
 ```
 
@@ -56,9 +56,19 @@ $url_base = "https://salles.example.org";
 $dbsys = "mysql";
 $db_host = "localhost";
 $db_database = "mrbs";
+require '/etc/mrbs/database-secrets.php';
+$db_tbl_prefix = "mrbs_";
+```
+
+Enregistrer `$db_login` et `$db_password` dans un fichier hors de la racine web.
+L’inclure dans `config.inc.php` avec un chemin absolu.
+
+`/etc/mrbs/database-secrets.php`
+
+```php
+<?php
 $db_login = "mrbs";
 $db_password = "remplacer-ce-mot-de-passe";
-$db_tbl_prefix = "mrbs_";
 ```
 
 Pour PostgreSQL, utiliser :
@@ -67,8 +77,8 @@ Pour PostgreSQL, utiliser :
 $dbsys = "pgsql";
 ```
 
-Protéger `config.inc.php`, car ce fichier contient des secrets et ne doit être
-lisible que par le compte du serveur web et les administrateurs de confiance.
+Réserver la lecture des deux fichiers au compte du serveur web et aux
+administrateurs de confiance.
 
 Avec `db`, la réinitialisation du mot de passe exige une URL publique complète
 dans `$url_base`, avec protocole, hôte et chemin d’installation. Sinon le lien
