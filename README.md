@@ -15,7 +15,12 @@ language. The theme can follow the system or stay light or dark.
 
 ## Preview and check the manual
 
-From the repository root, create a Python virtual environment and start MkDocs.
+Use Python 3.13 to match the GitHub Actions build. The repository records
+this version in [.python-version](.python-version). If your Python installation
+does not read that file, check that `python3 --version` reports 3.13.x
+before creating the virtual environment.
+
+From the repository root, install the build dependencies and start MkDocs.
 
 ```sh
 python3 -m venv .venv
