@@ -5,7 +5,7 @@ destinataires des changements de réservation.
 
 ## Choisir un backend
 
-MRBS 1.14.0 prend en charge PHP mail, Sendmail, qmail et SMTP. SMTP est
+MRBS 1.14.2 prend en charge PHP mail, Sendmail, qmail et SMTP. SMTP est
 généralement le plus simple à diagnostiquer et sécuriser.
 
 ```php
@@ -39,6 +39,10 @@ $mail_settings['booker'] = true;
 ```
 
 Les messages de création, modification et suppression s’activent séparément.
+
+MRBS vérifie le droit de modifier la réservation d’origine avant d’en envoyer
+les détails par courriel. Si la transaction est annulée, MRBS supprime les
+notifications en attente.
 
 ## Contenu des messages
 

@@ -29,7 +29,7 @@ Quan l'aprovació està activada, els administradors responsables revisen les re
 
 ## Comportament de l'administrador
 
-Els administradors tradicionalment obvien algunes polítiques. MRBS 1.14.0 inclou una configuració perquè els administradors també compleixin la política de reserves.
+Els administradors tradicionalment obvien algunes polítiques. MRBS 1.14.2 inclou una configuració perquè els administradors també compleixin la política de reserves.
 
 Utilitzeu-ho quan la política representi una restricció operativa o de seguretat real en lloc d'una regla de conveniència.
 

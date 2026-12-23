@@ -51,4 +51,4 @@ Els canvis en un horari que ja s'utilitza poden afectar la visualització de les
 
 MRBS pot mostrar a les aules columnes addicionals de la base de dades. Els camps personalitzats requereixen una modificació de l'esquema i la configuració de les etiquetes o les opcions de selecció.
 
-Feu primer una còpia de seguretat de la base de dades i seguiu les regles dels camps personalitzats descrites al document [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) original d'MRBS 1.14.0.
+Feu primer una còpia de seguretat de la base de dades i seguiu les regles dels camps personalitzats descrites al document [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/INSTALL.md) original d'MRBS 1.14.2.

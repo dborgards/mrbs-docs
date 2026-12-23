@@ -33,6 +33,10 @@ Zistite, či je chyba v spracovaní relácie alebo overení poverení. Potom sko
 
 Pre prístup správcu si ponechajte samostatný postup obnovy.
 
+### [Relácie s cookies](../admin-guide/config-file.md#session-cookie)
+
+Voľba `$auth['session_cookie']['include_ip']` už funguje. Pri predvolenej hodnote `true` si zmena IP adresy vyžiada nové prihlásenie. Hodnotu `false` zvoľte iba vtedy, ak časté zmeny adresy sťažujú prístup.
+
 ### [Obnovenie hesla](../authentication/database.md)
 
 Na obnovenie hesla pri `db` nastavte v `$url_base` úplnú verejnú adresu URL s protokolom, hostiteľom a cestou. Inak sa odkaz skryje a požiadavky sa presmerujú na prihlásenie.
@@ -40,6 +44,12 @@ Na obnovenie hesla pri `db` nastavte v `$url_base` úplnú verejnú adresu URL s
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Import kalendára z URL
+
+Použite konečnú URL adresu s protokolom HTTP alebo HTTPS. Názov hostiteľa musí odkazovať len na verejné IP adresy a webový server sa k nemu musí pripojiť priamo. MRBS nesleduje presmerovania.
+
+Kalendár z intranetu alebo súkromnej adresy stiahnite a importujte ako súbor.
 
 ## Časy sú zlé
 

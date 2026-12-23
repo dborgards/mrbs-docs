@@ -55,6 +55,6 @@ terminology in the target language.
 
 ## Scope
 
-This documentation tree targets MRBS 1.14.0. Changes describing a later release
+This documentation tree targets MRBS 1.14.2. Changes describing a later release
 must update the visible version scope or be developed in the documentation set
 for that release.

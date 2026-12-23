@@ -16,6 +16,8 @@ Przy domyślnej metodzie uwierzytelniania `db` użytkownicy i poziomy dostępu s
 
 Administratorzy mogą tworzyć użytkowników, zmieniać poziomy dostępu, resetować hasła i zarządzać chronionymi polami profili.
 
+Administratorzy użytkowników nie mogą edytować kont o wyższym poziomie dostępu niż ich własny.
+
 [Uwierzytelnianie bazy danych](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Osoby kontaktowe dotyczące obszaru i pokoju mogą otrzymywać powiadomienia i, 
 
 ## Ogranicz możliwości
 
-MRBS 1.14.0 zawiera ustawienia ograniczające:
+MRBS 1.14.2 zawiera ustawienia ograniczające:
 
 - dostęp publiczny;
 - kto może tworzyć rezerwacje;

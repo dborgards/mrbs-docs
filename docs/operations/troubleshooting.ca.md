@@ -33,6 +33,10 @@ Determineu si l'error es troba en la gestió de sessions o en la verificació de
 
 Mantingueu un procediment de recuperació independent per a l'accés de l'administrador.
 
+### [Sessions amb galetes](../admin-guide/config-file.md#session-cookie)
+
+Ara s’aplica `$auth['session_cookie']['include_ip']`. Amb el valor predeterminat (`true`), canviar d’adreça IP obliga a tornar a iniciar sessió. Feu servir `false` només si els canvis freqüents dificulten l’accés.
+
 ### [Restableix la contrasenya](../authentication/database.md)
 
 Amb `db`, restablir la contrasenya requereix l’URL públic complet a `$url_base`, amb protocol, servidor i camí. Si falta, s’amaga l’enllaç i les sol·licituds tornen a l’inici de sessió.
@@ -40,6 +44,12 @@ Amb `db`, restablir la contrasenya requereix l’URL públic complet a `$url_bas
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Importar un calendari per URL
+
+Feu servir l’URL HTTP o HTTPS final. El nom de l’amfitrió s’ha de resoldre només en adreces IP públiques i el servidor web s’hi ha de poder connectar directament. MRBS no segueix redireccions.
+
+Si el calendari és en una intranet o en una adreça privada, baixeu-lo i importeu-lo com a fitxer.
 
 ## Els temps estan equivocats
 

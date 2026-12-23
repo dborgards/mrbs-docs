@@ -33,6 +33,10 @@ Określ, czy błąd dotyczy obsługi sesji, czy weryfikacji poświadczeń. Nast�
 
 Zachowaj osobną procedurę odzyskiwania dla dostępu administratora.
 
+### [Sesje oparte na plikach cookie](../admin-guide/config-file.md#session-cookie)
+
+Opcja `$auth['session_cookie']['include_ip']` już działa. Przy wartości domyślnej `true` zmiana adresu IP wymaga ponownego logowania. Wybierz `false` tylko wtedy, gdy częste zmiany adresu utrudniają dostęp.
+
 ### [Resetowanie hasła](../authentication/database.md)
 
 Przy `db` resetowanie hasła wymaga pełnego publicznego adresu URL w `$url_base` z protokołem, hostem i ścieżką. W przeciwnym razie łącze znika, a żądania wracają do strony logowania.
@@ -40,6 +44,12 @@ Przy `db` resetowanie hasła wymaga pełnego publicznego adresu URL w `$url_base
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Import kalendarza z adresu URL
+
+Użyj docelowego adresu URL HTTP lub HTTPS. Nazwa hosta musi wskazywać wyłącznie publiczne adresy IP, a serwer WWW musi mieć z nim bezpośrednie połączenie. MRBS nie podąża za przekierowaniami.
+
+Pobierz kalendarz z intranetu lub adresu prywatnego i zaimportuj go jako plik.
 
 ## Czasy są złe
 

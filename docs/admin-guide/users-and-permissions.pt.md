@@ -16,6 +16,8 @@ Com o método de autenticação padrão `db`, os utilizadores e os níveis de ac
 
 Os administradores podem criar utilizadores, alterar níveis de acesso, repor palavras-passe e gerir campos de perfil protegidos.
 
+Os administradores de utilizadores não podem editar contas com um nível de acesso superior ao seu.
+
 [Autenticação de base de dados](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Os contactos de áreas e salas podem receber notificações e, dependendo da pol
 
 ## Restringir capacidades
 
-MRBS 1.14.0 inclui definições para restringir:
+MRBS 1.14.2 inclui definições para restringir:
 
 - acesso público;
 - quem pode criar reservas;

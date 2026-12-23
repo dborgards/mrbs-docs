@@ -33,6 +33,10 @@ Tentukan sama ada kegagalan dalam pengendalian sesi atau pengesahan kelayakan. K
 
 Simpan prosedur pemulihan yang berasingan untuk akses pentadbir.
 
+### [Sesi berasaskan kuki](../admin-guide/config-file.md#session-cookie)
+
+Tetapan `$auth['session_cookie']['include_ip']` kini berfungsi. Dengan nilai lalai `true`, pengguna perlu log masuk semula apabila alamat IP berubah. Pilih `false` hanya jika perubahan alamat yang kerap mengganggu akses.
+
 ### [Tetapan semula kata laluan](../authentication/database.md)
 
 Bagi `db`, tetapkan `$url_base` kepada URL awam lengkap dengan protokol, hos dan laluan untuk menetapkan semula kata laluan. Jika tidak, pautan disembunyikan dan permintaan kembali ke halaman log masuk.
@@ -40,6 +44,12 @@ Bagi `db`, tetapkan `$url_base` kepada URL awam lengkap dengan protokol, hos dan
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Mengimport kalendar melalui URL
+
+Gunakan URL HTTP atau HTTPS destinasi akhir. Nama hos mesti merujuk kepada alamat IP awam sahaja dan pelayan web mesti dapat menghubungi hos secara langsung. MRBS tidak mengikuti ubah hala.
+
+Muat turun kalendar daripada intranet atau alamat persendirian dan import sebagai fail.
 
 ## Masa adalah salah
 

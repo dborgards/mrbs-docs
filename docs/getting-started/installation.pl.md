@@ -4,14 +4,14 @@ Instalacja MRBS składa się z trzech elementów: plików aplikacji, tabel bazy 
 
 ## 1. Zainstaluj pliki aplikacji
 
-Pobierz wersję MRBS 1.14.0 i rozpakuj ją poza katalogiem głównym. Opublikuj zawartość katalogu `web/` pod adresem URL, pod którym powinien być dostępny katalog MRBS.
+Pobierz wersję MRBS 1.14.2 i rozpakuj ją poza katalogiem głównym. Opublikuj zawartość katalogu `web/` pod adresem URL, pod którym powinien być dostępny katalog MRBS.
 
 Na przykład:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

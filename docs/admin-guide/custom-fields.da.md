@@ -1,6 +1,6 @@
 # Brugerdefinerede felter
 
-MRBS 1.14.0 kan registrere yderligere databasekolonner og bruge dem som felter til bookinger, lokaler og brugere. Brugerdefinerede felter er derfor udvidelser af databaseskemaet; indstillinger i konfigurationen opretter ikke automatisk kolonner.
+MRBS 1.14.2 kan registrere yderligere databasekolonner og bruge dem som felter til bookinger, lokaler og brugere. Brugerdefinerede felter er derfor udvidelser af databaseskemaet; indstillinger i konfigurationen opretter ikke automatisk kolonner.
 
 !!! warning "Sikkerhedskopi først"
 
@@ -66,7 +66,7 @@ Begge udsagn fungerer med MySQL og PostgreSQL. Bekræft de resulterende definiti
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-I MRBS 1.14.0 bruges databasens standardværdi, når en ny række oprettes. Vælg standardværdierne bevidst, især for obligatoriske felter og afkrydsningsfelter.
+I MRBS 1.14.2 bruges databasens standardværdi, når en ny række oprettes. Vælg standardværdierne bevidst, især for obligatoriske felter og afkrydsningsfelter.
 
 ## Giv feltet en oversat etiket
 

@@ -49,4 +49,4 @@ Hvis en oversættelse mangler, vises siden på engelsk. En oversættelse skal be
 
 ## Omfang
 
-Dette dokumentationstræ er målrettet MRBS 1.14.0. Ændringer, der beskriver en senere udgivelse, skal opdatere det synlige versionsomfang eller udvikles i dokumentationssættet for den pågældende udgivelse.
+Dette dokumentationstræ er målrettet MRBS 1.14.2. Ændringer, der beskriver en senere udgivelse, skal opdatere det synlige versionsomfang eller udvikles i dokumentationssættet for den pågældende udgivelse.

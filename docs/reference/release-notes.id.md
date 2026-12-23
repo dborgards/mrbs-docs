@@ -1,6 +1,21 @@
-# Catatan rilis MRBS 1.14.0
+# Catatan rilis MRBS 1.14.2
 
-[Peningkatan versi](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Peningkatan versi](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Sesi berbasis cookie](../operations/upgrading.md#cookie-upgrade) · MRBS mengabaikan kunci penandatanganan lama yang diketahui umum dan secara bawaan mengikat sesi berbasis cookie ke alamat IP klien.
+- Setiap sesi berbasis cookie mempertahankan waktu kedaluwarsanya sendiri. Menyimpan sesi tidak lagi menambah baris pada tabel `variables`.
+- [Multisite](../operations/multisite.md) · Masukkan satu nama direktori untuk `site`. MRBS mengembalikan HTTP 403 untuk `.`, `..`, atau nama yang memuat `/`, `\`, atau bita nol.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · Secara bawaan, MRBS menyamarkan nama pengguna, kata sandi, kunci penyetelan ulang kata sandi, dan kunci laporan dalam data GET dan POST di log kesalahan.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Mengimpor kalender melalui URL](../operations/upgrading.md#calendar-url) · Gunakan URL HTTP atau HTTPS tujuan akhir. Nama host harus mengarah hanya ke alamat IP publik dan server web harus dapat menjangkau host secara langsung. MRBS tidak mengikuti pengalihan.
+- MRBS memblokir pengalihan ke situs lain melalui tautan masuk yang dimanipulasi.
+- Administrator pengguna tidak dapat menyunting akun dengan tingkat akses yang lebih tinggi dari tingkat aksesnya sendiri.
+- MRBS memeriksa izin untuk menyunting pemesanan asli sebelum mengirimkan rinciannya melalui email. Jika perubahan dibatalkan, notifikasi dalam antrean dihapus.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Pesan impor untuk area baru, ruangan baru, dan jumlah acara kini menggunakan MessageFormatter. Sintaks apostrof ICU juga berfungsi tanpa `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

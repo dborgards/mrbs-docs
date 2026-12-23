@@ -1,6 +1,6 @@
 # 9. Architecture decisions
 
-These records describe decisions visible in MRBS 1.14.0. They document the
+These records describe decisions visible in MRBS 1.14.2. They document the
 current architecture; they are not reconstructed meeting minutes.
 
 ## ADR-001: Server-rendered modular monolith

@@ -1,6 +1,6 @@
 # Medan tersuai
 
-MRBS 1.14.0 boleh menemui lajur pangkalan data tambahan dan menggunakannya sebagai medan untuk tempahan, bilik dan pengguna. Oleh itu, medan tersuai ialah sambungan skema, bukan tetapan yang membuat lajur secara automatik.
+MRBS 1.14.2 boleh menemui lajur pangkalan data tambahan dan menggunakannya sebagai medan untuk tempahan, bilik dan pengguna. Oleh itu, medan tersuai ialah sambungan skema, bukan tetapan yang membuat lajur secara automatik.
 
 !!! warning "Sandarkan diri dahulu"
 
@@ -66,7 +66,7 @@ Kedua-dua pernyataan berfungsi dengan MySQL dan PostgreSQL. Sahkan definisi yang
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-Dalam MRBS 1.14.0, lalai pangkalan data digunakan apabila baris baharu dicipta. Pilih lalai dengan sengaja, terutamanya untuk medan wajib dan kotak pilihan.
+Dalam MRBS 1.14.2, lalai pangkalan data digunakan apabila baris baharu dicipta. Pilih lalai dengan sengaja, terutamanya untuk medan wajib dan kotak pilihan.
 
 ## Berikan medan itu label yang diterjemahkan
 

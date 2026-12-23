@@ -37,6 +37,12 @@ verification. Then check:
 
 Keep a separate recovery procedure for administrator access.
 
+### [Cookie sessions](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` now takes effect. By default (`true`), a
+change of IP address requires a new login. Set it to `false` only if frequent
+address changes disrupt access.
+
 ### [Password reset](../authentication/database.md)
 
 With `db`, password reset requires the full public URL in `$url_base`, including
@@ -46,6 +52,15 @@ reset requests return to login.
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Import a calendar by URL
+
+Use the final HTTP or HTTPS URL. The host must resolve only to public IP
+addresses and the web server must be able to reach it directly. MRBS does not
+follow redirects.
+
+For an intranet calendar or a private address, download the calendar and import
+it as a file.
 
 ## Times are wrong
 

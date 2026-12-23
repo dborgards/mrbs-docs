@@ -20,6 +20,8 @@ sites/
 https://rooms.example.org/?site=example
 ```
 
+`site` 只能指定單一目錄名稱。若值為 `.`、`..`，或名稱包含 `/`、`\` 或空位元組，MRBS 會傳回 HTTP 403。
+
 ## 隔離模型
 
 每個網站至少應使用自己的表前綴：
@@ -43,7 +45,7 @@ $db_tbl_prefix = 'example_';
 - 驗證每個網站上下文中的資訊亭模式和公共報告。
 - 記錄表前綴以避免意外的跨網站維護。
 
-MRBS 1.14.0 整合不支援 WordPress 多網站驗證。
+MRBS 1.14.2 整合不支援 WordPress 多網站驗證。
 
 [密碼重設](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

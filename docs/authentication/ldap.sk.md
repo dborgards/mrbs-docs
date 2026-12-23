@@ -30,7 +30,7 @@ Prihlasovacie meno sa nachádza pomocou nakonfigurovaného používateľského a
 - deaktivovaný účet; a
 - používateľské meno obsahujúce platné iné znaky ako ASCII, ak je to vhodné.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Skupiny a správcovia

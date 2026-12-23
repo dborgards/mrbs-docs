@@ -1,6 +1,6 @@
 # Egyéni mezők
 
-Az MRBS 1.14.0 felismeri a további adatbázis-oszlopokat, és foglalások, szobák vagy felhasználók mezőiként használhatja őket. Az egyéni mezők tehát a séma bővítései, nem pedig az oszlopokat automatikusan létrehozó beállítások.
+Az MRBS 1.14.2 felismeri a további adatbázis-oszlopokat, és foglalások, szobák vagy felhasználók mezőiként használhatja őket. Az egyéni mezők tehát a séma bővítései, nem pedig az oszlopokat automatikusan létrehozó beállítások.
 
 !!! warning "Először vissza"
 
@@ -66,7 +66,7 @@ Mindkét utasítás működik a következőkkel: MySQL és PostgreSQL. A foglal�
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-Az MRBS 1.14.0-s verzióban új sor létrehozásakor az adatbázis alapértelmezett értéke kerül felhasználásra. Az alapértelmezett értékeket tudatosan válassza ki, különösen a kötelező mezők és jelölőnégyzetek esetében.
+Az MRBS 1.14.2-s verzióban új sor létrehozásakor az adatbázis alapértelmezett értéke kerül felhasználásra. Az alapértelmezett értékeket tudatosan válassza ki, különösen a kötelező mezők és jelölőnégyzetek esetében.
 
 ## Adjon a mezőnek lefordított címkét
 

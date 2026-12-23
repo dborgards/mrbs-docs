@@ -172,6 +172,20 @@ Standardmäßig aktualisiert die erste Anfrage nach 24 Stunden das Benutzerprofi
 Das Intervall 0 deaktiviert die Prüfung. Beim internen PHP-Handler entfällt die
 Verschlüsselung der Sitzungsdaten durch MRBS.
 
+### Cookie-Sitzungen {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Wenn `$auth['session_cookie']['secret']` fehlt, leer ist oder noch den alten
+Standardwert hat, erzeugt MRBS beim ersten Zugriff einen zufälligen
+Signaturschlüssel und speichert ihn in der Datenbank. Nach dem Schlüsselwechsel
+müssen sich die Benutzer erneut anmelden.
+
+MRBS berücksichtigt jetzt `$auth['session_cookie']['include_ip']`. Bei der
+Voreinstellung `true` erfordert ein Wechsel der IP-Adresse eine erneute
+Anmeldung. Nur dann auf `false` setzen, wenn häufige Adresswechsel die Nutzung
+beeinträchtigen.
+
 ## Zugriffsregeln
 
 ```php

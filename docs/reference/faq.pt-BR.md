@@ -1,12 +1,12 @@
 # Perguntas frequentes
 
-Este FAQ resume perguntas recorrentes de issues de suporte do MRBS, abertos e encerrados. As respostas foram verificadas para o MRBS 1.14.0; uma solução antiga não é incluída apenas por ter aparecido uma vez em um issue.
+Este FAQ resume perguntas recorrentes de issues de suporte do MRBS, abertos e encerrados. As respostas foram verificadas para o MRBS 1.14.2; uma solução antiga não é incluída apenas por ter aparecido uma vez em um issue.
 
 ## Como este FAQ foi selecionado
 
 A revisão cobriu questões com pelo menos um destes rótulos: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, e `custom view help`.
 
-Em 26 de julho de 2026, somente o rótulo `support request` abrangia 3.076 issues: 1.590 abertos e 1.486 encerrados. Muitos são casos históricos importados, personalizações pontuais, solicitações de recursos ou perguntas sem resposta confirmada. A lista abaixo inclui apenas perguntas recorrentes cujas respostas continuam úteis para a versão 1.14.0. Os links para os issues indicam a origem das informações, mas não substituem a referência da configuração atual.
+Em 26 de julho de 2026, somente o rótulo `support request` abrangia 3.076 issues: 1.590 abertos e 1.486 encerrados. Muitos são casos históricos importados, personalizações pontuais, solicitações de recursos ou perguntas sem resposta confirmada. A lista abaixo inclui apenas perguntas recorrentes cujas respostas continuam úteis para a versão 1.14.2. Os links para os issues indicam a origem das informações, mas não substituem a referência da configuração atual.
 
 ## Instalação e diagnóstico
 
@@ -150,7 +150,7 @@ Consulte [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/
 
 ### O MRBS pode enviar um e-mail para quem fez a reserva cinco minutos antes do início?
 
-Não. O MRBS 1.14.0 pode [enviar notificações por e-mail](../admin-guide/email.md) quando uma reserva é criada, alterada ou excluída. A opção `$mail_settings['booker']` define se quem fez a reserva recebe a notificação, mas não agenda um lembrete antes do início. `$reminders_enabled` e `$reminder_interval` controlam se os usuários podem lembrar os administradores de que há reservas aguardando aprovação e com que frequência.
+Não. O MRBS 1.14.2 pode [enviar notificações por e-mail](../admin-guide/email.md) quando uma reserva é criada, alterada ou excluída. A opção `$mail_settings['booker']` define se quem fez a reserva recebe a notificação, mas não agenda um lembrete antes do início. `$reminders_enabled` e `$reminder_interval` controlam se os usuários podem lembrar os administradores de que há reservas aguardando aprovação e com que frequência.
 
 Para reservas com horário de início, uma tarefa cron personalizada pode verificar a cada minuto quais reservas estão prestes a começar. Processe cada ocorrência de uma série separadamente. Assim que o serviço de e-mail aceitar a mensagem, salve o ID do registro e o horário de início separadamente do campo `reminded`, que o MRBS usa nas aprovações.
 
@@ -176,7 +176,7 @@ Verifique, em ordem:
 
 Use um fuso horário IANA como `Europe/Berlin`. A configuração `$force_strftime` só altera a formatação da data.
 
-[Solução de problemas](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
+[Solução de problemas](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php)
 
 ### Como posso personalizar ou traduzir a página de Ajuda e o texto da interface?
 
@@ -214,7 +214,7 @@ Crie as tabelas de cada site com os scripts de esquema MRBS e aplique seu prefix
 
 Não. Solicitações como inserir texto adicional da sala em um layout de calendário específico, vincular reservas que de outra forma seriam independentes, adicionar níveis de acesso ou substituir a arquitetura do tema podem exigir alterações de código. Antes de aplicar um patch de um problema de suporte:
 
-- verifique se 1.14.0 já possui configuração ou ponto de extensão;
+- verifique se 1.14.2 já possui configuração ou ponto de extensão;
 - manter a alteração fora dos arquivos gerados e do fornecedor;
 - adicione testes para criação, edição, exclusão, privacidade e permissões; e
 - registre a personalização para a próxima atualização.

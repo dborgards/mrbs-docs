@@ -4,16 +4,17 @@
 
 ## Διατηρήστε το λογισμικό ενημερωμένο
 
-Η έκδοση διορθώνει ευπάθειες XSS στα μηνύματα εισαγωγής ημερολογίου και στην προβολή εκτύπωσης του DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · Το MRBS αγνοεί το παλιό, δημοσίως γνωστό κλειδί υπογραφής και συνδέει από προεπιλογή τις συνεδρίες με cookie με τη διεύθυνση IP του πελάτη.
+- **1.14.1** · Το MRBS αποκλείει τις ανακατευθύνσεις σε άλλους ιστότοπους μέσω παραποιημένων συνδέσμων σύνδεσης.
+- **1.14.0** · Η έκδοση διορθώνει ευπάθειες XSS στα μηνύματα εισαγωγής ημερολογίου και στην προβολή εκτύπωσης του DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Αφαιρέστε όλα τα παλιά αντίγραφα του `checklang.php` από τον κατάλογο του ιστοτόπου.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [Σημειώσεις έκδοσης MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [Σημειώσεις έκδοσης MRBS 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Διατηρείτε την PHP, τη βάση δεδομένων, τον διακομιστή ιστού και το λειτουργικό σύστημα σε εκδόσεις που εξακολουθούν να υποστηρίζονται από τους προμηθευτές τους.
 
@@ -51,10 +52,13 @@
 ## Καταγραφή
 
 Καταγράφετε τα λειτουργικά σφάλματα χωρίς διαπιστευτήρια ή ιδιωτικό περιεχόμενο κρατήσεων. Η καταγραφή διαπιστευτηρίων είναι απενεργοποιημένη από προεπιλογή και πρέπει να παραμείνει έτσι:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+Από προεπιλογή, το MRBS αποκρύπτει ονόματα χρηστών, κωδικούς πρόσβασης και κλειδιά επαναφοράς κωδικού και αναφορών στα δεδομένα GET και POST του αρχείου καταγραφής σφαλμάτων.
 
 ## Ανασκόπηση ρουτίνας
 

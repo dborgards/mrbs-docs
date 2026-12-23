@@ -33,6 +33,10 @@ Selvitä, onko vika istunnon käsittelyssä vai valtuustietojen tarkistuksessa. 
 
 Pidä erillinen palautusmenettely järjestelmänvalvojan pääsyä varten.
 
+### [Evästeistunnot](../admin-guide/config-file.md#session-cookie)
+
+Asetus `$auth['session_cookie']['include_ip']` toimii nyt. Oletusarvolla `true` IP-osoitteen muutos edellyttää uutta kirjautumista. Valitse `false` vain, jos usein vaihtuva osoite hankaloittaa käyttöä.
+
 ### [Salasanan palautus](../authentication/database.md)
 
 Kun käytössä on `db`, salasanan palautus edellyttää, että `$url_base` sisältää koko julkisen URL-osoitteen protokollasta palvelinnimeen ja polkuun. Muuten linkki piilotetaan ja pyynnöt ohjataan kirjautumissivulle.
@@ -40,6 +44,12 @@ Kun käytössä on `db`, salasanan palautus edellyttää, että `$url_base` sis�
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Kalenterin tuonti URL-osoitteesta
+
+Käytä lopullista HTTP- tai HTTPS-osoitetta. Palvelinnimi saa viitata vain julkisiin IP-osoitteisiin, ja verkkopalvelimen on saatava suora yhteys kohteeseen. MRBS ei seuraa uudelleenohjauksia.
+
+Lataa intranetissä tai yksityisessä osoitteessa oleva kalenteri ja tuo se tiedostona.
 
 ## Ajat ovat väärässä
 

@@ -29,7 +29,7 @@ Onarpena gaituta dagoenean, administratzaile arduradunek erreserbak berrikusten 
 
 ## Administratzailearen portaera
 
-Administratzaileek politika batzuen salbuespena izan ohi dute. MRBS 1.14.0 bertsioak administratzaileek ere erreserba-politika bete behar izatea ezartzeko aukera du.
+Administratzaileek politika batzuen salbuespena izan ohi dute. MRBS 1.14.2 bertsioak administratzaileek ere erreserba-politika bete behar izatea ezartzeko aukera du.
 
 Erabili hau politikak erosotasun-arau bat baino funtzionamendu- edo segurtasun-murriztapen erreala adierazten duenean.
 

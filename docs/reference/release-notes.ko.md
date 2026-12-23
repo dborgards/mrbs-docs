@@ -1,6 +1,21 @@
-# MRBS 1.14.0 릴리스 노트
+# MRBS 1.14.2 릴리스 노트
 
-[업그레이드 중](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[업그레이드 중](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [쿠키 기반 세션](../operations/upgrading.md#cookie-upgrade) · MRBS는 기존에 공개된 서명 키를 무시하며 기본적으로 쿠키 세션을 클라이언트 IP 주소에 연결합니다.
+- 각 쿠키 세션은 자체 만료 시간을 유지합니다. 세션을 저장할 때마다 `variables` 테이블에 행이 추가되던 문제가 해결되었습니다.
+- [Multisite](../operations/multisite.md) · `site`에는 디렉터리 이름 하나만 지정하세요. `.`, `..` 또는 `/`, `\`, 널 바이트가 포함된 이름을 지정하면 MRBS가 HTTP 403을 반환합니다.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · 기본적으로 MRBS는 오류 로그의 GET 및 POST 데이터에서 사용자 이름, 비밀번호, 비밀번호 재설정 키와 보고서 키를 가립니다.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [URL로 캘린더 가져오기](../operations/upgrading.md#calendar-url) · 최종 HTTP 또는 HTTPS URL을 사용하세요. 호스트 이름은 공인 IP 주소로만 확인되어야 하며 웹 서버에서 호스트에 직접 연결할 수 있어야 합니다. MRBS는 리디렉션을 따르지 않습니다.
+- MRBS는 조작된 로그인 링크를 통해 다른 사이트로 리디렉션되는 것을 차단합니다.
+- 사용자 관리자는 자신보다 접근 권한 수준이 높은 계정을 편집할 수 없습니다.
+- MRBS는 이메일로 세부 정보를 보내기 전에 원래 예약을 수정할 권한이 있는지 확인합니다. 변경 사항이 롤백되면 전송 대기 중인 알림을 삭제합니다.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · 캘린더를 가져올 때 새 구역과 회의실, 일정 수에 관한 메시지에 MessageFormatter를 사용합니다. `intl` 없이도 ICU 아포스트로피 구문을 사용할 수 있습니다.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

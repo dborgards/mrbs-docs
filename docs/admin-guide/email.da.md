@@ -4,7 +4,7 @@ MRBS kan underrette administratorer, kontaktpersoner for lokaler, den der har op
 
 ## Vælg en afsendelsesmetode
 
-MRBS 1.14.0 understøtter PHP mail, Sendmail, qmail og SMTP. SMTP er normalt den nemmeste løsning at diagnosticere og sikre.
+MRBS 1.14.2 understøtter PHP mail, Sendmail, qmail og SMTP. SMTP er normalt den nemmeste løsning at diagnosticere og sikre.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Du kan uafhængigt aktivere beskeder for nye, ændrede og slettede reservationer.
+
+MRBS kontrollerer retten til at redigere den oprindelige reservation, før der sendes oplysninger via e-mail. Hvis ændringen rulles tilbage, slettes ventende meddelelser.
 
 ## Beskedens indhold
 

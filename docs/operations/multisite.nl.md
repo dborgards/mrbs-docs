@@ -20,6 +20,8 @@ Sites worden geselecteerd met behulp van de queryreeks:
 https://rooms.example.org/?site=example
 ```
 
+Geef voor `site` één mapnaam op. MRBS retourneert HTTP 403 bij `.`, `..` of namen met `/`, `\` of een nulbyte.
+
 ## Isolatiemodel
 
 Elke site moet minimaal zijn eigen tabelvoorvoegsel gebruiken:
@@ -43,7 +45,7 @@ Siteconfiguratie kan ook thema-, authenticatie-, e-mail- en andere instellingen 
 - Controleer de kioskmodus en openbare rapporten in elke sitecontext.
 - Documenteer tabelvoorvoegsels om onbedoeld onderhoud tussen locaties te voorkomen.
 
-WordPress multisite-authenticatie wordt niet ondersteund door de MRBS 1.14.0-integratie.
+WordPress multisite-authenticatie wordt niet ondersteund door de MRBS 1.14.2-integratie.
 
 [Wachtwoord opnieuw instellen](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

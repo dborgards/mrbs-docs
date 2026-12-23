@@ -29,7 +29,7 @@ Wanneer goedkeuring is ingeschakeld, beoordelen verantwoordelijke beheerders boe
 
 ## Beheerdergedrag
 
-Beheerders omzeilen traditioneel bepaalde beleidsregels. MRBS 1.14.0 bevat een configuratie om van beheerders te eisen dat ze zich ook aan het boekingsbeleid houden.
+Beheerders omzeilen traditioneel bepaalde beleidsregels. MRBS 1.14.2 bevat een configuratie om van beheerders te eisen dat ze zich ook aan het boekingsbeleid houden.
 
 Gebruik dit wanneer beleid een echte operationele of veiligheidsbeperking vertegenwoordigt in plaats van een gemaksregel.
 

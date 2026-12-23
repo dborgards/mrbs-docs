@@ -20,6 +20,8 @@ Site-urile sunt selectate folosind șirul de interogare:
 https://rooms.example.org/?site=example
 ```
 
+Indicați un singur nume de director pentru `site`. MRBS returnează HTTP 403 pentru `.`, `..` sau nume care conțin `/`, `\` ori un octet nul.
+
 ## Model de izolare
 
 Fiecare site ar trebui să folosească cel puțin propriul prefix de tabel:
@@ -43,7 +45,7 @@ Configurarea site-ului poate suprascrie, de asemenea, tema, autentificarea, e-ma
 - Verificați modul chioșc și rapoartele publice în contextul fiecărui site.
 - Prefixele tabelului de documente pentru a evita întreținerea accidentală între site-uri.
 
-Autentificarea multisite WordPress nu este acceptată de integrarea MRBS 1.14.0.
+Autentificarea multisite WordPress nu este acceptată de integrarea MRBS 1.14.2.
 
 [Resetarea parolei](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

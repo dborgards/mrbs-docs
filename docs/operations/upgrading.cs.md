@@ -14,9 +14,24 @@ Aktualizaci MRBS plánujte jako změnu aplikace i databáze.
 
     Nepřepisujte stávající instalaci s předpokladem, že místní změny zůstanou zachovány. Porovnejte svou konfiguraci s novou ukázkou a znovu do ní přeneste záměrné úpravy.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Poznámky k vydání MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Poznámky k vydání MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Relace s cookies](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Pokud `$auth['session_cookie']['secret']` chybí, je prázdný nebo má původní výchozí hodnotu, MRBS vygeneruje náhodný podpisový klíč a uloží ho do databáze. Uživatelé se musí znovu přihlásit.
+- Volba `$auth['session_cookie']['include_ip']` nyní funguje. Při výchozím nastavení `true` vyžaduje změna IP adresy nové přihlášení. Hodnotu `false` zvolte jen tehdy, pokud časté změny adresy komplikují přístup.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Import kalendáře z URL**
+
+Použijte konečnou adresu URL s protokolem HTTP nebo HTTPS. Název hostitele musí odkazovat pouze na veřejné IP adresy a webový server se k němu musí připojit přímo. MRBS nesleduje přesměrování.
+
+Kalendář z intranetu nebo soukromé adresy stáhněte a importujte jako soubor.
+
+## 1.13.x → 1.14.0
 
 - Odstraňte z webového adresáře staré kopie `checklang.php`. Spusťte [`check_language.php`](../admin-guide/text-and-translations.md) na testovací kopii. Přístup mají jen správci uvedení v `$auth['check_language_users']`.
 - Metoda [`config`](../authentication/index.md) už neobsahuje ukázkové účty. V souboru `config.inc.php` nastavte vlastní uživatele v `$auth['user']`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Nahraďte soubory aplikace
 
-Nainstalujte čistou kopii nové verze. Přeneste pouze soubory konkrétní instalace, nikoli staré soubory aplikace.
+Obsah `web/` nainstalujte do nového adresáře. Při přepsání starého mohou zůstat zastaralé soubory.
 
 Zejména:
 

@@ -49,4 +49,4 @@ Wanneer een vertaling ontbreekt, valt de site terug naar het Engels. Een vertali
 
 ## Reikwijdte
 
-Deze documentatieboom richt zich op MRBS 1.14.0. Wijzigingen die een latere release beschrijven, moeten het zichtbare versiebereik bijwerken of worden ontwikkeld in de documentatieset voor die release.
+Deze documentatieboom richt zich op MRBS 1.14.2. Wijzigingen die een latere release beschrijven, moeten het zichtbare versiebereik bijwerken of worden ontwikkeld in de documentatieset voor die release.

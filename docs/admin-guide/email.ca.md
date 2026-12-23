@@ -4,7 +4,7 @@ MRBS pot notificar els administradors, els contactes de les aules, els creadors 
 
 ## Selecció del sistema d'enviament
 
-MRBS 1.14.0 admet PHP mail, Sendmail, qmail i SMTP. Normalment, SMTP és l'opció més fàcil de diagnosticar i protegir.
+MRBS 1.14.2 admet PHP mail, Sendmail, qmail i SMTP. Normalment, SMTP és l'opció més fàcil de diagnosticar i protegir.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Podeu activar els missatges de manera independent per a les reserves noves, modificades i suprimides.
+
+MRBS comprova el permís per editar la reserva original abans d’enviar-ne detalls per correu. Si es desfà l’operació, descarta les notificacions pendents.
 
 ## Contingut del missatge
 

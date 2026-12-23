@@ -4,14 +4,14 @@ MRBS-asennuksessa on kolme osaa: sovellustiedostot, tietokantataulukot ja sivust
 
 ## 1. Asenna sovellustiedostot
 
-Lataa MRBS 1.14.0 ja pura se verkkopalvelimen julkisen hakemiston ulkopuolelle. Julkaise `web/`-hakemiston sisältö URL-osoitteessa, jossa MRBS:n on tarkoitus olla käytettävissä.
+Lataa MRBS 1.14.2 ja pura se verkkopalvelimen julkisen hakemiston ulkopuolelle. Julkaise `web/`-hakemiston sisältö URL-osoitteessa, jossa MRBS:n on tarkoitus olla käytettävissä.
 
 Esimerkiksi:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

@@ -1,6 +1,6 @@
 # Mukautetut kentät
 
-MRBS 1.14.0 tunnistaa tietokantatauluihin lisätyt sarakkeet ja voi käyttää niitä varausten, huoneiden ja käyttäjien kenttinä. Mukautetut kentät ovat siis tietokantaskeeman laajennuksia, eivät asetuksia, jotka loisivat sarakkeet automaattisesti.
+MRBS 1.14.2 tunnistaa tietokantatauluihin lisätyt sarakkeet ja voi käyttää niitä varausten, huoneiden ja käyttäjien kenttinä. Mukautetut kentät ovat siis tietokantaskeeman laajennuksia, eivät asetuksia, jotka loisivat sarakkeet automaattisesti.
 
 !!! warning "Varmuuskopioi ensin"
 
@@ -66,7 +66,7 @@ Molemmat lauseet toimivat MySQL:ssä ja PostgreSQL:ssä. Tarkista kummankin taul
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-MRBS 1.14.0:ssa tietokannan oletusarvoa käytetään, kun uusi rivi luodaan. Valitse oletusarvot tarkoituksella, erityisesti pakollisille kentille ja valintaruuduille.
+MRBS 1.14.2:ssa tietokannan oletusarvoa käytetään, kun uusi rivi luodaan. Valitse oletusarvot tarkoituksella, erityisesti pakollisille kentille ja valintaruuduille.
 
 ## Anna kentälle käännetty otsikko
 

@@ -16,6 +16,8 @@ Med standardmetoden `db` gemmes brugere og adgangsniveauer i MRBS-databasen og a
 
 Administratorer kan oprette brugere, ændre adgangsniveauer, nulstille adgangskoder og administrere beskyttede profilfelter.
 
+Brugeradministratorer kan ikke redigere konti med et højere adgangsniveau end deres eget.
+
 [Databaseautentificering](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Område- og lokalekontakter kan modtage meddelelser og, afhængigt af reglerne, 
 
 ## Begræns rettigheder
 
-MRBS 1.14.0 indeholder indstillinger for begrænsning af:
+MRBS 1.14.2 indeholder indstillinger for begrænsning af:
 
 - offentlig adgang;
 - hvem kan oprette bookinger;

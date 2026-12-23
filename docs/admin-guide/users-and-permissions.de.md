@@ -18,6 +18,9 @@ MRBS-Datenbank und werden über die Benutzerverwaltung gepflegt.
 Administratoren können Benutzer anlegen, Stufen ändern, Passwörter zurücksetzen
 und geschützte Profilfelder verwalten.
 
+Wer Benutzerkonten verwaltet, kann nur Konten bis zur eigenen Zugriffsstufe
+bearbeiten.
+
 [Datenbank-Authentifizierung](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -39,7 +42,7 @@ delegieren, ohne systemweite Administration zu vergeben.
 
 ## Möglichkeiten einschränken
 
-MRBS 1.14.0 bietet Einstellungen zur Einschränkung von:
+MRBS 1.14.2 bietet Einstellungen zur Einschränkung von:
 
 - öffentlichem Zugriff;
 - Berechtigung zum Erstellen von Buchungen;

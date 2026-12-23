@@ -4,14 +4,14 @@ En MRBS-installation består af tre dele: applikationsfiler, databasetabeller og
 
 ## 1. Installer programfilerne
 
-Download MRBS 1.14.0, og pak udgivelsen ud uden for webroden. Gør indholdet af mappen `web/` tilgængeligt på den URL, hvor MRBS skal kunne åbnes.
+Download MRBS 1.14.2, og pak udgivelsen ud uden for webroden. Gør indholdet af mappen `web/` tilgængeligt på den URL, hvor MRBS skal kunne åbnes.
 
 For eksempel:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

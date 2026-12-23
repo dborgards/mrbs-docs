@@ -49,4 +49,4 @@ Quan falta una traducció, el lloc recorre a l'anglès. Les traduccions han de c
 
 ## Àmbit
 
-Aquest arbre de documentació correspon a MRBS 1.14.0. Els canvis que descriguin una versió posterior han d'actualitzar l'abast de versió visible o desenvolupar-se en el conjunt de documentació d'aquella versió.
+Aquest arbre de documentació correspon a MRBS 1.14.2. Els canvis que descriguin una versió posterior han d'actualitzar l'abast de versió visible o desenvolupar-se en el conjunt de documentació d'aquella versió.

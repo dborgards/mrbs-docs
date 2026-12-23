@@ -6,7 +6,7 @@ hide:
 
 # Møterom, uten papirstien
 
-MRBS er en gratis, nettbasert applikasjon for bestilling av møterom og andre delte ressurser. Denne håndboken dekker **MRBS 1.14.0**.
+MRBS er en gratis, nettbasert applikasjon for bestilling av møterom og andre delte ressurser. Denne håndboken dekker **MRBS 1.14.2**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS er en gratis, nettbasert applikasjon for bestilling av møterom og andre de
 
     1. Les [oppgraderingsguiden](operations/upgrading.md).
     2. Sikkerhetskopier både databasen og konfigurasjonen.
-    3. Se gjennom [versjonsnotatene for 1.14.0](reference/release-notes.md).
+    3. Se gjennom [versjonsnotatene for 1.14.2](reference/release-notes.md).
 
 === "Må konfigurere noe"
 
@@ -64,7 +64,7 @@ MRBS er en gratis, nettbasert applikasjon for bestilling av møterom og andre de
 
 !!! info "Utgivelsesspesifikk dokumentasjon"
 
-    Denne håndboken beskriver MRBS 1.14.0. Innstillinger og oppførsel på utviklingsgrenen eller i eldre utgivelser kan variere.
+    Denne håndboken beskriver MRBS 1.14.2. Innstillinger og oppførsel på utviklingsgrenen eller i eldre utgivelser kan variere.
 
 ## Hva MRBS gir
 

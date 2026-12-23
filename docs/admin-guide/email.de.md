@@ -5,7 +5,7 @@ MRBS kann Administratoren, Raumkontakte, Ersteller und weitere Empfänger über
 
 ## Backend wählen
 
-MRBS 1.14.0 unterstützt PHP-Mail, Sendmail, qmail und SMTP. SMTP ist meist am
+MRBS 1.14.2 unterstützt PHP-Mail, Sendmail, qmail und SMTP. SMTP ist meist am
 einfachsten zu diagnostizieren und abzusichern.
 
 ```php
@@ -40,6 +40,10 @@ $mail_settings['booker'] = true;
 
 Nachrichten für neue, geänderte und gelöschte Buchungen lassen sich getrennt
 aktivieren.
+
+MRBS prüft die Berechtigung zum Bearbeiten der ursprünglichen Buchung, bevor es
+Details per E-Mail verschickt. Wird die Änderung zurückgerollt, verwirft MRBS
+die vorgemerkten Benachrichtigungen.
 
 ## Nachrichteninhalt
 

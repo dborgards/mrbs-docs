@@ -55,7 +55,20 @@ $vocab_override['en']['type_not_allowed'] =
     'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
+### MessageFormatter · iCalendar {#calendar-messages}
+
+Poruke pri uvozu o novim oblastima, sobama i broju događaja sada koriste MessageFormatter. ICU sintaksa za apostrofe radi i bez `intl`.
+
+```php
+$vocab_override['en']['creating_new_area'] = "Adding area ''{area}''";
+$vocab_override['en']['creating_new_room'] = "Adding room ''{room}''";
+$vocab_override['en']['events_imported'] =
+    '{n, plural, one {# event imported} other {# events imported}}';
+$vocab_override['en']['events_not_imported'] =
+    '{n, plural, one {# event not imported} other {# events not imported}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/message_formatter_categories.php)
 
 ## Izaberite jezik za izvršavanje
 
@@ -116,7 +129,7 @@ $auth['check_language_users'] = ['alice', 'bob'];
 
 Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/check_language.php) · `https://example.org/mrbs/check_language.php`
 
 Izaberite jezik i probno pokrenite ažuriranje datoteka bez upisa. Proverite da li ima duplih ključeva pre čuvanja izmena. Ažuriranje čuva original kao `lang.xx.old`.
 

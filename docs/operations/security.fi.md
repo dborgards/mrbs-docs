@@ -4,16 +4,17 @@ Tietoturva muodostuu verkkopalvelimen, PHP:n, tietokannan, MRBS-määritysten ja
 
 ## Pidä ohjelmisto ajan tasalla
 
-Versio korjaa XSS-haavoittuvuuksia kalenterin tuontiviesteissä ja DataTables-tulostusnäkymässä.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS ohittaa vanhan, yleisesti tunnetun allekirjoitusavaimen ja sitoo evästeistunnot oletuksena asiakkaan IP-osoitteeseen.
+- **1.14.1** · MRBS estää muokattujen kirjautumislinkkien kautta tehdyt uudelleenohjaukset muille sivustoille.
+- **1.14.0** · Versio korjaa XSS-haavoittuvuuksia kalenterin tuontiviesteissä ja DataTables-tulostusnäkymässä.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Poista tiedoston `checklang.php` vanhat kopiot verkkohakemistosta.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0:n julkaisutiedot](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [MRBS 1.14.2:n julkaisutiedot](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Pidä PHP, tietokanta, verkkopalvelin ja käyttöjärjestelmä valmistajiensa tuetun elinkaaren piirissä.
 
@@ -51,10 +52,13 @@ Käytä `$auth['deny_public_access']`, kun kaikki käyttöoikeudet edellyttävä
 ## Kirjaaminen
 
 Kirjaa toimintavirheet lokiin ilman tunnistetietoja tai yksityistä varaussisältöä. Tunnistetietojen kirjaaminen on oletuksena poistettu käytöstä, ja sen pitäisi pysyä poissa käytöstä:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+MRBS peittää oletuksena virhelokin GET- ja POST-tiedoista käyttäjänimet, salasanat sekä salasanan palautusavaimet ja raporttiavaimet.
 
 ## Säännöllinen tarkistus
 

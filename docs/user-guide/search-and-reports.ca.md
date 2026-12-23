@@ -19,7 +19,7 @@ Els informes es poden filtrar per:
 - descripció o altres camps de reserva; i
 - camps personalitzats afegits a la base de dades.
 
-El període d'informe predeterminat és de 60 dies a MRBS 1.14.0.
+El període d'informe predeterminat és de 60 dies a MRBS 1.14.2.
 
 ## Exportació
 

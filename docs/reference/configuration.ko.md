@@ -1,6 +1,6 @@
 # 설정 참조
 
-이 페이지는 일반적인 작업을 MRBS 1.14.0의 관련 설정 그룹에 매핑합니다. 신뢰할 수 있는 기본값과 자세한 설명은 1.14.0 릴리스의 `web/systemdefaults.inc.php` 및 `web/areadefaults.inc.php`에 남아 있습니다.
+이 페이지는 일반적인 작업을 MRBS 1.14.2의 관련 설정 그룹에 매핑합니다. 신뢰할 수 있는 기본값과 자세한 설명은 1.14.2 릴리스의 `web/systemdefaults.inc.php` 및 `web/areadefaults.inc.php`에 남아 있습니다.
 
 ## 핵심 설정
 
@@ -50,6 +50,9 @@
 | `db` · 비밀번호 재설정 | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['secret'] = ''` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['include_ip'] = true` |
+| [GET / POST](../operations/security.md#credentials) | `$auth['log_credentials'] = false` |
 | [`config`](../authentication/index.md) | `$auth['user'] = []` |
 | [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
 | [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |

@@ -50,7 +50,7 @@ Ezabatu probako erreserba egiaztapena amaitzen denean.
 
 Administratzaile gisa, ireki **Laguntza** eta berretsi:
 
-- MRBS 1.14.0 bertsioaren berri ematen du;
+- MRBS 1.14.2 bertsioaren berri ematen du;
 - espero den datu-base sistema konektatuta dago;
 - nahi diren autentifikazio- eta saio-metodoak aktibo daude;
 - zerbitzariaren ordua eta baliabidearen ordu-zona zuzenak dira; eta

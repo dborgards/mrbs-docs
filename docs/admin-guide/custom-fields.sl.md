@@ -1,6 +1,6 @@
 # Polja po meri
 
-MRBS 1.14.0 lahko zazna dodatne stolpce podatkovne zbirke in jih uporabi kot polja rezervacij, sob in uporabnikov. Polja po meri so zato razširitev sheme, ne nastavitve, ki bi samodejno ustvarile stolpce.
+MRBS 1.14.2 lahko zazna dodatne stolpce podatkovne zbirke in jih uporabi kot polja rezervacij, sob in uporabnikov. Polja po meri so zato razširitev sheme, ne nastavitve, ki bi samodejno ustvarile stolpce.
 
 !!! warning »Najprej varnostno kopiraj«
 
@@ -66,7 +66,7 @@ Oba stavka delujeta z MySQL in PostgreSQL. Preverite dobljene definicije v obeh 
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-V MRBS 1.14.0 je privzeta baza podatkov uporabljena, ko je ustvarjena nova vrstica. Premišljeno izberite privzete vrednosti, zlasti za obvezna polja in potrditvena polja.
+V MRBS 1.14.2 je privzeta baza podatkov uporabljena, ko je ustvarjena nova vrstica. Premišljeno izberite privzete vrednosti, zlasti za obvezna polja in potrditvena polja.
 
 ## Polju dajte prevedeno oznako
 

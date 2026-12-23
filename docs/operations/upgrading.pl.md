@@ -14,9 +14,24 @@ Traktuj aktualizację MRBS jako zaplanowaną zmianę zarówno aplikacji, jak i b
 
     Nie nadpisuj instalacji i załóż, że lokalne zmiany zostaną zachowane. Porównaj swoją konfigurację z nowym przykładem i ponownie zastosuj celowe zastąpienia.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS Informacje o wersji 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS Informacje o wersji 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sesje oparte na plikach cookie](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Jeśli `$auth['session_cookie']['secret']` nie jest ustawiony, jest pusty lub ma dawną wartość domyślną, MRBS generuje losowy klucz do podpisywania i zapisuje go w bazie danych. Użytkownicy muszą zalogować się ponownie.
+- Opcja `$auth['session_cookie']['include_ip']` już działa. Przy wartości domyślnej `true` zmiana adresu IP wymaga ponownego logowania. Wybierz `false` tylko wtedy, gdy częste zmiany adresu utrudniają dostęp.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Import kalendarza z adresu URL**
+
+Użyj docelowego adresu URL HTTP lub HTTPS. Nazwa hosta musi wskazywać wyłącznie publiczne adresy IP, a serwer WWW musi mieć z nim bezpośrednie połączenie. MRBS nie podąża za przekierowaniami.
+
+Pobierz kalendarz z intranetu lub adresu prywatnego i zaimportuj go jako plik.
+
+## 1.13.x → 1.14.0
 
 - Usuń z katalogu witryny wszystkie stare kopie `checklang.php`. Uruchom [`check_language.php`](../admin-guide/text-and-translations.md) na kopii testowej. Dostęp mają tylko administratorzy wymienieni w `$auth['check_language_users']`.
 - Metoda [`config`](../authentication/index.md) nie zawiera już przykładowych kont. Zdefiniuj własnych użytkowników w `$auth['user']` w pliku `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Zamień pliki aplikacji
 
-Zainstaluj czystą kopię nowej wersji. Przenoś pliki specyficzne dla witryny, a nie stare pliki aplikacji.
+Zainstaluj zawartość `web/` w nowym katalogu. Nadpisanie starego może pozostawić nieaktualne pliki.
 
 Zwłaszcza:
 

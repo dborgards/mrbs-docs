@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 A primeira solicitação após 24 horas atualiza o perfil. O intervalo 0 desativa essa verificação. Com o manipulador interno do PHP, o MRBS não criptografa as sessões.
 
+### Sessões com cookies {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Se `$auth['session_cookie']['secret']` estiver ausente, vazio ou com o antigo valor padrão, o MRBS gera uma chave de assinatura aleatória e a armazena no banco de dados. Os usuários precisam entrar novamente.
+
+A opção `$auth['session_cookie']['include_ip']` agora funciona. Com o valor padrão (`true`), uma mudança de endereço IP exige um novo login. Use `false` apenas se as mudanças frequentes prejudicarem o acesso.
+
 ## Controle de acesso
 
 As configurações em `$auth` controlam a visibilidade pública e o comportamento de reserva privilegiada:

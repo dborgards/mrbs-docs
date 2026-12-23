@@ -30,7 +30,7 @@ LDAP のパスワード認証には、既定で LDAPS または StartTLS が必�
 - 無効化されたアカウント。
 - 有効な非 ASCII 文字を含むユーザー名 (該当する場合)。
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## グループと管理者

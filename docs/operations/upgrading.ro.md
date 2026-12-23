@@ -14,9 +14,24 @@ Tratați actualizarea MRBS ca pe o modificare atât a aplicației, cât și a ba
 
     Nu suprascrieți instalarea și presupuneți că modificările locale vor supraviețui. Comparați configurația dvs. cu noul eșantion și aplicați din nou modificările intenționate.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Note de lansare pentru MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Note de lansare pentru MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sesiuni cu module cookie](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Dacă `$auth['session_cookie']['secret']` lipsește, este gol sau păstrează vechea valoare implicită, MRBS generează o cheie de semnare aleatorie și o stochează în baza de date. Utilizatorii trebuie să se autentifice din nou.
+- Opțiunea `$auth['session_cookie']['include_ip']` funcționează acum. Cu valoarea implicită `true`, schimbarea adresei IP impune o nouă autentificare. Alegeți `false` doar dacă schimbările frecvente îngreunează accesul.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Importul unui calendar prin URL**
+
+Folosiți adresa URL finală HTTP sau HTTPS. Numele gazdei trebuie să indice exclusiv adrese IP publice, iar serverul web trebuie să poată contacta direct gazda. MRBS nu urmează redirecționările.
+
+Pentru un calendar din intranet sau de la o adresă privată, descărcați calendarul și importați-l ca fișier.
+
+## 1.13.x → 1.14.0
 
 - Ștergeți toate copiile vechi ale fișierului `checklang.php` din directorul web. Rulați [`check_language.php`](../admin-guide/text-and-translations.md) pe o copie de test. Numai administratorii enumerați în `$auth['check_language_users']` au acces.
 - Metoda [`config`](../authentication/index.md) nu mai include conturi de exemplu. Definiți utilizatorii proprii în `$auth['user']` din fișierul `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Înlocuiți fișierele aplicației
 
-Instalați o copie curată a noii ediții. Transferați fișiere specifice site-ului, nu fișiere de aplicații vechi.
+Instalați conținutul `web/` într-un director nou. Suprascrierea celui vechi poate lăsa fișiere învechite.
 
 În special:
 

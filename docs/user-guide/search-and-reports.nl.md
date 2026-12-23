@@ -19,7 +19,7 @@ Rapporten kunnen worden gefilterd op:
 - beschrijving of andere boekingsvelden; en
 - aangepaste velden toegevoegd aan de database.
 
-De standaardrapportperiode is 60 dagen in MRBS 1.14.0.
+De standaardrapportperiode is 60 dagen in MRBS 1.14.2.
 
 ## Exporteren
 

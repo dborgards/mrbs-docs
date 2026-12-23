@@ -1,6 +1,6 @@
 # 要求
 
-MRBS 1.14.0 是使用 MySQL、MariaDB 或 PostgreSQL 的 PHP 應用程式。安裝前請準備好 Web 伺服器和資料庫。
+MRBS 1.14.2 是使用 MySQL、MariaDB 或 PostgreSQL 的 PHP 應用程式。安裝前請準備好 Web 伺服器和資料庫。
 
 ## 支援平台
 
@@ -16,9 +16,9 @@ MRBS可以在PHP支援的任何Web伺服器上運行。 Apache、帶有 PHP-FPM 
 
 !!! note “版本範圍”
 
-    這些是隨 MRBS 1.14.0 發布的要求。您的作業系統和資料庫供應商可能會強制實施更新的支援版本。
+    這些是隨 MRBS 1.14.2 發布的要求。您的作業系統和資料庫供應商可能會強制實施更新的支援版本。
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/AUTHENTICATION.md)
 
 ## PHP 擴展
 

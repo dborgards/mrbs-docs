@@ -29,7 +29,7 @@ Ketika persetujuan diaktifkan, administrator yang bertanggung jawab meninjau pem
 
 ## Perilaku administrator
 
-Administrator biasanya mengabaikan beberapa kebijakan. MRBS 1.14.0 mencakup konfigurasi yang mengharuskan administrator mematuhi kebijakan pemesanan juga.
+Administrator biasanya mengabaikan beberapa kebijakan. MRBS 1.14.2 mencakup konfigurasi yang mengharuskan administrator mematuhi kebijakan pemesanan juga.
 
 Gunakan ini ketika kebijakan mewakili kendala operasional atau keselamatan yang nyata dan bukan aturan kenyamanan.
 

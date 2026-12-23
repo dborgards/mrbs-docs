@@ -4,16 +4,17 @@ Varnost sistema je odvisna od spletnega strežnika, PHP, podatkovne zbirke, konf
 
 ## Naj bo programska oprema posodobljena
 
-Ta različica odpravlja ranljivosti XSS v sporočilih pri uvozu koledarja in v pogledu za tiskanje v DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS prezre stari javno znani podpisni ključ in seje s piškotki privzeto poveže z naslovom IP odjemalca.
+- **1.14.1** · MRBS preprečuje preusmeritve na druga spletna mesta prek prirejenih povezav za prijavo.
+- **1.14.0** · Ta različica odpravlja ranljivosti XSS v sporočilih pri uvozu koledarja in v pogledu za tiskanje v DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Iz spletnega imenika odstranite stare kopije datoteke `checklang.php`.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [MRBS Opombe ob izdaji 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [MRBS Opombe ob izdaji 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Ohranite PHP, bazo podatkov, spletni strežnik in operacijski sistem znotraj podprtih življenjskih ciklov prodajalca.
 
@@ -51,10 +52,13 @@ Ne izpostavljajte testnih pripomočkov, skriptov SQL, varnostnih kopij, dnevniko
 ## Sečnja
 
 Beležite operativne napake brez poverilnic ali vsebine zasebne rezervacije. Beleženje poverilnic je privzeto onemogočeno in mora ostati onemogočeno:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+MRBS v dnevniku napak privzeto prikrije uporabniška imena, gesla ter ključe za ponastavitev gesel in poročila v podatkih GET in POST.
 
 ## Rutinski pregled
 

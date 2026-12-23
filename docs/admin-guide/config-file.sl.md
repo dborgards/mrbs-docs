@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 Prva zahteva po 24 urah osveži profil. Interval 0 izklopi osveževanje. Z notranjim upravljalnikom PHP sistem MRBS ne šifrira sej.
 
+### Seje s piškotki {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Če `$auth['session_cookie']['secret']` manjka, je prazen ali ima staro privzeto vrednost, MRBS ustvari naključen podpisni ključ in ga shrani v zbirko podatkov. Uporabniki se morajo znova prijaviti.
+
+Nastavitev `$auth['session_cookie']['include_ip']` zdaj deluje. Pri privzeti vrednosti `true` sprememba naslova IP zahteva ponovno prijavo. Izberite `false` le, če pogoste spremembe naslova ovirajo dostop.
+
 ## Nadzor dostopa
 
 Nastavitve pod `$auth` nadzorujejo javno vidnost in privilegirano vedenje pri rezervaciji:

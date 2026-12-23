@@ -30,7 +30,7 @@ Numele de autentificare este localizat folosind atributul utilizatorului configu
 - un cont dezactivat; şi
 - un nume de utilizator care conține caractere valide non-ASCII, dacă este cazul.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grupuri și administratori

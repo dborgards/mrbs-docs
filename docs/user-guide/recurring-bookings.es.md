@@ -34,7 +34,7 @@ Se comprueba cada aparición. La serie puede fallar si:
 - se supera el número máximo de entradas; o
 - la fecha final queda fuera de la ventana permitida.
 
-MRBS 1.14.0 limita por defecto la generación a 366 entradas. Los
+MRBS 1.14.2 limita por defecto la generación a 366 entradas. Los
 administradores pueden cambiar `$max_rep_entrys`, pero deben mantener un límite
 práctico para evitar series enormes por accidente.
 

@@ -22,7 +22,7 @@ Un rapport peut être filtré par :
 - description ou autre champ ;
 - champ personnalisé ajouté à la base.
 
-Dans MRBS 1.14.0, la période par défaut est de 60 jours.
+Dans MRBS 1.14.2, la période par défaut est de 60 jours.
 
 ## Export
 

@@ -14,9 +14,24 @@ MRBS yükseltmesini hem uygulama hem de veritabanı değişikliği olarak ele al
 
     Kurulumun üzerine yazmayın ve yerel değişikliklerin geçerli olacağını varsayın. Yapılandırmanızı yeni örnekle karşılaştırın ve kasıtlı geçersiz kılmaları yeniden uygulayın.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS 1.14.0 sürüm notları](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS 1.14.2 sürüm notları](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Çerez tabanlı oturumlar](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- `$auth['session_cookie']['secret']` tanımlanmamışsa, boşsa veya eski varsayılan değerini koruyorsa MRBS rastgele bir imzalama anahtarı oluşturup veritabanına kaydeder. Kullanıcıların yeniden oturum açması gerekir.
+- `$auth['session_cookie']['include_ip']` artık çalışıyor. Varsayılan değer `true` olduğunda IP adresi değişirse yeniden oturum açmak gerekir. Yalnızca sık adres değişiklikleri erişimi zorlaştırıyorsa `false` değerini seçin.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**URL ile takvim içe aktarma**
+
+Nihai HTTP veya HTTPS URL'sini kullanın. Ana bilgisayar adı yalnızca genel IP adreslerine çözümlenmeli ve web sunucusu hedefe doğrudan erişebilmelidir. MRBS yönlendirmeleri izlemez.
+
+İntranetteki veya özel bir adresteki takvimi indirip dosya olarak içe aktarın.
+
+## 1.13.x → 1.14.0
 
 - Web dizinindeki eski `checklang.php` kopyalarını kaldırın. [`check_language.php`](../admin-guide/text-and-translations.md) dosyasını bir test kopyasında çalıştırın. Yalnızca `$auth['check_language_users']` listesinde yer alan yöneticiler erişebilir.
 - [`config`](../authentication/index.md) yöntemi artık örnek hesap içermez. Kendi kullanıcılarınızı `config.inc.php` dosyasında `$auth['user']` ile tanımlayın.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Uygulama dosyalarını değiştirin
 
-Yeni sürümün temiz bir kopyasını yükleyin. Eski uygulama dosyalarını değil, siteye özel dosyaları iletin.
+`web/` içeriğini yeni bir dizine kurun. Eski dizinin üzerine yazarsanız eski sürümden kalan dosyalar olabilir.
 
 Özellikle:
 

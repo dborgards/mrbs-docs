@@ -1,12 +1,12 @@
 # 常见问题
 
-本 FAQ 汇总了 MRBS 已开放和已关闭支持 issues 中反复出现的问题。答案已针对 MRBS 1.14.0 核实；旧的解决方法不会仅因曾在某个 issue 中出现就被收录。
+本 FAQ 汇总了 MRBS 已开放和已关闭支持 issues 中反复出现的问题。答案已针对 MRBS 1.14.2 核实；旧的解决方法不会仅因曾在某个 issue 中出现就被收录。
 
 ## 如何选择此常见问题解答
 
 该审查涵盖至少带有以下标签之一的问题：`Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, 和`custom view help`。
 
-截至 2026 年 7 月 26 日，仅`support request`标签就包含 3,076 个 issue：1,590 个未关闭，1,486 个已关闭。许多是导入的历史案例、一次性定制、功能请求或没有确认答案的问题。下面仅包含重复出现的问题以及对 1.14.0 仍然有用的答案。问题链接提供出处，而不是当前配置参考的替代品。
+截至 2026 年 7 月 26 日，仅`support request`标签就包含 3,076 个 issue：1,590 个未关闭，1,486 个已关闭。许多是导入的历史案例、一次性定制、功能请求或没有确认答案的问题。下面仅包含重复出现的问题以及对 1.14.2 仍然有用的答案。问题链接提供出处，而不是当前配置参考的替代品。
 
 ## 安装与诊断
 
@@ -150,7 +150,7 @@ $mail_settings['booker'] = true;
 
 ### MRBS 能否在预订开始前五分钟向预订人发送提醒邮件？
 
-不能。MRBS 1.14.0 可以在创建、更改或删除预订时[发送邮件通知](../admin-guide/email.md)。`$mail_settings['booker']` 用于指定预订人是否接收通知，无法设置开始前的定时提醒。`$reminders_enabled` 和 `$reminder_interval` 用于控制用户能否提醒管理员处理待审批的预订，以及多久可以提醒一次。
+不能。MRBS 1.14.2 可以在创建、更改或删除预订时[发送邮件通知](../admin-guide/email.md)。`$mail_settings['booker']` 用于指定预订人是否接收通知，无法设置开始前的定时提醒。`$reminders_enabled` 和 `$reminder_interval` 用于控制用户能否提醒管理员处理待审批的预订，以及多久可以提醒一次。
 
 对于按具体时间预订的房间，可以自定义一个 cron 任务，每分钟检查即将开始的预订。请单独处理重复预订中的每一次预订。邮件服务器接受邮件后，记录该条目的 ID 和开始时间。请将这些信息与 MRBS 用于审批的 `reminded` 字段分开存储。
 
@@ -176,7 +176,7 @@ $mail_settings['booker'] = true;
 
 请使用 `Europe/Berlin` 等 IANA 时区。`$force_strftime` 只会改变日期格式。
 
-[故障排除](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
+[故障排除](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php)
 
 ### 如何自定义或翻译帮助页面和界面文本？
 
@@ -214,7 +214,7 @@ $report_open_rooms = [];
 
 不需要。诸如将附加房间文本插入特定日历布局、链接其他独立预订、添加访问级别或替换主题架构等请求可能需要更改代码。在应用支持问题的补丁之前：
 
-- 检查1.14.0是否已有设置或扩展点；
+- 检查1.14.2是否已有设置或扩展点；
 - 将更改保留在生成文件和供应商文件之外；
 - 添加对创建、编辑、删除、隐私和权限的测试；和
 - 记录下定制以便下次升级。

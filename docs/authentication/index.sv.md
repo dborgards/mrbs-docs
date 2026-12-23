@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Sessioner med kakor](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Åtkomstnivåer
 
 MRBS skiljer mellan okända användare, autentiserade användare och administratörer. Autentiseringen fastställer identiteten, medan konfigurationen och den valda metoden avgör åtkomstnivån.
 
-## Tillgängliga metoder i 1.14.0
+## Tillgängliga metoder i 1.14.2
 
 | Metod | Använd när |
 | --- | --- |

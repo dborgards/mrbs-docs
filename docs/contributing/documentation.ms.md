@@ -49,4 +49,4 @@ Apabila terjemahan tiada, tapak itu akan kembali kepada bahasa Inggeris. Terjema
 
 ## Skop
 
-Pokok dokumentasi ini menyasarkan MRBS 1.14.0. Perubahan yang menerangkan keluaran kemudian mesti mengemas kini skop versi yang boleh dilihat atau dibangunkan dalam set dokumentasi untuk keluaran tersebut.
+Pokok dokumentasi ini menyasarkan MRBS 1.14.2. Perubahan yang menerangkan keluaran kemudian mesti mengemas kini skop versi yang boleh dilihat atau dibangunkan dalam set dokumentasi untuk keluaran tersebut.

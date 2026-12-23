@@ -16,9 +16,33 @@ Ein MRBS-Upgrade ist als Anwendungs- und Datenbankänderung zu planen.
     Änderungen vertrauen. Konfiguration mit dem neuen Beispiel vergleichen und
     beabsichtigte Überschreibungen neu anwenden.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Versionshinweise zu MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Versionshinweise zu MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Cookie-Sitzungen](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Wenn `$auth['session_cookie']['secret']` fehlt, leer ist oder noch den alten
+  Standardwert hat, erzeugt MRBS beim ersten Zugriff einen zufälligen
+  Signaturschlüssel und speichert ihn in der Datenbank. Nach dem
+  Schlüsselwechsel müssen sich die Benutzer erneut anmelden.
+- MRBS berücksichtigt jetzt `$auth['session_cookie']['include_ip']`. Bei der
+  Voreinstellung `true` erfordert ein Wechsel der IP-Adresse eine erneute
+  Anmeldung. Nur dann auf `false` setzen, wenn häufige Adresswechsel die Nutzung
+  beeinträchtigen.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Kalenderimport per URL**
+
+Die endgültige HTTP- oder HTTPS-URL verwenden. Der Hostname darf nur auf
+öffentliche IP-Adressen verweisen. Der Webserver muss den Host direkt erreichen
+können. MRBS folgt keinen Weiterleitungen.
+
+Kalender aus dem Intranet oder von einer privaten Adresse herunterladen und als
+Datei importieren.
+
+## 1.13.x → 1.14.0
 
 - Alte Kopien von `checklang.php` aus dem Webverzeichnis entfernen.
   [`check_language.php`](../admin-guide/text-and-translations.md) auf einer
@@ -67,8 +91,8 @@ $url_base = "https://example.org/mrbs";
 
 ## Anwendungsdateien ersetzen
 
-Eine saubere Kopie der neuen Version installieren. Standortspezifische Dateien,
-nicht alte Anwendungsdateien übernehmen.
+Den Inhalt von `web/` in einem neuen Verzeichnis installieren. Beim
+Überschreiben des alten Verzeichnisses können veraltete Dateien zurückbleiben.
 
 Insbesondere:
 

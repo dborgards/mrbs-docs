@@ -4,7 +4,7 @@
 
 ## 選擇傳送方式
 
-MRBS 1.14.0 可透過 PHP mail、Sendmail、qmail 或 SMTP 傳送郵件。SMTP 通常最容易排除問題並進行安全設定。
+MRBS 1.14.2 可透過 PHP mail、Sendmail、qmail 或 SMTP 傳送郵件。SMTP 通常最容易排除問題並進行安全設定。
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 您可以單獨為新的、變更的和刪除的預訂啟用訊息。
+
+MRBS 在透過電子郵件傳送詳細資料之前，會先檢查使用者是否有權修改原始預訂。若交易回復原狀，系統會捨棄待傳送的通知。
 
 ## 留言內容
 

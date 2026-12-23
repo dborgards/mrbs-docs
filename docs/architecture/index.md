@@ -1,10 +1,10 @@
 # Architecture overview
 
 This architecture documentation follows the twelve-section
-[arc42](https://arc42.org/) structure and describes **MRBS 1.14.0**.
+[arc42](https://arc42.org/) structure and describes **MRBS 1.14.2**.
 
 It is a descriptive view of the released system, derived from the source code,
-database schemas, and configuration supplied with tag `v1.14.0`.
+database schemas, and configuration supplied with tag `v1.14.2`.
 
 ## System at a glance
 
@@ -46,7 +46,7 @@ Important source anchors include:
 - `web/mrbs_auth.inc` for authentication and authorization integration;
 - `tables.my.sql` and `tables.pg.sql` for persistence;
 - `systemdefaults.inc.php` and `areadefaults.inc.php` for configuration;
-- [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md), [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md), and [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md) for operational intent.
+- [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/AUTHENTICATION.md), [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/INSTALL.md), and [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md) for operational intent.
 
 When architecture changes, update the affected arc42 section in the same
 change. Record significant new decisions in the decision section rather than

@@ -33,6 +33,10 @@ Bepaal of de fout te maken heeft met de sessieafhandeling of de verificatie van 
 
 Houd een aparte herstelprocedure aan voor beheerderstoegang.
 
+### [Cookiesessies](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` werkt nu. Met de standaardwaarde `true` moeten gebruikers bij een ander IP-adres opnieuw inloggen. Kies alleen `false` als veelvuldige adreswijzigingen de toegang belemmeren.
+
 ### [Wachtwoord opnieuw instellen](../authentication/database.md)
 
 Bij `db` vereist wachtwoordherstel de volledige openbare URL in `$url_base`, inclusief protocol, host en pad. Anders verdwijnt de link en gaan aanvragen terug naar de aanmeldpagina.
@@ -40,6 +44,12 @@ Bij `db` vereist wachtwoordherstel de volledige openbare URL in `$url_base`, inc
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Een agenda importeren via een URL
+
+Gebruik de uiteindelijke HTTP- of HTTPS-URL. De hostnaam mag alleen naar openbare IP-adressen verwijzen en de webserver moet de host rechtstreeks kunnen bereiken. MRBS volgt geen omleidingen.
+
+Download een agenda op een intranet of privéadres en importeer deze als bestand.
 
 ## De tijden zijn verkeerd
 

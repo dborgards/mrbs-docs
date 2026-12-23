@@ -14,9 +14,24 @@ Planifiqueu una actualització de MRBS com a canvi d'aplicació i base de dades.
 
     No sobreescriviu la instal·lació suposant que els canvis locals es conservaran. Compareu la configuració amb el nou fitxer de mostra i torneu a aplicar intencionadament les personalitzacions necessàries.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Notes de la versió MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Notes de la versió MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sessions amb galetes](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Si `$auth['session_cookie']['secret']` no està definit, és buit o conserva el valor predeterminat antic, MRBS genera una clau de signatura aleatòria i la desa a la base de dades. Els usuaris han de tornar a iniciar sessió.
+- Ara s’aplica `$auth['session_cookie']['include_ip']`. Amb el valor predeterminat (`true`), canviar d’adreça IP obliga a tornar a iniciar sessió. Feu servir `false` només si els canvis freqüents dificulten l’accés.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Importar un calendari per URL**
+
+Feu servir l’URL HTTP o HTTPS final. El nom de l’amfitrió s’ha de resoldre només en adreces IP públiques i el servidor web s’hi ha de poder connectar directament. MRBS no segueix redireccions.
+
+Si el calendari és en una intranet o en una adreça privada, baixeu-lo i importeu-lo com a fitxer.
+
+## 1.13.x → 1.14.0
 
 - Elimineu qualsevol còpia antiga de `checklang.php` del directori web. Executeu [`check_language.php`](../admin-guide/text-and-translations.md) en una còpia de prova. Només hi poden accedir els administradors inclosos a `$auth['check_language_users']`.
 - El mètode [`config`](../authentication/index.md) ja no inclou comptes d’exemple. Definiu els vostres usuaris a `$auth['user']` dins de `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Substituïu els fitxers de l'aplicació
 
-Instal·leu una còpia neta de la nova versió. Transferiu fitxers específics del lloc, no fitxers d'aplicacions antigues.
+Instal·leu el contingut de `web/` en un directori nou. Si sobreescriviu l’antic, hi poden quedar fitxers obsolets.
 
 En particular:
 

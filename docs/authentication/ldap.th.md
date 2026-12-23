@@ -30,7 +30,7 @@ $auth["session"] = "php";
 - บัญชีที่ถูกปิดใช้งาน และ
 - ชื่อผู้ใช้ที่มีอักขระที่ไม่ใช่ ASCII ที่ถูกต้อง ถ้ามี
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## กลุ่มและผู้ดูแลระบบ

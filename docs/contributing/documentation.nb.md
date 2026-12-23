@@ -49,4 +49,4 @@ Når en oversettelse mangler, faller siden tilbake til engelsk. En oversettelse 
 
 ## Omfang
 
-Dette dokumentasjonstreet retter seg mot MRBS 1.14.0. Endringer som beskriver en senere utgivelse må oppdatere det synlige versjonsomfanget eller utvikles i dokumentasjonssettet for den utgivelsen.
+Dette dokumentasjonstreet retter seg mot MRBS 1.14.2. Endringer som beskriver en senere utgivelse må oppdatere det synlige versjonsomfanget eller utvikles i dokumentasjonssettet for den utgivelsen.

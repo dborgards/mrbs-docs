@@ -14,9 +14,24 @@ Behandel een MRBS-upgrade als een geplande wijziging van zowel de applicatie als
 
     Overschrijf de installatie niet en ga ervan uit dat lokale wijzigingen zullen overleven. Vergelijk uw configuratie met het nieuwe voorbeeld en pas opzettelijke overschrijvingen opnieuw toe.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Releaseopmerkingen voor MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Releaseopmerkingen voor MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Cookiesessies](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Als `$auth['session_cookie']['secret']` ontbreekt, leeg is of nog de oude standaardwaarde heeft, maakt MRBS een willekeurige ondertekeningssleutel aan en slaat die op in de database. Gebruikers moeten opnieuw inloggen.
+- `$auth['session_cookie']['include_ip']` werkt nu. Met de standaardwaarde `true` moeten gebruikers bij een ander IP-adres opnieuw inloggen. Kies alleen `false` als veelvuldige adreswijzigingen de toegang belemmeren.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Een agenda importeren via een URL**
+
+Gebruik de uiteindelijke HTTP- of HTTPS-URL. De hostnaam mag alleen naar openbare IP-adressen verwijzen en de webserver moet de host rechtstreeks kunnen bereiken. MRBS volgt geen omleidingen.
+
+Download een agenda op een intranet of privéadres en importeer deze als bestand.
+
+## 1.13.x → 1.14.0
 
 - Verwijder oude kopieën van `checklang.php` uit de webmap. Voer [`check_language.php`](../admin-guide/text-and-translations.md) uit op een testkopie. Alleen beheerders die in `$auth['check_language_users']` staan, hebben toegang.
 - De methode [`config`](../authentication/index.md) bevat geen voorbeeldaccounts meer. Stel in `config.inc.php` uw eigen gebruikers in via `$auth['user']`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Applicatiebestanden vervangen
 
-Installeer een schone kopie van de nieuwe release. Draag locatiespecifieke bestanden over, geen oude applicatiebestanden.
+Installeer de inhoud van `web/` in een nieuwe map. Bij het overschrijven van de oude map kunnen verouderde bestanden achterblijven.
 
 In het bijzonder:
 

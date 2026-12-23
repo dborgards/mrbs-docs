@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Evästeistunnot](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Käyttöoikeustasot
 
 MRBS erottaa toisistaan todentamattomat käyttäjät, todennetut käyttäjät ja järjestelmänvalvojat. Todennus vahvistaa henkilöllisyyden; määritykset tai valittu todennusmenetelmä ratkaisevat käyttöoikeustason.
 
-## Käytettävissä olevat menetelmät kohdassa 1.14.0
+## Käytettävissä olevat menetelmät kohdassa 1.14.2
 
 | Menetelmä | Käytä milloin |
 | --- | --- |

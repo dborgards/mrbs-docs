@@ -5,17 +5,20 @@ y proveedor de identidad.
 
 ## Mantener el software
 
-Esta versión corrige fallos de XSS en los mensajes de importación de calendarios y
-en la vista de impresión de DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS ignora la antigua clave de firma de dominio público y
+  vincula por defecto las sesiones con cookies a la dirección IP del cliente.
+- **1.14.1** · MRBS bloquea las redirecciones a otros sitios mediante enlaces de
+  inicio de sesión manipulados.
+- **1.14.0** · Esta versión corrige fallos de XSS en los mensajes de importación
+  de calendarios y en la vista de impresión de DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Elimine cualquier copia antigua de `checklang.php` del directorio web.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [Notas de MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [Notas de MRBS 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Mantenga PHP, base, servidor y sistema operativo dentro de sus ciclos de soporte.
 
@@ -57,10 +60,15 @@ configuración. `testdata.php` es solo para pruebas y no debe ser público.
 
 Registre errores sin credenciales ni contenido privado. Mantenga desactivado el
 registro de credenciales:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+De forma predeterminada, MRBS oculta los nombres de usuario, las contraseñas y
+las claves de restablecimiento e informes en los datos GET y POST del registro
+de errores.
 
 ## Revisión periódica
 

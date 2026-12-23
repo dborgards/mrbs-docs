@@ -30,7 +30,7 @@ $auth["session"] = "php";
 - 禁用帳戶；和
 - 包含有效非 ASCII 字元的使用者名稱（如果適用）。
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## 群組和管理員

@@ -1,6 +1,6 @@
 # Anpassade fält
 
-MRBS 1.14.0 kan identifiera extra databaskolumner och använda dem som fält för bokningar, rum och användare. Anpassade fält är därför utökningar av databasschemat, inte inställningar som automatiskt skapar kolumner.
+MRBS 1.14.2 kan identifiera extra databaskolumner och använda dem som fält för bokningar, rum och användare. Anpassade fält är därför utökningar av databasschemat, inte inställningar som automatiskt skapar kolumner.
 
 !!! warning "Säkerhetskopiera först"
 
@@ -66,7 +66,7 @@ Båda påståendena fungerar med MySQL och PostgreSQL. Verifiera de resulterande
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-I MRBS 1.14.0 används databasens standard när en ny rad skapas. Välj standardinställningar medvetet, särskilt för obligatoriska fält och kryssrutor.
+I MRBS 1.14.2 används databasens standard när en ny rad skapas. Välj standardinställningar medvetet, särskilt för obligatoriska fält och kryssrutor.
 
 ## Ge fältet en översatt etikett
 

@@ -20,6 +20,8 @@ sites/
 https://rooms.example.org/?site=example
 ```
 
+ציינו ב־`site` שם של תיקייה אחת. עבור `.`, `..` או שמות המכילים `/`, `\` או בית אפס, MRBS מחזיר HTTP 403.
+
 ## מודל בידוד
 
 כל אתר צריך להשתמש בקידומת הטבלה שלו לכל הפחות:
@@ -43,7 +45,7 @@ $db_tbl_prefix = 'example_';
 - אמת מצב קיוסק ודוחות ציבוריים בכל הקשר של אתר.
 - תעד את קידומות הטבלאות כדי למנוע פעולות תחזוקה מקריות בין אתרים.
 
-אימות WordPress Multisite אינו נתמך בשילוב עם MRBS 1.14.0.
+אימות WordPress Multisite אינו נתמך בשילוב עם MRBS 1.14.2.
 
 [איפוס סיסמה](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

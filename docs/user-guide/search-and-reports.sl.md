@@ -19,7 +19,7 @@ Poročila je mogoče filtrirati po:
 - opis ali druga polja za rezervacijo; in
 - polja po meri dodana v bazo podatkov.
 
-Privzeto obdobje poročila je 60 dni v MRBS 1.14.0.
+Privzeto obdobje poročila je 60 dni v MRBS 1.14.2.
 
 ## Izvozi
 

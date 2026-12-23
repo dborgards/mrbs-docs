@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Relace s cookies](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Úrovně přístupu
 
 MRBS rozlišuje nepřihlášené uživatele, ověřené uživatele a správce. Ověřování určí identitu, zatímco konfigurace nebo zvolený systém určuje úroveň přístupu.
 
-## Dostupné metody v 1.14.0
+## Dostupné metody v 1.14.2
 
 | Metoda | Použijte, když |
 | --- | --- |

@@ -5,7 +5,7 @@ destinatarios cuando cambian las reservas.
 
 ## Elegir un backend
 
-MRBS 1.14.0 admite PHP mail, Sendmail, qmail y SMTP. SMTP suele ser el más fácil
+MRBS 1.14.2 admite PHP mail, Sendmail, qmail y SMTP. SMTP suele ser el más fácil
 de diagnosticar y proteger.
 
 ```php
@@ -39,6 +39,10 @@ $mail_settings['booker'] = true;
 ```
 
 Los mensajes por creación, modificación y eliminación se activan por separado.
+
+MRBS comprueba el permiso para editar la reserva original antes de enviar
+detalles por correo. Si se revierte la operación, descarta las notificaciones
+pendientes.
 
 ## Contenido
 

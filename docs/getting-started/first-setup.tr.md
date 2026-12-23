@@ -50,7 +50,7 @@ Doğrulama tamamlandığında test rezervasyonunu silin.
 
 Yönetici olarak **Yardım** öğesini açın ve onaylayın:
 
-- MRBS 1.14.0 sürümünü bildirir;
+- MRBS 1.14.2 sürümünü bildirir;
 - beklenen veritabanı sistemi bağlı;
 - amaçlanan kimlik doğrulama ve oturum yöntemlerinin etkin olması;
 - sunucu saati ve oda saat diliminin doğru olması; ve

@@ -18,6 +18,9 @@ gérés par l’interface d’administration des utilisateurs.
 Les administrateurs peuvent créer des comptes, changer leur niveau,
 réinitialiser les mots de passe et gérer les champs de profil protégés.
 
+Les administrateurs des utilisateurs ne peuvent pas modifier les comptes de
+niveau supérieur au leur.
+
 [Authentification par base de données](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -38,7 +41,7 @@ sans accorder l’administration de tout le système.
 
 ## Restreindre les capacités
 
-MRBS 1.14.0 permet de limiter :
+MRBS 1.14.2 permet de limiter :
 
 - l’accès public ;
 - les personnes autorisées à réserver ;

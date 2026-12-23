@@ -50,7 +50,7 @@ Deschideți o vizualizare calendar, alegeți un interval orar disponibil și cre
 
 În calitate de administrator, deschideți **Ajutor** și confirmați:
 
-- MRBS raportează versiunea 1.14.0;
+- MRBS raportează versiunea 1.14.2;
 - sistemul de baze de date așteptat este conectat;
 - metodele de autentificare și de sesiune prevăzute sunt active;
 - ora serverului și fusul orar al sălii sunt corecte; şi

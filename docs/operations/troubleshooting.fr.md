@@ -23,6 +23,12 @@ Vérifier `$auth["session"]`, `$auth["type"]`, TLS, les filtres, groupes, rôles
 attributs et extensions PHP. Documenter un accès de secours pour les
 administrateurs.
 
+### [Sessions par cookie](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` prend désormais effet. Par défaut
+(`true`), tout changement d’adresse IP impose une nouvelle connexion. Ne choisir
+`false` que si des changements fréquents perturbent l’accès.
+
 ### [Réinitialisation du mot de passe](../authentication/database.md)
 
 Avec `db`, la réinitialisation du mot de passe exige une URL publique complète
@@ -32,6 +38,15 @@ disparaît et toute demande renvoie à la page de connexion.
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Importation d’un calendrier par URL
+
+Utiliser l’URL HTTP ou HTTPS finale. Le nom d’hôte doit se résoudre uniquement
+en adresses IP publiques et le serveur web doit pouvoir joindre l’hôte
+directement. MRBS ne suit pas les redirections.
+
+Pour un calendrier sur un intranet ou à une adresse privée, télécharger le
+calendrier et l’importer sous forme de fichier.
 
 ## Heures incorrectes
 

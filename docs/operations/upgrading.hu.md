@@ -14,9 +14,24 @@ Tervezze meg az MRBS frissítést alkalmazás- és adatbázismódosításként.
 
     Ne írja felül a telepítést, és feltételezze, hogy a helyi változtatások fennmaradnak. Hasonlítsa össze konfigurációját az új mintával, és alkalmazza újra a szándékos felülbírálásokat.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS 1.14.0 kiadási megjegyzések](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS 1.14.2 kiadási megjegyzések](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sütialapú munkamenetek](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Ha a `$auth['session_cookie']['secret']` hiányzik, üres vagy még a régi alapértéket tartalmazza, az MRBS véletlenszerű aláírókulcsot hoz létre és az adatbázisba menti. A felhasználóknak újra be kell jelentkezniük.
+- Az `$auth['session_cookie']['include_ip']` beállítás most már működik. Az alapértelmezett `true` értéknél az IP-cím változása után újra be kell jelentkezni. Csak akkor válassza a `false` értéket, ha a gyakori címváltás akadályozza a hozzáférést.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Naptár importálása URL-ről**
+
+A végleges HTTP- vagy HTTPS-URL-t adja meg. A gépnév csak nyilvános IP-címekre mutathat, és a webkiszolgálónak közvetlenül el kell érnie a gépet. Az MRBS nem követi az átirányításokat.
+
+Az intraneten vagy privát címen lévő naptárt töltse le, majd importálja fájlként.
+
+## 1.13.x → 1.14.0
 
 - Távolítsa el a `checklang.php` régi példányait a webkönyvtárból. Futtassa a [`check_language.php`](../admin-guide/text-and-translations.md) fájlt egy tesztpéldányon. Csak az `$auth['check_language_users']` listában szereplő rendszergazdák férhetnek hozzá.
 - A [`config`](../authentication/index.md) módszer már nem tartalmaz mintafiókokat. Adja meg saját felhasználóit a `config.inc.php` fájl `$auth['user']` beállításában.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Cserélje ki az alkalmazásfájlokat
 
-Telepítse az új kiadás tiszta példányát. Helyspecifikus fájlokat vigyen tovább, ne régi alkalmazásfájlokat.
+A `web/` tartalmát új könyvtárba telepítse. A régi felülírásakor elavult fájlok maradhatnak meg.
 
 Különösen:
 

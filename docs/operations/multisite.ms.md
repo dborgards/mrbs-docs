@@ -20,6 +20,8 @@ Tapak dipilih menggunakan rentetan pertanyaan:
 https://rooms.example.org/?site=example
 ```
 
+Masukkan satu nama direktori untuk `site`. MRBS mengembalikan HTTP 403 untuk `.`, `..` atau nama yang mengandungi `/`, `\` atau bait nol.
+
 ## Model pengasingan
 
 Setiap tapak hendaklah menggunakan awalan jadualnya sendiri sekurang-kurangnya:
@@ -43,7 +45,7 @@ Konfigurasi tapak juga boleh mengatasi tema, pengesahan, mel dan tetapan lain.
 - Sahkan mod kiosk dan laporan awam dalam setiap konteks tapak.
 - Awalan jadual dokumen untuk mengelakkan penyelenggaraan merentas tapak secara tidak sengaja.
 
-Pengesahan berbilang tapak WordPress tidak disokong oleh penyepaduan MRBS 1.14.0.
+Pengesahan berbilang tapak WordPress tidak disokong oleh penyepaduan MRBS 1.14.2.
 
 [Tetapan semula kata laluan](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

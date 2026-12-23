@@ -158,6 +158,18 @@ Par défaut, la première requête après 24 heures actualise le profil. Un inte
 de 0 désactive ce contrôle. Avec le gestionnaire interne de PHP, MRBS ne chiffre
 pas les sessions.
 
+### Sessions par cookie {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Si `$auth['session_cookie']['secret']` est absent, vide ou égal à l’ancienne
+valeur par défaut, MRBS génère une clé de signature aléatoire et la conserve en
+base. Les utilisateurs doivent se reconnecter.
+
+`$auth['session_cookie']['include_ip']` prend désormais effet. Par défaut
+(`true`), tout changement d’adresse IP impose une nouvelle connexion. Ne choisir
+`false` que si des changements fréquents perturbent l’accès.
+
 ## Contrôle d’accès
 
 Examiner ensemble accès public, rapports publics, kiosque et confidentialité :

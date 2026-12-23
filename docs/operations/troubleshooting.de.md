@@ -27,6 +27,13 @@ Datenbank vom Anwendungsserver erreichbar ist.
 Rollen, Attribute und benötigte PHP-Erweiterungen prüfen. Für
 Administratoren einen dokumentierten Wiederherstellungsweg vorsehen.
 
+### [Cookie-Sitzungen](../admin-guide/config-file.md#session-cookie)
+
+MRBS berücksichtigt jetzt `$auth['session_cookie']['include_ip']`. Bei der
+Voreinstellung `true` erfordert ein Wechsel der IP-Adresse eine erneute
+Anmeldung. Nur dann auf `false` setzen, wenn häufige Adresswechsel die Nutzung
+beeinträchtigen.
+
 ### [Passwort zurücksetzen](../authentication/database.md)
 
 Bei `db` setzt die Passwortwiederherstellung die vollständige öffentliche URL in
@@ -37,6 +44,15 @@ Anmeldung.
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Kalenderimport per URL
+
+Die endgültige HTTP- oder HTTPS-URL verwenden. Der Hostname darf nur auf
+öffentliche IP-Adressen verweisen. Der Webserver muss den Host direkt erreichen
+können. MRBS folgt keinen Weiterleitungen.
+
+Kalender aus dem Intranet oder von einer privaten Adresse herunterladen und als
+Datei importieren.
 
 ## Falsche Uhrzeiten
 

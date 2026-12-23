@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 Pierwsze żądanie po 24 godzinach odświeża profil. Interwał 0 wyłącza odświeżanie. Przy wewnętrznej obsłudze sesji przez PHP system MRBS nie szyfruje danych sesji.
 
+### Sesje oparte na plikach cookie {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Jeśli `$auth['session_cookie']['secret']` nie jest ustawiony, jest pusty lub ma dawną wartość domyślną, MRBS generuje losowy klucz do podpisywania i zapisuje go w bazie danych. Użytkownicy muszą zalogować się ponownie.
+
+Opcja `$auth['session_cookie']['include_ip']` już działa. Przy wartości domyślnej `true` zmiana adresu IP wymaga ponownego logowania. Wybierz `false` tylko wtedy, gdy częste zmiany adresu utrudniają dostęp.
+
 ## Kontrola dostępu
 
 Ustawienia w `$auth` kontrolują widoczność publiczną i zachowanie uprzywilejowanych rezerwacji:

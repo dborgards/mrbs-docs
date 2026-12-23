@@ -16,6 +16,8 @@ Met de standaard authenticatiemethode `db` worden gebruikers en toegangsniveaus 
 
 Beheerders kunnen gebruikers aanmaken, toegangsniveaus wijzigen, wachtwoorden opnieuw instellen en beveiligde profielvelden beheren.
 
+Gebruikersbeheerders kunnen geen accounts met een hoger toegangsniveau dan dat van henzelf bewerken.
+
 [Database-authenticatie](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Gebouw- en ruimtecontacten kunnen meldingen ontvangen en, afhankelijk van het be
 
 ## Beperk mogelijkheden
 
-MRBS 1.14.0 bevat instellingen voor het beperken van:
+MRBS 1.14.2 bevat instellingen voor het beperken van:
 
 - publieke toegang;
 - wie boekingen kan aanmaken;

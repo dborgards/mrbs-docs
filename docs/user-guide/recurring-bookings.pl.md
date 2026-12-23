@@ -32,7 +32,7 @@ Każde wygenerowane wystąpienie jest sprawdzane. Seria może zakończyć się n
 - seria przekracza skonfigurowaną maksymalną liczbę wpisów; Lub
 - żądana data końcowa wypada poza dozwolonym oknem rezerwacji.
 
-MRBS 1.14.0 domyślnie ustawia maksymalnie 366 wygenerowanych wpisów. Administratorzy mogą zmienić `$max_rep_entrys`, ale powinni zachować praktyczny limit, aby zapobiec przypadkowym dużym seriom.
+MRBS 1.14.2 domyślnie ustawia maksymalnie 366 wygenerowanych wpisów. Administratorzy mogą zmienić `$max_rep_entrys`, ale powinni zachować praktyczny limit, aby zapobiec przypadkowym dużym seriom.
 
 ## Zmień lub usuń serię
 

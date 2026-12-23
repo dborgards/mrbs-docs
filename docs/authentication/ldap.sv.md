@@ -30,7 +30,7 @@ Inloggningsnamnet finns med det konfigurerade användarattributet och filtret. K
 - ett inaktiverat konto; och
 - ett användarnamn som innehåller giltiga icke-ASCII-tecken, om tillämpligt.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grupper och administratörer

@@ -30,7 +30,7 @@ Kirjautumisnimi löytyy määritetyn käyttäjän määritteen ja suodattimen av
 - käytöstä poistettu tili; ja
 - käyttäjänimi, joka sisältää kelvollisia ei-ASCII-merkkejä, jos mahdollista.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Ryhmät ja ylläpitäjät

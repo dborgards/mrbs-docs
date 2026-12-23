@@ -16,6 +16,8 @@ Baimen zehatzak autentifikazioaren, saioaren eta erreserba-politikaren ezarpenen
 
 Administratzaileek erabiltzaileak sor ditzakete, sarbide-mailak alda ditzakete, pasahitzak berrezarri eta babestutako profil-eremuak kudea ditzakete.
 
+Erabiltzaileen administratzaileek ezin dituzte beren sarbide-maila baino maila handiagoko kontuak editatu.
+
 [Datu-basearen autentifikazioa](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Eremuko eta gelako kontaktuek jakinarazpenak jaso ditzakete eta, politikaren ara
 
 ## Gaitasunak mugatu
 
-MRBS 1.14.0-k mugatzeko ezarpenak biltzen ditu:
+MRBS 1.14.2-k mugatzeko ezarpenak biltzen ditu:
 
 - sarbide publikoa;
 - nork sor ditzakeen erreserbak;

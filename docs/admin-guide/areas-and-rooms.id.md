@@ -51,4 +51,4 @@ Perubahan pada jadwal langsung dapat memengaruhi tampilan pemesanan yang ada. Re
 
 MRBS dapat menampilkan kolom database tambahan pada ruangan. Bidang khusus memerlukan perubahan skema dan konfigurasi untuk label atau opsi pilihan.
 
-Cadangkan database terlebih dahulu dan ikuti aturan bidang khusus dalam dokumen [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) asli untuk MRBS 1.14.0.
+Cadangkan database terlebih dahulu dan ikuti aturan bidang khusus dalam dokumen [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/INSTALL.md) asli untuk MRBS 1.14.2.

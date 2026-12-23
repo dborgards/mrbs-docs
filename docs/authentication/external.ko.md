@@ -1,6 +1,6 @@
 # 외부 ID 공급자
 
-MRBS 1.14.0는 여러 기존 ID 시스템과 통합할 수 있습니다. 귀하의 조직에서 이미 운영하고 지원하는 방법을 선호하십시오.
+MRBS 1.14.2는 여러 기존 ID 시스템과 통합할 수 있습니다. 귀하의 조직에서 이미 운영하고 지원하는 방법을 선호하십시오.
 
 ## 카스
 
@@ -69,7 +69,7 @@ $auth['prog'] = '/usr/local/bin/check-netware';
 $auth['params'] = ['Server A'];
 ```
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/AUTHENTICATION.md)
 
 ## POP3
 

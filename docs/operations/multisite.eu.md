@@ -20,6 +20,8 @@ Guneak kontsulta-katearen bidez hautatzen dira:
 https://rooms.example.org/?site=example
 ```
 
+Eman direktorio bakar baten izena `site` parametroan. MRBSk HTTP 403 itzultzen du `.` edo `..` balioetarako eta `/`, `\` edo byte nulua duten izenetarako.
+
 ## Isolamendu eredua
 
 Gune bakoitzak bere taula-aurrizkia erabili beharko luke gutxienez:
@@ -43,7 +45,7 @@ Gunearen konfigurazioak gaia, autentifikazioa, posta eta bestelako ezarpenak gai
 - Egiaztatu kiosko modua eta txosten publikoak gune bakoitzean.
 - Dokumentatu taulen aurrizkiak, nahi gabe beste gune batean mantentze-lanak ez egiteko.
 
-MRBS 1.14.0 bertsioaren WordPress integrazioak ez du gune anitzeko autentifikazioa onartzen.
+MRBS 1.14.2 bertsioaren WordPress integrazioak ez du gune anitzeko autentifikazioa onartzen.
 
 [Pasahitza berrezarri](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

@@ -4,7 +4,7 @@ MRBSk administratzaileei, geletako kontaktuei, erreserben sortzaileei eta beste 
 
 ## Aukeratu bidalketa-metodoa
 
-MRBS 1.14.0 bertsioak PHP mail, Sendmail, qmail eta SMTP bidalketa-metodoak onartzen ditu. SMTP izan ohi da diagnostikatzeko eta babesteko aukerarik errazena.
+MRBS 1.14.2 bertsioak PHP mail, Sendmail, qmail eta SMTP bidalketa-metodoak onartzen ditu. SMTP izan ohi da diagnostikatzeko eta babesteko aukerarik errazena.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Erreserba berriei, aldatuei eta ezabatuei buruzko mezuak bereizita gaitu ditzakezu.
+
+Xehetasunak posta elektronikoz bidali aurretik, MRBSk jatorrizko erreserba editatzeko baimena egiaztatzen du. Aldaketa deseginez gero, zain dauden jakinarazpenak baztertzen ditu.
 
 ## Mezuaren edukia
 

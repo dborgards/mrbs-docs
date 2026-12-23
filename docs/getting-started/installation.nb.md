@@ -4,14 +4,14 @@ En MRBS-installasjon har tre deler: applikasjonsfiler, databasetabeller og steds
 
 ## 1. Installer programfilene
 
-Last ned MRBS 1.14.0-utgivelsen og pakk den ut utenfor webroten. Publiser innholdet i katalogen `web/` på URL-en der MRBS skal være tilgjengelig.
+Last ned MRBS 1.14.2-utgivelsen og pakk den ut utenfor webroten. Publiser innholdet i katalogen `web/` på URL-en der MRBS skal være tilgjengelig.
 
 For eksempel:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

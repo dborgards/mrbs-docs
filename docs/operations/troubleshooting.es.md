@@ -23,6 +23,12 @@ Comprobar `$auth["session"]`, `$auth["type"]`, TLS, filtros, grupos, roles,
 atributos y extensiones PHP. Mantener un procedimiento de recuperación para
 administradores.
 
+### [Sesiones con cookies](../admin-guide/config-file.md#session-cookie)
+
+Ahora se aplica `$auth['session_cookie']['include_ip']`. Con el valor
+predeterminado (`true`), al cambiar de dirección IP hay que volver a iniciar
+sesión. Usar `false` solo si los cambios frecuentes dificultan el acceso.
+
 ### [Restablecer contraseña](../authentication/database.md)
 
 Con `db`, para restablecer la contraseña se necesita la URL pública completa en
@@ -32,6 +38,15 @@ contrario, se oculta el enlace y la solicitud vuelve al inicio de sesión.
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Importar un calendario por URL
+
+Usar la URL HTTP o HTTPS final. El nombre del servidor debe resolverse solo en
+direcciones IP públicas y el servidor web debe poder conectarse directamente.
+MRBS no sigue redirecciones.
+
+Para un calendario de la intranet o de una dirección privada, descargarlo e
+importarlo como archivo.
 
 ## Horas incorrectas
 

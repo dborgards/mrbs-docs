@@ -19,7 +19,7 @@ Přehledy lze filtrovat podle:
 - popis nebo jiná rezervační pole; a
 - vlastní pole přidaná do databáze.
 
-Výchozí období sestavy je v MRBS 1.14.0 nastaveno na 60 dní.
+Výchozí období sestavy je v MRBS 1.14.2 nastaveno na 60 dní.
 
 ## Export
 

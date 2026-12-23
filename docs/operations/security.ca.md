@@ -4,16 +4,17 @@ La seguretat depèn del servidor web, de PHP, de la base de dades, de la configu
 
 ## Mantenir el programari actualitzat
 
-Aquesta versió corregeix vulnerabilitats XSS als missatges d’importació de calendaris i a la vista d’impressió de DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS ignora l’antiga clau de signatura coneguda per tothom i vincula per defecte les sessions amb galetes a l’adreça IP del client.
+- **1.14.1** · MRBS bloqueja les redireccions a altres llocs mitjançant enllaços d’inici de sessió manipulats.
+- **1.14.0** · Aquesta versió corregeix vulnerabilitats XSS als missatges d’importació de calendaris i a la vista d’impressió de DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Elimineu qualsevol còpia antiga de `checklang.php` del directori web.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [Notes de la versió MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [Notes de la versió MRBS 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Mantingueu PHP, la base de dades, el servidor web i el sistema operatiu dins dels cicles de vida dels proveïdors compatibles.
 
@@ -51,10 +52,13 @@ No exposeu mitjançant el servidor web utilitats de prova, scripts SQL, còpies 
 ## Enregistrament
 
 Registreu els errors operatius sense credencials ni contingut de reserva privada. El registre de credencials està desactivat per defecte i hauria de romandre desactivat:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+Per defecte, MRBS oculta els noms d’usuari, les contrasenyes i les claus de restabliment i d’informes a les dades GET i POST del registre d’errors.
 
 ## Revisió de rutina
 

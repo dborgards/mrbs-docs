@@ -1,6 +1,21 @@
-# MRBS 1.14.0 リリースノート
+# MRBS 1.14.2 リリースノート
 
-[アップグレード中](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[アップグレード中](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Cookie セッション](../operations/upgrading.md#cookie-upgrade) · MRBS は以前の既定値として公開されていた署名鍵を無視し、既定で Cookie セッションをクライアントの IP アドレスに紐付けます。
+- Cookie セッションごとに有効期限を保持します。セッションを保存するたびに `variables` テーブルに行が追加される問題も解消しました。
+- [Multisite](../operations/multisite.md) · `site` には単一のディレクトリ名を指定します。`.`、`..`、または `/`、`\`、ヌルバイトを含む名前を指定すると、MRBS は HTTP 403 を返します。
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · 既定では、エラーログの GET および POST データに含まれるユーザー名、パスワード、パスワードリセット用のキー、レポート用のキーを MRBS がマスクします。
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [URL からカレンダーをインポートする](../operations/upgrading.md#calendar-url) · リダイレクト先の最終的な HTTP または HTTPS の URL を指定します。ホスト名の解決結果はすべてパブリック IP アドレスで、Web サーバーから直接接続できる必要があります。MRBS はリダイレクトをたどりません。
+- MRBS は改ざんされたログインリンクによる他サイトへのリダイレクトを防ぐようになりました。
+- ユーザー管理者は自分よりアクセスレベルの高いアカウントを編集できません。
+- MRBS は予約の詳細をメールで送信する前に、元の予約を編集する権限を確認します。変更がロールバックされると送信待ちの通知を破棄します。
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · カレンダーのインポート時に新しいエリアや部屋、イベント件数を示すメッセージで MessageFormatter を使うようになりました。`intl` がなくても ICU のアポストロフィ構文を利用できます。
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

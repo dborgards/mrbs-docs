@@ -20,6 +20,8 @@ Webbplatserna väljs med hjälp av frågesträngen:
 https://rooms.example.org/?site=example
 ```
 
+Ange ett enda katalognamn i `site`. MRBS svarar med HTTP 403 för `.`, `..` eller namn som innehåller `/`, `\` eller en nollbyte.
+
 ## Isoleringsmodell
 
 Varje webbplats bör minst använda sitt eget tabellprefix:
@@ -43,7 +45,7 @@ Webbplatskonfigurationen kan också åsidosätta tema, autentisering, e-post och
 - Verifiera kioskläge och offentliga rapporter i varje platssammanhang.
 - Dokumenttabellsprefix för att undvika oavsiktligt underhåll på flera ställen.
 
-WordPress multisite-autentisering stöds inte av MRBS 1.14.0-integrationen.
+WordPress multisite-autentisering stöds inte av MRBS 1.14.2-integrationen.
 
 [Lösenordsåterställning](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

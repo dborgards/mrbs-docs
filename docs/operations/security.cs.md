@@ -4,16 +4,17 @@ Zabezpečení závisí na webovém serveru, PHP, databázi, konfiguraci MRBS a v
 
 ## Udržujte software aktuální
 
-Tato verze opravuje chyby XSS ve zprávách při importu kalendáře a v tiskovém náhledu DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS ignoruje původní veřejně známý podpisový klíč a ve výchozím nastavení váže relace s cookies na IP adresu klienta.
+- **1.14.1** · MRBS blokuje přesměrování na jiné weby přes upravené přihlašovací odkazy.
+- **1.14.0** · Tato verze opravuje chyby XSS ve zprávách při importu kalendáře a v tiskovém náhledu DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Odstraňte z webového adresáře staré kopie `checklang.php`.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [Poznámky k vydání MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [Poznámky k vydání MRBS 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Udržujte PHP, databázi, webový server a operační systém v rámci podporovaných životních cyklů dodavatele.
 
@@ -51,10 +52,13 @@ Nevystavujte testovací nástroje, skripty SQL, zálohy, protokoly nebo kopie ko
 ## Logování
 
 Provozní chyby protokolujte bez přihlašovacích údajů a bez obsahu soukromých rezervací. Zapisování přihlašovacích údajů je ve výchozím nastavení vypnuto a mělo by tak zůstat:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+MRBS ve výchozím nastavení maskuje v chybovém protokolu uživatelská jména, hesla a klíče pro obnovu hesla a sestavy v datech GET a POST.
 
 ## Rutinní kontrola
 

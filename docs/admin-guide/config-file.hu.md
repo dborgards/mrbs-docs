@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 A 24 óra utáni első kérés frissíti a profilt. A 0 érték kikapcsolja a frissítést. A PHP belső kezelőjével az MRBS nem titkosítja a munkameneteket.
 
+### Sütialapú munkamenetek {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Ha a `$auth['session_cookie']['secret']` hiányzik, üres vagy még a régi alapértéket tartalmazza, az MRBS véletlenszerű aláírókulcsot hoz létre és az adatbázisba menti. A felhasználóknak újra be kell jelentkezniük.
+
+Az `$auth['session_cookie']['include_ip']` beállítás most már működik. Az alapértelmezett `true` értéknél az IP-cím változása után újra be kell jelentkezni. Csak akkor válassza a `false` értéket, ha a gyakori címváltás akadályozza a hozzáférést.
+
 ## Hozzáférés-szabályozás
 
 A `$auth` alatti beállítások szabályozzák a nyilvános láthatóságot és a kiemelt foglalási viselkedést:

@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 La primera petició després de 24 hores actualitza el perfil. L’interval 0 ho desactiva. Amb el gestor intern de PHP, MRBS no xifra les sessions.
 
+### Sessions amb galetes {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Si `$auth['session_cookie']['secret']` no està definit, és buit o conserva el valor predeterminat antic, MRBS genera una clau de signatura aleatòria i la desa a la base de dades. Els usuaris han de tornar a iniciar sessió.
+
+Ara s’aplica `$auth['session_cookie']['include_ip']`. Amb el valor predeterminat (`true`), canviar d’adreça IP obliga a tornar a iniciar sessió. Feu servir `false` només si els canvis freqüents dificulten l’accés.
+
 ## Control d'accés
 
 Els paràmetres de `$auth` controlen la visibilitat pública i les funcions de reserva privilegiades:

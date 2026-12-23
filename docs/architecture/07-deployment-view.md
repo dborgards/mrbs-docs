@@ -59,6 +59,11 @@ sessions table or the server cannot hold multiple locks. Setting
 that handler. In this case MRBS does not encrypt the session data. Verify
 storage permissions and test a login across nodes before switching.
 
+With [cookie sessions](../admin-guide/config-file.md#session-cookie), all nodes
+must use the same signing key. MRBS can generate it once in the shared database.
+With IP binding enabled, check that each node sees the same `REMOTE_ADDR` for a
+given client behind the load balancer.
+
 ## Trust boundaries
 
 ```mermaid

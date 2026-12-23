@@ -1,6 +1,21 @@
-# MRBS 1.14.0:n julkaisutiedot
+# MRBS 1.14.2:n julkaisutiedot
 
-[Päivittäminen](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Päivittäminen](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Evästeistunnot](../operations/upgrading.md#cookie-upgrade) · MRBS ohittaa vanhan, yleisesti tunnetun allekirjoitusavaimen ja sitoo evästeistunnot oletuksena asiakkaan IP-osoitteeseen.
+- Jokainen evästeistunto säilyttää oman vanhenemisaikansa. Istunnon tallentaminen ei enää lisää rivejä tauluun `variables`.
+- [Multisite](../operations/multisite.md) · Anna parametrille `site` yhden hakemiston nimi. MRBS palauttaa HTTP 403 -virheen arvoille `.` ja `..` sekä nimille, joissa on `/`, `\` tai nollatavu.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · MRBS peittää oletuksena virhelokin GET- ja POST-tiedoista käyttäjänimet, salasanat sekä salasanan palautusavaimet ja raporttiavaimet.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Kalenterin tuonti URL-osoitteesta](../operations/upgrading.md#calendar-url) · Käytä lopullista HTTP- tai HTTPS-osoitetta. Palvelinnimi saa viitata vain julkisiin IP-osoitteisiin, ja verkkopalvelimen on saatava suora yhteys kohteeseen. MRBS ei seuraa uudelleenohjauksia.
+- MRBS estää muokattujen kirjautumislinkkien kautta tehdyt uudelleenohjaukset muille sivustoille.
+- Käyttäjien ylläpitäjät eivät voi muokata tilejä, joiden käyttöoikeustaso on heidän omaansa korkeampi.
+- MRBS tarkistaa oikeuden muokata alkuperäistä varausta ennen tietojen lähettämistä sähköpostitse. Jos muutos perutaan, jonossa olevat ilmoitukset poistetaan.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Uusia alueita, huoneita ja tapahtumamääriä koskevat tuontiviestit käyttävät nyt MessageFormatteria. ICU:n heittomerkkisyntaksi toimii myös ilman `intl`-laajennusta.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

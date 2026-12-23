@@ -41,7 +41,7 @@ Directory. Comprobar el filtro de usuarios y la pertenencia a grupos por separad
 La aplicación escapa el nombre de usuario según se use en el filtro o en el nombre
 distinguido.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grupos y administradores

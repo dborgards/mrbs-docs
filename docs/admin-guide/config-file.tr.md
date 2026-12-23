@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 24 saatten sonraki ilk istek profili yeniler. Aralık 0 olursa yenileme kapanır. Dahili PHP işleyicisi kullanılırken MRBS oturum verilerini şifrelemez.
 
+### Çerez tabanlı oturumlar {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+`$auth['session_cookie']['secret']` tanımlanmamışsa, boşsa veya eski varsayılan değerini koruyorsa MRBS rastgele bir imzalama anahtarı oluşturup veritabanına kaydeder. Kullanıcıların yeniden oturum açması gerekir.
+
+`$auth['session_cookie']['include_ip']` artık çalışıyor. Varsayılan değer `true` olduğunda IP adresi değişirse yeniden oturum açmak gerekir. Yalnızca sık adres değişiklikleri erişimi zorlaştırıyorsa `false` değerini seçin.
+
 ## Erişim kontrolü
 
 `$auth` altındaki ayarlar genel görünürlüğü ve ayrıcalıklı rezervasyon davranışını kontrol eder:

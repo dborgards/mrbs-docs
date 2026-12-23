@@ -49,4 +49,4 @@ Quando falta uma tradução, o site volta para o inglês. Uma tradução deve pr
 
 ## Escopo
 
-Esta árvore de documentação tem como alvo MRBS 1.14.0. As alterações que descrevem uma versão posterior devem atualizar o escopo da versão visível ou ser desenvolvidas na documentação definida para essa versão.
+Esta árvore de documentação tem como alvo MRBS 1.14.2. As alterações que descrevem uma versão posterior devem atualizar o escopo da versão visível ou ser desenvolvidas na documentação definida para essa versão.

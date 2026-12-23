@@ -1,6 +1,6 @@
 # Követelmények
 
-Az MRBS 1.14.0 egy PHP alkalmazás, amelyet a MySQL, a MariaDB vagy a PostgreSQL támogat. A fájlok telepítése előtt készítse elő az alkalmazáskiszolgálót és az adatbázist.
+Az MRBS 1.14.2 egy PHP alkalmazás, amelyet a MySQL, a MariaDB vagy a PostgreSQL támogat. A fájlok telepítése előtt készítse elő az alkalmazáskiszolgálót és az adatbázist.
 
 ## Támogatott platform
 
@@ -16,9 +16,9 @@ Az MRBS bármely, a PHP által támogatott webszerveren futhat. Gyakori választ
 
 !!! note "Verzió hatóköre"
 
-    Ezeket a követelményeket az MRBS 1.14.0. Az operációs rendszer és az adatbázis szállítója újabb támogatott verziókat írhat elő.
+    Ezeket a követelményeket az MRBS 1.14.2. Az operációs rendszer és az adatbázis szállítója újabb támogatott verziókat írhat elő.
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/AUTHENTICATION.md)
 
 ## PHP-bővítmények
 

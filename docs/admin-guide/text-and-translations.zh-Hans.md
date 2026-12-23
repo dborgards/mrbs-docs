@@ -55,7 +55,20 @@ $vocab_override['en']['type_not_allowed'] =
     'You cannot book {room} for events of type {type}.';
 ```
 
-[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/message_formatter_categories.php)
+### MessageFormatter · iCalendar {#calendar-messages}
+
+导入日历时，有关新区域、新房间和事件数量的消息现在使用 MessageFormatter。即使没有 `intl`，也可使用 ICU 的单引号语法。
+
+```php
+$vocab_override['en']['creating_new_area'] = "Adding area ''{area}''";
+$vocab_override['en']['creating_new_room'] = "Adding room ''{room}''";
+$vocab_override['en']['events_imported'] =
+    '{n, plural, one {# event imported} other {# events imported}}';
+$vocab_override['en']['events_not_imported'] =
+    '{n, plural, one {# event not imported} other {# events not imported}}';
+```
+
+[`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/LANGUAGE.md) · [`message_formatter_categories.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/message_formatter_categories.php)
 
 ## 选择界面语言
 
@@ -116,7 +129,7 @@ $auth['check_language_users'] = ['alice', 'bob'];
 
 Docker · `MRBS_CHECK_LANGUAGE_USERS=alice,bob`
 
-[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/check_language.php) · `https://example.org/mrbs/check_language.php`
+[`web/check_language.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/check_language.php) · `https://example.org/mrbs/check_language.php`
 
 请选择语言并先模拟更新文件，检查是否存在重复的键，再保存更改。实际更新时，原文件会备份为 `lang.xx.old`。
 

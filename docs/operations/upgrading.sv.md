@@ -14,9 +14,24 @@ Behandla en MRBS-uppgradering som en ändring av både programmet och databasen.
 
     Skriv inte över installationen och anta att lokala ändringar kommer att överleva. Jämför din konfiguration med det nya exemplet och använd avsiktliga åsidosättningar igen.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Versionsinformation för MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Versionsinformation för MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sessioner med kakor](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Om `$auth['session_cookie']['secret']` saknas, är tomt eller har kvar det gamla standardvärdet skapar MRBS en slumpmässig signeringsnyckel och sparar den i databasen. Användarna måste logga in igen.
+- `$auth['session_cookie']['include_ip']` fungerar nu. Med standardvärdet `true` krävs ny inloggning när IP-adressen ändras. Välj bara `false` om täta adressbyten försvårar åtkomsten.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Importera en kalender via URL**
+
+Använd den slutliga HTTP- eller HTTPS-adressen. Värdnamnet får bara peka på offentliga IP-adresser och webbservern måste kunna nå värden direkt. MRBS följer inte omdirigeringar.
+
+Ladda ned kalendrar från intranät eller privata adresser och importera dem som filer.
+
+## 1.13.x → 1.14.0
 
 - Ta bort gamla kopior av `checklang.php` från webbkatalogen. Kör [`check_language.php`](../admin-guide/text-and-translations.md) på en testkopia. Endast administratörer som finns med i `$auth['check_language_users']` har åtkomst.
 - Metoden [`config`](../authentication/index.md) innehåller inte längre exempelkonton. Ange egna användare i `$auth['user']` i `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Ersätt programfiler
 
-Installera en ren kopia av den nya versionen. För vidare platsspecifika filer, inte gamla programfiler.
+Installera innehållet i `web/` i en ny katalog. Om du skriver över den gamla kan föråldrade filer bli kvar.
 
 I synnerhet:
 

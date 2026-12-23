@@ -4,16 +4,17 @@ Segurtasuna web-zerbitzariaren, PHPren, datu-basearen, MRBS konfigurazioaren eta
 
 ## Mantendu softwarea eguneratuta
 
-Bertsio honek XSS ahuleziak konpontzen ditu egutegiak inportatzean agertzen diren mezuetan eta DataTables-en inprimatze-ikuspegian.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBSk ez dio jaramonik egiten lehengo sinadura-gako ezagunari, eta cookie bidezko saioak bezeroaren IP helbideari lotzen dizkio lehenespenez.
+- **1.14.1** · MRBSk blokeatu egiten ditu saioa hasteko esteka manipulatuen bidez beste webgune batzuetara egindako birbideratzeak.
+- **1.14.0** · Bertsio honek XSS ahuleziak konpontzen ditu egutegiak inportatzean agertzen diren mezuetan eta DataTables-en inprimatze-ikuspegian.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Kendu `checklang.php` fitxategiaren kopia zaharrak web-direktoriotik.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0 bertsioaren oharrak](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [MRBS 1.14.2 bertsioaren oharrak](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Mantendu PHP, datu-basea, web zerbitzaria eta sistema eragilea onartzen diren saltzaileen bizi-zikloetan.
 
@@ -51,10 +52,13 @@ Ez argitaratu probako utilitateak, SQL scriptak, babeskopiak, erregistroak edo k
 ## Erregistratzea
 
 Erregistratu eragiketa-erroreak kredentzial edo erreserba-eduki pribaturik gabe. Kredentzialen erregistroa lehenespenez desgaituta dago eta desgaituta egon beharko luke:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+Lehenespenez, MRBSk erabiltzaile-izenak, pasahitzak eta pasahitzak berrezartzeko eta txostenak ikusteko gakoak ezkutatzen ditu errore-erregistroko GET eta POST datuetan.
 
 ## Errutinaren berrikuspena
 

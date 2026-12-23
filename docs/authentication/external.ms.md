@@ -1,6 +1,6 @@
 # Pembekal identiti luaran
 
-MRBS 1.14.0 boleh berintegrasi dengan beberapa sistem identiti sedia ada. Pilih kaedah yang telah dikendalikan dan disokong oleh organisasi anda.
+MRBS 1.14.2 boleh berintegrasi dengan beberapa sistem identiti sedia ada. Pilih kaedah yang telah dikendalikan dan disokong oleh organisasi anda.
 
 ## CAS
 
@@ -69,7 +69,7 @@ $auth['prog'] = '/usr/local/bin/check-netware';
 $auth['params'] = ['Server A'];
 ```
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/AUTHENTICATION.md)
 
 ## POP3
 

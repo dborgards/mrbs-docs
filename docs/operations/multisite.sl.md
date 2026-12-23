@@ -20,6 +20,8 @@ Spletna mesta so izbrana s poizvedbenim nizom:
 https://rooms.example.org/?site=example
 ```
 
+Za `site` navedite ime enega imenika. Za `.`, `..` ali imena z `/`, `\` ali ničelnim bajtom MRBS vrne HTTP 403.
+
 ## Izolacijski model
 
 Vsako spletno mesto mora uporabljati vsaj svojo predpono tabele:
@@ -43,7 +45,7 @@ Konfiguracija spletnega mesta lahko tudi preglasi temo, preverjanje pristnosti, 
 - Preverite način kioska in javna poročila v kontekstu vsakega mesta.
 - Predpone mize za dokumente, da se izognete nenamernemu vzdrževanju na drugem mestu.
 
-Integracija MRBS 1.14.0 ne podpira avtentikacije WordPress na več mestih.
+Integracija MRBS 1.14.2 ne podpira avtentikacije WordPress na več mestih.
 
 [Ponastavitev gesla](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

@@ -49,4 +49,4 @@ Bir çeviri eksik olduğunda site İngilizceye geri döner. Bir çeviri, hedef d
 
 ## Kapsam
 
-Bu belge ağacı MRBS 1.14.0'yi hedefler. Daha sonraki bir sürümü açıklayan değişiklikler, görünür sürüm kapsamını güncellemeli veya o sürüme ait dokümantasyon setinde geliştirilmelidir.
+Bu belge ağacı MRBS 1.14.2'yi hedefler. Daha sonraki bir sürümü açıklayan değişiklikler, görünür sürüm kapsamını güncellemeli veya o sürüme ait dokümantasyon setinde geliştirilmelidir.

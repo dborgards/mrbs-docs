@@ -1,6 +1,21 @@
-# MRBS 1.14.0 versjonsnotater
+# MRBS 1.14.2 versjonsnotater
 
-[Oppgradering](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Oppgradering](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Økter med informasjonskapsler](../operations/upgrading.md#cookie-upgrade) · MRBS ignorerer den gamle, offentlig kjente signeringsnøkkelen og knytter som standard økter med informasjonskapsler til klientens IP-adresse.
+- Hver økt med informasjonskapsler beholder sitt eget utløpstidspunkt. Lagring av en økt legger ikke lenger til rader i `variables`.
+- [Multisite](../operations/multisite.md) · Oppgi ett mappenavn i `site`. MRBS svarer med HTTP 403 ved `.`, `..` eller navn med `/`, `\` eller en nullbyte.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · Som standard skjuler MRBS brukernavn, passord og nøkler for tilbakestilling av passord og rapporter i GET- og POST-data i feilloggen.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Importer en kalender via URL](../operations/upgrading.md#calendar-url) · Bruk den endelige HTTP- eller HTTPS-adressen. Vertsnavnet må bare peke på offentlige IP-adresser, og nettserveren må kunne kontakte verten direkte. MRBS følger ikke omdirigeringer.
+- MRBS blokkerer omdirigeringer til andre nettsteder via manipulerte innloggingslenker.
+- Brukeradministratorer kan ikke redigere kontoer med høyere tilgangsnivå enn sitt eget.
+- MRBS kontrollerer retten til å redigere den opprinnelige bestillingen før detaljer sendes på e-post. Hvis endringen rulles tilbake, fjernes varsler fra køen.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Importmeldinger om nye områder, rom og antall hendelser bruker nå MessageFormatter. ICU-syntaksen for apostrofer fungerer også uten `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

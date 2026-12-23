@@ -30,7 +30,7 @@ LDAP 비밀번호 인증에는 기본적으로 LDAPS 또는 StartTLS가 필요�
 - 비활성화된 계정 그리고
 - 해당되는 경우 유효한 비ASCII 문자가 포함된 사용자 이름입니다.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## 그룹 및 관리자

@@ -33,6 +33,10 @@ Zehaztu hutsegitea saioaren kudeaketan edo kredentzialak egiaztatzean dagoen. On
 
 Mantendu beste berreskuratze-prozedura bat administratzailea sartzeko.
 
+### [Cookie bidezko saioak](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` ezarpenak orain eragina du. Balio lehenetsiarekin (`true`), IP helbidea aldatzean berriro hasi behar da saioa. Aukeratu `false` soilik maiz aldatzeak sarbidea oztopatzen badu.
+
 ### [Pasahitza berrezarri](../authentication/database.md)
 
 `db` erabiltzean, pasahitza berrezartzeko, ezarri URL publiko osoa `$url_base` aldagaian, protokoloa, ostalaria eta bidea barne. Bestela, esteka ezkutatu eta eskaerak saioa hasteko orrira bideratzen dira.
@@ -40,6 +44,12 @@ Mantendu beste berreskuratze-prozedura bat administratzailea sartzeko.
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Egutegia URL bidez inportatzea
+
+Erabili behin betiko HTTP edo HTTPS URLa. Ostalari-izenak IP helbide publikoetara soilik jo behar du, eta web-zerbitzariak ostalariarekin zuzenean konektatu ahal izan behar du. MRBSk ez ditu birbideratzeak jarraitzen.
+
+Deskargatu intraneteko edo helbide pribatu bateko egutegia eta inportatu fitxategi gisa.
 
 ## Orduak oker daude
 

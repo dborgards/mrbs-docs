@@ -14,9 +14,24 @@ Nadogradnju MRBS tretirajte kao promenu i aplikacije i baze podataka.
 
     Nemojte zameniti instalaciju i pretpostaviti da će lokalne promene preživeti. Uporedite svoju konfiguraciju sa novim uzorkom i ponovo primenite namerne zamene.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS 1.14.0 beleške o izdanju](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS 1.14.2 beleške o izdanju](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sesije sa kolačićima](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Ako `$auth['session_cookie']['secret']` nedostaje, prazan je ili ima staru podrazumevanu vrednost, MRBS generiše nasumični ključ za potpisivanje i čuva ga u bazi podataka. Korisnici moraju ponovo da se prijave.
+- Opcija `$auth['session_cookie']['include_ip']` sada radi. Uz podrazumevanu vrednost `true` promena IP adrese zahteva novu prijavu. Izaberite `false` samo ako česte promene adrese ometaju pristup.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Uvoz kalendara putem URL-a**
+
+Koristite krajnji HTTP ili HTTPS URL. Ime hosta mora da upućuje samo na javne IP adrese, a veb server mora da može direktno da pristupi hostu. MRBS ne prati preusmeravanja.
+
+Preuzmite kalendar sa intraneta ili privatne adrese i uvezite ga kao datoteku.
+
+## 1.13.x → 1.14.0
 
 - Uklonite stare kopije datoteke `checklang.php` iz veb direktorijuma. Pokrenite [`check_language.php`](../admin-guide/text-and-translations.md) na probnoj kopiji. Pristup imaju samo administratori navedeni u `$auth['check_language_users']`.
 - Metod [`config`](../authentication/index.md) više ne sadrži probne naloge. Definišite svoje korisnike u `$auth['user']` u datoteci `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Zamenite datoteke aplikacije
 
-Instalirajte čistu kopiju novog izdanja. Prenesite datoteke specifične za lokaciju, a ne stare datoteke aplikacija.
+Instalirajte sadržaj `web/` u novi direktorijum. Ako prepišete stari, mogu ostati zastarele datoteke.
 
 posebno:
 

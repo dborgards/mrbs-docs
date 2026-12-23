@@ -1,6 +1,6 @@
 # Αναφορά διαμόρφωσης
 
-Αυτή η σελίδα αντιστοιχίζει κοινές εργασίες στη σχετική ομάδα ρυθμίσεων στο MRBS 1.14.0. Οι έγκυρες προεπιλογές και τα λεπτομερή σχόλια παραμένουν στα `web/systemdefaults.inc.php` και `web/areadefaults.inc.php` από την έκδοση 1.14.0.
+Αυτή η σελίδα αντιστοιχίζει κοινές εργασίες στη σχετική ομάδα ρυθμίσεων στο MRBS 1.14.2. Οι έγκυρες προεπιλογές και τα λεπτομερή σχόλια παραμένουν στα `web/systemdefaults.inc.php` και `web/areadefaults.inc.php` από την έκδοση 1.14.2.
 
 ## Βασικές ρυθμίσεις
 
@@ -50,6 +50,9 @@
 | `db` · Επαναφορά κωδικού πρόσβασης | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['secret'] = ''` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['include_ip'] = true` |
+| [GET / POST](../operations/security.md#credentials) | `$auth['log_credentials'] = false` |
 | [`config`](../authentication/index.md) | `$auth['user'] = []` |
 | [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
 | [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |

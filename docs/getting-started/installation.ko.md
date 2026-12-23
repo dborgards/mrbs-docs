@@ -4,14 +4,14 @@ MRBS 설치는 애플리케이션 파일, 데이터베이스 테이블, 사이�
 
 ## 1. 애플리케이션 파일 설치
 
-MRBS 1.14.0를 다운로드하여 웹 서버의 공개 디렉터리 밖에 압축을 풉니다. MRBS를 제공할 URL에 `web/` 디렉터리의 내용을 게시하세요.
+MRBS 1.14.2를 다운로드하여 웹 서버의 공개 디렉터리 밖에 압축을 풉니다. MRBS를 제공할 URL에 `web/` 디렉터리의 내용을 게시하세요.
 
 예를 들면:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

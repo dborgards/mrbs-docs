@@ -16,6 +16,8 @@ Amb el mètode d'autenticació predeterminat `db`, els usuaris i els nivells d'a
 
 Els administradors poden crear usuaris, canviar els nivells d'accés, restablir contrasenyes i gestionar camps de perfil protegits.
 
+Els administradors d’usuaris no poden editar comptes amb un nivell d’accés superior al seu.
+
 [Autenticació mitjançant la base de dades](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Els contactes de l'àrea i de l'aula poden rebre notificacions i, segons la pol�
 
 ## Restringir les capacitats
 
-MRBS 1.14.0 inclou paràmetres per restringir:
+MRBS 1.14.2 inclou paràmetres per restringir:
 
 - accés públic;
 - qui pot crear reserves;

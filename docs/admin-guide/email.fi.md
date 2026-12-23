@@ -4,7 +4,7 @@ MRBS voi ilmoittaa järjestelmänvalvojille, huoneiden yhteyshenkilöille, varau
 
 ## Valitse lähetystapa
 
-MRBS 1.14.0 tukee PHP:n mail-toimintoa, Sendmailia, qmailia ja SMTP:tä. SMTP:n toiminta on yleensä helpointa selvittää ja suojata.
+MRBS 1.14.2 tukee PHP:n mail-toimintoa, Sendmailia, qmailia ja SMTP:tä. SMTP:n toiminta on yleensä helpointa selvittää ja suojata.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Voit ottaa itsenäisesti käyttöön viestit uusille, muutetuille ja poistetuille varauksille.
+
+MRBS tarkistaa oikeuden muokata alkuperäistä varausta ennen tietojen lähettämistä sähköpostitse. Jos muutos perutaan, jonossa olevat ilmoitukset poistetaan.
 
 ## Viestin sisältö
 

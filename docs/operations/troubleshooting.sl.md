@@ -33,6 +33,10 @@ Ugotovite, ali je napaka pri obravnavanju seje ali preverjanju poverilnic. Nato 
 
 Ohranite ločen postopek obnovitve za skrbniški dostop.
 
+### [Seje s piškotki](../admin-guide/config-file.md#session-cookie)
+
+Nastavitev `$auth['session_cookie']['include_ip']` zdaj deluje. Pri privzeti vrednosti `true` sprememba naslova IP zahteva ponovno prijavo. Izberite `false` le, če pogoste spremembe naslova ovirajo dostop.
+
 ### [Ponastavitev gesla](../authentication/database.md)
 
 Za ponastavitev gesla pri `db` v `$url_base` vnesite celoten javni URL s protokolom, gostiteljem in potjo. Sicer se povezava skrije, zahteve pa se preusmerijo na prijavo.
@@ -40,6 +44,12 @@ Za ponastavitev gesla pri `db` v `$url_base` vnesite celoten javni URL s protoko
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Uvoz koledarja prek naslova URL
+
+Uporabite končni naslov URL s protokolom HTTP ali HTTPS. Ime gostitelja mora kazati le na javne naslove IP, spletni strežnik pa mora imeti neposreden dostop do gostitelja. MRBS ne sledi preusmeritvam.
+
+Koledar iz intraneta ali z zasebnega naslova prenesite in uvozite kot datoteko.
 
 ## Časi so napačni
 

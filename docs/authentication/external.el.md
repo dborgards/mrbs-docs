@@ -1,6 +1,6 @@
 # Εξωτερικοί πάροχοι ταυτότητας
 
-Το MRBS 1.14.0 μπορεί να ενσωματωθεί με πολλά υπάρχοντα συστήματα ταυτότητας. Προτιμήστε τη μέθοδο που χρησιμοποιείται ήδη και υποστηρίζεται από τον οργανισμό σας.
+Το MRBS 1.14.2 μπορεί να ενσωματωθεί με πολλά υπάρχοντα συστήματα ταυτότητας. Προτιμήστε τη μέθοδο που χρησιμοποιείται ήδη και υποστηρίζεται από τον οργανισμό σας.
 
 ## CAS
 
@@ -69,7 +69,7 @@ $auth['prog'] = '/usr/local/bin/check-netware';
 $auth['params'] = ['Server A'];
 ```
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/AUTHENTICATION.md)
 
 ## POP3
 

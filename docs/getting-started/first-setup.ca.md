@@ -50,7 +50,7 @@ Suprimeix la reserva de prova quan s'hagi completat la verificació.
 
 Com a administrador, obriu **Ajuda** i confirmeu que:
 
-- MRBS informa la versió 1.14.0;
+- MRBS informa la versió 1.14.2;
 - el sistema de base de dades esperat està connectat;
 - els mètodes d'autenticació i sessió previstos estan actius;
 - l'hora del servidor i la zona horària de l'aula són correctes; i

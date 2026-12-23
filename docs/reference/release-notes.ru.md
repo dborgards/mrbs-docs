@@ -1,6 +1,21 @@
-# Примечания к выпуску MRBS 1.14.0
+# Примечания к выпуску MRBS 1.14.2
 
-[Обновление](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Обновление](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Сеансы с использованием cookie](../operations/upgrading.md#cookie-upgrade) · MRBS игнорирует старый общеизвестный ключ подписи и по умолчанию привязывает сеансы с cookie к IP-адресу клиента.
+- У каждого сеанса с cookie свой срок действия. При сохранении сеанса в таблице `variables` больше не появляются лишние строки.
+- [Multisite](../operations/multisite.md) · В `site` укажите имя одного каталога. Для `.`, `..` и имён, содержащих `/`, `\` или нулевой байт, MRBS возвращает HTTP 403.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · По умолчанию MRBS скрывает имена пользователей, пароли, ключи сброса паролей и доступа к отчётам в данных GET и POST в журнале ошибок.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Импорт календаря по URL](../operations/upgrading.md#calendar-url) · Укажите конечный URL с протоколом HTTP или HTTPS. Имя узла должно разрешаться только в публичные IP-адреса. Веб-серверу нужен прямой доступ к узлу. MRBS не следует перенаправлениям.
+- MRBS блокирует перенаправления на другие сайты через специально сформированные ссылки для входа.
+- Администраторы пользователей не могут изменять учётные записи с уровнем доступа выше своего.
+- Перед отправкой сведений по электронной почте MRBS проверяет право на изменение исходного бронирования. При откате изменений система удаляет уведомления из очереди.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Сообщения об импорте новых зон, помещений и количестве событий теперь используют MessageFormatter. Синтаксис ICU для апострофов работает и без `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

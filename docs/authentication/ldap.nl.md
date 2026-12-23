@@ -30,7 +30,7 @@ De inlognaam wordt gevonden met behulp van het geconfigureerde gebruikersattribu
 - een uitgeschakeld account; en
 - een gebruikersnaam die geldige niet-ASCII-tekens bevat, indien van toepassing.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Groepen en beheerders

@@ -50,7 +50,7 @@ Slett testbestillingen når verifiseringen er fullført.
 
 Som administrator, åpne **Help** og bekreft:
 
-- MRBS rapporterer versjon 1.14.0;
+- MRBS rapporterer versjon 1.14.2;
 - det forventede databasesystemet er tilkoblet;
 - de tiltenkte autentiserings- og øktmetodene er aktive;
 - servertiden og tidssonen for rommet er riktig; og

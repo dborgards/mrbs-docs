@@ -21,6 +21,9 @@ Auswahl über die Query-Zeichenkette:
 https://rooms.example.org/?site=example
 ```
 
+Für `site` einen einzelnen Verzeichnisnamen angeben. Bei `.`, `..` oder Namen
+mit `/`, `\` oder einem Nullbyte antwortet MRBS mit HTTP 403.
+
 ## Isolationsmodell
 
 Mindestens ein eigenes Tabellenpräfix pro Site:
@@ -47,7 +50,7 @@ Einstellungen überschreiben.
 - Kioskmodus und öffentliche Berichte in jedem Kontext prüfen.
 - Tabellenpräfixe gegen versehentliche siteübergreifende Wartung dokumentieren.
 
-Die WordPress-Multisite-Authentifizierung wird von MRBS 1.14.0 nicht unterstützt.
+Die WordPress-Multisite-Authentifizierung wird von MRBS 1.14.2 nicht unterstützt.
 
 [Passwort zurücksetzen](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

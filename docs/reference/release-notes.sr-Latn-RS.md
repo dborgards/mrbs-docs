@@ -1,6 +1,21 @@
-# MRBS 1.14.0 beleške o izdanju
+# MRBS 1.14.2 beleške o izdanju
 
-[Nadogradnja](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Nadogradnja](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Sesije sa kolačićima](../operations/upgrading.md#cookie-upgrade) · MRBS zanemaruje stari, javno poznati ključ za potpisivanje i podrazumevano vezuje sesije sa kolačićima za IP adresu klijenta.
+- Svaka sesija sa kolačićima zadržava sopstveno vreme isteka. Čuvanje sesije više ne dodaje redove u tabelu `variables`.
+- [Multisite](../operations/multisite.md) · Za `site` navedite ime jednog direktorijuma. MRBS vraća HTTP 403 za `.`, `..` ili imena koja sadrže `/`, `\` ili nulti bajt.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · MRBS podrazumevano u dnevniku grešaka prikriva korisnička imena, lozinke i ključeve za promenu lozinke i izveštaje u GET i POST podacima.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Uvoz kalendara putem URL-a](../operations/upgrading.md#calendar-url) · Koristite krajnji HTTP ili HTTPS URL. Ime hosta mora da upućuje samo na javne IP adrese, a veb server mora da može direktno da pristupi hostu. MRBS ne prati preusmeravanja.
+- MRBS blokira preusmeravanja na druge sajtove putem izmenjenih veza za prijavu.
+- Administratori korisnika ne mogu da uređuju naloge sa višim nivoom pristupa od svog.
+- Pre slanja detalja e-poštom MRBS proverava pravo na izmenu prvobitne rezervacije. Ako se izmena poništi, odbacuje obaveštenja na čekanju.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Poruke pri uvozu o novim oblastima, sobama i broju događaja sada koriste MessageFormatter. ICU sintaksa za apostrofe radi i bez `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

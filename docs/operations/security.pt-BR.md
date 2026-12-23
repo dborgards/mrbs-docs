@@ -4,16 +4,17 @@ A segurança depende do servidor web, PHP, banco de dados, configuração MRBS e
 
 ## Mantenha o software atualizado
 
-Esta versão corrige vulnerabilidades de XSS nas mensagens de importação de calendários e na visualização de impressão do DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · O MRBS ignora a antiga chave de assinatura conhecida publicamente e, por padrão, vincula as sessões com cookies ao endereço IP do cliente.
+- **1.14.1** · O MRBS bloqueia redirecionamentos para outros sites por meio de links de login manipulados.
+- **1.14.0** · Esta versão corrige vulnerabilidades de XSS nas mensagens de importação de calendários e na visualização de impressão do DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Remova todas as cópias antigas de `checklang.php` do diretório web.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [Notas de versão do MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [Notas de versão do MRBS 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Mantenha PHP, o banco de dados, o servidor web e o sistema operacional dentro dos ciclos de vida do fornecedor suportado.
 
@@ -51,10 +52,13 @@ Não exponha utilitários de teste, scripts SQL, backups, logs ou cópias de con
 ## Registro
 
 Registre erros operacionais sem credenciais ou conteúdo de reserva privada. O registro de credenciais está desabilitado por padrão e deve permanecer desabilitado:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+Por padrão, o MRBS oculta nomes de usuário, senhas e chaves de redefinição e de relatórios nos dados GET e POST do log de erros.
 
 ## Revisão de rotina
 

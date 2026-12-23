@@ -1,6 +1,6 @@
 # 設定參考
 
-本頁將常見工作對應到 MRBS 1.14.0 的相關設定群組。正式的預設值和詳細註解位於 1.14.0 版本的 `web/systemdefaults.inc.php` 和 `web/areadefaults.inc.php` 中。
+本頁將常見工作對應到 MRBS 1.14.2 的相關設定群組。正式的預設值和詳細註解位於 1.14.2 版本的 `web/systemdefaults.inc.php` 和 `web/areadefaults.inc.php` 中。
 
 ## 核心設定
 
@@ -50,6 +50,9 @@
 | `db` · 密碼重設 | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['secret'] = ''` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['include_ip'] = true` |
+| [GET / POST](../operations/security.md#credentials) | `$auth['log_credentials'] = false` |
 | [`config`](../authentication/index.md) | `$auth['user'] = []` |
 | [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
 | [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |

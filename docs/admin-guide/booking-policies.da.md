@@ -29,7 +29,7 @@ Når godkendelse er aktiveret, gennemgår de ansvarlige administratorer bookinge
 
 ## Administratoradfærd
 
-Administratorer kan normalt omgå visse regler. MRBS 1.14.0 kan dog konfigureres til også at håndhæve bookingreglerne for administratorer.
+Administratorer kan normalt omgå visse regler. MRBS 1.14.2 kan dog konfigureres til også at håndhæve bookingreglerne for administratorer.
 
 Brug denne mulighed, når reglen er en reel drifts- eller sikkerhedsbegrænsning og ikke blot en praktisk retningslinje.
 

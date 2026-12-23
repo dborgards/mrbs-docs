@@ -4,16 +4,17 @@
 
 ## ให้ซอฟต์แวร์เป็นปัจจุบัน
 
-รุ่นนี้แก้ไขช่องโหว่ XSS ในข้อความระหว่างนำเข้าปฏิทินและในมุมมองการพิมพ์ของ DataTables
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS เลิกใช้กุญแจลงนามเดิมที่รู้กันทั่วไป และผูกเซสชันที่ใช้คุกกี้กับที่อยู่ IP ของไคลเอนต์โดยค่าเริ่มต้น
+- **1.14.1** · MRBS ป้องกันการเปลี่ยนเส้นทางไปยังเว็บไซต์อื่นผ่านลิงก์เข้าสู่ระบบที่ถูกดัดแปลง
+- **1.14.0** · รุ่นนี้แก้ไขช่องโหว่ XSS ในข้อความระหว่างนำเข้าปฏิทินและในมุมมองการพิมพ์ของ DataTables
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     ลบสำเนาเก่าทั้งหมดของ `checklang.php` ออกจากไดเรกทอรีเว็บ
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0 บันทึกประจำรุ่น](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [MRBS 1.14.2 บันทึกประจำรุ่น](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 เก็บ PHP ซึ่งเป็นฐานข้อมูล เว็บเซิร์ฟเวอร์ และระบบปฏิบัติการไว้ในวงจรชีวิตของผู้จำหน่ายที่รองรับ
 
@@ -51,10 +52,13 @@
 ## การบันทึก
 
 บันทึกข้อผิดพลาดในการดำเนินงานโดยไม่มีข้อมูลประจำตัวหรือเนื้อหาการจองส่วนตัว การบันทึกข้อมูลประจำตัวจะถูกปิดใช้งานตามค่าเริ่มต้น และควรปิดใช้งานต่อไป:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+โดยค่าเริ่มต้น MRBS จะปกปิดชื่อผู้ใช้ รหัสผ่าน คีย์รีเซ็ตรหัสผ่าน และคีย์รายงานในข้อมูล GET และ POST ที่บันทึกในบันทึกข้อผิดพลาด
 
 ## การทบทวนเป็นประจำ
 

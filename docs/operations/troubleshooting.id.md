@@ -33,6 +33,10 @@ Tentukan apakah kegagalannya terjadi pada penanganan sesi atau verifikasi kreden
 
 Simpan prosedur pemulihan terpisah untuk akses administrator.
 
+### [Sesi berbasis cookie](../admin-guide/config-file.md#session-cookie)
+
+Pengaturan `$auth['session_cookie']['include_ip']` kini berfungsi. Dengan nilai bawaan `true`, pengguna harus masuk kembali saat alamat IP berubah. Pilih `false` hanya jika alamat yang sering berubah mengganggu akses.
+
 ### [Penyetelan ulang kata sandi](../authentication/database.md)
 
 Untuk `db`, atur `$url_base` ke URL publik lengkap dengan protokol, host, dan jalur agar pengguna dapat mengatur ulang kata sandi. Jika tidak, tautan disembunyikan dan permintaan kembali ke halaman masuk.
@@ -40,6 +44,12 @@ Untuk `db`, atur `$url_base` ke URL publik lengkap dengan protokol, host, dan ja
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Mengimpor kalender melalui URL
+
+Gunakan URL HTTP atau HTTPS tujuan akhir. Nama host harus mengarah hanya ke alamat IP publik dan server web harus dapat menjangkau host secara langsung. MRBS tidak mengikuti pengalihan.
+
+Jika kalender berada di intranet atau alamat privat, unduh kalender lalu impor sebagai berkas.
 
 ## Waktunya salah
 

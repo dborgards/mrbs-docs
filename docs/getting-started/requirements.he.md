@@ -1,6 +1,6 @@
 # דרישות
 
-MRBS 1.14.0 הוא יישום PHP המגובה על ידי MySQL, MariaDB או PostgreSQL. הכן את שרת היישומים ומסד הנתונים לפני התקנת הקבצים.
+MRBS 1.14.2 הוא יישום PHP המגובה על ידי MySQL, MariaDB או PostgreSQL. הכן את שרת היישומים ומסד הנתונים לפני התקנת הקבצים.
 
 ## פלטפורמה נתמכת
 
@@ -16,9 +16,9 @@ MRBS יכול לפעול תחת כל שרת אינטרנט שנתמך על יד�
 
 !!! note "היקף גרסה"
 
-    אלו הן הדרישות שפורסמו עם MRBS 1.14.0. מערכת ההפעלה וספק מסד הנתונים שלך עשויים להטיל גרסאות נתמכות חדשות יותר.
+    אלו הן הדרישות שפורסמו עם MRBS 1.14.2. מערכת ההפעלה וספק מסד הנתונים שלך עשויים להטיל גרסאות נתמכות חדשות יותר.
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/AUTHENTICATION.md)
 
 ## הרחבות PHP
 

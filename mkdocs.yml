@@ -1,5 +1,5 @@
 site_name: MRBS Manual
-site_description: Installation, administration, and user documentation for MRBS 1.14.0
+site_description: Installation, administration, and user documentation for MRBS 1.14.2
 site_url: https://docs.mrbs.onl/
 repo_url: https://github.com/meeting-room-booking-system/mrbs-code
 repo_name: meeting-room-booking-system/mrbs-code
@@ -1827,12 +1827,12 @@ extra:
       name: MRBS on GitHub
 
 copyright: >
-  <a href="https://github.com/dborgards/mrbs-docs">Documentation for MRBS 1.14.0</a> ·
+  <a href="https://github.com/dborgards/mrbs-docs">Documentation for MRBS 1.14.2</a> ·
   <a href="https://creativecommons.org/licenses/by-sa/4.0/">
     CC BY-SA 4.0
   </a>
   · Software:
-  <a href="https://github.com/meeting-room-booking-system/mrbs-code/blob/main/COPYING">
+  <a href="https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/COPYING">
     GNU GPL v2
   </a>
 

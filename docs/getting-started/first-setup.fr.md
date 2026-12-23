@@ -39,7 +39,7 @@ créateur, gestion administrative et notifications. Supprimer ensuite le test.
 
 ## Examiner l’installation
 
-Dans **Aide**, contrôler version 1.14.0, base, authentification, session, heure,
+Dans **Aide**, contrôler version 1.14.2, base, authentification, session, heure,
 fuseau des salles et extensions PHP.
 
 Lire ensuite :

@@ -16,6 +16,8 @@ Pri predvolenom spôsobe autentifikácie `db` sú používatelia a úrovne prís
 
 Administrátori môžu vytvárať používateľov, meniť úrovne prístupu, resetovať heslá a spravovať chránené polia profilu.
 
+Správcovia používateľov nemôžu upravovať účty s vyššou úrovňou prístupu, než majú sami.
+
 [Autentifikácia databázy](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Oblastné a miestne kontakty môžu dostávať upozornenia a v závislosti od pr
 
 ## Obmedzte schopnosti
 
-MRBS 1.14.0 obsahuje nastavenia na obmedzenie:
+MRBS 1.14.2 obsahuje nastavenia na obmedzenie:
 
 - verejný prístup;
 - kto môže vytvárať rezervácie;

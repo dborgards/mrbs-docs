@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Çerez tabanlı oturumlar](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Erişim düzeyleri
 
 MRBS bilinmeyen kullanıcıları, kimliği doğrulanmış kullanıcıları ve yöneticileri ayırır. Kimlik doğrulama kullanıcının kimliğini belirler; yapılandırma ve seçilen yöntem ise erişim düzeyini belirler.
 
-## 1.14.0'deki mevcut yöntemler
+## 1.14.2'deki mevcut yöntemler
 
 | Yöntem | Ne zaman kullan |
 | --- | --- |

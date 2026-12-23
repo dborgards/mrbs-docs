@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TB
-  Visitor[Visitor] -->|views availability| MRBS[MRBS 1.14.0]
+  Visitor[Visitor] -->|views availability| MRBS[MRBS 1.14.2]
   User[Authenticated user] -->|manages own bookings| MRBS
   Admin[Administrator] -->|configures and governs| MRBS
   MRBS -->|notifications| Recipient[Mail recipient]
@@ -38,7 +38,7 @@ flowchart LR
 - Browser requests to PHP pages under `web/`
 - Form submissions for booking and administration commands
 - AJAX requests used by interactive pages
-- Import uploads or permitted remote import sources
+- Calendar files uploaded through the import form
 - Command-line entry points when explicitly enabled
 
 ## Outbound interfaces
@@ -47,7 +47,7 @@ flowchart LR
 - LDAP, CAS, SAML, CMS, mail-server, and Wix integration calls
 - SMTP, Sendmail, qmail, or PHP `mail()`
 - iCalendar, CSV, spreadsheet, and PDF-style export responses
-- HTTP requests for selected imports and integrations
+- Direct HTTP or HTTPS requests to public hosts for [calendar imports](../operations/upgrading.md#calendar-url)
 
 ## Data ownership
 
@@ -55,5 +55,6 @@ MRBS owns booking, room, area, local-user, participant, variable, zone, and
 optional session data in its configured tables. External identity and mail
 systems retain ownership of their accounts and delivery state.
 
-Local filesystem configuration remains operator-owned and is intentionally not
-stored in the MRBS database.
+Operators maintain local settings in configuration files. For cookie sessions,
+MRBS stores a generated signing key in the `variables` table when the operator
+has not supplied a signing secret.

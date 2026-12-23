@@ -1,6 +1,6 @@
 # Vlastní pole
 
-MRBS 1.14.0 dokáže rozpoznat další databázové sloupce a použít je jako pole rezervací, místností a uživatelů. Vlastní pole jsou rozšířením databázového schématu; pouhé nastavení v konfiguraci sloupec nevytvoří.
+MRBS 1.14.2 dokáže rozpoznat další databázové sloupce a použít je jako pole rezervací, místností a uživatelů. Vlastní pole jsou rozšířením databázového schématu; pouhé nastavení v konfiguraci sloupec nevytvoří.
 
 !!! warning "Nejdříve zálohujte"
 
@@ -66,7 +66,7 @@ Oba příkazy pracují s MySQL a PostgreSQL. Před otevřením rezervačního fo
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-Při vytvoření nového řádku použije MRBS 1.14.0 výchozí hodnotu databáze. Volte ji uvážlivě, zejména u povinných a zaškrtávacích polí.
+Při vytvoření nového řádku použije MRBS 1.14.2 výchozí hodnotu databáze. Volte ji uvážlivě, zejména u povinných a zaškrtávacích polí.
 
 ## Přeložený popisek pole
 

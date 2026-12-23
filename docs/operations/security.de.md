@@ -5,17 +5,20 @@ Identitätsanbieter ab.
 
 ## Software aktuell halten
 
-Die Version behebt XSS-Schwachstellen in den Meldungen beim Kalenderimport und in
-der Druckansicht von DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS ignoriert den alten, öffentlich bekannten Signaturschlüssel
+  und bindet Cookie-Sitzungen standardmäßig an die IP-Adresse des Clients.
+- **1.14.1** · MRBS verhindert, dass manipulierte Anmeldelinks auf fremde
+  Websites weiterleiten.
+- **1.14.0** · Die Version behebt XSS-Schwachstellen in den Meldungen beim
+  Kalenderimport und in der Druckansicht von DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Alte Kopien von `checklang.php` aus dem Webverzeichnis entfernen.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [Versionshinweise zu MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [Versionshinweise zu MRBS 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 PHP, Datenbank, Webserver und Betriebssystem innerhalb der unterstützten
 Herstellerlebenszyklen halten.
@@ -61,10 +64,15 @@ in Tests und dürfen nicht öffentlich erreichbar bleiben.
 
 Betriebsfehler ohne Zugangsdaten oder private Buchungsinhalte protokollieren.
 Zugangsdatenprotokollierung bleibt deaktiviert:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+Im Fehlerprotokoll maskiert MRBS standardmäßig Benutzernamen und Passwörter aus
+GET- und POST-Anfragen. Das gilt auch für Schlüssel zum Zurücksetzen von
+Passwörtern und zum Abrufen von Berichten.
 
 ## Regelmäßige Prüfung
 

@@ -51,4 +51,4 @@
 
 MRBS可以在房间上显示附加的数据库列。自定义字段需要更改架构以及标签或选择选项的配置。
 
-请先备份数据库，并按照MRBS 1.14.0原[`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md)文档中的自定义字段规则进行操作。
+请先备份数据库，并按照MRBS 1.14.2原[`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/INSTALL.md)文档中的自定义字段规则进行操作。

@@ -50,7 +50,7 @@ Izbrišite probnu rezervaciju kada se verifikacija završi.
 
 Kao administrator, otvorite **Help** i potvrdite:
 
-- MRBS izveštava verziju 1.14.0;
+- MRBS izveštava verziju 1.14.2;
 - povezan je očekivani sistem baze podataka;
 - predviđene metode autentifikacije i sesije su aktivne;
 - vreme servera i vremenska zona prostorije su tačni; i

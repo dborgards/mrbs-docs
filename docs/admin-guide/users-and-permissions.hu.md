@@ -16,6 +16,8 @@ Az alapértelmezett `db` hitelesítési módszerrel a felhasználók és a hozz�
 
 A rendszergazdák felhasználókat hozhatnak létre, módosíthatják a hozzáférési szinteket, visszaállíthatják a jelszavakat és kezelhetik a védett profilmezőket.
 
+A felhasználói fiókok kezelői nem módosíthatnak a sajátjuknál magasabb hozzáférési szintű fiókokat.
+
 [Adatbázis hitelesítés](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ A terület és a szoba kapcsolattartói értesítéseket kaphatnak, és a szabá
 
 ## Korlátozza a képességeket
 
-MRBS 1.14.0 tartalmazza a korlátozási beállításokat:
+MRBS 1.14.2 tartalmazza a korlátozási beállításokat:
 
 - nyilvános hozzáférés;
 - ki tud foglalásokat létrehozni;

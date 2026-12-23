@@ -6,7 +6,7 @@ hide:
 
 # Rezervarea sălilor, fără hârtii
 
-MRBS este o aplicație web gratuită pentru rezervarea sălilor de ședință și a altor resurse comune. Acest manual descrie **MRBS 1.14.0**.
+MRBS este o aplicație web gratuită pentru rezervarea sălilor de ședință și a altor resurse comune. Acest manual descrie **MRBS 1.14.2**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS este o aplicație web gratuită pentru rezervarea sălilor de ședință ș
 
     1. Citiți [ghidul de actualizare](operations/upgrading.md).
     2. Faceți copii de rezervă atât pentru baza de date, cât și pentru configurație.
-    3. Examinați [notele versiunii 1.14.0](reference/release-notes.md).
+    3. Examinați [notele versiunii 1.14.2](reference/release-notes.md).
 
 === „Trebuie să configurați ceva”
 
@@ -64,7 +64,7 @@ MRBS este o aplicație web gratuită pentru rezervarea sălilor de ședință ș
 
 !!! info „Documentație specifică versiunii”
 
-    Acest manual descrie MRBS 1.14.0. Setările și comportamentul pe ramura de dezvoltare sau în versiunile mai vechi pot diferi.
+    Acest manual descrie MRBS 1.14.2. Setările și comportamentul pe ramura de dezvoltare sau în versiunile mai vechi pot diferi.
 
 ## Ce oferă MRBS
 

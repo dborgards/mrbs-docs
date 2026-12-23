@@ -16,6 +16,8 @@ Dengan kaedah pengesahan `db` lalai, pengguna dan tahap akses disimpan dalam pan
 
 Pentadbir boleh membuat pengguna, menukar tahap akses, menetapkan semula kata laluan dan mengurus medan profil yang dilindungi.
 
+Pentadbir pengguna tidak boleh mengedit akaun dengan tahap akses yang lebih tinggi daripada tahap mereka sendiri.
+
 [Pengesahan pangkalan data](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Kenalan lokasi dan bilik boleh menerima pemberitahuan dan, bergantung pada dasar
 
 ## Hadkan keupayaan
 
-MRBS 1.14.0 termasuk tetapan untuk menyekat:
+MRBS 1.14.2 termasuk tetapan untuk menyekat:
 
 - akses awam;
 - yang boleh membuat tempahan;

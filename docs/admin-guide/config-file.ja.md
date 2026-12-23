@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 24 時間経過後の最初のリクエストでプロファイルを更新します。間隔を 0 にすると無効になります。PHP 内蔵ハンドラーでは MRBS によるセッション暗号化は行われません。
 
+### Cookie セッション {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+`$auth['session_cookie']['secret']` が未設定、空、または以前の既定値のままの場合、MRBS はランダムな署名鍵を生成してデータベースに保存します。利用者は再度ログインする必要があります。
+
+`$auth['session_cookie']['include_ip']` が機能するようになりました。既定値の `true` では IP アドレスが変わると再ログインが必要です。アドレスが頻繁に変わって利用に支障がある場合に限り、`false` に設定してください。
+
 ## アクセス制御
 
 `$auth` の設定は、一般公開と特権的な予約動作を制御します。

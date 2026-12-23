@@ -4,14 +4,14 @@ O instalare MRBS are trei componente: fișierele aplicației, tabelele bazei de 
 
 ## 1. Instalați fișierele aplicației
 
-Descărcați MRBS 1.14.0 și dezarhivați-l în afara rădăcinii documentelor web. Publicați conținutul directorului `web/` la adresa la care doriți să fie disponibil MRBS.
+Descărcați MRBS 1.14.2 și dezarhivați-l în afara rădăcinii documentelor web. Publicați conținutul directorului `web/` la adresa la care doriți să fie disponibil MRBS.
 
 De exemplu:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

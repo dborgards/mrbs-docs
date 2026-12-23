@@ -1,6 +1,6 @@
 # Özel alanlar
 
-MRBS 1.14.0 ek veritabanı sütunlarını algılayabilir ve bunları rezervasyon, oda ve kullanıcı alanları olarak kullanabilir. Bu nedenle özel alanlar, sütunları otomatik oluşturan ayarlar değil, veritabanı şemasının uzantılarıdır.
+MRBS 1.14.2 ek veritabanı sütunlarını algılayabilir ve bunları rezervasyon, oda ve kullanıcı alanları olarak kullanabilir. Bu nedenle özel alanlar, sütunları otomatik oluşturan ayarlar değil, veritabanı şemasının uzantılarıdır.
 
 !!! warning "Önce yedekle"
 
@@ -66,7 +66,7 @@ Her iki ifade de MySQL ve PostgreSQL ile çalışır. Rezervasyon formunu açmad
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-MRBS 1.14.0'de, yeni bir satır oluşturulduğunda veritabanı varsayılanı kullanılır. Özellikle zorunlu alanlar ve onay kutuları için varsayılanları bilinçli olarak seçin.
+MRBS 1.14.2'de, yeni bir satır oluşturulduğunda veritabanı varsayılanı kullanılır. Özellikle zorunlu alanlar ve onay kutuları için varsayılanları bilinçli olarak seçin.
 
 ## Alana çevrilmiş bir etiket verin
 

@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Cookie 会话](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## 访问级别
 
 MRBS 区分未知用户、已通过身份验证的用户和管理员。身份验证确定用户身份；配置和所选方法决定访问级别。
 
-## 1.14.0中可用的方法
+## 1.14.2中可用的方法
 
 | 方法 | 使用时 |
 | --- | --- |

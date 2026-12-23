@@ -32,7 +32,7 @@ Es comprova cada ocurrència generada. Una sèrie pot fallar quan:
 - la sèrie supera el nombre màxim d'entrades configurat; o
 - la data de finalització sol·licitada està fora de la finestra de reserva permesa.
 
-MRBS 1.14.0 admet per defecte un màxim de 366 entrades generades. Els administradors poden canviar `$max_rep_entrys`, però convé mantenir un límit raonable per evitar que es creïn accidentalment sèries massa grans.
+MRBS 1.14.2 admet per defecte un màxim de 366 entrades generades. Els administradors poden canviar `$max_rep_entrys`, però convé mantenir un límit raonable per evitar que es creïn accidentalment sèries massa grans.
 
 ## Canviar o suprimir una sèrie
 

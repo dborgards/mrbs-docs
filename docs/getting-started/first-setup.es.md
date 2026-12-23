@@ -38,7 +38,7 @@ administrativa y notificaciones. Elimine después la prueba.
 
 ## Revisar la instalación
 
-En **Ayuda**, compruebe versión 1.14.0, base, autenticación, sesión, hora, zona
+En **Ayuda**, compruebe versión 1.14.2, base, autenticación, sesión, hora, zona
 de la sala y extensiones PHP.
 
 Lea también:

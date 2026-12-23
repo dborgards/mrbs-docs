@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Sesi berasaskan kuki](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Tahap akses
 
 MRBS mengenali pengguna yang tidak dikenali, pengguna yang disahkan dan pentadbir. Pengesahan mewujudkan identiti; konfigurasi atau kaedah pengesahan yang dipilih menentukan tahap akses.
 
-## Kaedah yang tersedia dalam 1.14.0
+## Kaedah yang tersedia dalam 1.14.2
 
 | Kaedah | Gunakan apabila |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Campos personalizados
 
-MRBS 1.14.0 pode descobrir colunas adicionais do banco de dados e usá-las como campos para reservas, salas e usuários. Os campos personalizados são, portanto, extensões de esquema e não configurações que criam colunas automaticamente.
+MRBS 1.14.2 pode descobrir colunas adicionais do banco de dados e usá-las como campos para reservas, salas e usuários. Os campos personalizados são, portanto, extensões de esquema e não configurações que criam colunas automaticamente.
 
 !!! warning "Faça backup primeiro"
 
@@ -66,7 +66,7 @@ Ambas as instruções funcionam com MySQL e PostgreSQL. Verifique as definiçõe
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-Em MRBS 1.14.0, o padrão do banco de dados é usado quando uma nova linha é criada. Escolha os padrões deliberadamente, especialmente para campos e caixas de seleção obrigatórios.
+Em MRBS 1.14.2, o padrão do banco de dados é usado quando uma nova linha é criada. Escolha os padrões deliberadamente, especialmente para campos e caixas de seleção obrigatórios.
 
 ## Dê ao campo um rótulo traduzido
 

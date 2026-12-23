@@ -4,7 +4,7 @@ MRBS boleh memberitahu pentadbir, kenalan bilik, pencipta tempahan dan penerima 
 
 ## Pilih kaedah penghantaran
 
-MRBS 1.14.0 menyokong PHP mel, Sendmail, qmail dan SMTP kaedah penghantaran. SMTP biasanya merupakan pilihan paling mudah untuk didiagnosis dan selamat.
+MRBS 1.14.2 menyokong PHP mel, Sendmail, qmail dan SMTP kaedah penghantaran. SMTP biasanya merupakan pilihan paling mudah untuk didiagnosis dan selamat.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Anda boleh mendayakan mesej secara bebas untuk tempahan baharu, diubah dan dipadamkan.
+
+MRBS menyemak kebenaran untuk mengedit tempahan asal sebelum menghantar butiran melalui e-mel. Jika perubahan dibatalkan, pemberitahuan yang menunggu untuk dihantar akan dibuang.
 
 ## Kandungan mesej
 

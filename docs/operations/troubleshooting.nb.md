@@ -33,6 +33,10 @@ Finn ut om feilen er i økthåndtering eller legitimasjonsverifisering. Sjekk de
 
 Hold en egen gjenopprettingsprosedyre for administratortilgang.
 
+### [Økter med informasjonskapsler](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` virker nå. Med standardverdien `true` krever endret IP-adresse ny innlogging. Velg bare `false` hvis hyppige adresseendringer hindrer tilgang.
+
 ### [Tilbakestill passord](../authentication/database.md)
 
 Med `db` krever tilbakestilling av passord en fullstendig offentlig URL i `$url_base` med protokoll, vert og sti. Ellers skjules lenken og forespørsler sendes tilbake til innlogging.
@@ -40,6 +44,12 @@ Med `db` krever tilbakestilling av passord en fullstendig offentlig URL i `$url_
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Importer en kalender via URL
+
+Bruk den endelige HTTP- eller HTTPS-adressen. Vertsnavnet må bare peke på offentlige IP-adresser, og nettserveren må kunne kontakte verten direkte. MRBS følger ikke omdirigeringer.
+
+Last ned kalendere fra intranettet eller en privat adresse og importer dem som filer.
 
 ## Tidene er feil
 

@@ -33,6 +33,10 @@ Determinați dacă eșecul este în gestionarea sesiunii sau verificarea acredit
 
 Păstrați o procedură de recuperare separată pentru accesul administratorului.
 
+### [Sesiuni cu module cookie](../admin-guide/config-file.md#session-cookie)
+
+Opțiunea `$auth['session_cookie']['include_ip']` funcționează acum. Cu valoarea implicită `true`, schimbarea adresei IP impune o nouă autentificare. Alegeți `false` doar dacă schimbările frecvente îngreunează accesul.
+
 ### [Resetarea parolei](../authentication/database.md)
 
 Pentru `db`, resetarea parolei necesită în `$url_base` adresa URL publică completă, cu protocol, gazdă și cale. Altfel, linkul este ascuns, iar cererile revin la autentificare.
@@ -40,6 +44,12 @@ Pentru `db`, resetarea parolei necesită în `$url_base` adresa URL publică com
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Importul unui calendar prin URL
+
+Folosiți adresa URL finală HTTP sau HTTPS. Numele gazdei trebuie să indice exclusiv adrese IP publice, iar serverul web trebuie să poată contacta direct gazda. MRBS nu urmează redirecționările.
+
+Pentru un calendar din intranet sau de la o adresă privată, descărcați calendarul și importați-l ca fișier.
 
 ## Vremurile sunt greșite
 

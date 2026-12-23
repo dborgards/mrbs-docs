@@ -33,6 +33,10 @@ Determine se a falha está no tratamento da sessão ou na verificação de crede
 
 Mantenha um procedimento de recuperação separado para o acesso de administrador.
 
+### [Sessões com cookies](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` passa a ter efeito. Com o valor predefinido (`true`), uma mudança de endereço IP obriga a iniciar sessão novamente. Use `false` apenas se as mudanças frequentes dificultarem o acesso.
+
 ### [Redefinição de palavra-passe](../authentication/database.md)
 
 Com `db`, a reposição da palavra-passe exige o URL público completo em `$url_base`, incluindo protocolo, servidor e caminho. Caso contrário, a ligação fica oculta e os pedidos regressam ao início de sessão.
@@ -40,6 +44,12 @@ Com `db`, a reposição da palavra-passe exige o URL público completo em `$url_
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Importar um calendário por URL
+
+Use o URL HTTP ou HTTPS final. O nome do anfitrião deve resolver-se apenas em endereços IP públicos e o servidor web deve conseguir ligar-se diretamente ao anfitrião. O MRBS não segue redirecionamentos.
+
+Se o calendário estiver numa intranet ou num endereço privado, descarregue-o e importe-o como ficheiro.
 
 ## Os tempos estão errados
 

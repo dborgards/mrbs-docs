@@ -1,6 +1,21 @@
-# Notes de la versió MRBS 1.14.0
+# Notes de la versió MRBS 1.14.2
 
-[Actualització](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Actualització](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Sessions amb galetes](../operations/upgrading.md#cookie-upgrade) · MRBS ignora l’antiga clau de signatura coneguda per tothom i vincula per defecte les sessions amb galetes a l’adreça IP del client.
+- Cada sessió amb galetes conserva la seva pròpia caducitat. Desar-la ja no afegeix files a `variables`.
+- [Multisite](../operations/multisite.md) · Indiqueu un sol nom de directori a `site`. MRBS retorna HTTP 403 per a `.`, `..` o noms que continguin `/`, `\` o un byte nul.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · Per defecte, MRBS oculta els noms d’usuari, les contrasenyes i les claus de restabliment i d’informes a les dades GET i POST del registre d’errors.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Importar un calendari per URL](../operations/upgrading.md#calendar-url) · Feu servir l’URL HTTP o HTTPS final. El nom de l’amfitrió s’ha de resoldre només en adreces IP públiques i el servidor web s’hi ha de poder connectar directament. MRBS no segueix redireccions.
+- MRBS bloqueja les redireccions a altres llocs mitjançant enllaços d’inici de sessió manipulats.
+- Els administradors d’usuaris no poden editar comptes amb un nivell d’accés superior al seu.
+- MRBS comprova el permís per editar la reserva original abans d’enviar-ne detalls per correu. Si es desfà l’operació, descarta les notificacions pendents.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Els missatges d’importació sobre àrees i sales noves i el nombre d’esdeveniments ara fan servir MessageFormatter. La sintaxi d’apòstrofs d’ICU també funciona sense `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

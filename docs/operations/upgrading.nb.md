@@ -14,9 +14,24 @@ Planlegg en MRBS-oppgradering som en applikasjons- og databaseendring.
 
     Ikke overskriv installasjonen og anta at lokale endringer vil overleve. Sammenlign konfigurasjonen din med den nye prøven og bruk tilsiktede overstyringer på nytt.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS 1.14.0 versjonsnotater](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS 1.14.2 versjonsnotater](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Økter med informasjonskapsler](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Hvis `$auth['session_cookie']['secret']` mangler, er tom eller fortsatt har den gamle standardverdien, lager MRBS en tilfeldig signeringsnøkkel og lagrer den i databasen. Brukerne må logge inn på nytt.
+- `$auth['session_cookie']['include_ip']` virker nå. Med standardverdien `true` krever endret IP-adresse ny innlogging. Velg bare `false` hvis hyppige adresseendringer hindrer tilgang.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Importer en kalender via URL**
+
+Bruk den endelige HTTP- eller HTTPS-adressen. Vertsnavnet må bare peke på offentlige IP-adresser, og nettserveren må kunne kontakte verten direkte. MRBS følger ikke omdirigeringer.
+
+Last ned kalendere fra intranettet eller en privat adresse og importer dem som filer.
+
+## 1.13.x → 1.14.0
 
 - Fjern gamle kopier av `checklang.php` fra webkatalogen. Kjør [`check_language.php`](../admin-guide/text-and-translations.md) på en testkopi. Bare administratorer som står i `$auth['check_language_users']`, har tilgang.
 - Metoden [`config`](../authentication/index.md) har ikke lenger eksempelkontoer. Legg inn egne brukere i `$auth['user']` i `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Erstatt applikasjonsfiler
 
-Installer en ren kopi av den nye utgivelsen. Overfør stedspesifikke filer, ikke gamle applikasjonsfiler.
+Installer innholdet i `web/` i en ny mappe. Hvis du overskriver den gamle, kan utdaterte filer bli liggende.
 
 Spesielt:
 

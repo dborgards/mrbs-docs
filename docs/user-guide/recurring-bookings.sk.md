@@ -32,7 +32,7 @@ Kontroluje sa každý vygenerovaný výskyt. Séria môže zlyhať, keď:
 - séria presahuje nakonfigurovaný maximálny počet záznamov; alebo
 - požadovaný dátum ukončenia je mimo povoleného rezervačného okna.
 
-MRBS 1.14.0 predvolene nastaví maximálne 366 vygenerovaných záznamov. Administrátori môžu zmeniť `$max_rep_entrys`, ale mali by zachovať praktický limit, aby sa predišlo náhodným veľkým sériám.
+MRBS 1.14.2 predvolene nastaví maximálne 366 vygenerovaných záznamov. Administrátori môžu zmeniť `$max_rep_entrys`, ale mali by zachovať praktický limit, aby sa predišlo náhodným veľkým sériám.
 
 ## Zmeňte alebo odstráňte sériu
 

@@ -29,7 +29,7 @@ Onay etkinleştirildiğinde, sorumlu yöneticiler rezervasyonları onaylanmadan 
 
 ## Yönetici davranışı
 
-Yöneticiler geleneksel olarak bazı politikaları atlar. MRBS 1.14.0, yöneticilerin rezervasyon politikasına uymasını zorunlu kılacak yapılandırmayı da içerir.
+Yöneticiler geleneksel olarak bazı politikaları atlar. MRBS 1.14.2, yöneticilerin rezervasyon politikasına uymasını zorunlu kılacak yapılandırmayı da içerir.
 
 Politikanın bir kolaylık kuralı yerine gerçek bir operasyonel veya güvenlik kısıtlamasını temsil ettiği durumlarda bunu kullanın.
 

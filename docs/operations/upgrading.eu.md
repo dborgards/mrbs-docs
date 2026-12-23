@@ -14,9 +14,24 @@ Planifikatu MRBSren bertsio-berritzea aplikazioaren eta datu-basearen aldaketa g
 
     Ez gainidatzi instalazioa tokiko aldaketak berez mantenduko direla pentsatuz. Konparatu konfigurazioa adibide berriarekin, eta aplikatu berriro nahita egindako gainidazketak.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS 1.14.0 bertsioaren oharrak](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS 1.14.2 bertsioaren oharrak](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Cookie bidezko saioak](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- `$auth['session_cookie']['secret']` falta bada, hutsik badago edo lehengo balio lehenetsia badu, MRBSk ausazko sinadura-gakoa sortu eta datu-basean gordetzen du. Erabiltzaileek berriro hasi behar dute saioa.
+- `$auth['session_cookie']['include_ip']` ezarpenak orain eragina du. Balio lehenetsiarekin (`true`), IP helbidea aldatzean berriro hasi behar da saioa. Aukeratu `false` soilik maiz aldatzeak sarbidea oztopatzen badu.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Egutegia URL bidez inportatzea**
+
+Erabili behin betiko HTTP edo HTTPS URLa. Ostalari-izenak IP helbide publikoetara soilik jo behar du, eta web-zerbitzariak ostalariarekin zuzenean konektatu ahal izan behar du. MRBSk ez ditu birbideratzeak jarraitzen.
+
+Deskargatu intraneteko edo helbide pribatu bateko egutegia eta inportatu fitxategi gisa.
+
+## 1.13.x → 1.14.0
 
 - Kendu `checklang.php` fitxategiaren kopia zaharrak web-direktoriotik. Exekutatu [`check_language.php`](../admin-guide/text-and-translations.md) probako kopia batean. `$auth['check_language_users']` zerrendako administratzaileek soilik dute sarbidea.
 - [`config`](../authentication/index.md) metodoak jada ez dakar adibideko konturik. Zehaztu zure erabiltzaileak `config.inc.php` fitxategiko `$auth['user']` aldagaian.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Ordeztu aplikazioaren fitxategiak
 
-Instalatu bertsio berriaren kopia garbi bat. Eraman guneko fitxategi espezifikoak, ez aplikazio zaharreko fitxategiak.
+Instalatu `web/` direktorioaren edukia direktorio berri batean. Zaharra gainidatziz gero, fitxategi zaharkituak gera daitezke.
 
 Bereziki:
 

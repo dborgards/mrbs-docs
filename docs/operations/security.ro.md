@@ -4,16 +4,17 @@ Securitatea depinde de serverul web, PHP, baza de date, configurația MRBS și f
 
 ## Păstrați software-ul la zi
 
-Această versiune remediază vulnerabilități XSS în mesajele de import al calendarelor și în vizualizarea pentru imprimare din DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS ignoră vechea cheie de semnare cunoscută public și asociază implicit sesiunile cu module cookie cu adresa IP a clientului.
+- **1.14.1** · MRBS blochează redirecționările către alte site-uri prin linkuri de autentificare modificate.
+- **1.14.0** · Această versiune remediază vulnerabilități XSS în mesajele de import al calendarelor și în vizualizarea pentru imprimare din DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Ștergeți toate copiile vechi ale fișierului `checklang.php` din directorul web.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [Note de lansare pentru MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [Note de lansare pentru MRBS 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Păstrați PHP, baza de date, serverul web și sistemul de operare în ciclurile de viață acceptate ale furnizorului.
 
@@ -51,10 +52,13 @@ Nu expuneți utilitarele de testare, scripturile SQL, copiile de rezervă, jurna
 ## Înregistrare
 
 Înregistrați erorile operaționale fără acreditări sau conținut privat de rezervare. Înregistrarea acreditărilor este dezactivată în mod implicit și ar trebui să rămână dezactivată:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+În mod implicit, MRBS maschează numele de utilizator, parolele și cheile de resetare a parolelor și de acces la rapoarte din datele GET și POST în jurnalul de erori.
 
 ## Revizuire de rutină
 

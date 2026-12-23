@@ -4,14 +4,14 @@ MRBS 安装包含三个部分：应用程序文件、数据库表和站点配置
 
 ## 1.安装应用程序文件
 
-下载 MRBS 1.14.0，并将其解压到 Web 服务器公共文档根目录之外。把 `web/` 目录的内容发布到计划提供 MRBS 服务的 URL。
+下载 MRBS 1.14.2，并将其解压到 Web 服务器公共文档根目录之外。把 `web/` 目录的内容发布到计划提供 MRBS 服务的 URL。
 
 例如：
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

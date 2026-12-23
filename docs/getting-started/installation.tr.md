@@ -4,14 +4,14 @@ Bir MRBS kurulumu üç bölümden oluşur: uygulama dosyaları, veritabanı tabl
 
 ## 1. Uygulama dosyalarını yükleyin
 
-MRBS 1.14.0 sürümünü indirin ve arşivi web sunucusunun herkese açık belge kökünün dışında açın. `web/` dizininin içeriğini MRBS'nin erişilebilir olacağı adreste yayımlayın.
+MRBS 1.14.2 sürümünü indirin ve arşivi web sunucusunun herkese açık belge kökünün dışında açın. `web/` dizininin içeriğini MRBS'nin erişilebilir olacağı adreste yayımlayın.
 
 Örneğin:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

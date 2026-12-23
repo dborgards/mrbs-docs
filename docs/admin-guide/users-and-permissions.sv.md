@@ -16,6 +16,8 @@ Med standardautentiseringsmetoden `db` lagras användare och åtkomstnivåer i d
 
 Administratörer kan skapa användare, ändra åtkomstnivåer, återställa lösenord och hantera skyddade profilfält.
 
+Användaradministratörer kan inte redigera konton med högre behörighetsnivå än sin egen.
+
 [Databasautentisering](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Områdes- och rumskontakter kan ta emot aviseringar och, beroende på policy, ha
 
 ## Begränsa kapaciteten
 
-MRBS 1.14.0 innehåller inställningar för att begränsa:
+MRBS 1.14.2 innehåller inställningar för att begränsa:
 
 - allmänhetens tillgång;
 - vem kan skapa bokningar;

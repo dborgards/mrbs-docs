@@ -7,7 +7,7 @@ hide:
 # Meeting rooms, without the paper trail
 
 MRBS is a free, web-based application for booking meeting rooms and other
-shared resources. This manual covers **MRBS 1.14.0**.
+shared resources. This manual covers **MRBS 1.14.2**.
 
 <div class="grid cards" markdown>
 
@@ -59,7 +59,7 @@ shared resources. This manual covers **MRBS 1.14.0**.
 
     1. Read the [upgrade guide](operations/upgrading.md).
     2. Back up both the database and configuration.
-    3. Review the [1.14.0 release notes](reference/release-notes.md).
+    3. Review the [1.14.2 release notes](reference/release-notes.md).
 
 === "Need to configure something"
 
@@ -69,7 +69,7 @@ shared resources. This manual covers **MRBS 1.14.0**.
 
 !!! info "Release-specific documentation"
 
-    This manual describes MRBS 1.14.0. Settings and behavior on the development
+    This manual describes MRBS 1.14.2. Settings and behavior on the development
     branch or in older releases may differ.
 
 ## What MRBS provides

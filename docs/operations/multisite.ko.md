@@ -20,6 +20,8 @@ sites/
 https://rooms.example.org/?site=example
 ```
 
+`site`에는 디렉터리 이름 하나만 지정하세요. `.`, `..` 또는 `/`, `\`, 널 바이트가 포함된 이름을 지정하면 MRBS가 HTTP 403을 반환합니다.
+
 ## 격리 모델
 
 각 사이트는 최소한 자체 테이블 접두사를 사용해야 합니다.
@@ -43,7 +45,7 @@ $db_tbl_prefix = 'example_';
 - 각 사이트 컨텍스트에서 키오스크 모드와 공개 보고서를 확인하세요.
 - 실수로 사이트 간 유지 관리를 방지하려면 테이블 접두사를 문서화하세요.
 
-WordPress 다중 사이트 인증은 MRBS 1.14.0 통합에서 지원되지 않습니다.
+WordPress 다중 사이트 인증은 MRBS 1.14.2 통합에서 지원되지 않습니다.
 
 [비밀번호 재설정](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

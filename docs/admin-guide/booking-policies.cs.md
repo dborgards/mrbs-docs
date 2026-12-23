@@ -29,7 +29,7 @@ Je-li zapnuto schvalování, odpovědní správci rezervace před schválením k
 
 ## Chování správce
 
-Správci mohou některá pravidla běžně obejít. V MRBS 1.14.0 však lze nastavit, aby pravidla rezervací platila i pro ně.
+Správci mohou některá pravidla běžně obejít. V MRBS 1.14.2 však lze nastavit, aby pravidla rezervací platila i pro ně.
 
 Tuto možnost použijte, pokud pravidlo představuje skutečné provozní nebo bezpečnostní omezení, nikoli pouhé doporučení.
 

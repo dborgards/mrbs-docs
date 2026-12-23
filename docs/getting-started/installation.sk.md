@@ -4,14 +4,14 @@ Inštalácia MRBS pozostáva z troch častí: súborov aplikácie, databázovýc
 
 ## 1. Nainštalujte súbory aplikácie
 
-Stiahnite si vydanie MRBS 1.14.0 a rozbaľte ho mimo webového koreňa. Zverejnite obsah jeho adresára `web/` na URL, kde by mal byť dostupný MRBS.
+Stiahnite si vydanie MRBS 1.14.2 a rozbaľte ho mimo webového koreňa. Zverejnite obsah jeho adresára `web/` na URL, kde by mal byť dostupný MRBS.
 
 Napríklad:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

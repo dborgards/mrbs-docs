@@ -1,12 +1,12 @@
 # Întrebări frecvente
 
-Acest FAQ sintetizează întrebările recurente din issue-urile de asistență MRBS, atât deschise, cât și închise. Răspunsurile au fost verificate pentru MRBS 1.14.0; o soluție veche nu este inclusă doar pentru că a apărut într-un issue.
+Acest FAQ sintetizează întrebările recurente din issue-urile de asistență MRBS, atât deschise, cât și închise. Răspunsurile au fost verificate pentru MRBS 1.14.2; o soluție veche nu este inclusă doar pentru că a apărut într-un issue.
 
 ## Cum au fost selectate întrebările
 
 Examinarea a acoperit probleme care poartă cel puțin una dintre aceste etichete: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, și `custom view help`.
 
-La 26 iulie 2026, doar eticheta `support request` conținea 3.076 de issue-uri: 1.590 deschise și 1.486 închise. Multe sunt cazuri istorice importate, personalizări unice, solicitări de funcții sau întrebări fără un răspuns confirmat. Doar întrebările recurente cu un răspuns care este încă util pentru 1.14.0 sunt incluse mai jos. Legăturile pentru probleme oferă proveniența, nu un înlocuitor pentru referința de configurare curentă.
+La 26 iulie 2026, doar eticheta `support request` conținea 3.076 de issue-uri: 1.590 deschise și 1.486 închise. Multe sunt cazuri istorice importate, personalizări unice, solicitări de funcții sau întrebări fără un răspuns confirmat. Doar întrebările recurente cu un răspuns care este încă util pentru 1.14.2 sunt incluse mai jos. Legăturile pentru probleme oferă proveniența, nu un înlocuitor pentru referința de configurare curentă.
 
 ## Instalare si diagnosticare
 
@@ -150,7 +150,7 @@ Vezi [issue-ul #3795](https://github.com/meeting-room-booking-system/mrbs-code/i
 
 ### Poate MRBS să trimită un e-mail persoanei care a făcut rezervarea cu cinci minute înainte de începerea acesteia?
 
-Nu. MRBS 1.14.0 poate [trimite notificări prin e-mail](../admin-guide/email.md) la crearea, modificarea sau ștergerea unei rezervări. Opțiunea `$mail_settings['booker']` stabilește dacă persoana care a făcut rezervarea primește notificarea, dar nu programează un memento înainte de începere. `$reminders_enabled` și `$reminder_interval` stabilesc dacă și cât de des utilizatorii le pot reaminti administratorilor că există rezervări în așteptarea aprobării.
+Nu. MRBS 1.14.2 poate [trimite notificări prin e-mail](../admin-guide/email.md) la crearea, modificarea sau ștergerea unei rezervări. Opțiunea `$mail_settings['booker']` stabilește dacă persoana care a făcut rezervarea primește notificarea, dar nu programează un memento înainte de începere. `$reminders_enabled` și `$reminder_interval` stabilesc dacă și cât de des utilizatorii le pot reaminti administratorilor că există rezervări în așteptarea aprobării.
 
 Pentru rezervările cu oră de începere, o sarcină cron personalizată poate verifica în fiecare minut ce rezervări urmează să înceapă. Tratați separat fiecare rezervare dintr-o serie. După ce serviciul de e-mail acceptă mesajul, salvați identificatorul înregistrării și ora de începere separat de câmpul `reminded`, pe care MRBS îl folosește pentru aprobări.
 
@@ -176,7 +176,7 @@ Verifica, in ordine:
 
 Folosiți un fus orar IANA precum `Europe/Berlin`. Opțiunea `$force_strftime` schimbă doar formatul datei.
 
-[Depanare](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
+[Depanare](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php)
 
 ### Cum personalizez sau traduc pagina de ajutor și textul interfeței?
 
@@ -214,7 +214,7 @@ Creați tabelele fiecărui site cu scripturile de schemă MRBS și aplicați-i p
 
 Nu. Solicitările, cum ar fi inserarea de text suplimentar pentru sală într-un anumit aspect al calendarului, conectarea rezervărilor altfel independente, adăugarea de niveluri de acces sau înlocuirea arhitecturii temei pot necesita modificări de cod. Înainte de a aplica un patch dintr-o problemă de asistență:
 
-- verificați dacă 1.14.0 are deja un punct de setare sau de extensie;
+- verificați dacă 1.14.2 are deja un punct de setare sau de extensie;
 - păstrați modificarea în afara fișierelor generate și ale furnizorului;
 - adăugați teste pentru crearea, editarea, ștergerea, confidențialitatea și permisiunile; şi
 - înregistrați personalizarea pentru următoarea actualizare.

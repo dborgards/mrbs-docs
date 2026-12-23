@@ -33,6 +33,10 @@ Find ud af, om fejlen opstår i sessionshåndteringen eller ved kontrollen af le
 
 Hold en separat gendannelsesprocedure for administratoradgang.
 
+### [Sessioner med cookies](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` virker nu. Med standardværdien `true` skal brugerne logge ind igen, hvis IP-adressen ændres. Vælg kun `false`, hvis hyppige adresseskift gør adgangen vanskelig.
+
 ### [Nulstilling af adgangskode](../authentication/database.md)
 
 Ved `db` kræver nulstilling af adgangskoder en fuld offentlig URL i `$url_base` med protokol, vært og sti. Ellers skjules linket, og anmodninger sendes tilbage til login.
@@ -40,6 +44,12 @@ Ved `db` kræver nulstilling af adgangskoder en fuld offentlig URL i `$url_base`
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Importér en kalender via URL
+
+Brug den endelige HTTP- eller HTTPS-URL. Værtsnavnet må kun pege på offentlige IP-adresser, og webserveren skal kunne kontakte værten direkte. MRBS følger ikke omdirigeringer.
+
+Hent kalendere fra intranettet eller en privat adresse, og importér dem som filer.
 
 ## Tiderne er forkerte
 

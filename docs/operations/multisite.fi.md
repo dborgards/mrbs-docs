@@ -20,6 +20,8 @@ Sivustot valitaan käyttämällä kyselymerkkijonoa:
 https://rooms.example.org/?site=example
 ```
 
+Anna parametrille `site` yhden hakemiston nimi. MRBS palauttaa HTTP 403 -virheen arvoille `.` ja `..` sekä nimille, joissa on `/`, `\` tai nollatavu.
+
 ## Eristysmalli
 
 Jokaisen sivuston tulee käyttää vähintään omaa taulukon etuliitettä:
@@ -43,7 +45,7 @@ Sivuston määritykset voivat myös ohittaa teeman, todennuksen, sähköpostin j
 - Tarkista kioskitila ja julkiset raportit kussakin sivustokontekstissa.
 - Dokumentoi taulukoiden etuliitteet, jotta ylläpitotoimet eivät vahingossa kohdistu väärään sivustoon.
 
-WordPressin usean sivuston todennusta ei tueta MRBS 1.14.0 -integraatiossa.
+WordPressin usean sivuston todennusta ei tueta MRBS 1.14.2 -integraatiossa.
 
 [Salasanan palautus](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

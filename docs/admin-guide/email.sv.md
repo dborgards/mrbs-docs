@@ -4,7 +4,7 @@ När en bokning ändras kan MRBS meddela administratörer, kontaktpersoner för 
 
 ## Välj leveransmetod
 
-MRBS 1.14.0 kan skicka e-post via PHP mail, Sendmail, qmail eller SMTP. SMTP är vanligtvis enklast att felsöka och konfigurera säkert.
+MRBS 1.14.2 kan skicka e-post via PHP mail, Sendmail, qmail eller SMTP. SMTP är vanligtvis enklast att felsöka och konfigurera säkert.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Du kan oberoende aktivera meddelanden för nya, ändrade och raderade bokningar.
+
+MRBS kontrollerar behörigheten att redigera den ursprungliga bokningen innan detaljer skickas med e-post. Om ändringen återställs tas väntande aviseringar bort.
 
 ## Meddelandeinnehåll
 

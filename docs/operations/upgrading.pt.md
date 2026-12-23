@@ -14,9 +14,24 @@ Planeie uma atualização MRBS como uma alteração na aplicação e na base de 
 
     Não substitua a instalação e presuma que as alterações locais sobreviverão. Compare a sua configuração com a nova amostra e volte a aplicar substituições intencionais.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS Notas de versão 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS Notas de versão 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sessões com cookies](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Se `$auth['session_cookie']['secret']` não estiver definido, estiver vazio ou mantiver o antigo valor predefinido, o MRBS gera uma chave de assinatura aleatória e guarda-a na base de dados. Os utilizadores têm de voltar a iniciar sessão.
+- `$auth['session_cookie']['include_ip']` passa a ter efeito. Com o valor predefinido (`true`), uma mudança de endereço IP obriga a iniciar sessão novamente. Use `false` apenas se as mudanças frequentes dificultarem o acesso.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Importar um calendário por URL**
+
+Use o URL HTTP ou HTTPS final. O nome do anfitrião deve resolver-se apenas em endereços IP públicos e o servidor web deve conseguir ligar-se diretamente ao anfitrião. O MRBS não segue redirecionamentos.
+
+Se o calendário estiver numa intranet ou num endereço privado, descarregue-o e importe-o como ficheiro.
+
+## 1.13.x → 1.14.0
 
 - Remova do diretório web todas as cópias antigas de `checklang.php`. Execute [`check_language.php`](../admin-guide/text-and-translations.md) numa cópia de teste. Só os administradores indicados em `$auth['check_language_users']` têm acesso.
 - O método [`config`](../authentication/index.md) deixou de incluir contas de exemplo. Defina os seus utilizadores em `$auth['user']` no ficheiro `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Substitua os ficheiros da aplicação
 
-Instale uma cópia limpa da nova versão. Transporte ficheiros específicos do site, não ficheiros de aplicações antigas.
+Instale o conteúdo de `web/` num diretório novo. Se substituir os ficheiros no diretório antigo, podem ficar ficheiros obsoletos.
 
 Em particular:
 

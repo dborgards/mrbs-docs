@@ -4,14 +4,14 @@ MRBS インストールには、アプリケーション ファイル、デー�
 
 ## 1. アプリケーションファイルをインストールする
 
-MRBS 1.14.0 をダウンロードし、Web サーバーの公開ディレクトリ外に展開します。MRBS を公開する URL に、`web/` ディレクトリの内容を配置します。
+MRBS 1.14.2 をダウンロードし、Web サーバーの公開ディレクトリ外に展開します。MRBS を公開する URL に、`web/` ディレクトリの内容を配置します。
 
 たとえば:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

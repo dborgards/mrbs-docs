@@ -1,6 +1,21 @@
-# Σημειώσεις έκδοσης MRBS 1.14.0
+# Σημειώσεις έκδοσης MRBS 1.14.2
 
-[Αναβάθμιση](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Αναβάθμιση](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Συνεδρίες με cookie](../operations/upgrading.md#cookie-upgrade) · Το MRBS αγνοεί το παλιό, δημοσίως γνωστό κλειδί υπογραφής και συνδέει από προεπιλογή τις συνεδρίες με cookie με τη διεύθυνση IP του πελάτη.
+- Κάθε συνεδρία με cookie διατηρεί τη δική της ώρα λήξης. Η αποθήκευση της συνεδρίας δεν προσθέτει πλέον γραμμές στον πίνακα `variables`.
+- [Multisite](../operations/multisite.md) · Για το `site` δώστε το όνομα ενός μόνο καταλόγου. Το MRBS επιστρέφει HTTP 403 για `.`, `..` ή ονόματα με `/`, `\` ή μηδενικό byte.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · Από προεπιλογή, το MRBS αποκρύπτει ονόματα χρηστών, κωδικούς πρόσβασης και κλειδιά επαναφοράς κωδικού και αναφορών στα δεδομένα GET και POST του αρχείου καταγραφής σφαλμάτων.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Εισαγωγή ημερολογίου μέσω URL](../operations/upgrading.md#calendar-url) · Χρησιμοποιήστε το τελικό URL HTTP ή HTTPS. Το όνομα του υπολογιστή πρέπει να αντιστοιχεί μόνο σε δημόσιες διευθύνσεις IP και ο διακομιστής ιστού να έχει άμεση πρόσβαση σε αυτόν. Το MRBS δεν ακολουθεί ανακατευθύνσεις.
+- Το MRBS αποκλείει τις ανακατευθύνσεις σε άλλους ιστότοπους μέσω παραποιημένων συνδέσμων σύνδεσης.
+- Οι διαχειριστές χρηστών δεν μπορούν να επεξεργαστούν λογαριασμούς με υψηλότερο επίπεδο πρόσβασης από το δικό τους.
+- Το MRBS ελέγχει το δικαίωμα επεξεργασίας της αρχικής κράτησης πριν στείλει λεπτομέρειες μέσω email. Αν η αλλαγή αναιρεθεί, διαγράφει τις ειδοποιήσεις σε αναμονή.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Τα μηνύματα εισαγωγής για νέες περιοχές, αίθουσες και πλήθος συμβάντων χρησιμοποιούν πλέον το MessageFormatter. Η σύνταξη αποστρόφων του ICU λειτουργεί και χωρίς `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

@@ -1,6 +1,21 @@
-# MRBS Opombe ob izdaji 1.14.0
+# MRBS Opombe ob izdaji 1.14.2
 
-[Nadgradnja](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Nadgradnja](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Seje s piškotki](../operations/upgrading.md#cookie-upgrade) · MRBS prezre stari javno znani podpisni ključ in seje s piškotki privzeto poveže z naslovom IP odjemalca.
+- Vsaka seja s piškotki ohrani svoj čas poteka. Shranjevanje seje v tabelo `variables` ne dodaja več vrstic.
+- [Multisite](../operations/multisite.md) · Za `site` navedite ime enega imenika. Za `.`, `..` ali imena z `/`, `\` ali ničelnim bajtom MRBS vrne HTTP 403.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · MRBS v dnevniku napak privzeto prikrije uporabniška imena, gesla ter ključe za ponastavitev gesel in poročila v podatkih GET in POST.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Uvoz koledarja prek naslova URL](../operations/upgrading.md#calendar-url) · Uporabite končni naslov URL s protokolom HTTP ali HTTPS. Ime gostitelja mora kazati le na javne naslove IP, spletni strežnik pa mora imeti neposreden dostop do gostitelja. MRBS ne sledi preusmeritvam.
+- MRBS preprečuje preusmeritve na druga spletna mesta prek prirejenih povezav za prijavo.
+- Skrbniki uporabnikov ne morejo urejati računov z višjo ravnjo dostopa od svoje.
+- MRBS pred pošiljanjem podrobnosti po e-pošti preveri pravico do urejanja izvirne rezervacije. Ob razveljavitvi spremembe zavrže čakajoča obvestila.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Sporočila ob uvozu o novih območjih, sobah in številu dogodkov zdaj uporabljajo MessageFormatter. Skladnja ICU za opuščaje deluje tudi brez `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

@@ -33,6 +33,10 @@
 
 为管理员访问保留单独的恢复过程。
 
+### [Cookie 会话](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` 现已生效。采用默认值 `true` 时，IP 地址变更后需要重新登录。仅在地址频繁变更影响使用时才设为 `false`。
+
 ### [密码重置](../authentication/database.md)
 
 使用 `db` 时，必须在 `$url_base` 中设置包含协议、主机名和安装路径的完整公共 URL 才能重置密码。否则登录页会隐藏链接，重置请求也会返回登录页。
@@ -40,6 +44,12 @@
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## 通过 URL 导入日历
+
+请使用最终的 HTTP 或 HTTPS 地址。主机名只能解析为公网 IP 地址，且 Web 服务器必须能够直接连接该主机。MRBS 不会跟随重定向。
+
+对于位于内部网络或使用私有地址的日历，请先下载日历，再以文件形式导入。
 
 ## 时代不对
 

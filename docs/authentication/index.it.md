@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Sessioni con cookie](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Livelli di accesso
 
 MRBS distingue tra utenti anonimi, utenti autenticati e amministratori. L'autenticazione stabilisce l'identità; la configurazione e il metodo scelto determinano il livello di accesso.
 
-## Metodi disponibili in 1.14.0
+## Metodi disponibili in 1.14.2
 
 | Metodo | Utilizzare quando |
 | --- | --- |

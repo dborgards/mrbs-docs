@@ -19,7 +19,7 @@ A jelentések a következők szerint szűrhetők:
 - leírás vagy egyéb foglalási mezők; és
 - egyéni mezők hozzáadva az adatbázishoz.
 
-Az alapértelmezett jelentési időszak 60 nap az MRBS 1.14.0-ban.
+Az alapértelmezett jelentési időszak 60 nap az MRBS 1.14.2-ban.
 
 ## Exportálás
 

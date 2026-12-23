@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Økter med informasjonskapsler](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Tilgangsnivåer
 
 MRBS gjenkjenner ukjente brukere, autentiserte brukere og administratorer. Autentisering etablerer identitet; konfigurasjonen eller den valgte autentiseringsmetoden bestemmer tilgangsnivået.
 
-## Tilgjengelige metoder i 1.14.0
+## Tilgjengelige metoder i 1.14.2
 
 | Metode | Bruk når |
 | --- | --- |

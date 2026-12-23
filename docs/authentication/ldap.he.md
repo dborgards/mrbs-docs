@@ -30,7 +30,7 @@ $auth["session"] = "php";
 - חשבון מושבת; ו
 - שם משתמש המכיל תווים חוקיים שאינם ASCII, אם רלוונטי.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## קבוצות ומנהלים

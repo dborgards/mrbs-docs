@@ -17,9 +17,31 @@ Plan an MRBS upgrade as an application and database change.
     Compare your configuration with the new sample and reapply intentional
     overrides.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS 1.14.0 release notes](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS 1.14.2 release notes](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Cookie sessions](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- If `$auth['session_cookie']['secret']` is empty, missing or still set to the
+  old default, MRBS generates a random signing key on first use and saves it in
+  the database. Users must sign in again after the key changes.
+- `$auth['session_cookie']['include_ip']` now takes effect. By default (`true`),
+  a change of IP address requires a new login. Set it to `false` only if
+  frequent address changes disrupt access.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Import a calendar by URL**
+
+Use the final HTTP or HTTPS URL. The host must resolve only to public IP
+addresses and the web server must be able to reach it directly. MRBS does not
+follow redirects.
+
+For an intranet calendar or a private address, download the calendar and import
+it as a file.
+
+## 1.13.x → 1.14.0
 
 - Remove any old copy of `checklang.php` from the web directory. Run
   [`check_language.php`](../admin-guide/text-and-translations.md) on a test copy.
@@ -64,8 +86,8 @@ $url_base = "https://example.org/mrbs";
 
 ## Replace application files
 
-Install a clean copy of the new release. Carry forward site-specific files,
-not old application files.
+Install the contents of `web/` in a new directory. Overwriting the old one can
+leave obsolete files in place.
 
 In particular:
 

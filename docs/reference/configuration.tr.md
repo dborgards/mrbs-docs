@@ -1,6 +1,6 @@
 # Yapılandırma referansı
 
-Bu sayfa, sık yapılan işleri MRBS 1.14.0'deki ilgili ayar gruplarıyla eşleştirir. Resmî varsayılan değerler ve ayrıntılı açıklamalar 1.14.0 sürümündeki `web/systemdefaults.inc.php` ve `web/areadefaults.inc.php` dosyalarındadır.
+Bu sayfa, sık yapılan işleri MRBS 1.14.2'deki ilgili ayar gruplarıyla eşleştirir. Resmî varsayılan değerler ve ayrıntılı açıklamalar 1.14.2 sürümündeki `web/systemdefaults.inc.php` ve `web/areadefaults.inc.php` dosyalarındadır.
 
 ## Temel ayarlar
 
@@ -50,6 +50,9 @@ Bu sayfa, sık yapılan işleri MRBS 1.14.0'deki ilgili ayar gruplarıyla eşle�
 | `db` · Şifre sıfırlama | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['secret'] = ''` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['include_ip'] = true` |
+| [GET / POST](../operations/security.md#credentials) | `$auth['log_credentials'] = false` |
 | [`config`](../authentication/index.md) | `$auth['user'] = []` |
 | [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
 | [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |

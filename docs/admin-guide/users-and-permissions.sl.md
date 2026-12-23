@@ -16,6 +16,8 @@ S privzeto metodo preverjanja pristnosti `db` so uporabniki in nivoji dostopa sh
 
 Skrbniki lahko ustvarijo uporabnike, spremenijo ravni dostopa, ponastavijo gesla in upravljajo zaščitena polja profila.
 
+Skrbniki uporabnikov ne morejo urejati računov z višjo ravnjo dostopa od svoje.
+
 [Preverjanje pristnosti baze podatkov](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Kontakti področij in sob lahko prejemajo obvestila in, odvisno od politike, upr
 
 ## Omejite zmogljivosti
 
-MRBS 1.14.0 vključuje nastavitve za omejevanje:
+MRBS 1.14.2 vključuje nastavitve za omejevanje:
 
 - javni dostop;
 - kdo lahko ustvari rezervacije;

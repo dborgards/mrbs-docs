@@ -4,7 +4,7 @@ MRBS può avvisare gli amministratori, i contatti delle sale, i creatori delle p
 
 ## Scegli un metodo di invio
 
-MRBS 1.14.0 supporta la funzione mail di PHP, Sendmail, qmail e SMTP. SMTP è in genere l'opzione più semplice da diagnosticare e proteggere.
+MRBS 1.14.2 supporta la funzione mail di PHP, Sendmail, qmail e SMTP. SMTP è in genere l'opzione più semplice da diagnosticare e proteggere.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Puoi abilitare in modo indipendente i messaggi per le prenotazioni nuove, modificate e cancellate.
+
+MRBS verifica il diritto di modificare la prenotazione originale prima di inviarne i dettagli per email. Se la transazione viene annullata, elimina le notifiche in coda.
 
 ## Contenuto del messaggio
 

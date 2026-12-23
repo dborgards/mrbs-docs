@@ -4,14 +4,14 @@
 
 ## 1. Εγκαταστήστε τα αρχεία εφαρμογής
 
-Κατεβάστε το MRBS 1.14.0 και αποσυμπιέστε το έξω από τη ρίζα του ιστοτόπου. Κάντε διαθέσιμα τα περιεχόμενα του καταλόγου `web/` στη διεύθυνση URL όπου θα λειτουργεί το MRBS.
+Κατεβάστε το MRBS 1.14.2 και αποσυμπιέστε το έξω από τη ρίζα του ιστοτόπου. Κάντε διαθέσιμα τα περιεχόμενα του καταλόγου `web/` στη διεύθυνση URL όπου θα λειτουργεί το MRBS.
 
 Για παράδειγμα:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

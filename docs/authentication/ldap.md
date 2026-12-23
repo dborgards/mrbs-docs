@@ -40,7 +40,7 @@ After upgrading, test a search account against your actual directory, including
 non-AD servers. Check the user filter and group membership separately. The
 application escapes usernames for the filter and distinguished name contexts.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Groups and administrators

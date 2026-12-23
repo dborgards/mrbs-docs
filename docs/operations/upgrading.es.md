@@ -16,9 +16,31 @@ Una actualización MRBS debe planificarse como cambio de aplicación y base.
     Compare con el nuevo ejemplo y vuelva a aplicar solo las sustituciones
     intencionadas.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Notas de MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Notas de MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sesiones con cookies](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Si falta `$auth['session_cookie']['secret']`, está vacío o conserva el antiguo
+  valor predeterminado, MRBS genera una clave de firma aleatoria y la guarda en
+  la base de datos. Los usuarios deben volver a iniciar sesión.
+- Ahora se aplica `$auth['session_cookie']['include_ip']`. Con el valor
+  predeterminado (`true`), al cambiar de dirección IP hay que volver a iniciar
+  sesión. Usar `false` solo si los cambios frecuentes dificultan el acceso.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Importar un calendario por URL**
+
+Usar la URL HTTP o HTTPS final. El nombre del servidor debe resolverse solo en
+direcciones IP públicas y el servidor web debe poder conectarse directamente.
+MRBS no sigue redirecciones.
+
+Para un calendario de la intranet o de una dirección privada, descargarlo e
+importarlo como archivo.
+
+## 1.13.x → 1.14.0
 
 - Elimine cualquier copia antigua de `checklang.php` del directorio web. Ejecute
   [`check_language.php`](../admin-guide/text-and-translations.md) en una copia de
@@ -66,8 +88,8 @@ $url_base = "https://example.org/mrbs";
 
 ## Sustituir archivos
 
-Instale una copia limpia de la nueva versión. Transfiera archivos propios del
-sitio, no archivos antiguos de la aplicación.
+Instalar el contenido de `web/` en un directorio nuevo. Al sobrescribir el
+anterior pueden quedar archivos obsoletos.
 
 En particular:
 

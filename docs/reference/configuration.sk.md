@@ -1,6 +1,6 @@
 # Odkaz na konfiguráciu
 
-Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MRBS 1.14.0. Oficiálne predvolené hodnoty a podrobné komentáre nájdete v súboroch `web/systemdefaults.inc.php` a `web/areadefaults.inc.php` verzie 1.14.0.
+Táto stránka priraďuje bežné úlohy k príslušným skupinám nastavení MRBS 1.14.2. Oficiálne predvolené hodnoty a podrobné komentáre nájdete v súboroch `web/systemdefaults.inc.php` a `web/areadefaults.inc.php` verzie 1.14.2.
 
 ## Nastavenia jadra
 
@@ -50,6 +50,9 @@ Odstráňte `$clipped`. Mesačné zobrazenie stále používa `$clipped_month`.
 | `db` · Obnovenie hesla | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['secret'] = ''` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['include_ip'] = true` |
+| [GET / POST](../operations/security.md#credentials) | `$auth['log_credentials'] = false` |
 | [`config`](../authentication/index.md) | `$auth['user'] = []` |
 | [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
 | [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |

@@ -1,6 +1,21 @@
-# הערות המהדורה של MRBS 1.14.0
+# הערות המהדורה של MRBS 1.14.2
 
-[שדרוג](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[שדרוג](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [הפעלות באמצעות עוגיות](../operations/upgrading.md#cookie-upgrade) · MRBS מתעלם ממפתח החתימה הישן שהיה ידוע לכול וברירת המחדל היא לקשור הפעלות באמצעות עוגיות לכתובת ה־IP של הלקוח.
+- לכל הפעלה באמצעות עוגייה יש מועד תפוגה משלה. שמירת ההפעלה כבר אינה מוסיפה שורות לטבלה `variables`.
+- [Multisite](../operations/multisite.md) · ציינו ב־`site` שם של תיקייה אחת. עבור `.`, `..` או שמות המכילים `/`, `\` או בית אפס, MRBS מחזיר HTTP 403.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · כברירת מחדל, MRBS מסתיר ביומן השגיאות שמות משתמש, סיסמאות ומפתחות לאיפוס סיסמה ולגישה לדוחות בנתוני GET ו־POST.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [ייבוא לוח שנה באמצעות כתובת URL](../operations/upgrading.md#calendar-url) · השתמשו בכתובת HTTP או HTTPS הסופית. שם המארח חייב להפנות לכתובות IP ציבוריות בלבד ושרת האינטרנט צריך להיות מסוגל להתחבר אליו ישירות. MRBS אינו עוקב אחר הפניות.
+- MRBS חוסם הפניות לאתרים אחרים דרך קישורי התחברות ששונו בזדון.
+- מנהלי משתמשים אינם יכולים לערוך חשבונות שרמת הגישה שלהם גבוהה משלהם.
+- לפני שליחת פרטים בדוא״ל, MRBS בודק את ההרשאה לערוך את ההזמנה המקורית. אם השינוי מבוטל, המערכת מוחקת את ההתראות הממתינות.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · הודעות ייבוא על אזורים וחדרים חדשים ועל מספר האירועים משתמשות כעת ב־MessageFormatter. גם ללא `intl` יש תמיכה בתחביר הגרש של ICU.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

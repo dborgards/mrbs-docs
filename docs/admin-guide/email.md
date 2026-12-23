@@ -5,7 +5,7 @@ recipients when bookings change.
 
 ## Choose a backend
 
-MRBS 1.14.0 supports PHP mail, Sendmail, qmail, and SMTP backends. SMTP is
+MRBS 1.14.2 supports PHP mail, Sendmail, qmail, and SMTP backends. SMTP is
 usually the easiest option to diagnose and secure.
 
 ```php
@@ -39,6 +39,9 @@ $mail_settings['booker'] = true;
 ```
 
 You can independently enable messages for new, changed, and deleted bookings.
+
+MRBS checks permission to edit the original booking before sending any details
+by email. It discards queued notifications if the edit is rolled back.
 
 ## Message content
 

@@ -14,9 +14,24 @@ Pianificare un aggiornamento MRBS come modifica dell'applicazione e del database
 
     Non sovrascrivere l'installazione e presupporre che le modifiche locali sopravvivano. Confronta la tua configurazione con il nuovo esempio e riapplica le sostituzioni intenzionali.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Note di rilascio di MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Note di rilascio di MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sessioni con cookie](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Se `$auth['session_cookie']['secret']` manca, è vuoto o conserva il vecchio valore predefinito, MRBS genera una chiave di firma casuale e la salva nel database. Gli utenti devono accedere di nuovo.
+- Ora `$auth['session_cookie']['include_ip']` ha effetto. Con il valore predefinito (`true`), un cambio di indirizzo IP richiede un nuovo accesso. Usare `false` solo se i cambi frequenti ostacolano l’accesso.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Importare un calendario tramite URL**
+
+Usare l’URL HTTP o HTTPS finale. Il nome host deve risolversi solo in indirizzi IP pubblici e il server web deve poter raggiungere direttamente l’host. MRBS non segue i reindirizzamenti.
+
+Se il calendario si trova su una intranet o a un indirizzo privato, scaricarlo e importarlo come file.
+
+## 1.13.x → 1.14.0
 
 - Rimuovi dalla directory web le vecchie copie di `checklang.php`. Esegui [`check_language.php`](../admin-guide/text-and-translations.md) su una copia di prova. Solo gli amministratori elencati in `$auth['check_language_users']` possono accedervi.
 - Il metodo [`config`](../authentication/index.md) non include più account di esempio. Definisci i tuoi utenti in `$auth['user']` nel file `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Sostituisci i file dell'applicazione
 
-Installare una copia pulita della nuova versione. Riporta file specifici del sito, non vecchi file dell'applicazione.
+Installare il contenuto di `web/` in una nuova directory. Sovrascrivendo quella vecchia possono rimanere file obsoleti.
 
 In particolare:
 

@@ -33,6 +33,10 @@ Bestäm om felet är i sessionshantering eller verifiering av autentiseringsuppg
 
 Behåll en separat återställningsprocedur för administratörsåtkomst.
 
+### [Sessioner med kakor](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` fungerar nu. Med standardvärdet `true` krävs ny inloggning när IP-adressen ändras. Välj bara `false` om täta adressbyten försvårar åtkomsten.
+
 ### [Lösenordsåterställning](../authentication/database.md)
 
 Med `db` kräver lösenordsåterställning att `$url_base` innehåller den fullständiga offentliga webbadressen med protokoll, värd och sökväg. Annars döljs länken och förfrågningar går tillbaka till inloggningen.
@@ -40,6 +44,12 @@ Med `db` kräver lösenordsåterställning att `$url_base` innehåller den fulls
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Importera en kalender via URL
+
+Använd den slutliga HTTP- eller HTTPS-adressen. Värdnamnet får bara peka på offentliga IP-adresser och webbservern måste kunna nå värden direkt. MRBS följer inte omdirigeringar.
+
+Ladda ned kalendrar från intranät eller privata adresser och importera dem som filer.
 
 ## Tiderna är fel
 

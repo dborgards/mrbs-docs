@@ -32,7 +32,7 @@ Hver generert forekomst blir sjekket. En serie kan mislykkes når:
 - serien overskrider det konfigurerte maksimale antallet oppføringer; eller
 - den forespurte sluttdatoen er utenfor det tillatte bestillingsvinduet.
 
-MRBS 1.14.0 har som standard maksimalt 366 genererte oppføringer. Administratorer kan endre `$max_rep_entrys`, men bør holde en praktisk grense for å forhindre utilsiktede store serier.
+MRBS 1.14.2 har som standard maksimalt 366 genererte oppføringer. Administratorer kan endre `$max_rep_entrys`, men bør holde en praktisk grense for å forhindre utilsiktede store serier.
 
 ## Endre eller slett en serie
 

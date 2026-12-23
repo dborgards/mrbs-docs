@@ -30,7 +30,7 @@ A bejelentkezési név a konfigurált felhasználói attribútum és szűrő has
 - letiltott fiók; és
 - adott esetben érvényes, nem ASCII karaktereket tartalmazó felhasználónév.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Csoportok és rendszergazdák

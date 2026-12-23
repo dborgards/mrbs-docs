@@ -49,4 +49,4 @@ Itzulpen bat falta denean, guneak ingelesezko testua erakusten du. Itzulpenak ko
 
 ## Eremua
 
-Dokumentazio-zuhaitz honek MRBS 1.14.0 du helburu. Beranduagoko bertsio bat deskribatzen duten aldaketek ikusgai dagoen bertsio-esparrua eguneratu behar dute edo bertsio horretarako ezarritako dokumentazioan garatu behar dira.
+Dokumentazio-zuhaitz honek MRBS 1.14.2 du helburu. Beranduagoko bertsio bat deskribatzen duten aldaketek ikusgai dagoen bertsio-esparrua eguneratu behar dute edo bertsio horretarako ezarritako dokumentazioan garatu behar dira.

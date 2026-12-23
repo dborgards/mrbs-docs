@@ -1,6 +1,21 @@
-# MRBS 1.14.0 发行说明
+# MRBS 1.14.2 发行说明
 
-[升级中](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[升级中](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Cookie 会话](../operations/upgrading.md#cookie-upgrade) · MRBS 会忽略以前公开的默认签名密钥，并默认将 Cookie 会话绑定到客户端 IP 地址。
+- 每个 Cookie 会话都保留自己的过期时间。保存会话时不会再向 `variables` 表添加多余的记录。
+- [Multisite](../operations/multisite.md) · `site` 只能指定单个目录名。如果值为 `.`、`..`，或名称中含有 `/`、`\` 或空字节，MRBS 将返回 HTTP 403。
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · 默认情况下，MRBS 会在错误日志中遮蔽 GET 和 POST 数据中的用户名、密码、密码重置密钥和报表密钥。
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [通过 URL 导入日历](../operations/upgrading.md#calendar-url) · 请使用最终的 HTTP 或 HTTPS 地址。主机名只能解析为公网 IP 地址，且 Web 服务器必须能够直接连接该主机。MRBS 不会跟随重定向。
+- MRBS 会阻止通过特制的登录链接重定向到其他网站。
+- 用户管理员无法编辑访问级别高于自己的账户。
+- MRBS 在通过电子邮件发送详细信息之前，会检查用户是否有权修改原预订。如果更改被回滚，系统会丢弃待发送的通知。
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · 导入日历时，有关新区域、新房间和事件数量的消息现在使用 MessageFormatter。即使没有 `intl`，也可使用 ICU 的单引号语法。
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

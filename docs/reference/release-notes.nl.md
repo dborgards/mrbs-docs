@@ -1,6 +1,21 @@
-# Releaseopmerkingen voor MRBS 1.14.0
+# Releaseopmerkingen voor MRBS 1.14.2
 
-[Upgraden](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Upgraden](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Cookiesessies](../operations/upgrading.md#cookie-upgrade) · MRBS negeert de oude, algemeen bekende ondertekeningssleutel en koppelt cookiesessies standaard aan het IP-adres van de client.
+- Elke cookiesessie behoudt haar eigen vervaltijd. Het opslaan van een sessie voegt geen rijen meer toe aan `variables`.
+- [Multisite](../operations/multisite.md) · Geef voor `site` één mapnaam op. MRBS retourneert HTTP 403 bij `.`, `..` of namen met `/`, `\` of een nulbyte.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · MRBS maskeert standaard gebruikersnamen, wachtwoorden en sleutels voor wachtwoordherstel en rapporten in de GET- en POST-gegevens van het foutenlogboek.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Een agenda importeren via een URL](../operations/upgrading.md#calendar-url) · Gebruik de uiteindelijke HTTP- of HTTPS-URL. De hostnaam mag alleen naar openbare IP-adressen verwijzen en de webserver moet de host rechtstreeks kunnen bereiken. MRBS volgt geen omleidingen.
+- MRBS blokkeert omleidingen naar andere sites via gemanipuleerde aanmeldlinks.
+- Gebruikersbeheerders kunnen geen accounts met een hoger toegangsniveau dan dat van henzelf bewerken.
+- MRBS controleert het recht om de oorspronkelijke reservering te bewerken voordat het details per e-mail verstuurt. Bij het terugdraaien van een wijziging vervallen de meldingen in de wachtrij.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Importmeldingen over nieuwe gebieden, ruimtes en aantallen afspraken gebruiken nu MessageFormatter. De ICU-syntaxis voor apostrofs werkt ook zonder `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

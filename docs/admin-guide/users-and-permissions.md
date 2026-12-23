@@ -19,6 +19,9 @@ in the MRBS database and managed through the user administration interface.
 Administrators can create users, change access levels, reset passwords, and
 manage protected profile fields.
 
+User administrators cannot edit accounts with a higher access level than their
+own.
+
 [Database authentication](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -39,7 +42,7 @@ work without granting system-wide administration.
 
 ## Restrict capabilities
 
-MRBS 1.14.0 includes settings for restricting:
+MRBS 1.14.2 includes settings for restricting:
 
 - public access;
 - who can create bookings;

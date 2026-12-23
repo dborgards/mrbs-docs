@@ -19,7 +19,7 @@ Izveštaji se mogu filtrirati prema:
 - opis ili druga polja za rezervaciju; i
 - prilagođena polja dodata u bazu podataka.
 
-Podrazumevani period izveštaja je 60 dana u MRBS 1.14.0.
+Podrazumevani period izveštaja je 60 dana u MRBS 1.14.2.
 
 ## Izvoz
 

@@ -21,6 +21,9 @@ Sites are selected using the query string:
 https://rooms.example.org/?site=example
 ```
 
+Use a single directory name for `site`. MRBS returns HTTP 403 for `.`, `..` or
+names containing `/`, `\` or a null byte.
+
 ## Isolation model
 
 Each site should use its own table prefix at minimum:
@@ -47,7 +50,7 @@ settings.
 - Verify kiosk mode and public reports in each site context.
 - Document table prefixes to avoid accidental cross-site maintenance.
 
-WordPress multisite authentication is not supported by the MRBS 1.14.0
+WordPress multisite authentication is not supported by the MRBS 1.14.2
 integration.
 
 [Password reset](../authentication/database.md) · `$url_base` →

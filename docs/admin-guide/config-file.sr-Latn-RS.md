@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 Prvi zahtev posle 24 sata osvežava profil. Interval 0 isključuje osvežavanje. Uz interni PHP mehanizam MRBS ne šifruje podatke sesije.
 
+### Sesije sa kolačićima {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Ako `$auth['session_cookie']['secret']` nedostaje, prazan je ili ima staru podrazumevanu vrednost, MRBS generiše nasumični ključ za potpisivanje i čuva ga u bazi podataka. Korisnici moraju ponovo da se prijave.
+
+Opcija `$auth['session_cookie']['include_ip']` sada radi. Uz podrazumevanu vrednost `true` promena IP adrese zahteva novu prijavu. Izaberite `false` samo ako česte promene adrese ometaju pristup.
+
 ## Kontrola pristupa
 
 Podešavanja pod `$auth` kontrolišu javnu vidljivost i privilegovano ponašanje prilikom rezervacije:

@@ -1,6 +1,21 @@
-# MRBS 1.14.0 sürüm notları
+# MRBS 1.14.2 sürüm notları
 
-[Yükseltme](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Yükseltme](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Çerez tabanlı oturumlar](../operations/upgrading.md#cookie-upgrade) · MRBS herkesçe bilinen eski imzalama anahtarını yok sayar ve çerez tabanlı oturumları varsayılan olarak istemcinin IP adresine bağlar.
+- Her çerez tabanlı oturum kendi sona erme zamanını korur. Oturumu kaydetmek artık `variables` tablosuna satır eklemez.
+- [Multisite](../operations/multisite.md) · `site` için tek bir dizin adı girin. MRBS, `.` ve `..` değerleri veya `/`, `\` ya da boş bayt içeren adlar için HTTP 403 döndürür.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · MRBS varsayılan olarak hata günlüğündeki GET ve POST verilerinde kullanıcı adlarını, parolaları, parola sıfırlama ve rapor anahtarlarını maskeler.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [URL ile takvim içe aktarma](../operations/upgrading.md#calendar-url) · Nihai HTTP veya HTTPS URL'sini kullanın. Ana bilgisayar adı yalnızca genel IP adreslerine çözümlenmeli ve web sunucusu hedefe doğrudan erişebilmelidir. MRBS yönlendirmeleri izlemez.
+- MRBS, değiştirilmiş oturum açma bağlantıları üzerinden başka sitelere yönlendirmeleri engeller.
+- Kullanıcı yöneticileri kendi erişim düzeylerinden daha yüksek düzeydeki hesapları düzenleyemez.
+- MRBS, ayrıntıları e-postayla göndermeden önce asıl rezervasyonu düzenleme yetkisini kontrol eder. Değişiklik geri alınırsa bekleyen bildirimleri siler.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Yeni alanlara, odalara ve etkinlik sayılarına ilişkin içe aktarma iletileri artık MessageFormatter kullanıyor. ICU kesme işareti sözdizimi `intl` olmadan da çalışıyor.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

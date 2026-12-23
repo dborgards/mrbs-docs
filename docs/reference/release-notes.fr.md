@@ -1,6 +1,39 @@
-# Notes de version MRBS 1.14.0
+# Notes de version MRBS 1.14.2
 
-[Mise à niveau](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Mise à niveau](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Sessions par cookie](../operations/upgrading.md#cookie-upgrade) · MRBS ignore
+  l’ancienne clé de signature connue de tous et lie par défaut chaque session
+  par cookie à l’adresse IP du client.
+- Chaque session par cookie conserve sa propre date d’expiration. Son
+  enregistrement n’ajoute plus de lignes dans `variables`.
+- [Multisite](../operations/multisite.md) · Indiquer un seul nom de répertoire
+  pour `site`. MRBS renvoie HTTP 403 pour `.`, `..` ou un nom contenant `/`, `\`
+  ou un octet nul.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · Par
+  défaut, MRBS masque les identifiants, mots de passe et clés de
+  réinitialisation et de rapport dans les données GET et POST du journal
+  d’erreurs.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Importation d’un calendrier par URL](../operations/upgrading.md#calendar-url)
+  · Utiliser l’URL HTTP ou HTTPS finale. Le nom d’hôte doit se résoudre
+  uniquement en adresses IP publiques et le serveur web doit pouvoir joindre
+  l’hôte directement. MRBS ne suit pas les redirections.
+- MRBS bloque les redirections vers d’autres sites via des liens de connexion
+  manipulés.
+- Les administrateurs des utilisateurs ne peuvent pas modifier les comptes de
+  niveau supérieur au leur.
+- MRBS vérifie le droit de modifier la réservation d’origine avant d’en envoyer
+  les détails par courriel. Si la transaction est annulée, MRBS supprime les
+  notifications en attente.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages)
+  · Les messages d’importation concernant les nouvelles zones, les nouvelles
+  salles et le nombre d’événements utilisent désormais MessageFormatter. La
+  syntaxe ICU des apostrophes fonctionne aussi sans `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

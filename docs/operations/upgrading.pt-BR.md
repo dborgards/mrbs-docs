@@ -14,9 +14,24 @@ Planeje uma atualização MRBS como uma alteração no aplicativo e no banco de 
 
     Não substitua a instalação e presuma que as alterações locais sobreviverão. Compare sua configuração com a nova amostra e reaplique substituições intencionais.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Notas de versão do MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Notas de versão do MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sessões com cookies](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Se `$auth['session_cookie']['secret']` estiver ausente, vazio ou com o antigo valor padrão, o MRBS gera uma chave de assinatura aleatória e a armazena no banco de dados. Os usuários precisam entrar novamente.
+- A opção `$auth['session_cookie']['include_ip']` agora funciona. Com o valor padrão (`true`), uma mudança de endereço IP exige um novo login. Use `false` apenas se as mudanças frequentes prejudicarem o acesso.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Importar um calendário por URL**
+
+Use a URL HTTP ou HTTPS final. O nome do host deve resolver apenas para endereços IP públicos e o servidor web precisa conseguir acessar o host diretamente. O MRBS não segue redirecionamentos.
+
+Se o calendário estiver na intranet ou em um endereço privado, baixe-o e importe-o como arquivo.
+
+## 1.13.x → 1.14.0
 
 - Remova todas as cópias antigas de `checklang.php` do diretório web. Execute [`check_language.php`](../admin-guide/text-and-translations.md) em uma cópia de teste. Somente os administradores listados em `$auth['check_language_users']` têm acesso.
 - O método [`config`](../authentication/index.md) não inclui mais contas de exemplo. Cadastre seus usuários em `$auth['user']` no arquivo `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Substitua os arquivos do aplicativo
 
-Instale uma cópia limpa da nova versão. Transporte arquivos específicos do site, não arquivos de aplicativos antigos.
+Instale o conteúdo de `web/` em um novo diretório. A substituição dos arquivos no diretório antigo pode deixar arquivos obsoletos.
 
 Em particular:
 

@@ -30,7 +30,7 @@ Login-navnet findes ved hjælp af den konfigurerede brugerattribut og det konfig
 - en deaktiveret konto; og
 - et brugernavn, der indeholder gyldige ikke-ASCII-tegn, hvis det er relevant.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grupper og administratorer

@@ -1,6 +1,35 @@
-# MRBS 1.14.0 release notes
+# MRBS 1.14.2 release notes
 
-[Upgrading](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Upgrading](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Cookie sessions](../operations/upgrading.md#cookie-upgrade) · MRBS ignores
+  the old, publicly known signing secret and binds cookie sessions to the client
+  IP address by default.
+- Each cookie session keeps its own expiry time. Saving a session no longer adds
+  rows to `variables`.
+- [Multisite](../operations/multisite.md) · Use a single directory name for
+  `site`. MRBS returns HTTP 403 for `.`, `..` or names containing `/`, `\` or a
+  null byte.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · By
+  default, MRBS masks usernames, passwords, password reset keys and report keys
+  when it logs GET and POST data.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Import a calendar by URL](../operations/upgrading.md#calendar-url) · Use the
+  final HTTP or HTTPS URL. The host must resolve only to public IP addresses and
+  the web server must be able to reach it directly. MRBS does not follow
+  redirects.
+- MRBS blocks redirects to other sites through crafted login links.
+- User administrators cannot edit accounts with a higher access level than their
+  own.
+- MRBS checks permission to edit the original booking before sending any details
+  by email. It discards queued notifications if the edit is rolled back.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages)
+  · Calendar import messages for new areas, rooms and event counts now use
+  MessageFormatter. ICU apostrophe syntax also works without `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

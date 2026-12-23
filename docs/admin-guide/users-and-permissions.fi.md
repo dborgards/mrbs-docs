@@ -16,6 +16,8 @@ Oletusarvoista `db`-todennusta käytettäessä käyttäjät ja käyttöoikeustas
 
 Järjestelmänvalvojat voivat luoda käyttäjiä, muuttaa käyttöoikeustasoja, nollata salasanoja ja hallita suojattuja profiilikenttiä.
 
+Käyttäjien ylläpitäjät eivät voi muokata tilejä, joiden käyttöoikeustaso on heidän omaansa korkeampi.
+
 [Tietokannan todennus](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Alueen ja huoneiden yhteyshenkilöt voivat vastaanottaa ilmoituksia ja käytänn
 
 ## Rajoita ominaisuuksia
 
-MRBS 1.14.0 sisältää rajoitusasetukset:
+MRBS 1.14.2 sisältää rajoitusasetukset:
 
 - julkinen pääsy;
 - kuka voi tehdä varauksia;

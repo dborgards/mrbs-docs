@@ -29,7 +29,7 @@ Keď je schválenie povolené, zodpovední správcovia kontrolujú rezervácie s
 
 ## Správanie správcu
 
-Správcovia tradične obchádzajú niektoré zásady. MRBS 1.14.0 obsahuje konfiguráciu, ktorá vyžaduje, aby správcovia dodržiavali aj zásady rezervácie.
+Správcovia tradične obchádzajú niektoré zásady. MRBS 1.14.2 obsahuje konfiguráciu, ktorá vyžaduje, aby správcovia dodržiavali aj zásady rezervácie.
 
 Použite to, keď politika predstavuje skutočné prevádzkové alebo bezpečnostné obmedzenie a nie pravidlo vhodnosti.
 

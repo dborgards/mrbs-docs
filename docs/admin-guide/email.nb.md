@@ -4,7 +4,7 @@ MRBS kan varsle administratorer, romkontakter, bestillingsskapere og andre motta
 
 ## Velg sendemetode
 
-MRBS 1.14.0 støtter PHP mail, Sendmail, qmail og SMTP. SMTP er vanligvis det enkleste alternativet å feilsøke og sikre.
+MRBS 1.14.2 støtter PHP mail, Sendmail, qmail og SMTP. SMTP er vanligvis det enkleste alternativet å feilsøke og sikre.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Du kan uavhengig aktivere meldinger for nye, endrede og slettede bestillinger.
+
+MRBS kontrollerer retten til å redigere den opprinnelige bestillingen før detaljer sendes på e-post. Hvis endringen rulles tilbake, fjernes varsler fra køen.
 
 ## Meldingsinnhold
 

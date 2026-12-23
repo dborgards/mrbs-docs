@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Sesi berbasis cookie](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Tingkat akses
 
 MRBS membedakan pengguna yang belum diautentikasi, pengguna yang telah diautentikasi, dan administrator. Autentikasi memverifikasi identitas; konfigurasi atau metode yang dipilih menentukan tingkat akses.
 
-## Metode yang tersedia di 1.14.0
+## Metode yang tersedia di 1.14.2
 
 | Metode | Gunakan kapan |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Määritysviite
 
-Tämä sivu yhdistää yleiset tehtävät MRBS 1.14.0:n asiaankuuluviin asetusryhmiin. Viralliset oletusarvot ja yksityiskohtaiset kommentit ovat version 1.14.0 tiedostoissa `web/systemdefaults.inc.php` ja `web/areadefaults.inc.php`.
+Tämä sivu yhdistää yleiset tehtävät MRBS 1.14.2:n asiaankuuluviin asetusryhmiin. Viralliset oletusarvot ja yksityiskohtaiset kommentit ovat version 1.14.2 tiedostoissa `web/systemdefaults.inc.php` ja `web/areadefaults.inc.php`.
 
 ## Perusasetukset
 
@@ -50,6 +50,9 @@ Poista `$clipped`. Kuukausinäkymä käyttää edelleen asetusta `$clipped_month
 | `db` · Salasanan palautus | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['secret'] = ''` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['include_ip'] = true` |
+| [GET / POST](../operations/security.md#credentials) | `$auth['log_credentials'] = false` |
 | [`config`](../authentication/index.md) | `$auth['user'] = []` |
 | [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
 | [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |

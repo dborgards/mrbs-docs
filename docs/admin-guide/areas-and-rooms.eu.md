@@ -51,4 +51,4 @@ Zuzeneko ordutegian egindako aldaketek lehendik dauden erreserbak bistaratzeko m
 
 MRBSk datu-baseko zutabe gehigarriak bistaratu ditzake baliabideetan. Eremu pertsonalizatuek eskema-aldaketa eta konfigurazioa behar dituzte etiketetarako edo hautapen-aukeretarako.
 
-Egin datu-basearen babeskopia lehenik, eta jarraitu MRBS 1.14.0 bertsioaren jatorrizko [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) dokumentuko eremu pertsonalizatuen arauei.
+Egin datu-basearen babeskopia lehenik, eta jarraitu MRBS 1.14.2 bertsioaren jatorrizko [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/INSTALL.md) dokumentuko eremu pertsonalizatuen arauei.

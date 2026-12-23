@@ -4,16 +4,17 @@ De beveiliging hangt af van de webserver, PHP, de database, de MRBS-configuratie
 
 ## Houd software actueel
 
-Deze versie verhelpt XSS-kwetsbaarheden in meldingen bij het importeren van agenda’s en in de afdrukweergave van DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS negeert de oude, algemeen bekende ondertekeningssleutel en koppelt cookiesessies standaard aan het IP-adres van de client.
+- **1.14.1** · MRBS blokkeert omleidingen naar andere sites via gemanipuleerde aanmeldlinks.
+- **1.14.0** · Deze versie verhelpt XSS-kwetsbaarheden in meldingen bij het importeren van agenda’s en in de afdrukweergave van DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Verwijder oude kopieën van `checklang.php` uit de webmap.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [Releaseopmerkingen voor MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [Releaseopmerkingen voor MRBS 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Houd PHP, de database, de webserver en het besturingssysteem binnen de ondersteunde levenscycli van de leverancier.
 
@@ -51,10 +52,13 @@ Stel geen testhulpprogramma's, SQL-scripts, back-ups, logboeken of configuratiek
 ## Loggen
 
 Registreer operationele fouten zonder inloggegevens of privéboekingsinhoud. Het loggen van inloggegevens is standaard uitgeschakeld en moet uitgeschakeld blijven:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+MRBS maskeert standaard gebruikersnamen, wachtwoorden en sleutels voor wachtwoordherstel en rapporten in de GET- en POST-gegevens van het foutenlogboek.
 
 ## Routinematige beoordeling
 

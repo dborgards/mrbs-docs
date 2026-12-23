@@ -19,7 +19,7 @@ Raportit voidaan suodattaa seuraavilla tavoilla:
 - kuvaus tai muut varauskentät; ja
 - tietokantaan lisätyt mukautetut kentät.
 
-MRBS 1.14.0:ssa raportin oletusajanjakso on 60 päivää.
+MRBS 1.14.2:ssa raportin oletusajanjakso on 60 päivää.
 
 ## Vie
 

@@ -1,6 +1,21 @@
-# MRBS 1.14.0 บันทึกประจำรุ่น
+# MRBS 1.14.2 บันทึกประจำรุ่น
 
-[กำลังอัปเกรด](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[กำลังอัปเกรด](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [เซสชันที่ใช้คุกกี้](../operations/upgrading.md#cookie-upgrade) · MRBS เลิกใช้กุญแจลงนามเดิมที่รู้กันทั่วไป และผูกเซสชันที่ใช้คุกกี้กับที่อยู่ IP ของไคลเอนต์โดยค่าเริ่มต้น
+- แต่ละเซสชันที่ใช้คุกกี้มีเวลาหมดอายุของตัวเอง การบันทึกเซสชันจะไม่เพิ่มแถวในตาราง `variables` อีกต่อไป
+- [Multisite](../operations/multisite.md) · ระบุชื่อไดเรกทอรีเพียงชื่อเดียวใน `site` หากใช้ `.`, `..` หรือชื่อที่มี `/`, `\` หรือไบต์ศูนย์ MRBS จะตอบกลับด้วย HTTP 403
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · โดยค่าเริ่มต้น MRBS จะปกปิดชื่อผู้ใช้ รหัสผ่าน คีย์รีเซ็ตรหัสผ่าน และคีย์รายงานในข้อมูล GET และ POST ที่บันทึกในบันทึกข้อผิดพลาด
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [นำเข้าปฏิทินผ่าน URL](../operations/upgrading.md#calendar-url) · ใช้ URL ปลายทางสุดท้ายที่เป็น HTTP หรือ HTTPS ชื่อโฮสต์ต้องชี้ไปยังที่อยู่ IP สาธารณะเท่านั้น และเว็บเซิร์ฟเวอร์ต้องเชื่อมต่อกับโฮสต์ได้โดยตรง MRBS จะไม่ตามการเปลี่ยนเส้นทาง
+- MRBS ป้องกันการเปลี่ยนเส้นทางไปยังเว็บไซต์อื่นผ่านลิงก์เข้าสู่ระบบที่ถูกดัดแปลง
+- ผู้ดูแลบัญชีผู้ใช้ไม่สามารถแก้ไขบัญชีที่มีระดับสิทธิ์สูงกว่าตนเองได้
+- MRBS ตรวจสอบสิทธิ์ในการแก้ไขการจองเดิมก่อนส่งรายละเอียดทางอีเมล หากย้อนกลับการแก้ไข ระบบจะทิ้งการแจ้งเตือนที่รอส่ง
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · ข้อความนำเข้าเกี่ยวกับพื้นที่ใหม่ ห้องใหม่ และจำนวนกิจกรรมใช้ MessageFormatter แล้ว ไวยากรณ์อัญประกาศเดี่ยวของ ICU ใช้ได้แม้ไม่มี `intl`
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

@@ -50,7 +50,7 @@ Ta bort testbokningen när verifieringen är klar.
 
 Som administratör, öppna **Help** och bekräfta:
 
-- MRBS rapporterar version 1.14.0;
+- MRBS rapporterar version 1.14.2;
 - det förväntade databassystemet är anslutet;
 - de avsedda autentiserings- och sessionsmetoderna är aktiva;
 - servertiden och rummets tidszon är korrekta; och

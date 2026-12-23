@@ -33,6 +33,10 @@ Determinare se l'errore riguarda la gestione della sessione o la verifica delle 
 
 Mantenere una procedura di ripristino separata per l'accesso come amministratore.
 
+### [Sessioni con cookie](../admin-guide/config-file.md#session-cookie)
+
+Ora `$auth['session_cookie']['include_ip']` ha effetto. Con il valore predefinito (`true`), un cambio di indirizzo IP richiede un nuovo accesso. Usare `false` solo se i cambi frequenti ostacolano l’accesso.
+
 ### [Reimpostazione della password](../authentication/database.md)
 
 Con `db`, per reimpostare la password occorre indicare in `$url_base` l’URL pubblico completo di protocollo, host e percorso. Altrimenti il collegamento è nascosto e le richieste tornano alla pagina di accesso.
@@ -40,6 +44,12 @@ Con `db`, per reimpostare la password occorre indicare in `$url_base` l’URL pu
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Importare un calendario tramite URL
+
+Usare l’URL HTTP o HTTPS finale. Il nome host deve risolversi solo in indirizzi IP pubblici e il server web deve poter raggiungere direttamente l’host. MRBS non segue i reindirizzamenti.
+
+Se il calendario si trova su una intranet o a un indirizzo privato, scaricarlo e importarlo come file.
 
 ## Gli orari visualizzati sono errati
 

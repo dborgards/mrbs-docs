@@ -7,7 +7,7 @@ hide:
 # Réserver des salles, sans registre papier
 
 MRBS est une application web libre pour réserver des salles de réunion et
-d’autres ressources partagées. Ce manuel concerne **MRBS 1.14.0**.
+d’autres ressources partagées. Ce manuel concerne **MRBS 1.14.2**.
 
 <div class="grid cards" markdown>
 
@@ -69,7 +69,7 @@ d’autres ressources partagées. Ce manuel concerne **MRBS 1.14.0**.
 
 !!! info "Manuel lié à une version"
 
-    Ce manuel décrit MRBS 1.14.0. La branche de développement et les anciennes
+    Ce manuel décrit MRBS 1.14.2. La branche de développement et les anciennes
     versions peuvent se comporter différemment.
 
 ## Fonctionnalités de MRBS

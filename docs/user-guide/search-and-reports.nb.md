@@ -19,7 +19,7 @@ Rapporter kan filtreres etter:
 - beskrivelse eller andre bestillingsfelt; og
 - egendefinerte felt lagt til i databasen.
 
-Standard rapportperiode er 60 dager i MRBS 1.14.0.
+Standard rapportperiode er 60 dager i MRBS 1.14.2.
 
 ## Eksporter
 

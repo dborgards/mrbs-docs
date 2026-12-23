@@ -1,8 +1,8 @@
 # Configuration reference
 
-This page maps common tasks to the relevant setting group in MRBS 1.14.0.
+This page maps common tasks to the relevant setting group in MRBS 1.14.2.
 The authoritative defaults and detailed comments remain in
-`web/systemdefaults.inc.php` and `web/areadefaults.inc.php` from the 1.14.0
+`web/systemdefaults.inc.php` and `web/areadefaults.inc.php` from the 1.14.2
 release.
 
 ## Core settings
@@ -55,6 +55,9 @@ Remove `$clipped`. The monthly view still uses `$clipped_month`.
 | `db` · Password reset | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['secret'] = ''` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['include_ip'] = true` |
+| [GET / POST](../operations/security.md#credentials) | `$auth['log_credentials'] = false` |
 | [`config`](../authentication/index.md) | `$auth['user'] = []` |
 | [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
 | [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |

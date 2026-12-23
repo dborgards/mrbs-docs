@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Cookie 工作階段](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## 訪問級別
 
 MRBS 區分未知使用者、已通過驗證的使用者和管理員。身分驗證確定使用者身分；設定和所選方法決定存取等級。
 
-## 1.14.0中可用的方法
+## 1.14.2中可用的方法
 
 | 方法 | 使用時 |
 | --- | --- |

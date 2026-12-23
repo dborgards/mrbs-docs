@@ -30,7 +30,7 @@ Ime za prijavu se nalazi pomoću konfigurisanog korisničkog atributa i filtera.
 - onemogućen nalog; i
 - korisničko ime koje sadrži važeće znakove koji nisu ASCII, ako je primenljivo.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Grupe i administratori

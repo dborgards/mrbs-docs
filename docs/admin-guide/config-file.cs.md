@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 První požadavek po 24 hodinách obnoví profil. Interval 0 obnovu vypne. Při použití interního správce PHP systém MRBS nešifruje data relace.
 
+### Relace s cookies {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Pokud `$auth['session_cookie']['secret']` chybí, je prázdný nebo má původní výchozí hodnotu, MRBS vygeneruje náhodný podpisový klíč a uloží ho do databáze. Uživatelé se musí znovu přihlásit.
+
+Volba `$auth['session_cookie']['include_ip']` nyní funguje. Při výchozím nastavení `true` vyžaduje změna IP adresy nové přihlášení. Hodnotu `false` zvolte jen tehdy, pokud časté změny adresy komplikují přístup.
+
 ## Kontrola přístupu
 
 Nastavení pod `$auth` řídí veřejnou viditelnost a privilegované chování při rezervaci:

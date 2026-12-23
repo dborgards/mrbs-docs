@@ -6,7 +6,7 @@ hide:
 
 # Lokalebooking uden papirarbejde
 
-MRBS er en gratis, webbaseret applikation til booking af mødelokaler og andre delte ressourcer. Denne manual dækker **MRBS 1.14.0**.
+MRBS er en gratis, webbaseret applikation til booking af mødelokaler og andre delte ressourcer. Denne manual dækker **MRBS 1.14.2**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS er en gratis, webbaseret applikation til booking af mødelokaler og andre d
 
     1. Læs [opgraderingsvejledning](operations/upgrading.md).
     2. Sikkerhedskopier både databasen og konfigurationen.
-    3. Gennemgå [udgivelsesnoterne til 1.14.0](reference/release-notes.md).
+    3. Gennemgå [udgivelsesnoterne til 1.14.2](reference/release-notes.md).
 
 === "Jeg skal konfigurere noget"
 
@@ -64,7 +64,7 @@ MRBS er en gratis, webbaseret applikation til booking af mødelokaler og andre d
 
 !!! info "Udgivelsesspecifik dokumentation"
 
-    Denne manual beskriver MRBS 1.14.0. Indstillinger og adfærd på udviklingsgrenen eller i ældre udgivelser kan variere.
+    Denne manual beskriver MRBS 1.14.2. Indstillinger og adfærd på udviklingsgrenen eller i ældre udgivelser kan variere.
 
 ## Hvad MRBS giver
 

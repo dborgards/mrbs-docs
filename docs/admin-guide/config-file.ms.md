@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 Permintaan pertama selepas 24 jam mengemas kini profil. Selang 0 melumpuhkan semakan ini. Dengan pengendali dalaman PHP, MRBS tidak menyulitkan sesi.
 
+### Sesi berasaskan kuki {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Jika `$auth['session_cookie']['secret']` tiada, kosong atau masih menggunakan nilai lalai lama, MRBS menjana kunci tandatangan rawak dan menyimpannya dalam pangkalan data. Pengguna perlu log masuk semula.
+
+Tetapan `$auth['session_cookie']['include_ip']` kini berfungsi. Dengan nilai lalai `true`, pengguna perlu log masuk semula apabila alamat IP berubah. Pilih `false` hanya jika perubahan alamat yang kerap mengganggu akses.
+
 ## Kawalan capaian
 
 Tetapan di bawah `$auth` mengawal keterlihatan awam dan tingkah laku tempahan istimewa:

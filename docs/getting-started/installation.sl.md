@@ -4,14 +4,14 @@ Namestitev MRBS sestavljajo trije deli: datoteke aplikacije, tabele podatkovne z
 
 ## 1. Namestite datoteke aplikacije
 
-Prenesite izdajo MRBS 1.14.0 in jo razpakirajte zunaj spletnega korena. Objavite vsebino njegovega imenika `web/` na naslovu URL, kjer bi moral biti na voljo MRBS.
+Prenesite izdajo MRBS 1.14.2 in jo razpakirajte zunaj spletnega korena. Objavite vsebino njegovega imenika `web/` na naslovu URL, kjer bi moral biti na voljo MRBS.
 
 Na primer:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

@@ -20,6 +20,8 @@ Os sites são selecionados usando a string de consulta:
 https://rooms.example.org/?site=example
 ```
 
+Informe um único nome de diretório em `site`. O MRBS retorna HTTP 403 para `.`, `..` ou nomes que contenham `/`, `\` ou um byte nulo.
+
 ## Modelo de isolamento
 
 Cada site deve usar no mínimo seu próprio prefixo de tabela:
@@ -43,7 +45,7 @@ A configuração do site também pode substituir o tema, a autenticação, o ema
 - Verifique o modo quiosque e os relatórios públicos em cada contexto do site.
 - Documente os prefixos da tabela para evitar manutenção acidental entre sites.
 
-A autenticação multisite do WordPress não é suportada pela integração MRBS 1.14.0.
+A autenticação multisite do WordPress não é suportada pela integração MRBS 1.14.2.
 
 [Redefinição de senha](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

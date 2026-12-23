@@ -29,7 +29,7 @@ Quando a aprovação está habilitada, os administradores responsáveis revisam 
 
 ## Comportamento do administrador
 
-Os administradores tradicionalmente ignoram algumas políticas. MRBS 1.14.0 inclui configuração para exigir que os administradores também obedeçam à política de reserva.
+Os administradores tradicionalmente ignoram algumas políticas. MRBS 1.14.2 inclui configuração para exigir que os administradores também obedeçam à política de reserva.
 
 Use isto quando a política representa uma restrição operacional ou de segurança real, em vez de uma regra de conveniência.
 

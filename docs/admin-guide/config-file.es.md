@@ -155,6 +155,18 @@ De forma predeterminada, la primera solicitud después de 24 horas actualiza el
 perfil. El intervalo 0 desactiva la comprobación. Con el gestor interno de PHP,
 MRBS no cifra las sesiones.
 
+### Sesiones con cookies {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Si falta `$auth['session_cookie']['secret']`, está vacío o conserva el antiguo
+valor predeterminado, MRBS genera una clave de firma aleatoria y la guarda en la
+base de datos. Los usuarios deben volver a iniciar sesión.
+
+Ahora se aplica `$auth['session_cookie']['include_ip']`. Con el valor
+predeterminado (`true`), al cambiar de dirección IP hay que volver a iniciar
+sesión. Usar `false` solo si los cambios frecuentes dificultan el acceso.
+
 ## Control de acceso
 
 Revise conjuntamente acceso público, informes, quiosco y privacidad:

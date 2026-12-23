@@ -1,12 +1,12 @@
 # Často kladené otázky
 
-Tato stránka shrnuje opakující se dotazy z otevřených i uzavřených požadavků na podporu. Odpovědi byly ověřeny pro MRBS 1.14.0; starší postup zde není uveden jen proto, že se kdysi objevil v některém hlášení.
+Tato stránka shrnuje opakující se dotazy z otevřených i uzavřených požadavků na podporu. Odpovědi byly ověřeny pro MRBS 1.14.2; starší postup zde není uveden jen proto, že se kdysi objevil v některém hlášení.
 
 ## Jak byly otázky vybrány
 
 Kontrola zahrnovala hlášení s alespoň jedním z těchto štítků: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` a `custom view help`.
 
-K 26. červenci 2026 obsahoval samotný štítek `support request` 3 076 hlášení: 1 590 otevřených a 1 486 uzavřených. Mnohá z nich představují importované historické případy, jednorázové úpravy, požadavky na nové funkce nebo otázky bez potvrzené odpovědi. Níže jsou uvedeny pouze opakující se dotazy s odpovědí, která je stále použitelná pro verzi 1.14.0. Odkazy na hlášení dokládají původ informací, nenahrazují však aktuální referenční příručku konfigurace.
+K 26. červenci 2026 obsahoval samotný štítek `support request` 3 076 hlášení: 1 590 otevřených a 1 486 uzavřených. Mnohá z nich představují importované historické případy, jednorázové úpravy, požadavky na nové funkce nebo otázky bez potvrzené odpovědi. Níže jsou uvedeny pouze opakující se dotazy s odpovědí, která je stále použitelná pro verzi 1.14.2. Odkazy na hlášení dokládají původ informací, nenahrazují však aktuální referenční příručku konfigurace.
 
 ## Instalace a diagnostika
 
@@ -150,7 +150,7 @@ Viz [hlášení #3795](https://github.com/meeting-room-booking-system/mrbs-code/
 
 ### Může MRBS pět minut před začátkem rezervace poslat e-mail tomu, kdo ji vytvořil?
 
-Ne. MRBS 1.14.0 může při vytvoření, změně nebo smazání rezervace [poslat e-mailové oznámení](../admin-guide/email.md). Volba `$mail_settings['booker']` zahrne mezi příjemce autora rezervace, ale nenaplánuje připomínku před začátkem. Nastavení `$reminders_enabled` a `$reminder_interval` určují, zda a jak často mohou uživatelé správcům připomínat rezervace čekající na schválení.
+Ne. MRBS 1.14.2 může při vytvoření, změně nebo smazání rezervace [poslat e-mailové oznámení](../admin-guide/email.md). Volba `$mail_settings['booker']` zahrne mezi příjemce autora rezervace, ale nenaplánuje připomínku před začátkem. Nastavení `$reminders_enabled` a `$reminder_interval` určují, zda a jak často mohou uživatelé správcům připomínat rezervace čekající na schválení.
 
 U rezervací se stanovenou hodinou začátku může vlastní úloha cron každou minutu kontrolovat nadcházející rezervace. Každý termín v sérii zpracujte zvlášť. Jakmile poštovní služba zprávu přijme, uložte ID záznamu a čas začátku odděleně od pole `reminded`, které MRBS používá při schvalování.
 
@@ -176,7 +176,7 @@ V uvedeném pořadí zkontrolujte:
 
 Použijte pásmo IANA jako `Europe/Berlin`. Volba `$force_strftime` mění pouze formát data.
 
-[Odstraňování problémů](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
+[Odstraňování problémů](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php)
 
 ### Jak přizpůsobím nebo přeložím stránku nápovědy a text rozhraní?
 
@@ -214,7 +214,7 @@ Tabulky každého webu vytvořte pomocí skriptů schématu MRBS a důsledně po
 
 Ne. Požadavky jako přidání dalšího textu místnosti do určitého zobrazení kalendáře, propojení jinak nezávislých rezervací, doplnění úrovní přístupu nebo zásadní změna motivu mohou vyžadovat úpravu kódu. Než použijete záplatu z požadavku na podporu:
 
-- zkontrolujte, zda 1.14.0 již má bod nastavení nebo rozšíření;
+- zkontrolujte, zda 1.14.2 již má bod nastavení nebo rozšíření;
 - udržujte změnu mimo generované soubory a soubory třetích stran;
 - přidejte testy vytváření, úprav, odstraňování, soukromí a oprávnění;
 - zdokumentujte vlastní úpravu pro příští aktualizaci.

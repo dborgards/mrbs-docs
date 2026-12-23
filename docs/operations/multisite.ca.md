@@ -20,6 +20,8 @@ Els llocs es seleccionen mitjançant la cadena de consulta:
 https://rooms.example.org/?site=example
 ```
 
+Indiqueu un sol nom de directori a `site`. MRBS retorna HTTP 403 per a `.`, `..` o noms que continguin `/`, `\` o un byte nul.
+
 ## Model d'aïllament
 
 Cada lloc hauria d'utilitzar el seu propi prefix de taula com a mínim:
@@ -43,7 +45,7 @@ La configuració del lloc també pot substituir el tema, l'autenticació, el cor
 - Verifiqueu el mode de quiosc i els informes públics en cada context del lloc.
 - Documenteu els prefixos de les taules per evitar operacions de manteniment accidentals entre llocs.
 
-La integració d'MRBS 1.14.0 no admet l'autenticació multilloc de WordPress.
+La integració d'MRBS 1.14.2 no admet l'autenticació multilloc de WordPress.
 
 [Restableix la contrasenya](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

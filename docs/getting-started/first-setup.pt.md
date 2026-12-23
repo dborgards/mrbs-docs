@@ -50,7 +50,7 @@ Apague a reserva de teste quando a verificação estiver concluída.
 
 Como administrador, abra o **Help** e confirme:
 
-- MRBS reporta a versão 1.14.0;
+- MRBS reporta a versão 1.14.2;
 - o sistema de base de dados esperado está ligado;
 - os métodos de autenticação e de sessão pretendidos estão ativos;
 - a hora do servidor e o fuso horário da sala estão corretos; e

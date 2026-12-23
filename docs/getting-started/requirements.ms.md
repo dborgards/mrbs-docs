@@ -1,6 +1,6 @@
 # Keperluan
 
-MRBS 1.14.0 ialah aplikasi PHP disokong oleh MySQL, MariaDB atau PostgreSQL. Sediakan pelayan aplikasi dan pangkalan data sebelum memasang fail.
+MRBS 1.14.2 ialah aplikasi PHP disokong oleh MySQL, MariaDB atau PostgreSQL. Sediakan pelayan aplikasi dan pangkalan data sebelum memasang fail.
 
 ## Platform yang disokong
 
@@ -16,9 +16,9 @@ MRBS boleh dijalankan di bawah mana-mana pelayan web yang disokong oleh PHP. Apa
 
 !!! note "Skop versi"
 
-    Ini adalah keperluan yang diterbitkan dengan MRBS 1.14.0. Sistem pengendalian dan vendor pangkalan data anda mungkin mengenakan versi yang disokong yang lebih baharu.
+    Ini adalah keperluan yang diterbitkan dengan MRBS 1.14.2. Sistem pengendalian dan vendor pangkalan data anda mungkin mengenakan versi yang disokong yang lebih baharu.
 
-Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md)
+Windows (`ext`, `nw`) · PHP 8.1.29+ / 8.2.20+ / 8.3.8+ / 8.4+ · [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/AUTHENTICATION.md)
 
 ## PHP sambungan
 

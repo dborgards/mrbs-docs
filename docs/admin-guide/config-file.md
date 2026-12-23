@@ -190,6 +190,18 @@ By default, the next request after 24 hours refreshes the user profile. Set the
 interval to 0 to disable this check. The internal PHP handler stores sessions
 without MRBS encryption.
 
+### Cookie sessions {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+If `$auth['session_cookie']['secret']` is empty, missing or still set to the old
+default, MRBS generates a random signing key on first use and saves it in the
+database. Users must sign in again after the key changes.
+
+`$auth['session_cookie']['include_ip']` now takes effect. By default (`true`), a
+change of IP address requires a new login. Set it to `false` only if frequent
+address changes disrupt access.
+
 ## Access control
 
 Settings under `$auth` control public visibility and privileged booking

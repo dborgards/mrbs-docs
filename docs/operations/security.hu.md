@@ -4,16 +4,17 @@ A biztonság a webszervertől, PHP, adatbázistól, MRBS konfigurációtól és 
 
 ## Tartsa naprakészen a szoftvert
 
-A kiadás javítja a naptárimportálás üzeneteiben és a DataTables nyomtatási nézetében előforduló XSS-hibákat.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · Az MRBS figyelmen kívül hagyja a régi, közismert aláírókulcsot, és alapértelmezés szerint az ügyfél IP-címéhez köti a sütialapú munkameneteket.
+- **1.14.1** · Az MRBS megakadályozza, hogy módosított bejelentkezési hivatkozások más webhelyekre irányítsák a felhasználókat.
+- **1.14.0** · A kiadás javítja a naptárimportálás üzeneteiben és a DataTables nyomtatási nézetében előforduló XSS-hibákat.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Távolítsa el a `checklang.php` régi példányait a webkönyvtárból.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0 kiadási megjegyzések](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [MRBS 1.14.2 kiadási megjegyzések](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Tartsa a PHP, az adatbázist, a webszervert és az operációs rendszert a támogatott szállítói életciklusokon belül.
 
@@ -51,10 +52,13 @@ Ne tegye közzé teszt segédprogramokat, SQL-parancsfájlokat, biztonsági más
 ## Naplózás
 
 A működési hibák naplózása hitelesítő adatok vagy privát foglalási tartalom nélkül. A hitelesítő adatok naplózása alapértelmezés szerint le van tiltva, és továbbra is le van tiltva:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+Az MRBS alapértelmezés szerint kitakarja a hibanapló GET- és POST-adataiban a felhasználóneveket, jelszavakat, valamint a jelszó-visszaállítási és jelentéskulcsokat.
 
 ## Rutin felülvizsgálat
 

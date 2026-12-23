@@ -4,7 +4,7 @@ MRBS 예약이 변경되면 관리자, 회의실 연락처, 예약 작성자 및
 
 ## 전송 방식 선택
 
-MRBS 1.14.0는 PHP mail, Sendmail, qmail 및 SMTP 전송 방식을 지원합니다. 일반적으로 SMTP가 문제를 진단하고 안전하게 운영하기 가장 쉬운 선택입니다.
+MRBS 1.14.2는 PHP mail, Sendmail, qmail 및 SMTP 전송 방식을 지원합니다. 일반적으로 SMTP가 문제를 진단하고 안전하게 운영하기 가장 쉬운 선택입니다.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 신규, 변경, 삭제된 예약에 대해 메시지를 독립적으로 활성화할 수 있습니다.
+
+MRBS는 이메일로 세부 정보를 보내기 전에 원래 예약을 수정할 권한이 있는지 확인합니다. 변경 사항이 롤백되면 전송 대기 중인 알림을 삭제합니다.
 
 ## 메시지 내용
 

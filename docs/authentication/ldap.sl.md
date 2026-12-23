@@ -30,7 +30,7 @@ Prijavno ime se najde s pomočjo konfiguriranega uporabniškega atributa in filt
 - onemogočen račun; in
 - uporabniško ime, ki vsebuje veljavne znake, ki niso ASCII, če je primerno.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Skupine in skrbniki

@@ -4,14 +4,14 @@ Az MRBS telepítés három részből áll: alkalmazásfájlokból, adatbázistá
 
 ## 1. Telepítse az alkalmazásfájlokat
 
-Töltse le az MRBS 1.14.0-s kiadást, és csomagolja ki a webgyökéren kívül. Tegye közzé a `web/` könyvtár tartalmát azon az URL-címen, ahol az MRBS elérhetőnek kell lennie.
+Töltse le az MRBS 1.14.2-s kiadást, és csomagolja ki a webgyökéren kívül. Tegye közzé a `web/` könyvtár tartalmát azon az URL-címen, ahol az MRBS elérhetőnek kell lennie.
 
 Például:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

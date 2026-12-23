@@ -33,6 +33,10 @@ Hatanın oturum işlemede mi, yoksa kimlik bilgisi doğrulamada mı olduğunu be
 
 Yönetici erişimi için ayrı bir kurtarma prosedürü bulundurun.
 
+### [Çerez tabanlı oturumlar](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` artık çalışıyor. Varsayılan değer `true` olduğunda IP adresi değişirse yeniden oturum açmak gerekir. Yalnızca sık adres değişiklikleri erişimi zorlaştırıyorsa `false` değerini seçin.
+
 ### [Şifre sıfırlama](../authentication/database.md)
 
 `db` ile parola sıfırlamak için `$url_base` değerine protokol, sunucu adı ve yolu içeren tam genel URL’yi girin. Aksi halde bağlantı gizlenir ve istekler giriş sayfasına yönlendirilir.
@@ -40,6 +44,12 @@ Yönetici erişimi için ayrı bir kurtarma prosedürü bulundurun.
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## URL ile takvim içe aktarma
+
+Nihai HTTP veya HTTPS URL'sini kullanın. Ana bilgisayar adı yalnızca genel IP adreslerine çözümlenmeli ve web sunucusu hedefe doğrudan erişebilmelidir. MRBS yönlendirmeleri izlemez.
+
+İntranetteki veya özel bir adresteki takvimi indirip dosya olarak içe aktarın.
 
 ## Zamanlar yanlış
 

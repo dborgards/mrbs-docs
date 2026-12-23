@@ -23,7 +23,7 @@ Berichte können gefiltert werden nach:
 - Beschreibung oder anderen Buchungsfeldern; sowie
 - eigenen Datenbankfeldern.
 
-Der Standardzeitraum beträgt in MRBS 1.14.0 60 Tage.
+Der Standardzeitraum beträgt in MRBS 1.14.2 60 Tage.
 
 ## Export
 

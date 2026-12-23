@@ -4,14 +4,14 @@ Instalasi MRBS memiliki tiga bagian: file aplikasi, tabel database, dan konfigur
 
 ## 1. Instal file aplikasi
 
-Unduh rilis MRBS 1.14.0 dan ekstrak di luar direktori publik server web. Publikasikan isi direktori `web/` pada URL tempat MRBS akan tersedia.
+Unduh rilis MRBS 1.14.2 dan ekstrak di luar direktori publik server web. Publikasikan isi direktori `web/` pada URL tempat MRBS akan tersedia.
 
 Misalnya:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

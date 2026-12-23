@@ -51,4 +51,4 @@ Zmiany w aktualnym rozkładzie jazdy mogą mieć wpływ na sposób wyświetlania
 
 MRBS może wyświetlać dodatkowe kolumny bazy danych dotyczące pomieszczeń. Pola niestandardowe wymagają zmiany schematu i konfiguracji etykiet lub opcji wyboru.
 
-Najpierw utwórz kopię zapasową bazy danych i postępuj zgodnie z regułami dotyczącymi niestandardowych pól w oryginalnym dokumencie [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) dla MRBS 1.14.0.
+Najpierw utwórz kopię zapasową bazy danych i postępuj zgodnie z regułami dotyczącymi niestandardowych pól w oryginalnym dokumencie [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/INSTALL.md) dla MRBS 1.14.2.

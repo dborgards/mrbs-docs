@@ -4,7 +4,7 @@ O MRBS pode notificar administradores, responsáveis pelas salas, autores das re
 
 ## Escolha um método de envio
 
-O MRBS 1.14.0 pode enviar correio através de PHP mail, Sendmail, qmail ou SMTP. Em geral, o SMTP é a opção mais fácil de diagnosticar e configurar com segurança.
+O MRBS 1.14.2 pode enviar correio através de PHP mail, Sendmail, qmail ou SMTP. Em geral, o SMTP é a opção mais fácil de diagnosticar e configurar com segurança.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Pode ativar mensagens de forma independente para reservas novas, alteradas e eliminadas.
+
+O MRBS verifica a permissão para editar a reserva original antes de enviar os detalhes por correio eletrónico. Se a transação for anulada, descarta as notificações pendentes.
 
 ## Conteúdo da mensagem
 

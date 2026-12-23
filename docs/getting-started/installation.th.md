@@ -4,14 +4,14 @@
 
 ## 1. ติดตั้งไฟล์แอปพลิเคชัน
 
-ดาวน์โหลด MRBS 1.14.0 และแตกไฟล์ไว้นอกไดเรกทอรีเอกสารสาธารณะของเว็บเซิร์ฟเวอร์ จากนั้นเผยแพร่เนื้อหาในไดเรกทอรี `web/` ที่ URL ที่ต้องการให้ MRBS ใช้งานได้
+ดาวน์โหลด MRBS 1.14.2 และแตกไฟล์ไว้นอกไดเรกทอรีเอกสารสาธารณะของเว็บเซิร์ฟเวอร์ จากนั้นเผยแพร่เนื้อหาในไดเรกทอรี `web/` ที่ URL ที่ต้องการให้ MRBS ใช้งานได้
 
 ตัวอย่างเช่น:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

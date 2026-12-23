@@ -21,6 +21,9 @@ Sélection par chaîne de requête :
 https://rooms.example.org/?site=example
 ```
 
+Indiquer un seul nom de répertoire pour `site`. MRBS renvoie HTTP 403 pour `.`,
+`..` ou un nom contenant `/`, `\` ou un octet nul.
+
 ## Modèle d’isolation
 
 Chaque site doit au minimum avoir son propre préfixe :
@@ -47,7 +50,7 @@ autres réglages.
 - Contrôler kiosque et rapports publics dans chaque contexte.
 - Documenter les préfixes contre une maintenance croisée accidentelle.
 
-L’intégration MRBS 1.14.0 ne prend pas en charge l’authentification WordPress
+L’intégration MRBS 1.14.2 ne prend pas en charge l’authentification WordPress
 multisite.
 
 [Réinitialisation du mot de passe](../authentication/database.md) · `$url_base` →

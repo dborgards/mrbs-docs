@@ -30,7 +30,7 @@ Il nome di accesso viene individuato utilizzando l'attributo utente e il filtro 
 - un account disabilitato; e
 - un nome utente contenente caratteri non ASCII validi, se applicabile.
 
-[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/lib/MRBS/Auth/AuthLdap.php)
+[`ldap_escape()`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/lib/MRBS/Auth/AuthLdap.php)
 · `LDAP_ESCAPE_FILTER` / `LDAP_ESCAPE_DN`
 
 ## Gruppi e amministratori

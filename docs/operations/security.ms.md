@@ -4,16 +4,17 @@ Keselamatan bergantung pada pelayan web, PHP, pangkalan data, konfigurasi MRBS d
 
 ## Pastikan perisian terkini
 
-Versi ini membetulkan kelemahan XSS dalam mesej import kalendar dan paparan cetakan DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS mengabaikan kunci tandatangan lama yang diketahui umum dan secara lalai mengikat sesi berasaskan kuki pada alamat IP klien.
+- **1.14.1** · MRBS menyekat ubah hala ke laman lain melalui pautan log masuk yang diubah suai.
+- **1.14.0** · Versi ini membetulkan kelemahan XSS dalam mesej import kalendar dan paparan cetakan DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Alih keluar semua salinan lama `checklang.php` daripada direktori web.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [Nota keluaran untuk MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [Nota keluaran untuk MRBS 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Simpan PHP, pangkalan data, pelayan web dan sistem pengendalian dalam kitaran hayat vendor yang disokong.
 
@@ -51,10 +52,13 @@ Jangan dedahkan utiliti ujian, skrip SQL, sandaran, log atau salinan konfigurasi
 ## Pembalakan
 
 Log ralat operasi tanpa bukti kelayakan atau kandungan tempahan peribadi. Pengelogan bukti kelayakan dilumpuhkan secara lalai dan harus kekal dilumpuhkan:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+Secara lalai, MRBS menyembunyikan nama pengguna, kata laluan, kunci penetapan semula kata laluan dan kunci laporan dalam data GET dan POST dalam log ralat.
 
 ## Semakan rutin
 

@@ -19,7 +19,7 @@ Raporlar şu şekilde filtrelenebilir:
 - açıklama veya diğer rezervasyon alanları; ve
 - Veritabanına özel alanlar eklendi.
 
-MRBS 1.14.0'de varsayılan rapor süresi 60 gündür.
+MRBS 1.14.2'de varsayılan rapor süresi 60 gündür.
 
 ## İhracat
 

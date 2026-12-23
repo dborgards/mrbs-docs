@@ -20,6 +20,8 @@ Web se vybírá parametrem v adrese URL:
 https://rooms.example.org/?site=example
 ```
 
+Pro `site` zadejte název jediného adresáře. Pro `.`, `..` nebo názvy obsahující `/`, `\` či nulový bajt vrátí MRBS HTTP 403.
+
 ## Způsob oddělení webů
 
 Každý web by měl používat vlastní předponu tabulky minimálně:
@@ -43,7 +45,7 @@ Konfigurace webu může také změnit nastavení vzhledu, ověřování, pošty 
 - Ověřte režim kiosku a veřejné sestavy v kontextu každého webu.
 - Zdokumentujte předpony tabulek, aby při údržbě nedošlo k záměně webů.
 
-Integrace MRBS 1.14.0 nepodporuje ověřování prostřednictvím sítě webů WordPress Multisite.
+Integrace MRBS 1.14.2 nepodporuje ověřování prostřednictvím sítě webů WordPress Multisite.
 
 [Obnova hesla](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

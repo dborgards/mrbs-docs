@@ -6,7 +6,7 @@ hide:
 
 # Rezervace místností bez papírování
 
-MRBS je bezplatná webová aplikace pro rezervaci zasedacích místností a dalších sdílených zdrojů. Tato příručka se vztahuje na **MRBS 1.14.0**.
+MRBS je bezplatná webová aplikace pro rezervaci zasedacích místností a dalších sdílených zdrojů. Tato příručka se vztahuje na **MRBS 1.14.2**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS je bezplatná webová aplikace pro rezervaci zasedacích místností a dal�
 
     1. Přečtěte si [průvodce upgradem](operations/upgrading.md).
     2. Zálohujte databázi i konfiguraci.
-    3. Zkontrolujte [poznámky k vydání 1.14.0](reference/release-notes.md).
+    3. Zkontrolujte [poznámky k vydání 1.14.2](reference/release-notes.md).
 
 === "Potřebuji něco nakonfigurovat"
 
@@ -64,7 +64,7 @@ MRBS je bezplatná webová aplikace pro rezervaci zasedacích místností a dal�
 
 !!! info "Dokumentace specifická pro vydání"
 
-    Tato příručka popisuje MRBS 1.14.0. Nastavení a chování ve vývojové větvi nebo ve starších verzích se mohou lišit.
+    Tato příručka popisuje MRBS 1.14.2. Nastavení a chování ve vývojové větvi nebo ve starších verzích se mohou lišit.
 
 ## Co poskytuje MRBS
 

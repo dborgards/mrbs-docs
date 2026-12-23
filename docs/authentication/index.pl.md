@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Sesje oparte na plikach cookie](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Poziomy dostępu
 
 MRBS rozróżnia użytkowników anonimowych, uwierzytelnionych i administratorów. Uwierzytelnianie ustala tożsamość, a konfiguracja i wybrana metoda uwierzytelniania określają poziom dostępu.
 
-## Dostępne metody w 1.14.0
+## Dostępne metody w 1.14.2
 
 | Metoda | Użyj kiedy |
 | --- | --- |

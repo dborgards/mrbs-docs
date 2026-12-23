@@ -4,7 +4,7 @@
 
 ## 选择发送方式
 
-MRBS 1.14.0 可通过 PHP mail、Sendmail、qmail 或 SMTP 发送邮件。SMTP 通常最便于排查问题和进行安全配置。
+MRBS 1.14.2 可通过 PHP mail、Sendmail、qmail 或 SMTP 发送邮件。SMTP 通常最便于排查问题和进行安全配置。
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 您可以单独为新的、更改的和删除的预订启用消息。
+
+MRBS 在通过电子邮件发送详细信息之前，会检查用户是否有权修改原预订。如果更改被回滚，系统会丢弃待发送的通知。
 
 ## 留言内容
 

@@ -32,7 +32,7 @@ Oluşturulan her olay kontrol edilir. Bir seri şu durumlarda başarısız olabi
 - seri, yapılandırılan maksimum giriş sayısını aşıyor; veya
 - talep edilen bitiş tarihi, izin verilen rezervasyon aralığının dışında.
 
-MRBS 1.14.0 varsayılan olarak maksimum 366 oluşturulmuş girişe sahiptir. Yöneticiler `$max_rep_entrys` değerini değiştirebilir ancak kazara büyük serileri önlemek için pratik bir limit korumalıdır.
+MRBS 1.14.2 varsayılan olarak maksimum 366 oluşturulmuş girişe sahiptir. Yöneticiler `$max_rep_entrys` değerini değiştirebilir ancak kazara büyük serileri önlemek için pratik bir limit korumalıdır.
 
 ## Bir seriyi değiştirme veya silme
 

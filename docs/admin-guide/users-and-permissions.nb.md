@@ -16,6 +16,8 @@ Med standard `db` autentiseringsmetode, lagres brukere og tilgangsnivåer i MRBS
 
 Administratorer kan opprette brukere, endre tilgangsnivåer, tilbakestille passord og administrere beskyttede profilfelt.
 
+Brukeradministratorer kan ikke redigere kontoer med høyere tilgangsnivå enn sitt eget.
+
 [Databaseautentisering](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Område- og romkontakter kan motta varsler og, avhengig av retningslinjer, admin
 
 ## Begrense evner
 
-MRBS 1.14.0 inkluderer innstillinger for å begrense:
+MRBS 1.14.2 inkluderer innstillinger for å begrense:
 
 - offentlig tilgang;
 - hvem som kan opprette bestillinger;

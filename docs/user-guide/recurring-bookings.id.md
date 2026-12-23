@@ -32,7 +32,7 @@ Setiap kejadian yang dihasilkan diperiksa. Suatu rangkaian bisa gagal jika:
 - rangkaian tersebut melebihi jumlah entri maksimum yang dikonfigurasi; atau
 - tanggal akhir yang diminta berada di luar jendela pemesanan yang diizinkan.
 
-Secara default, MRBS 1.14.0 membuat paling banyak 366 pemesanan dalam satu rangkaian. Administrator dapat mengubah `$max_rep_entrys`, tetapi sebaiknya tetap menggunakan batas yang wajar agar rangkaian sangat besar tidak dibuat tanpa sengaja.
+Secara default, MRBS 1.14.2 membuat paling banyak 366 pemesanan dalam satu rangkaian. Administrator dapat mengubah `$max_rep_entrys`, tetapi sebaiknya tetap menggunakan batas yang wajar agar rangkaian sangat besar tidak dibuat tanpa sengaja.
 
 ## Mengubah atau menghapus rangkaian
 

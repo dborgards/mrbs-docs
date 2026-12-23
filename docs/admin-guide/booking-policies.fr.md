@@ -37,7 +37,7 @@ voient les demandes en attente.
 ## Comportement des administrateurs
 
 Traditionnellement, les administrateurs contournent certaines règles.
-MRBS 1.14.0 peut aussi leur imposer les règles de réservation.
+MRBS 1.14.2 peut aussi leur imposer les règles de réservation.
 
 Utiliser cette option lorsque la règle représente une vraie contrainte
 d’exploitation ou de sécurité.

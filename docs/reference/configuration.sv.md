@@ -1,6 +1,6 @@
 # Konfigurationsreferens
 
-Den här sidan kopplar vanliga uppgifter till rätt grupper av inställningar i MRBS 1.14.0. Officiella standardvärden och utförliga kommentarer finns i `web/systemdefaults.inc.php` och `web/areadefaults.inc.php` från version 1.14.0.
+Den här sidan kopplar vanliga uppgifter till rätt grupper av inställningar i MRBS 1.14.2. Officiella standardvärden och utförliga kommentarer finns i `web/systemdefaults.inc.php` och `web/areadefaults.inc.php` från version 1.14.2.
 
 ## Kärninställningar
 
@@ -50,6 +50,9 @@ Ta bort `$clipped`. Månadsvyn använder fortfarande `$clipped_month`.
 | `db` · Lösenordsåterställning | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['secret'] = ''` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['include_ip'] = true` |
+| [GET / POST](../operations/security.md#credentials) | `$auth['log_credentials'] = false` |
 | [`config`](../authentication/index.md) | `$auth['user'] = []` |
 | [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
 | [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |

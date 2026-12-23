@@ -18,6 +18,9 @@ gestionan desde la interfaz de administración.
 Los administradores pueden crear usuarios, cambiar niveles, restablecer
 contraseñas y gestionar campos de perfil protegidos.
 
+Los administradores de usuarios no pueden editar cuentas con un nivel de acceso
+superior al suyo.
+
 [Autenticación por base de datos](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -38,7 +41,7 @@ administración de todo el sistema.
 
 ## Restringir capacidades
 
-MRBS 1.14.0 permite limitar:
+MRBS 1.14.2 permite limitar:
 
 - acceso público;
 - quién puede crear reservas;

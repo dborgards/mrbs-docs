@@ -1,23 +1,23 @@
 # Original dokumentasjon
 
-Denne håndboken omorganiserer dokumentasjonen som ble levert med MRBS 1.14.0. De originale filene forblir verdifulle som detaljerte historiske og tekniske kilder.
+Denne håndboken omorganiserer dokumentasjonen som ble levert med MRBS 1.14.2. De originale filene forblir verdifulle som detaljerte historiske og tekniske kilder.
 
 | Fil | Innhold |
 | --- | --- |
-| [`README.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/README.md) | Prosjektoversikt og grunnleggende krav |
-| [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) | Installasjon, konfigurasjon, egendefinerte felt, språk, perioder og multisite |
-| [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md) | Historiske oppgraderingsinstruksjoner |
-| [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/AUTHENTICATION.md) | Autentiseringskonsepter og metodespesifikke innstillinger |
-| [`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/LANGUAGE.md) | Vedlikehold av oversettelsesfil |
-| [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md) | Sikkerhet |
-| [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) | Komplett utgivelseshistorikk |
-| [`README.sqlapi.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/README.sqlapi.md) | Databaseabstraksjonsinformasjon |
-| [`web/config.inc.php-sample`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/config.inc.php-sample) | Minimal sidekonfigurasjon |
-| [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php) | Dokumenterte globale standarder |
-| [`web/areadefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/areadefaults.inc.php) | Dokumenterte standarder for nye områder |
+| [`README.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/README.md) | Prosjektoversikt og grunnleggende krav |
+| [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/INSTALL.md) | Installasjon, konfigurasjon, egendefinerte felt, språk, perioder og multisite |
+| [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md) | Historiske oppgraderingsinstruksjoner |
+| [`AUTHENTICATION.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/AUTHENTICATION.md) | Autentiseringskonsepter og metodespesifikke innstillinger |
+| [`LANGUAGE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/LANGUAGE.md) | Vedlikehold av oversettelsesfil |
+| [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md) | Sikkerhet |
+| [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) | Komplett utgivelseshistorikk |
+| [`README.sqlapi.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/README.sqlapi.md) | Databaseabstraksjonsinformasjon |
+| [`web/config.inc.php-sample`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/config.inc.php-sample) | Minimal sidekonfigurasjon |
+| [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php) | Dokumenterte globale standarder |
+| [`web/areadefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/areadefaults.inc.php) | Dokumenterte standarder for nye områder |
 
-Bla gjennom de nøyaktige kildefilene for utgivelsen på [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.14.0).
+Bla gjennom de nøyaktige kildefilene for utgivelsen på [GitHub](https://github.com/meeting-room-booking-system/mrbs-code/tree/v1.14.2).
 
 ## Sannhetens kilde
 
-Når denne håndboken og 1.14.0-koden ikke stemmer overens, definerer koden og kommentarene som ble levert med utgivelsen faktisk oppførsel. Vennligst rapporter dokumentasjonsavviket slik at begge kan justeres.
+Når denne håndboken og 1.14.2-koden ikke stemmer overens, definerer koden og kommentarene som ble levert med utgivelsen faktisk oppførsel. Vennligst rapporter dokumentasjonsavviket slik at begge kan justeres.

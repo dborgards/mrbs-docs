@@ -51,4 +51,4 @@ Az élő menetrend módosításai hatással lehetnek a meglévő foglalások meg
 
 Az MRBS további adatbázis-oszlopokat jeleníthet meg a szobákban. Az egyéni mezők sémamódosítást és konfigurálást igényelnek a címkékhez vagy a kiválasztási lehetőségekhez.
 
-Először készítsen biztonsági másolatot az adatbázisról, és kövesse az eredeti [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) dokumentumban szereplő egyéni mezőre vonatkozó szabályokat az MRBS 1.14.0.
+Először készítsen biztonsági másolatot az adatbázisról, és kövesse az eredeti [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/INSTALL.md) dokumentumban szereplő egyéni mezőre vonatkozó szabályokat az MRBS 1.14.2.

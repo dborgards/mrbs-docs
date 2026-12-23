@@ -1,6 +1,21 @@
-# MRBS 1.14.0 bertsioaren oharrak
+# MRBS 1.14.2 bertsioaren oharrak
 
-[Berritzea](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Berritzea](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Cookie bidezko saioak](../operations/upgrading.md#cookie-upgrade) · MRBSk ez dio jaramonik egiten lehengo sinadura-gako ezagunari, eta cookie bidezko saioak bezeroaren IP helbideari lotzen dizkio lehenespenez.
+- Cookie bidezko saio bakoitzak bere iraungitze-ordua gordetzen du. Saioa gordetzean ez da errenkada gehiagorik gehitzen `variables` taulan.
+- [Multisite](../operations/multisite.md) · Eman direktorio bakar baten izena `site` parametroan. MRBSk HTTP 403 itzultzen du `.` edo `..` balioetarako eta `/`, `\` edo byte nulua duten izenetarako.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · Lehenespenez, MRBSk erabiltzaile-izenak, pasahitzak eta pasahitzak berrezartzeko eta txostenak ikusteko gakoak ezkutatzen ditu errore-erregistroko GET eta POST datuetan.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Egutegia URL bidez inportatzea](../operations/upgrading.md#calendar-url) · Erabili behin betiko HTTP edo HTTPS URLa. Ostalari-izenak IP helbide publikoetara soilik jo behar du, eta web-zerbitzariak ostalariarekin zuzenean konektatu ahal izan behar du. MRBSk ez ditu birbideratzeak jarraitzen.
+- MRBSk blokeatu egiten ditu saioa hasteko esteka manipulatuen bidez beste webgune batzuetara egindako birbideratzeak.
+- Erabiltzaileen administratzaileek ezin dituzte beren sarbide-maila baino maila handiagoko kontuak editatu.
+- Xehetasunak posta elektronikoz bidali aurretik, MRBSk jatorrizko erreserba editatzeko baimena egiaztatzen du. Aldaketa deseginez gero, zain dauden jakinarazpenak baztertzen ditu.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Eremu eta gela berriei eta gertaera kopuruari buruzko inportazio-mezuek MessageFormatter erabiltzen dute orain. ICUren apostrofoen sintaxiak `intl` gabe ere funtzionatzen du.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

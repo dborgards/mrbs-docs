@@ -1,6 +1,39 @@
-# Versionshinweise zu MRBS 1.14.0
+# Versionshinweise zu MRBS 1.14.2
 
-[Aktualisierung](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Aktualisierung](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Cookie-Sitzungen](../operations/upgrading.md#cookie-upgrade) · MRBS ignoriert
+  den alten, öffentlich bekannten Signaturschlüssel und bindet Cookie-Sitzungen
+  standardmäßig an die IP-Adresse des Clients.
+- Jede Cookie-Sitzung behält ihre eigene Ablaufzeit. Beim Speichern einer
+  Sitzung entstehen keine zusätzlichen Zeilen mehr in `variables`.
+- [Multisite](../operations/multisite.md) · Für `site` einen einzelnen
+  Verzeichnisnamen angeben. Bei `.`, `..` oder Namen mit `/`, `\` oder einem
+  Nullbyte antwortet MRBS mit HTTP 403.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · Im
+  Fehlerprotokoll maskiert MRBS standardmäßig Benutzernamen und Passwörter aus
+  GET- und POST-Anfragen. Das gilt auch für Schlüssel zum Zurücksetzen von
+  Passwörtern und zum Abrufen von Berichten.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Kalenderimport per URL](../operations/upgrading.md#calendar-url) · Die
+  endgültige HTTP- oder HTTPS-URL verwenden. Der Hostname darf nur auf
+  öffentliche IP-Adressen verweisen. Der Webserver muss den Host direkt
+  erreichen können. MRBS folgt keinen Weiterleitungen.
+- MRBS verhindert, dass manipulierte Anmeldelinks auf fremde Websites
+  weiterleiten.
+- Wer Benutzerkonten verwaltet, kann nur Konten bis zur eigenen Zugriffsstufe
+  bearbeiten.
+- MRBS prüft die Berechtigung zum Bearbeiten der ursprünglichen Buchung, bevor
+  es Details per E-Mail verschickt. Wird die Änderung zurückgerollt, verwirft
+  MRBS die vorgemerkten Benachrichtigungen.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages)
+  · Beim Kalenderimport verwenden Meldungen über neue Bereiche, Räume und die
+  Anzahl der Termine jetzt MessageFormatter. Die ICU-Syntax für Apostrophe
+  funktioniert auch ohne `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

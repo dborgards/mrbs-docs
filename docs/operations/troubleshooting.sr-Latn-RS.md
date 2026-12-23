@@ -33,6 +33,10 @@ Odredite da li je greška u rukovanju sesijom ili verifikaciji akreditiva. Zatim
 
 Zadržite posebnu proceduru oporavka za administratorski pristup.
 
+### [Sesije sa kolačićima](../admin-guide/config-file.md#session-cookie)
+
+Opcija `$auth['session_cookie']['include_ip']` sada radi. Uz podrazumevanu vrednost `true` promena IP adrese zahteva novu prijavu. Izaberite `false` samo ako česte promene adrese ometaju pristup.
+
 ### [Resetovanje lozinke](../authentication/database.md)
 
 Za resetovanje lozinke uz `db` unesite u `$url_base` punu javnu URL adresu sa protokolom, imenom servera i putanjom. U suprotnom se veza skriva, a zahtevi vraćaju na prijavu.
@@ -40,6 +44,12 @@ Za resetovanje lozinke uz `db` unesite u `$url_base` punu javnu URL adresu sa pr
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Uvoz kalendara putem URL-a
+
+Koristite krajnji HTTP ili HTTPS URL. Ime hosta mora da upućuje samo na javne IP adrese, a veb server mora da može direktno da pristupi hostu. MRBS ne prati preusmeravanja.
+
+Preuzmite kalendar sa intraneta ili privatne adrese i uvezite ga kao datoteku.
 
 ## Vremena su pogrešna
 

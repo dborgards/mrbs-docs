@@ -49,4 +49,4 @@ Ha a fordítás hiányzik, a webhely angol nyelvű lesz. A fordításnak meg kel
 
 ## Hatály
 
-Ez a dokumentációs fa az MRBS 1.14.0. A későbbi kiadást leíró módosításoknak frissíteni kell a látható verzió hatókörét, vagy azokat az adott kiadás dokumentációjában kell kidolgozni.
+Ez a dokumentációs fa az MRBS 1.14.2. A későbbi kiadást leíró módosításoknak frissíteni kell a látható verzió hatókörét, vagy azokat az adott kiadás dokumentációjában kell kidolgozni.

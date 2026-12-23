@@ -16,6 +16,8 @@ Dengan metode autentikasi `db` default, pengguna dan tingkat akses disimpan dala
 
 Administrator dapat membuat pengguna, mengubah tingkat akses, mengatur ulang kata sandi, dan mengelola bidang profil yang dilindungi.
 
+Administrator pengguna tidak dapat menyunting akun dengan tingkat akses yang lebih tinggi dari tingkat aksesnya sendiri.
+
 [Autentikasi basis data](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Kontak area dan ruangan dapat menerima pemberitahuan dan, bergantung pada kebija
 
 ## Batasi kemampuan
 
-MRBS 1.14.0 mencakup pengaturan untuk membatasi:
+MRBS 1.14.2 mencakup pengaturan untuk membatasi:
 
 - akses publik;
 - siapa yang dapat membuat pemesanan;

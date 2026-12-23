@@ -34,7 +34,7 @@ Jeder erzeugte Termin wird geprüft. Eine Serie kann scheitern, wenn:
 - die Serie die Höchstzahl an Einträgen überschreitet; oder
 - das Enddatum außerhalb des erlaubten Buchungszeitraums liegt.
 
-MRBS 1.14.0 erlaubt standardmäßig höchstens 366 erzeugte Einträge.
+MRBS 1.14.2 erlaubt standardmäßig höchstens 366 erzeugte Einträge.
 Administratoren können `$max_rep_entrys` ändern, sollten aber eine praktikable
 Grenze gegen versehentlich sehr große Serien beibehalten.
 

@@ -20,6 +20,8 @@ A webhelyek kiválasztása a lekérdezési karakterlánc segítségével törté
 https://rooms.example.org/?site=example
 ```
 
+A `site` értékeként egyetlen könyvtárnevet adjon meg. A `.` és `..` értékekre, illetve a `/`, `\` jelet vagy nullbájtot tartalmazó nevekre az MRBS HTTP 403 választ ad.
+
 ## Izolációs modell
 
 Minden webhelynek legalább a saját táblázat előtagját kell használnia:
@@ -43,7 +45,7 @@ A webhely konfigurációja felülírhatja a témát, a hitelesítést, a levelez
 - Ellenőrizze a kioszk módot és a nyilvános jelentéseket az egyes webhelyek kontextusában.
 - Dokumentálja a táblaelőtagokat, hogy a karbantartás véletlenül se érintsen más webhelyet.
 
-A WordPress többhelyes hitelesítését az MRBS 1.14.0-s integráció nem támogatja.
+A WordPress többhelyes hitelesítését az MRBS 1.14.2-s integráció nem támogatja.
 
 [Jelszó visszaállítása](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 Ensimmäinen pyyntö 24 tunnin jälkeen päivittää profiilin. Arvo 0 poistaa päivityksen käytöstä. Kun käytössä on PHP:n sisäinen käsittelijä, MRBS ei salaa istuntotietoja.
 
+### Evästeistunnot {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Jos `$auth['session_cookie']['secret']` puuttuu, on tyhjä tai sisältää vanhan oletusarvon, MRBS luo satunnaisen allekirjoitusavaimen ja tallentaa sen tietokantaan. Käyttäjien on kirjauduttava uudelleen.
+
+Asetus `$auth['session_cookie']['include_ip']` toimii nyt. Oletusarvolla `true` IP-osoitteen muutos edellyttää uutta kirjautumista. Valitse `false` vain, jos usein vaihtuva osoite hankaloittaa käyttöä.
+
 ## Kulunvalvonta
 
 Kohdan `$auth` asetukset hallitsevat julkista näkyvyyttä ja etuoikeutettua varauskäyttäytymistä:

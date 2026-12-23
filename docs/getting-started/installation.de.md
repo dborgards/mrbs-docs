@@ -5,13 +5,13 @@ lokalen Konfiguration.
 
 ## 1. Anwendungsdateien installieren
 
-Das Release MRBS 1.14.0 außerhalb des Webroots entpacken und nur den Inhalt des
+Das Release MRBS 1.14.2 außerhalb des Webroots entpacken und nur den Inhalt des
 Verzeichnisses `web/` veröffentlichen:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

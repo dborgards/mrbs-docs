@@ -14,9 +14,24 @@
 
     インストールを上書きしないでください。ローカルでの変更はそのまま残ると想定してください。設定を新しいサンプルと比較し、意図的なオーバーライドを再適用します。
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS 1.14.0 リリースノート](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS 1.14.2 リリースノート](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Cookie セッション](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- `$auth['session_cookie']['secret']` が未設定、空、または以前の既定値のままの場合、MRBS はランダムな署名鍵を生成してデータベースに保存します。利用者は再度ログインする必要があります。
+- `$auth['session_cookie']['include_ip']` が機能するようになりました。既定値の `true` では IP アドレスが変わると再ログインが必要です。アドレスが頻繁に変わって利用に支障がある場合に限り、`false` に設定してください。
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**URL からカレンダーをインポートする**
+
+リダイレクト先の最終的な HTTP または HTTPS の URL を指定します。ホスト名の解決結果はすべてパブリック IP アドレスで、Web サーバーから直接接続できる必要があります。MRBS はリダイレクトをたどりません。
+
+イントラネットやプライベートアドレスにあるカレンダーはダウンロードし、ファイルとしてインポートしてください。
+
+## 1.13.x → 1.14.0
 
 - Web ディレクトリに残っている古い `checklang.php` を削除してください。 テスト用のコピーで [`check_language.php`](../admin-guide/text-and-translations.md) を実行します。`$auth['check_language_users']` に登録されている管理者だけが利用できます。
 - [`config`](../authentication/index.md) のサンプルアカウントは廃止されました。`config.inc.php` の `$auth['user']` に利用者を登録してください。
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## アプリケーションファイルを置き換える
 
-新しいリリースのクリーン コピーをインストールします。古いアプリケーション ファイルではなく、サイト固有のファイルを引き継ぎます。
+`web/` の内容を新しいディレクトリにインストールしてください。既存のディレクトリを上書きすると古いファイルが残ることがあります。
 
 特に：
 

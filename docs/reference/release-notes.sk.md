@@ -1,6 +1,21 @@
-# Poznámky k vydaniu MRBS 1.14.0
+# Poznámky k vydaniu MRBS 1.14.2
 
-[Inovácia](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Inovácia](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Relácie s cookies](../operations/upgrading.md#cookie-upgrade) · MRBS ignoruje pôvodný verejne známy podpisový kľúč a predvolene viaže relácie s cookies na IP adresu klienta.
+- Každá relácia s cookies si zachová vlastný čas vypršania. Pri ukladaní relácie už v tabuľke `variables` nepribúdajú riadky.
+- [Multisite](../operations/multisite.md) · Pre `site` zadajte názov jediného adresára. Pre `.`, `..` alebo názvy obsahujúce `/`, `\` či nulový bajt vráti MRBS HTTP 403.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · MRBS predvolene maskuje v denníku chýb používateľské mená, heslá a kľúče na obnovu hesla a pre zostavy v údajoch GET a POST.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Import kalendára z URL](../operations/upgrading.md#calendar-url) · Použite konečnú URL adresu s protokolom HTTP alebo HTTPS. Názov hostiteľa musí odkazovať len na verejné IP adresy a webový server sa k nemu musí pripojiť priamo. MRBS nesleduje presmerovania.
+- MRBS blokuje presmerovania na iné weby cez upravené prihlasovacie odkazy.
+- Správcovia používateľov nemôžu upravovať účty s vyššou úrovňou prístupu, než majú sami.
+- Pred odoslaním podrobností e-mailom MRBS overí oprávnenie upraviť pôvodnú rezerváciu. Pri vrátení zmeny zahodí čakajúce oznámenia.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Správy importu o nových oblastiach, miestnostiach a počtoch udalostí teraz používajú MessageFormatter. Syntax apostrofov ICU funguje aj bez `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

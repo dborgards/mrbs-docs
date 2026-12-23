@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Sütialapú munkamenetek](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Hozzáférési szintek
 
 Az MRBS megkülönbözteti a nem hitelesített felhasználókat, a hitelesített felhasználókat és a rendszergazdákat. A hitelesítés igazolja a személyazonosságot; a konfiguráció vagy a kiválasztott hitelesítési mód határozza meg a hozzáférési szintet.
 
-## Elérhető módszerek az 1.14.0
+## Elérhető módszerek az 1.14.2
 
 | Módszer | Használja mikor |
 | --- | --- |

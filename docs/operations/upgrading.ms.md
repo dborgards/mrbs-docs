@@ -14,9 +14,24 @@ Rancang peningkatan MRBS sebagai aplikasi dan perubahan pangkalan data.
 
     Jangan tulis ganti pemasangan dan anggap perubahan setempat akan bertahan. Bandingkan konfigurasi anda dengan sampel baharu dan gunakan semula penggantian yang disengajakan.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Nota keluaran untuk MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Nota keluaran untuk MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sesi berasaskan kuki](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Jika `$auth['session_cookie']['secret']` tiada, kosong atau masih menggunakan nilai lalai lama, MRBS menjana kunci tandatangan rawak dan menyimpannya dalam pangkalan data. Pengguna perlu log masuk semula.
+- Tetapan `$auth['session_cookie']['include_ip']` kini berfungsi. Dengan nilai lalai `true`, pengguna perlu log masuk semula apabila alamat IP berubah. Pilih `false` hanya jika perubahan alamat yang kerap mengganggu akses.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Mengimport kalendar melalui URL**
+
+Gunakan URL HTTP atau HTTPS destinasi akhir. Nama hos mesti merujuk kepada alamat IP awam sahaja dan pelayan web mesti dapat menghubungi hos secara langsung. MRBS tidak mengikuti ubah hala.
+
+Muat turun kalendar daripada intranet atau alamat persendirian dan import sebagai fail.
+
+## 1.13.x → 1.14.0
 
 - Alih keluar semua salinan lama `checklang.php` daripada direktori web. Jalankan [`check_language.php`](../admin-guide/text-and-translations.md) pada salinan ujian. Hanya pentadbir yang disenaraikan dalam `$auth['check_language_users']` dibenarkan mengaksesnya.
 - Kaedah [`config`](../authentication/index.md) tidak lagi menyertakan akaun contoh. Tetapkan pengguna anda sendiri dalam `$auth['user']` di dalam fail `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Gantikan fail aplikasi
 
-Pasang salinan bersih keluaran baharu. Bawa ke hadapan fail khusus tapak, bukan fail aplikasi lama.
+Pasang kandungan `web/` dalam direktori baharu. Menulis ganti direktori lama boleh meninggalkan fail yang lapuk.
 
 khususnya:
 

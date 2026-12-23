@@ -1,12 +1,12 @@
 # Často kladené otázky
 
-Tento FAQ sumarizuje opakujúce sa otázky z otvorených aj uzavretých hlásení podpory MRBS. Odpovede boli overené pre MRBS 1.14.0; zastarané riešenie sa nezaraďuje iba preto, že sa kedysi objavilo v hlásení.
+Tento FAQ sumarizuje opakujúce sa otázky z otvorených aj uzavretých hlásení podpory MRBS. Odpovede boli overené pre MRBS 1.14.2; zastarané riešenie sa nezaraďuje iba preto, že sa kedysi objavilo v hlásení.
 
 ## Ako bol vybraný tento FAQ
 
 Preskúmanie sa týkalo hlásení s aspoň jedným z týchto označení: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` a `custom view help`.
 
-K 26. júlu 2026 obsahovalo samotné označenie `support request` 3 076 hlásení: 1 590 otvorených a 1 486 uzavretých. Mnohé z nich sú importované historické prípady, jednorazové prispôsobenia, požiadavky na funkcie alebo otázky bez potvrdenej odpovede. Nižšie sú zahrnuté iba opakujúce sa otázky s odpoveďou, ktorá je stále užitočná pre verziu 1.14.0. Odkazy na hlásenia dokumentujú pôvod informácií, ale nenahrádzajú aktuálnu referenčnú príručku konfigurácie.
+K 26. júlu 2026 obsahovalo samotné označenie `support request` 3 076 hlásení: 1 590 otvorených a 1 486 uzavretých. Mnohé z nich sú importované historické prípady, jednorazové prispôsobenia, požiadavky na funkcie alebo otázky bez potvrdenej odpovede. Nižšie sú zahrnuté iba opakujúce sa otázky s odpoveďou, ktorá je stále užitočná pre verziu 1.14.2. Odkazy na hlásenia dokumentujú pôvod informácií, ale nenahrádzajú aktuálnu referenčnú príručku konfigurácie.
 
 ## Inštalácia a diagnostika
 
@@ -150,7 +150,7 @@ Pozri [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/iss
 
 ### Môže MRBS päť minút pred začiatkom rezervácie poslať e-mail tomu, kto ju vytvoril?
 
-Nie. MRBS 1.14.0 môže pri vytvorení, zmene alebo odstránení rezervácie [odoslať e-mailové upozornenie](../admin-guide/email.md). Voľba `$mail_settings['booker']` určuje, či ho dostane aj autor rezervácie, ale nenaplánuje pripomienku pred začiatkom. Nastavenia `$reminders_enabled` a `$reminder_interval` určujú, či a ako často môžu používatelia správcom pripomínať rezervácie čakajúce na schválenie.
+Nie. MRBS 1.14.2 môže pri vytvorení, zmene alebo odstránení rezervácie [odoslať e-mailové upozornenie](../admin-guide/email.md). Voľba `$mail_settings['booker']` určuje, či ho dostane aj autor rezervácie, ale nenaplánuje pripomienku pred začiatkom. Nastavenia `$reminders_enabled` a `$reminder_interval` určujú, či a ako často môžu používatelia správcom pripomínať rezervácie čakajúce na schválenie.
 
 Pri rezerváciách so stanovenou hodinou začiatku môže vlastná úloha cron každú minútu kontrolovať nadchádzajúce rezervácie. Každý termín v sérii spracujte samostatne. Keď poštový server prijme správu, uložte ID záznamu a čas začiatku oddelene od poľa `reminded`, ktoré MRBS používa pri schvaľovaní.
 
@@ -176,7 +176,7 @@ Skontrolujte v poradí:
 
 Použite pásmo IANA, napríklad `Europe/Berlin`. Nastavenie `$force_strftime` mení iba formát dátumu.
 
-[Riešenie problémov](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
+[Riešenie problémov](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php)
 
 ### Ako prispôsobím alebo preložím stránku Pomocníka a text rozhrania?
 
@@ -214,7 +214,7 @@ Vytvorte tabuľky každej lokality pomocou skriptov schémy MRBS a dôsledne apl
 
 Nie. Požiadavky ako vloženie ďalšieho textu miestnosti do konkrétneho rozvrhnutia kalendára, prepojenie inak nezávislých rezervácií, pridanie úrovní prístupu alebo nahradenie architektúry témy môžu vyžadovať zmeny kódu. Pred aplikáciou opravy z problému podpory:
 
-- skontrolujte, či 1.14.0 už má bod nastavenia alebo rozšírenia;
+- skontrolujte, či 1.14.2 už má bod nastavenia alebo rozšírenia;
 - ponechať zmenu mimo vygenerovaných súborov a súborov dodávateľa;
 - pridať testy na vytváranie, úpravu, mazanie, ochranu osobných údajov a povolenia; a
 - zaznamenajte prispôsobenie pre ďalšiu inováciu.

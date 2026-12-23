@@ -22,7 +22,7 @@ Reports can be filtered by:
 - description or other booking fields; and
 - custom fields added to the database.
 
-The default report period is 60 days in MRBS 1.14.0.
+The default report period is 60 days in MRBS 1.14.2.
 
 ## Export
 

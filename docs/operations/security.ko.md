@@ -4,16 +4,17 @@
 
 ## 소프트웨어를 최신 상태로 유지
 
-이 버전에서는 캘린더 가져오기 메시지와 DataTables 인쇄 화면의 XSS 취약점을 수정했습니다.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS는 기존에 공개된 서명 키를 무시하며 기본적으로 쿠키 세션을 클라이언트 IP 주소에 연결합니다.
+- **1.14.1** · MRBS는 조작된 로그인 링크를 통해 다른 사이트로 리디렉션되는 것을 차단합니다.
+- **1.14.0** · 이 버전에서는 캘린더 가져오기 메시지와 DataTables 인쇄 화면의 XSS 취약점을 수정했습니다.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     웹 디렉터리에 남아 있는 이전 `checklang.php` 사본을 모두 삭제하세요.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [MRBS 1.14.0 릴리스 노트](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [MRBS 1.14.2 릴리스 노트](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 PHP, 데이터베이스, 웹 서버 및 운영 체제를 지원되는 공급업체 수명 주기 내에서 유지하세요.
 
@@ -51,10 +52,13 @@ PHP, 데이터베이스, 웹 서버 및 운영 체제를 지원되는 공급업�
 ## 로깅
 
 자격 증명이나 개인 예약 콘텐츠 없이 운영 오류를 기록합니다. 자격 증명 로깅은 기본적으로 비활성화되어 있으며 비활성화된 상태로 유지되어야 합니다.
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+기본적으로 MRBS는 오류 로그의 GET 및 POST 데이터에서 사용자 이름, 비밀번호, 비밀번호 재설정 키와 보고서 키를 가립니다.
 
 ## 정기 검토
 

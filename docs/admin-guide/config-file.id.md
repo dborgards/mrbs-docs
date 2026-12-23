@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 Permintaan pertama setelah 24 jam memperbarui profil. Interval 0 menonaktifkannya. Dengan pengelola internal PHP, MRBS tidak mengenkripsi data sesi.
 
+### Sesi berbasis cookie {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Jika `$auth['session_cookie']['secret']` tidak ditetapkan, kosong, atau masih memakai nilai bawaan lama, MRBS membuat kunci penandatanganan acak dan menyimpannya di basis data. Pengguna harus masuk kembali.
+
+Pengaturan `$auth['session_cookie']['include_ip']` kini berfungsi. Dengan nilai bawaan `true`, pengguna harus masuk kembali saat alamat IP berubah. Pilih `false` hanya jika alamat yang sering berubah mengganggu akses.
+
 ## Kontrol akses
 
 Pengaturan di bawah `$auth` mengontrol visibilitas publik dan perilaku pemesanan istimewa:

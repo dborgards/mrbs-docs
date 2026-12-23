@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 24 小時後的第一次要求會更新使用者資料。將間隔設為 0 即可關閉此功能。使用 PHP 內建處理常式時，MRBS 不會加密工作階段資料。
 
+### Cookie 工作階段 {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+如果未設定 `$auth['session_cookie']['secret']`、值為空白或仍使用舊的預設值，MRBS 會隨機產生簽章金鑰並儲存在資料庫中。使用者必須重新登入。
+
+`$auth['session_cookie']['include_ip']` 現已生效。使用預設值 `true` 時，IP 位址變更後必須重新登入。只有在位址頻繁變更影響使用時才設為 `false`。
+
 ## 存取控制
 
 `$auth`下的設定控制公眾可見性和特權預訂行為：

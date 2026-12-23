@@ -16,6 +16,8 @@ Con il metodo di autenticazione predefinito `db`, gli utenti e i livelli di acce
 
 Gli amministratori possono creare utenti, modificare i livelli di accesso, reimpostare le password e gestire i campi del profilo protetto.
 
+Gli amministratori degli utenti non possono modificare account con un livello di accesso superiore al proprio.
+
 [Autenticazione del database](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ I contatti di area e sala possono ricevere notifiche e, a seconda della policy, 
 
 ## Limitare le capacità
 
-MRBS 1.14.0 include le impostazioni per limitare:
+MRBS 1.14.2 include le impostazioni per limitare:
 
 - accesso del pubblico;
 - chi può creare prenotazioni;

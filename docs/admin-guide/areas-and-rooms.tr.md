@@ -51,4 +51,4 @@ Canlı bir zaman çizelgesinde yapılan değişiklikler mevcut rezervasyonların
 
 MRBS odalara ilişkin ek veritabanı sütunlarını görüntüleyebilir. Özel alanlar, etiketler veya seçim seçenekleri için şema değişikliği ve yapılandırma gerektirir.
 
-Önce veritabanını yedekleyin ve MRBS 1.14.0 için orijinal [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/INSTALL.md) belgesindeki özel alan kurallarını izleyin.
+Önce veritabanını yedekleyin ve MRBS 1.14.2 için orijinal [`INSTALL.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/INSTALL.md) belgesindeki özel alan kurallarını izleyin.

@@ -33,6 +33,10 @@ Határozza meg, hogy a hiba a munkamenet kezelésében vagy a hitelesítő adato
 
 Tartson külön helyreállítási eljárást a rendszergazdai hozzáféréshez.
 
+### [Sütialapú munkamenetek](../admin-guide/config-file.md#session-cookie)
+
+Az `$auth['session_cookie']['include_ip']` beállítás most már működik. Az alapértelmezett `true` értéknél az IP-cím változása után újra be kell jelentkezni. Csak akkor válassza a `false` értéket, ha a gyakori címváltás akadályozza a hozzáférést.
+
 ### [Jelszó visszaállítása](../authentication/database.md)
 
 A `db` használatakor a jelszó visszaállításához az `$url_base` értéke a teljes nyilvános URL legyen protokollal, gépnévvel és útvonallal. Máskülönben a hivatkozás eltűnik, és a kérés a bejelentkezéshez irányít.
@@ -40,6 +44,12 @@ A `db` használatakor a jelszó visszaállításához az `$url_base` értéke a 
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## Naptár importálása URL-ről
+
+A végleges HTTP- vagy HTTPS-URL-t adja meg. A gépnév csak nyilvános IP-címekre mutathat, és a webkiszolgálónak közvetlenül el kell érnie a gépet. Az MRBS nem követi az átirányításokat.
+
+Az intraneten vagy privát címen lévő naptárt töltse le, majd importálja fájlként.
 
 ## Hibás időpontok jelennek meg
 

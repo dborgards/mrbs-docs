@@ -1,6 +1,6 @@
 # Camps personalitzats
 
-MRBS 1.14.0 pot detectar columnes addicionals de la base de dades i utilitzar-les com a camps de les reserves, les aules o els usuaris. Per tant, els camps personalitzats són ampliacions de l'esquema, no pas paràmetres que creïn columnes automàticament.
+MRBS 1.14.2 pot detectar columnes addicionals de la base de dades i utilitzar-les com a camps de les reserves, les aules o els usuaris. Per tant, els camps personalitzats són ampliacions de l'esquema, no pas paràmetres que creïn columnes automàticament.
 
 !!! warning "Fer una còpia de seguretat primer"
 
@@ -66,7 +66,7 @@ Ambdues declaracions funcionen amb MySQL i PostgreSQL. Verifiqueu les definicion
       ADD COLUMN coffee_machine SMALLINT NOT NULL DEFAULT 0;
     ```
 
-A MRBS 1.14.0, el valor predeterminat de la base de dades s'utilitza quan es crea una fila nova. Trieu els valors predeterminats deliberadament, especialment per als camps obligatoris i les caselles de selecció.
+A MRBS 1.14.2, el valor predeterminat de la base de dades s'utilitza quan es crea una fila nova. Trieu els valors predeterminats deliberadament, especialment per als camps obligatoris i les caselles de selecció.
 
 ## Doneu al camp una etiqueta traduïda
 

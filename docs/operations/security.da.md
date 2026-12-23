@@ -4,16 +4,17 @@ Sikkerhed afhænger af webserveren, PHP, databasen, MRBS-konfigurationen og den 
 
 ## Hold software opdateret
 
-Denne version retter XSS-fejl i meddelelser ved kalenderimport og i udskriftsvisningen i DataTables.
-
-[GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
+- **1.14.2** · MRBS ignorerer den gamle, offentligt kendte signeringsnøgle og knytter som standard cookiesessioner til klientens IP-adresse.
+- **1.14.1** · MRBS blokerer omdirigeringer til andre websteder via manipulerede loginlinks.
+- **1.14.0** · Denne version retter XSS-fejl i meddelelser ved kalenderimport og i udskriftsvisningen i DataTables.
+  [GHSA-3633-4299-j7gp](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-3633-4299-j7gp) · [GHSA-42mr-63hc-3hhv](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-42mr-63hc-3hhv)
 
 !!! warning
 
     Fjern alle gamle kopier af `checklang.php` fra webmappen.
     [GHSA-rc79-2mv6-326g](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/GHSA-rc79-2mv6-326g)
 
-[1.13.x → 1.14.0](upgrading.md) · [Udgivelsesnoter til MRBS 1.14.0](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/SECURITY.md)
+[1.14.0 / 1.14.1 → 1.14.2](upgrading.md) · [Udgivelsesnoter til MRBS 1.14.2](../reference/release-notes.md) · [`SECURITY.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/SECURITY.md)
 
 Hold PHP, databasen, webserveren og operativsystemet inden for understøttede leverandørlivscyklusser.
 
@@ -51,10 +52,13 @@ Udsæt ikke testværktøjer, SQL-scripts, sikkerhedskopier, logfiler eller konfi
 ## Logning
 
 Log driftsfejl uden legitimationsoplysninger eller indhold fra private bookinger. Logning af legitimationsoplysninger er som standard deaktiveret og bør forblive sådan:
+{: #credentials }
 
 ```php
 $auth['log_credentials'] = false;
 ```
+
+MRBS skjuler som standard brugernavne, adgangskoder og nøgler til nulstilling af adgangskoder og rapporter i fejlloggens GET- og POST-data.
 
 ## Rutinemæssig gennemgang
 

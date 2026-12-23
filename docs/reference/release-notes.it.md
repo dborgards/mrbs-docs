@@ -1,6 +1,21 @@
-# Note di rilascio di MRBS 1.14.0
+# Note di rilascio di MRBS 1.14.2
 
-[Aggiornamento](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Aggiornamento](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Sessioni con cookie](../operations/upgrading.md#cookie-upgrade) · MRBS ignora la vecchia chiave di firma nota a tutti e associa per impostazione predefinita le sessioni con cookie all’indirizzo IP del client.
+- Ogni sessione con cookie mantiene la propria scadenza. Il salvataggio non aggiunge più righe a `variables`.
+- [Multisite](../operations/multisite.md) · Indicare un solo nome di directory per `site`. MRBS restituisce HTTP 403 per `.`, `..` o nomi che contengono `/`, `\` o un byte nullo.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · Per impostazione predefinita, MRBS maschera nomi utente, password e chiavi di reimpostazione e dei report nei dati GET e POST del registro degli errori.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Importare un calendario tramite URL](../operations/upgrading.md#calendar-url) · Usare l’URL HTTP o HTTPS finale. Il nome host deve risolversi solo in indirizzi IP pubblici e il server web deve poter raggiungere direttamente l’host. MRBS non segue i reindirizzamenti.
+- MRBS blocca i reindirizzamenti verso altri siti tramite link di accesso manipolati.
+- Gli amministratori degli utenti non possono modificare account con un livello di accesso superiore al proprio.
+- MRBS verifica il diritto di modificare la prenotazione originale prima di inviarne i dettagli per email. Se la transazione viene annullata, elimina le notifiche in coda.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · I messaggi di importazione per nuove aree, sale e conteggi degli eventi ora usano MessageFormatter. La sintassi ICU degli apostrofi funziona anche senza `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

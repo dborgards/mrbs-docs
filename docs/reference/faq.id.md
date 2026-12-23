@@ -1,12 +1,12 @@
 # Pertanyaan yang sering diajukan
 
-FAQ ini merangkum pertanyaan yang berulang dalam isu dukungan MRBS, baik yang masih terbuka maupun yang sudah ditutup. Jawabannya telah diperiksa terhadap MRBS 1.14.0; solusi lama tidak disertakan hanya karena pernah disebutkan dalam sebuah isu.
+FAQ ini merangkum pertanyaan yang berulang dalam isu dukungan MRBS, baik yang masih terbuka maupun yang sudah ditutup. Jawabannya telah diperiksa terhadap MRBS 1.14.2; solusi lama tidak disertakan hanya karena pernah disebutkan dalam sebuah isu.
 
 ## Bagaimana FAQ ini dipilih
 
 Tinjauan tersebut mencakup masalah yang memiliki setidaknya satu dari label berikut: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted`, dan `custom view help`.
 
-Pada 26 Juli 2026, label `support request` saja mencakup 3.076 isu: 1.590 terbuka dan 1.486 tertutup. Banyak di antaranya merupakan kasus historis yang diimpor, penyesuaian sekali pakai, permintaan fitur, atau pertanyaan tanpa jawaban terkonfirmasi. Di bawah ini hanya disertakan pertanyaan berulang yang jawabannya masih berguna untuk versi 1.14.0. Tautan isu menunjukkan asal informasi, bukan menggantikan referensi konfigurasi terkini.
+Pada 26 Juli 2026, label `support request` saja mencakup 3.076 isu: 1.590 terbuka dan 1.486 tertutup. Banyak di antaranya merupakan kasus historis yang diimpor, penyesuaian sekali pakai, permintaan fitur, atau pertanyaan tanpa jawaban terkonfirmasi. Di bawah ini hanya disertakan pertanyaan berulang yang jawabannya masih berguna untuk versi 1.14.2. Tautan isu menunjukkan asal informasi, bukan menggantikan referensi konfigurasi terkini.
 
 ## Instalasi dan diagnosis
 
@@ -150,7 +150,7 @@ Lihat [isu #3795](https://github.com/meeting-room-booking-system/mrbs-code/issue
 
 ### Bisakah MRBS mengirim email kepada pemesan lima menit sebelum waktu pemesanan dimulai?
 
-Tidak. MRBS 1.14.0 dapat [mengirim pemberitahuan email](../admin-guide/email.md) saat pemesanan dibuat, diubah, atau dihapus. Pengaturan `$mail_settings['booker']` menentukan apakah pemesan menerima pemberitahuan, tetapi tidak menjadwalkan pengingat sebelum waktu mulai. `$reminders_enabled` dan `$reminder_interval` menentukan apakah dan seberapa sering pengguna dapat mengingatkan administrator tentang pemesanan yang menunggu persetujuan.
+Tidak. MRBS 1.14.2 dapat [mengirim pemberitahuan email](../admin-guide/email.md) saat pemesanan dibuat, diubah, atau dihapus. Pengaturan `$mail_settings['booker']` menentukan apakah pemesan menerima pemberitahuan, tetapi tidak menjadwalkan pengingat sebelum waktu mulai. `$reminders_enabled` dan `$reminder_interval` menentukan apakah dan seberapa sering pengguna dapat mengingatkan administrator tentang pemesanan yang menunggu persetujuan.
 
 Untuk pemesanan berdasarkan jam, jalankan tugas cron khusus setiap menit untuk memeriksa pemesanan yang akan segera dimulai. Proses setiap pemesanan dalam satu rangkaian secara terpisah. Setelah layanan email menerima pesan, simpan ID entri dan waktu mulai secara terpisah dari kolom `reminded` yang digunakan MRBS untuk persetujuan.
 
@@ -176,7 +176,7 @@ Periksa, secara berurutan:
 
 Gunakan zona waktu IANA seperti `Europe/Berlin`. Pengaturan `$force_strftime` hanya mengubah format tanggal.
 
-[Pemecahan masalah](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
+[Pemecahan masalah](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php)
 
 ### Bagaimana cara menyesuaikan atau menerjemahkan halaman Bantuan dan teks antarmuka?
 
@@ -214,7 +214,7 @@ Buat tabel setiap situs dengan skrip skema MRBS dan terapkan awalannya secara ko
 
 Tidak. Permintaan seperti memasukkan teks ruangan tambahan ke dalam tata letak kalender tertentu, menghubungkan pemesanan independen, menambahkan tingkat akses, atau mengganti arsitektur tema mungkin memerlukan perubahan kode. Sebelum menerapkan patch dari masalah dukungan:
 
-- periksa apakah 1.14.0 sudah memiliki titik pengaturan atau ekstensi;
+- periksa apakah 1.14.2 sudah memiliki titik pengaturan atau ekstensi;
 - menyimpan perubahan di luar file yang dihasilkan dan vendor;
 - menambahkan tes untuk membuat, mengedit, menghapus, privasi, dan izin; dan
 - catat penyesuaian untuk peningkatan berikutnya.

@@ -16,6 +16,8 @@ Sa podrazumevanom metodom autentifikacije `db`, korisnici i nivoi pristupa se č
 
 Administratori mogu da kreiraju korisnike, menjaju nivoe pristupa, resetuju lozinke i upravljaju zaštićenim poljima profila.
 
+Administratori korisnika ne mogu da uređuju naloge sa višim nivoom pristupa od svog.
+
 [Provera autentičnosti baze podataka](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Kontakti u oblasti i prostoriji mogu da primaju obaveštenja i, u zavisnosti od 
 
 ## Ograničite mogućnosti
 
-MRBS 1.14.0 uključuje podešavanja za ograničavanje:
+MRBS 1.14.2 uključuje podešavanja za ograničavanje:
 
 - javni pristup;
 - ko može da kreira rezervacije;

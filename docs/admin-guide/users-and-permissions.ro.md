@@ -16,6 +16,8 @@ Cu metoda implicită de autentificare `db`, utilizatorii și nivelurile de acces
 
 Administratorii pot crea utilizatori, pot modifica nivelurile de acces, pot reseta parolele și pot gestiona câmpurile de profil protejate.
 
+Administratorii de utilizatori nu pot edita conturi cu nivel de acces mai mare decât al lor.
+
 [Autentificare prin baza de date](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Persoanele de contact din zonă și din sală pot primi notificări și, în fun
 
 ## Restricționați capabilitățile
 
-MRBS 1.14.0 include setări pentru restricționarea:
+MRBS 1.14.2 include setări pentru restricționarea:
 
 - accesul publicului;
 - cine poate crea rezervări;

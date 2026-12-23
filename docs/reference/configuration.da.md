@@ -1,6 +1,6 @@
 # Konfigurationsreference
 
-Denne side kortlægger almindelige opgaver til den relevante indstillingsgruppe i MRBS 1.14.0. De autoritative standardindstillinger og detaljerede kommentarer forbliver i `web/systemdefaults.inc.php` og `web/areadefaults.inc.php` fra 1.14.0-udgivelsen.
+Denne side kortlægger almindelige opgaver til den relevante indstillingsgruppe i MRBS 1.14.2. De autoritative standardindstillinger og detaljerede kommentarer forbliver i `web/systemdefaults.inc.php` og `web/areadefaults.inc.php` fra 1.14.2-udgivelsen.
 
 ## Kerneindstillinger
 
@@ -50,6 +50,9 @@ Fjern `$clipped`. Månedsvisningen bruger stadig `$clipped_month`.
 | `db` · Nulstilling af adgangskode | `$auth['db']['reset_key_expiry'] = 86400` |
 | `php` | `$auth['session_php']['user_refresh_interval'] = 86400` |
 | `php` | `$auth['session_php']['use_internal_php_handler'] = false` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['secret'] = ''` |
+| [`cookie`](../admin-guide/config-file.md#session-cookie) | `$auth['session_cookie']['include_ip'] = true` |
+| [GET / POST](../operations/security.md#credentials) | `$auth['log_credentials'] = false` |
 | [`config`](../authentication/index.md) | `$auth['user'] = []` |
 | [LDAP](../authentication/ldap.md) | `$ldap_host`, `$ldap_tls`, `$ldap_allow_insecure_auth = false` |
 | [POP3](../authentication/external.md) | `$pop3_host`, `$pop3_port`, `$pop3_allow_insecure_auth = false` |

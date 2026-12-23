@@ -20,6 +20,8 @@ Witryny są wybierane za pomocą ciągu zapytania:
 https://rooms.example.org/?site=example
 ```
 
+Jako `site` podaj nazwę jednego katalogu. Dla `.`, `..` lub nazw zawierających `/`, `\` albo bajt zerowy MRBS zwraca HTTP 403.
+
 ## Model izolacji
 
 Każda witryna powinna używać co najmniej własnego przedrostka tabeli:
@@ -43,7 +45,7 @@ Konfiguracja witryny może również zastąpić ustawienia motywu, uwierzytelnia
 - Sprawdź tryb kiosku i raporty publiczne w każdym kontekście witryny.
 - Prefiksy tabel dokumentów, aby uniknąć przypadkowej konserwacji między lokalizacjami.
 
-Uwierzytelnianie na wielu serwerach WordPress nie jest obsługiwane przez integrację MRBS 1.14.0.
+Uwierzytelnianie na wielu serwerach WordPress nie jest obsługiwane przez integrację MRBS 1.14.2.
 
 [Resetowanie hasła](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

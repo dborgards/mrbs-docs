@@ -14,9 +14,24 @@
 
     不要覆盖安装并假设本地更改将保留。将您的配置与新示例进行比较并重新应用有意覆盖。
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS 1.14.0 发行说明](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS 1.14.2 发行说明](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Cookie 会话](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- 如果未设置 `$auth['session_cookie']['secret']`、值为空或仍使用旧的默认值，MRBS 会生成随机签名密钥并将其保存在数据库中。用户需要重新登录。
+- `$auth['session_cookie']['include_ip']` 现已生效。采用默认值 `true` 时，IP 地址变更后需要重新登录。仅在地址频繁变更影响使用时才设为 `false`。
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**通过 URL 导入日历**
+
+请使用最终的 HTTP 或 HTTPS 地址。主机名只能解析为公网 IP 地址，且 Web 服务器必须能够直接连接该主机。MRBS 不会跟随重定向。
+
+对于位于内部网络或使用私有地址的日历，请先下载日历，再以文件形式导入。
+
+## 1.13.x → 1.14.0
 
 - 请从网站目录中删除所有旧版 `checklang.php` 文件。 请在测试副本上运行 [`check_language.php`](../admin-guide/text-and-translations.md)。只有列在 `$auth['check_language_users']` 中的管理员才能使用此工具。
 - [`config`](../authentication/index.md) 不再提供示例账户。请在 `config.inc.php` 的 `$auth['user']` 中自行定义用户。
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## 替换应用程序文件
 
-安装新版本的干净副本。继承特定于站点的文件，而不是旧的应用程序文件。
+请将 `web/` 的内容安装到新目录中。覆盖旧目录可能会留下过时的文件。
 
 特别是：
 

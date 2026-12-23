@@ -29,7 +29,7 @@ Gdy zatwierdzanie jest włączone, odpowiedzialni administratorzy sprawdzają re
 
 ## Zachowanie administratora
 
-Administratorzy tradycyjnie omijają niektóre zasady. MRBS 1.14.0 zawiera konfigurację wymagającą od administratorów przestrzegania zasad rezerwacji.
+Administratorzy tradycyjnie omijają niektóre zasady. MRBS 1.14.2 zawiera konfigurację wymagającą od administratorów przestrzegania zasad rezerwacji.
 
 Użyj tego, gdy zasady stanowią rzeczywiste ograniczenie operacyjne lub bezpieczeństwo, a nie zasadę wygody.
 

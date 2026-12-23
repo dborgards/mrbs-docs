@@ -16,6 +16,8 @@ Při výchozí metodě ověřování `db` jsou uživatelé a úrovně přístupu
 
 Správci mohou vytvářet uživatele, měnit úrovně přístupu, resetovat hesla a spravovat chráněná pole profilu.
 
+Správci uživatelů nemohou upravovat účty s vyšší úrovní přístupu, než mají sami.
+
 [Ověřování pomocí databáze](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Kontaktní osoby oblastí a místností mohou přijímat oznámení a podle nast
 
 ## Omezení oprávnění
 
-MRBS 1.14.0 obsahuje nastavení pro omezení:
+MRBS 1.14.2 obsahuje nastavení pro omezení:
 
 - veřejný přístup;
 - kdo může vytvářet rezervace;

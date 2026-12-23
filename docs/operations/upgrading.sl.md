@@ -14,9 +14,24 @@ Nadgradnjo MRBS obravnavajte kot spremembo aplikacije in podatkovne zbirke.
 
     Ne prepišite namestitve in predvidevajte, da bodo lokalne spremembe preživele. Primerjajte svojo konfiguracijo z novim vzorcem in znova uveljavite namerne preglasitve.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS Opombe ob izdaji 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS Opombe ob izdaji 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Seje s piškotki](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Če `$auth['session_cookie']['secret']` manjka, je prazen ali ima staro privzeto vrednost, MRBS ustvari naključen podpisni ključ in ga shrani v zbirko podatkov. Uporabniki se morajo znova prijaviti.
+- Nastavitev `$auth['session_cookie']['include_ip']` zdaj deluje. Pri privzeti vrednosti `true` sprememba naslova IP zahteva ponovno prijavo. Izberite `false` le, če pogoste spremembe naslova ovirajo dostop.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Uvoz koledarja prek naslova URL**
+
+Uporabite končni naslov URL s protokolom HTTP ali HTTPS. Ime gostitelja mora kazati le na javne naslove IP, spletni strežnik pa mora imeti neposreden dostop do gostitelja. MRBS ne sledi preusmeritvam.
+
+Koledar iz intraneta ali z zasebnega naslova prenesite in uvozite kot datoteko.
+
+## 1.13.x → 1.14.0
 
 - Iz spletnega imenika odstranite stare kopije datoteke `checklang.php`. Zaženite [`check_language.php`](../admin-guide/text-and-translations.md) na preizkusni kopiji. Dostop imajo samo skrbniki na seznamu `$auth['check_language_users']`.
 - Metoda [`config`](../authentication/index.md) ne vključuje več vzorčnih računov. V datoteki `config.inc.php` vnesite svoje uporabnike v `$auth['user']`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Zamenjajte datoteke aplikacij
 
-Namestite čisto kopijo nove izdaje. Prenesite datoteke, specifične za spletno mesto, ne starih aplikacijskih datotek.
+Vsebino `web/` namestite v nov imenik. Če prepišete starega, lahko v njem ostanejo zastarele datoteke.
 
 Zlasti:
 

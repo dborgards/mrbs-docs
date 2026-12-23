@@ -4,14 +4,14 @@
 
 ## 1. התקן את קבצי היישום
 
-הורד את מהדורת MRBS 1.14.0 וחלץ אותה מחוץ לתיקייה הציבורית של שרת האינטרנט. פרסם את תוכן הספרייה `web/` בכתובת שבה MRBS אמור להיות זמין.
+הורד את מהדורת MRBS 1.14.2 וחלץ אותה מחוץ לתיקייה הציבורית של שרת האינטרנט. פרסם את תוכן הספרייה `web/` בכתובת שבה MRBS אמור להיות זמין.
 
 לדוגמה:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

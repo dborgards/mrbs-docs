@@ -1,6 +1,21 @@
-# Note de lansare pentru MRBS 1.14.0
+# Note de lansare pentru MRBS 1.14.2
 
-[Actualizare](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Actualizare](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Sesiuni cu module cookie](../operations/upgrading.md#cookie-upgrade) · MRBS ignoră vechea cheie de semnare cunoscută public și asociază implicit sesiunile cu module cookie cu adresa IP a clientului.
+- Fiecare sesiune cu module cookie își păstrează propriul termen de expirare. Salvarea sesiunii nu mai adaugă rânduri în tabelul `variables`.
+- [Multisite](../operations/multisite.md) · Indicați un singur nume de director pentru `site`. MRBS returnează HTTP 403 pentru `.`, `..` sau nume care conțin `/`, `\` ori un octet nul.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · În mod implicit, MRBS maschează numele de utilizator, parolele și cheile de resetare a parolelor și de acces la rapoarte din datele GET și POST în jurnalul de erori.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Importul unui calendar prin URL](../operations/upgrading.md#calendar-url) · Folosiți adresa URL finală HTTP sau HTTPS. Numele gazdei trebuie să indice exclusiv adrese IP publice, iar serverul web trebuie să poată contacta direct gazda. MRBS nu urmează redirecționările.
+- MRBS blochează redirecționările către alte site-uri prin linkuri de autentificare modificate.
+- Administratorii de utilizatori nu pot edita conturi cu nivel de acces mai mare decât al lor.
+- MRBS verifică dreptul de a modifica rezervarea inițială înainte de a trimite detalii prin e-mail. Dacă modificarea este anulată, elimină notificările în așteptare.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Mesajele de import despre zone și săli noi și numărul de evenimente folosesc acum MessageFormatter. Sintaxa ICU pentru apostrofuri funcționează și fără `intl`.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

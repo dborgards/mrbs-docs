@@ -33,6 +33,10 @@
 
 為管理員存取保留單獨的恢復過程。
 
+### [Cookie 工作階段](../admin-guide/config-file.md#session-cookie)
+
+`$auth['session_cookie']['include_ip']` 現已生效。使用預設值 `true` 時，IP 位址變更後必須重新登入。只有在位址頻繁變更影響使用時才設為 `false`。
+
 ### [密碼重設](../authentication/database.md)
 
 使用 `db` 時，請在 `$url_base` 設定包含通訊協定、主機名稱和安裝路徑的完整公開 URL，才能重設密碼。否則登入頁面會隱藏連結，重設要求也會導回登入頁面。
@@ -40,6 +44,12 @@
 ```php
 $url_base = "https://example.org/mrbs";
 ```
+
+## 透過 URL 匯入行事曆
+
+請使用最終的 HTTP 或 HTTPS 網址。主機名稱只能解析為公用 IP 位址，且網頁伺服器必須能直接連線至該主機。MRBS 不會跟隨重新導向。
+
+若行事曆位於內部網路或使用私人位址，請先下載行事曆，再以檔案方式匯入。
 
 ## 時代不對
 

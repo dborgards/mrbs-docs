@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 Het eerste verzoek na 24 uur vernieuwt het profiel. Interval 0 schakelt dit uit. Met de interne PHP-handler versleutelt MRBS de sessiegegevens niet.
 
+### Cookiesessies {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+Als `$auth['session_cookie']['secret']` ontbreekt, leeg is of nog de oude standaardwaarde heeft, maakt MRBS een willekeurige ondertekeningssleutel aan en slaat die op in de database. Gebruikers moeten opnieuw inloggen.
+
+`$auth['session_cookie']['include_ip']` werkt nu. Met de standaardwaarde `true` moeten gebruikers bij een ander IP-adres opnieuw inloggen. Kies alleen `false` als veelvuldige adreswijzigingen de toegang belemmeren.
+
 ## Toegangscontrole
 
 Instellingen onder `$auth` bepalen de publieke zichtbaarheid en bevoorrecht boekingsgedrag:

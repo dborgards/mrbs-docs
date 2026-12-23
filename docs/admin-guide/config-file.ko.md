@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 24시간이 지난 후 첫 요청에서 프로필을 갱신합니다. 간격을 0으로 설정하면 갱신을 끕니다. PHP 내부 처리기를 사용하면 MRBS가 세션을 암호화하지 않습니다.
 
+### 쿠키 기반 세션 {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+`$auth['session_cookie']['secret']` 설정이 없거나 비어 있거나 이전 기본값 그대로이면 MRBS가 임의의 서명 키를 생성하여 데이터베이스에 저장합니다. 사용자는 다시 로그인해야 합니다.
+
+이제 `$auth['session_cookie']['include_ip']` 설정이 적용됩니다. 기본값인 `true`을 사용하면 IP 주소가 바뀔 때 다시 로그인해야 합니다. 주소가 자주 바뀌어 이용에 문제가 있을 때만 `false`로 설정하세요.
+
 ## 접근 통제
 
 `$auth` 아래의 설정은 공개 공개 및 특별 예약 동작을 제어합니다.

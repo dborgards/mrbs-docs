@@ -4,7 +4,7 @@ Az MRBS értesítheti az adminisztrátorokat, a szobák kapcsolattartóit, a fog
 
 ## Válasszon levélküldési módot
 
-Az MRBS 1.14.0 a PHP mail funkcióját, a Sendmailt, a qmailt és az SMTP-t támogatja. Az SMTP általában a legkönnyebben diagnosztizálható és biztonságossá tehető megoldás.
+Az MRBS 1.14.2 a PHP mail funkcióját, a Sendmailt, a qmailt és az SMTP-t támogatja. Az SMTP általában a legkönnyebben diagnosztizálható és biztonságossá tehető megoldás.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Önállóan engedélyezheti az üzeneteket az új, módosított és törölt foglalásokhoz.
+
+Az MRBS az adatok e-mailes elküldése előtt ellenőrzi az eredeti foglalás módosítására vonatkozó jogosultságot. A módosítás visszavonásakor törli a várakozó értesítéseket.
 
 ## Üzenet tartalma
 

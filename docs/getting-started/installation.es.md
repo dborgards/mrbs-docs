@@ -5,13 +5,13 @@ datos y configuración local.
 
 ## 1. Instalar los archivos
 
-Descomprimir MRBS 1.14.0 fuera de la raíz web y publicar únicamente el
+Descomprimir MRBS 1.14.2 fuera de la raíz web y publicar únicamente el
 contenido de `web/`:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

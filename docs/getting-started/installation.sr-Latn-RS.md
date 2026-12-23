@@ -4,14 +4,14 @@ MRBS instalacija ima tri dela: datoteke aplikacije, tabele baze podataka i konfi
 
 ## 1. Instalirajte datoteke aplikacije
 
-Preuzmite izdanje MRBS 1.14.0 i raspakujte ga van korena veba. Objavite sadržaj njegovog direktorijuma `web/` na URL adresi gde bi MRBS trebalo da bude dostupno.
+Preuzmite izdanje MRBS 1.14.2 i raspakujte ga van korena veba. Objavite sadržaj njegovog direktorijuma `web/` na URL adresi gde bi MRBS trebalo da bude dostupno.
 
 na primer:
 
 ```console
-curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.0.tar.gz -o mrbs-1.14.0.tar.gz
-tar -xzf mrbs-1.14.0.tar.gz
-cd mrbs-code-1.14.0
+curl -fL https://github.com/meeting-room-booking-system/mrbs-code/archive/refs/tags/v1.14.2.tar.gz -o mrbs-1.14.2.tar.gz
+tar -xzf mrbs-1.14.2.tar.gz
+cd mrbs-code-1.14.2
 cp -R web /var/www/mrbs
 ```
 

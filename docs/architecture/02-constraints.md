@@ -8,7 +8,7 @@
 | MySQL/MariaDB and PostgreSQL | SQL and schema behavior must work through both database adapters |
 | Server-rendered web application | Every normal request executes PHP and returns HTML, JSON, JavaScript, CSS, or an export |
 | Shared-hosting compatibility | Installation cannot assume containers, background workers, or shell access |
-| Filesystem configuration | Secrets and local overrides are loaded from `config.inc.php` |
+| Filesystem configuration | `config.inc.php` supplies local overrides. MRBS stores an automatically generated cookie signing key in the database. |
 | Optional PHP extensions | Internationalisation and integrations require capability checks or fallbacks |
 | Multiple authentication systems | Session initialization and third-party autoloaders can interact |
 
@@ -22,7 +22,7 @@
 - Release artifacts include dependencies in the repository rather than
   requiring a production Composer installation.
 
-## Conventions visible in 1.14.0
+## Conventions visible in 1.14.2
 
 - The `MRBS` namespace is used for application code.
 - Namespaced classes are loaded from `web/lib/` by a small PSR-0-like
@@ -42,5 +42,5 @@
 
 ## Documentation constraint
 
-This architecture baseline is fixed to `v1.14.0`. Later main-branch changes are
+This architecture baseline is fixed to `v1.14.2`. Later main-branch changes are
 not part of the baseline until the documented version is advanced.

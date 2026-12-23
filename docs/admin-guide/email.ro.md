@@ -4,7 +4,7 @@ MRBS poate anunța administratorii, persoanele de contact ale sălilor, autorii 
 
 ## Alegeți metoda de trimitere
 
-MRBS 1.14.0 poate trimite mesaje prin PHP mail, Sendmail, qmail sau SMTP. SMTP este de regulă opțiunea cel mai ușor de diagnosticat și securizat.
+MRBS 1.14.2 poate trimite mesaje prin PHP mail, Sendmail, qmail sau SMTP. SMTP este de regulă opțiunea cel mai ușor de diagnosticat și securizat.
 
 ```php
 $mail_settings['admin_backend'] = 'smtp';
@@ -36,6 +36,8 @@ $mail_settings['booker'] = true;
 ```
 
 Puteți activa în mod independent mesajele pentru rezervările noi, modificate și șterse.
+
+MRBS verifică dreptul de a modifica rezervarea inițială înainte de a trimite detalii prin e-mail. Dacă modificarea este anulată, elimină notificările în așteptare.
 
 ## Conținutul mesajului
 

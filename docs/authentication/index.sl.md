@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Seje s piškotki](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Ravni dostopa
 
 MRBS razlikuje neznane uporabnike, prijavljene uporabnike in skrbnike. Preverjanje pristnosti določi identiteto, konfiguracija in izbrana metoda pa raven dostopa.
 
-## Metode, ki so na voljo v 1.14.0
+## Metode, ki so na voljo v 1.14.2
 
 | Metoda | Uporabite kdaj |
 | --- | --- |

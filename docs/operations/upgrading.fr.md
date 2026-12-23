@@ -16,9 +16,31 @@ Planifier une mise à niveau MRBS comme un changement d’application et de base
     survivront. Comparer la configuration au nouvel exemple et réappliquer les
     substitutions voulues.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Notes de version MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Notes de version MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sessions par cookie](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Si `$auth['session_cookie']['secret']` est absent, vide ou égal à l’ancienne
+  valeur par défaut, MRBS génère une clé de signature aléatoire et la conserve
+  en base. Les utilisateurs doivent se reconnecter.
+- `$auth['session_cookie']['include_ip']` prend désormais effet. Par défaut
+  (`true`), tout changement d’adresse IP impose une nouvelle connexion. Ne
+  choisir `false` que si des changements fréquents perturbent l’accès.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Importation d’un calendrier par URL**
+
+Utiliser l’URL HTTP ou HTTPS finale. Le nom d’hôte doit se résoudre uniquement
+en adresses IP publiques et le serveur web doit pouvoir joindre l’hôte
+directement. MRBS ne suit pas les redirections.
+
+Pour un calendrier sur un intranet ou à une adresse privée, télécharger le
+calendrier et l’importer sous forme de fichier.
+
+## 1.13.x → 1.14.0
 
 - Supprimer toute ancienne copie de `checklang.php` du répertoire web. Exécuter
   [`check_language.php`](../admin-guide/text-and-translations.md) sur une copie de
@@ -67,8 +89,8 @@ $url_base = "https://example.org/mrbs";
 
 ## Remplacer les fichiers
 
-Installer une copie propre de la nouvelle version. Reporter les fichiers
-propres au site, pas les anciens fichiers applicatifs.
+Installer le contenu de `web/` dans un nouveau répertoire. Écraser l’ancien
+risque de laisser des fichiers obsolètes.
 
 En particulier :
 

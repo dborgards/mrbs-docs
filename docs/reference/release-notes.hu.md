@@ -1,6 +1,21 @@
-# MRBS 1.14.0 kiadási megjegyzések
+# MRBS 1.14.2 kiadási megjegyzések
 
-[Frissítés](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Frissítés](../operations/upgrading.md) · [`NEWS.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/NEWS.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+## [1.14.2](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.2) · 2026-12-23
+
+- [Sütialapú munkamenetek](../operations/upgrading.md#cookie-upgrade) · Az MRBS figyelmen kívül hagyja a régi, közismert aláírókulcsot, és alapértelmezés szerint az ügyfél IP-címéhez köti a sütialapú munkameneteket.
+- Minden sütialapú munkamenet megőrzi a saját lejárati idejét. A mentés már nem ad új sorokat a `variables` táblához.
+- [Multisite](../operations/multisite.md) · A `site` értékeként egyetlen könyvtárnevet adjon meg. A `.` és `..` értékekre, illetve a `/`, `\` jelet vagy nullbájtot tartalmazó nevekre az MRBS HTTP 403 választ ad.
+- [`$auth['log_credentials']`](../operations/security.md#credentials) · Az MRBS alapértelmezés szerint kitakarja a hibanapló GET- és POST-adataiban a felhasználóneveket, jelszavakat, valamint a jelszó-visszaállítási és jelentéskulcsokat.
+
+## [1.14.1](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.1) · 2026-12-23
+
+- [Naptár importálása URL-ről](../operations/upgrading.md#calendar-url) · A végleges HTTP- vagy HTTPS-URL-t adja meg. A gépnév csak nyilvános IP-címekre mutathat, és a webkiszolgálónak közvetlenül el kell érnie a gépet. Az MRBS nem követi az átirányításokat.
+- Az MRBS megakadályozza, hogy módosított bejelentkezési hivatkozások más webhelyekre irányítsák a felhasználókat.
+- A felhasználói fiókok kezelői nem módosíthatnak a sajátjuknál magasabb hozzáférési szintű fiókokat.
+- Az MRBS az adatok e-mailes elküldése előtt ellenőrzi az eredeti foglalás módosítására vonatkozó jogosultságot. A módosítás visszavonásakor törli a várakozó értesítéseket.
+- [`$vocab_override`](../admin-guide/text-and-translations.md#calendar-messages) · Az új területekre, termekre és az események számára vonatkozó importüzenetek már MessageFormatter formátumúak. Az ICU aposztrófszintaxisa `intl` nélkül is működik.
 
 ## [1.14.0](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/v1.14.0) · 2026-12-20
 

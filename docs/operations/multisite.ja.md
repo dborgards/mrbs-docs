@@ -20,6 +20,8 @@ sites/
 https://rooms.example.org/?site=example
 ```
 
+`site` には単一のディレクトリ名を指定します。`.`、`..`、または `/`、`\`、ヌルバイトを含む名前を指定すると、MRBS は HTTP 403 を返します。
+
 ## 免震モデル
 
 各サイトは少なくとも独自のテーブル プレフィックスを使用する必要があります。
@@ -43,7 +45,7 @@ $db_tbl_prefix = 'example_';
 - 各サイトのコンテキストでキオスク モードとパブリック レポートを確認します。
 - 偶発的なクロスサイトメンテナンスを避けるために、テーブルのプレフィックスを文書化します。
 
-WordPress マルチサイト認証は、MRBS 1.14.0 統合ではサポートされていません。
+WordPress マルチサイト認証は、MRBS 1.14.2 統合ではサポートされていません。
 
 [パスワードのリセット](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

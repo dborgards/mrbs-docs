@@ -19,7 +19,7 @@ Raporty można filtrować według:
 - opis lub inne pola rezerwacji; i
 - niestandardowe pola dodane do bazy danych.
 
-Domyślny okres raportowania wynosi 60 dni w MRBS 1.14.0.
+Domyślny okres raportowania wynosi 60 dni w MRBS 1.14.2.
 
 ## Eksport
 

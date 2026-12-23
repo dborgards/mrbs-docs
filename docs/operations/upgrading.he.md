@@ -14,9 +14,24 @@
 
     אין להחליף את ההתקנה ולהניח שהשינויים המקומיים ישרדו. השווה את התצורה שלך עם הדוגמה החדשה והחל מחדש דחיקות מכוונות.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[הערות המהדורה של MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[הערות המהדורה של MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[הפעלות באמצעות עוגיות](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- אם `$auth['session_cookie']['secret']` חסר, ריק או עדיין מוגדר לערך ברירת המחדל הישן, MRBS יוצר מפתח חתימה אקראי ושומר אותו במסד הנתונים. המשתמשים צריכים להתחבר מחדש.
+- ההגדרה `$auth['session_cookie']['include_ip']` פועלת כעת. בברירת המחדל (`true`), שינוי כתובת IP מחייב התחברות מחדש. בחרו `false` רק אם שינויים תכופים בכתובת מקשים על הגישה.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**ייבוא לוח שנה באמצעות כתובת URL**
+
+השתמשו בכתובת HTTP או HTTPS הסופית. שם המארח חייב להפנות לכתובות IP ציבוריות בלבד ושרת האינטרנט צריך להיות מסוגל להתחבר אליו ישירות. MRBS אינו עוקב אחר הפניות.
+
+הורידו את לוח השנה מהרשת הפנימית או מכתובת פרטית וייבאו אותו כקובץ.
+
+## 1.13.x → 1.14.0
 
 - הסירו את כל העותקים הישנים של `checklang.php` מתיקיית האתר. הפעילו את [`check_language.php`](../admin-guide/text-and-translations.md) בעותק לבדיקה. הגישה מותרת רק למנהלי מערכת שמופיעים ברשימה `$auth['check_language_users']`.
 - שיטת [`config`](../authentication/index.md) אינה כוללת עוד חשבונות לדוגמה. הגדירו משתמשים משלכם במערך `$auth['user']` בקובץ `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## החלף קבצי יישומים
 
-התקן עותק נקי של המהדורה החדשה. העבר קבצים ספציפיים לאתר, לא קבצי יישומים ישנים.
+התקינו את תוכן `web/` בתיקייה חדשה. כתיבה על גבי התיקייה הישנה עלולה להשאיר קבצים מיושנים.
 
 בפרט:
 

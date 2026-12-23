@@ -165,6 +165,14 @@ $auth['session_php']['use_internal_php_handler'] = false;
 
 24 orduren ondorengo lehen eskaerak profila eguneratzen du. 0 tarteak eguneratzea desgaitzen du. PHP barne-kudeatzailearekin MRBS sistemak ez ditu saioak zifratzen.
 
+### Cookie bidezko saioak {#session-cookie}
+
+`$auth['session'] = 'cookie'`
+
+`$auth['session_cookie']['secret']` falta bada, hutsik badago edo lehengo balio lehenetsia badu, MRBSk ausazko sinadura-gakoa sortu eta datu-basean gordetzen du. Erabiltzaileek berriro hasi behar dute saioa.
+
+`$auth['session_cookie']['include_ip']` ezarpenak orain eragina du. Balio lehenetsiarekin (`true`), IP helbidea aldatzean berriro hasi behar da saioa. Aukeratu `false` soilik maiz aldatzeak sarbidea oztopatzen badu.
+
 ## Sarbide kontrola
 
 `$auth` ataleko ezarpenek ikusgarritasun publikoa eta erreserba-pribilegioak kontrolatzen dituzte:

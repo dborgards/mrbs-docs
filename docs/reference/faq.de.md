@@ -1,7 +1,7 @@
 # Häufige Fragen
 
 Diese FAQ fasst wiederkehrende Fragen aus offenen und geschlossenen
-MRBS-Support-Issues zusammen. Die Antworten wurden gegen MRBS 1.14.0 geprüft;
+MRBS-Support-Issues zusammen. Die Antworten wurden gegen MRBS 1.14.2 geprüft;
 ein alter Workaround wird nicht allein deshalb übernommen, weil er einmal in
 einem Issue genannt wurde.
 
@@ -16,7 +16,7 @@ Allein das Label `support request` umfasste am 26. Juli 2026 3.076 Issues:
 1.590 offene und 1.486 geschlossene. Viele davon sind importierte historische
 Fälle, einmalige Anpassungswünsche, Feature Requests oder Fragen ohne
 bestätigte Lösung. Aufgenommen wurden nur wiederkehrende Fragen mit einer für
-1.14.0 weiterhin brauchbaren Antwort. Die Issue-Links belegen die Herkunft,
+1.14.2 weiterhin brauchbaren Antwort. Die Issue-Links belegen die Herkunft,
 ersetzen aber nicht die aktuelle Konfigurationsreferenz.
 
 ## Installation und Diagnose
@@ -260,7 +260,7 @@ und [E-Mail-Benachrichtigungen](../admin-guide/email.md).
 
 ### Kann MRBS Buchende fünf Minuten vor Beginn per E-Mail erinnern?
 
-MRBS 1.14.0 kann solche E-Mails nicht automatisch zu einem festgelegten
+MRBS 1.14.2 kann solche E-Mails nicht automatisch zu einem festgelegten
 Zeitpunkt versenden. `$mail_settings['booker']` legt fest, ob Buchende
 [Buchungsbenachrichtigungen](../admin-guide/email.md) erhalten.
 `$reminders_enabled` und `$reminder_interval` regeln, ob und wie oft Nutzer
@@ -307,7 +307,7 @@ Eine IANA-Zeitzone wie `Europe/Berlin` verwenden. Die Einstellung
 `$force_strftime` ändert nur die Datumsformatierung und korrigiert keinen
 Zeitversatz.
 
-[Fehlerbehebung](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
+[Fehlerbehebung](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php)
 
 ### Wie passe ich die Hilfe und Oberflächentexte an oder übersetze sie?
 
@@ -368,7 +368,7 @@ Verknüpfung sonst unabhängiger Buchungen, neue Zugriffsstufen oder ein Austaus
 der Theme-Architektur können Codeänderungen erfordern. Vor Übernahme eines
 Patches aus einem Support-Issue:
 
-- prüfen, ob 1.14.0 bereits eine Einstellung oder Erweiterungsstelle besitzt;
+- prüfen, ob 1.14.2 bereits eine Einstellung oder Erweiterungsstelle besitzt;
 - die Änderung außerhalb generierter Dateien und Fremdbibliotheken halten;
 - Erstellen, Bearbeiten, Löschen, Privatsphäre und Rechte testen; und
 - die Anpassung für das nächste Upgrade dokumentieren.

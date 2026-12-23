@@ -6,7 +6,7 @@ hide:
 
 # Bilik mesyuarat, tanpa jejak kertas
 
-MRBS ialah aplikasi berasaskan web percuma untuk menempah bilik mesyuarat dan sumber kongsi lain. Manual ini meliputi **MRBS 1.14.0**.
+MRBS ialah aplikasi berasaskan web percuma untuk menempah bilik mesyuarat dan sumber kongsi lain. Manual ini meliputi **MRBS 1.14.2**.
 
 <div class="grid cards" markdown>
 
@@ -56,7 +56,7 @@ MRBS ialah aplikasi berasaskan web percuma untuk menempah bilik mesyuarat dan su
 
     1. Baca [panduan naik taraf](operations/upgrading.md).
     2. Sandarkan pangkalan data dan konfigurasi.
-    3. Semak [nota keluaran 1.14.0](reference/release-notes.md).
+    3. Semak [nota keluaran 1.14.2](reference/release-notes.md).
 
 === "Perlu mengkonfigurasi sesuatu"
 
@@ -64,7 +64,7 @@ MRBS ialah aplikasi berasaskan web percuma untuk menempah bilik mesyuarat dan su
 
 !!! info "Dokumentasi khusus keluaran"
 
-    Manual ini menerangkan MRBS 1.14.0. Tetapan dan gelagat pada cawangan pembangunan atau dalam keluaran lama mungkin berbeza.
+    Manual ini menerangkan MRBS 1.14.2. Tetapan dan gelagat pada cawangan pembangunan atau dalam keluaran lama mungkin berbeza.
 
 ## Apa yang disediakan oleh MRBS
 

@@ -20,6 +20,8 @@ I siti vengono selezionati utilizzando la stringa di query:
 https://rooms.example.org/?site=example
 ```
 
+Indicare un solo nome di directory per `site`. MRBS restituisce HTTP 403 per `.`, `..` o nomi che contengono `/`, `\` o un byte nullo.
+
 ## Modello di isolamento
 
 Ogni sito dovrebbe utilizzare almeno il proprio prefisso di tabella:
@@ -43,7 +45,7 @@ La configurazione del sito può anche sovrascrivere tema, autenticazione, posta 
 - Verifica la modalità tutto schermo e i report pubblici in ogni contesto del sito.
 - Documenta i prefissi delle tabelle per evitare interventi accidentali sul sito sbagliato.
 
-L'autenticazione multisito di WordPress non è supportata dall'integrazione MRBS 1.14.0.
+L'autenticazione multisito di WordPress non è supportata dall'integrazione MRBS 1.14.2.
 
 [Reimpostazione della password](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

@@ -14,9 +14,24 @@ Rencanakan peningkatan MRBS seiring perubahan aplikasi dan basis data.
 
     Jangan menimpa instalasi dan menganggap perubahan lokal akan bertahan. Bandingkan konfigurasi Anda dengan sampel baru dan terapkan kembali penggantian yang disengaja.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[Catatan rilis MRBS 1.14.0](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[Catatan rilis MRBS 1.14.2](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Sesi berbasis cookie](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Jika `$auth['session_cookie']['secret']` tidak ditetapkan, kosong, atau masih memakai nilai bawaan lama, MRBS membuat kunci penandatanganan acak dan menyimpannya di basis data. Pengguna harus masuk kembali.
+- Pengaturan `$auth['session_cookie']['include_ip']` kini berfungsi. Dengan nilai bawaan `true`, pengguna harus masuk kembali saat alamat IP berubah. Pilih `false` hanya jika alamat yang sering berubah mengganggu akses.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Mengimpor kalender melalui URL**
+
+Gunakan URL HTTP atau HTTPS tujuan akhir. Nama host harus mengarah hanya ke alamat IP publik dan server web harus dapat menjangkau host secara langsung. MRBS tidak mengikuti pengalihan.
+
+Jika kalender berada di intranet atau alamat privat, unduh kalender lalu impor sebagai berkas.
+
+## 1.13.x → 1.14.0
 
 - Hapus semua salinan lama `checklang.php` dari direktori web. Jalankan [`check_language.php`](../admin-guide/text-and-translations.md) pada salinan uji. Hanya administrator yang tercantum di `$auth['check_language_users']` yang dapat mengaksesnya.
 - Metode [`config`](../authentication/index.md) tidak lagi menyertakan akun contoh. Tentukan pengguna Anda sendiri di `$auth['user']` dalam berkas `config.inc.php`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Ganti file aplikasi
 
-Instal salinan bersih dari rilis baru. Teruskan file khusus situs, bukan file aplikasi lama.
+Pasang isi `web/` di direktori baru. Menimpa direktori lama dapat menyisakan berkas usang.
 
 Secara khusus:
 

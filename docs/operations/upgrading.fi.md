@@ -14,9 +14,24 @@ Suunnittele MRBS-päivitys sovelluksen ja tietokannan muutoksena.
 
     Älä korvaa vanhaa asennusta olettaen, että paikalliset muutokset säilyvät. Vertaa asetuksiasi uuteen mallitiedostoon ja ota tarkoitukselliset ohitukset uudelleen käyttöön.
 
-## 1.13.x → 1.14.0
+## 1.14.1 → 1.14.2 {#cookie-upgrade}
 
-[MRBS 1.14.0:n julkaisutiedot](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/UPGRADE.md)
+[MRBS 1.14.2:n julkaisutiedot](../reference/release-notes.md) · [`UPGRADE.md`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/UPGRADE.md)
+
+[Evästeistunnot](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
+- Jos `$auth['session_cookie']['secret']` puuttuu, on tyhjä tai sisältää vanhan oletusarvon, MRBS luo satunnaisen allekirjoitusavaimen ja tallentaa sen tietokantaan. Käyttäjien on kirjauduttava uudelleen.
+- Asetus `$auth['session_cookie']['include_ip']` toimii nyt. Oletusarvolla `true` IP-osoitteen muutos edellyttää uutta kirjautumista. Valitse `false` vain, jos usein vaihtuva osoite hankaloittaa käyttöä.
+
+## 1.14.0 → 1.14.1 {#calendar-url}
+
+**Kalenterin tuonti URL-osoitteesta**
+
+Käytä lopullista HTTP- tai HTTPS-osoitetta. Palvelinnimi saa viitata vain julkisiin IP-osoitteisiin, ja verkkopalvelimen on saatava suora yhteys kohteeseen. MRBS ei seuraa uudelleenohjauksia.
+
+Lataa intranetissä tai yksityisessä osoitteessa oleva kalenteri ja tuo se tiedostona.
+
+## 1.13.x → 1.14.0
 
 - Poista tiedoston `checklang.php` vanhat kopiot verkkohakemistosta. Suorita [`check_language.php`](../admin-guide/text-and-translations.md) testikopiossa. Vain luettelossa `$auth['check_language_users']` mainitut ylläpitäjät voivat käyttää sitä.
 - Menetelmä [`config`](../authentication/index.md) ei enää sisällä esimerkkitilejä. Määritä omat käyttäjät tiedoston `config.inc.php` kohdassa `$auth['user']`.
@@ -50,7 +65,7 @@ $url_base = "https://example.org/mrbs";
 
 ## Vaihda sovellustiedostot
 
-Asenna puhdas kopio uudesta julkaisusta. Siirrä eteenpäin sivustokohtaisia ​​tiedostoja, älä vanhoja sovellustiedostoja.
+Asenna hakemiston `web/` sisältö uuteen hakemistoon. Vanhan hakemiston päälle asennettaessa voi jäädä vanhentuneita tiedostoja.
 
 Erityisesti:
 

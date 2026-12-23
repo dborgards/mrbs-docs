@@ -1,12 +1,12 @@
 # Pogosta vprašanja
 
-Ta FAQ povzema ponavljajoča se vprašanja iz odprtih in zaprtih zahtevkov za podporo MRBS. Odgovori so preverjeni za MRBS 1.14.0; zastarela rešitev ni vključena samo zato, ker se je nekoč pojavila v zahtevku.
+Ta FAQ povzema ponavljajoča se vprašanja iz odprtih in zaprtih zahtevkov za podporo MRBS. Odgovori so preverjeni za MRBS 1.14.2; zastarela rešitev ni vključena samo zato, ker se je nekoč pojavila v zahtevku.
 
 ## Kako je bilo izbrano to pogosto vprašanje
 
 Pregled je zajemal zahtevke z vsaj eno od teh oznak: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` in `custom view help`.
 
-Na dan 26. julija 2026 je imela samo oznaka `support request` 3076 zahtevkov: 1590 odprtih in 1486 zaprtih. Mnogi so uvoženi zgodovinski primeri, enkratne prilagoditve, zahteve po funkcijah ali vprašanja brez potrjenega odgovora. Spodaj so vključena samo ponavljajoča se vprašanja z odgovorom, ki je še uporaben za 1.14.0. Povezave do zahtevkov dokazujejo izvor informacij, vendar ne nadomeščajo trenutne referenčne dokumentacije konfiguracije.
+Na dan 26. julija 2026 je imela samo oznaka `support request` 3076 zahtevkov: 1590 odprtih in 1486 zaprtih. Mnogi so uvoženi zgodovinski primeri, enkratne prilagoditve, zahteve po funkcijah ali vprašanja brez potrjenega odgovora. Spodaj so vključena samo ponavljajoča se vprašanja z odgovorom, ki je še uporaben za 1.14.2. Povezave do zahtevkov dokazujejo izvor informacij, vendar ne nadomeščajo trenutne referenčne dokumentacije konfiguracije.
 
 ## Namestitev in diagnoza
 
@@ -150,7 +150,7 @@ Glej [issue #3795](https://github.com/meeting-room-booking-system/mrbs-code/issu
 
 ### Ali lahko MRBS pet minut pred začetkom rezervacije pošlje e-pošto osebi, ki je opravila rezervacijo?
 
-Ne. MRBS 1.14.0 lahko [pošlje e-poštno obvestilo](../admin-guide/email.md) ob ustvarjanju, spremembi ali izbrisu rezervacije. Nastavitev `$mail_settings['booker']` določa, ali obvestilo prejme oseba, ki je opravila rezervacijo, vendar ne načrtuje opomnika pred začetkom. Nastavitvi `$reminders_enabled` in `$reminder_interval` določata, ali in kako pogosto lahko uporabniki skrbnike opomnijo na rezervacije, ki čakajo na odobritev.
+Ne. MRBS 1.14.2 lahko [pošlje e-poštno obvestilo](../admin-guide/email.md) ob ustvarjanju, spremembi ali izbrisu rezervacije. Nastavitev `$mail_settings['booker']` določa, ali obvestilo prejme oseba, ki je opravila rezervacijo, vendar ne načrtuje opomnika pred začetkom. Nastavitvi `$reminders_enabled` in `$reminder_interval` določata, ali in kako pogosto lahko uporabniki skrbnike opomnijo na rezervacije, ki čakajo na odobritev.
 
 Pri rezervacijah z določeno uro začetka lahko lastno opravilo cron vsako minuto preveri prihajajoče rezervacije. Vsak termin v nizu obravnavajte posebej. Ko poštni strežnik sprejme sporočilo, shranite ID vnosa in čas začetka ločeno od polja `reminded`, ki ga MRBS uporablja pri odobritvah.
 
@@ -176,7 +176,7 @@ Preverite po vrsti:
 
 Uporabite časovni pas IANA, na primer `Europe/Berlin`. Nastavitev `$force_strftime` spremeni samo obliko datuma.
 
-[Odpravljanje težav](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
+[Odpravljanje težav](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php)
 
 ### Kako prilagodim ali prevedem stran s pomočjo in besedilo vmesnika?
 
@@ -214,7 +214,7 @@ Ustvarite tabele vsakega mesta s skripti sheme MRBS in dosledno uporabite njegov
 
 Ne. Zahteve, kot je vstavljanje dodatnega besedila sobe v določeno postavitev koledarja, povezovanje sicer neodvisnih rezervacij, dodajanje ravni dostopa ali zamenjava arhitekture teme, lahko zahtevajo spremembe kode. Preden uporabite popravek iz težave s podporo:
 
-- preverite, ali 1.14.0 že ima nastavitveno ali razširitveno točko;
+- preverite, ali 1.14.2 že ima nastavitveno ali razširitveno točko;
 - hranite spremembo zunaj ustvarjenih datotek in datotek dobavitelja;
 - dodajte preizkuse za ustvarjanje, urejanje, brisanje, zasebnost in dovoljenja; in
 - zabeležite prilagoditev za naslednjo nadgradnjo.

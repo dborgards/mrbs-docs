@@ -1,12 +1,12 @@
 # Često postavljana pitanja
 
-Ovaj FAQ sažima pitanja koja se ponavljaju u otvorenim i zatvorenim zahtevima za podršku za MRBS. Odgovori su provereni za MRBS 1.14.0; zastarelo rešenje nije uključeno samo zato što se nekada pojavilo u zahtevu.
+Ovaj FAQ sažima pitanja koja se ponavljaju u otvorenim i zatvorenim zahtevima za podršku za MRBS. Odgovori su provereni za MRBS 1.14.2; zastarelo rešenje nije uključeno samo zato što se nekada pojavilo u zahtevu.
 
 ## Kako je odabran ovaj FAQ
 
 Pregled je obuhvatio zahteve koji nose najmanje jednu od ovih oznaka: `Help`, `Help from scratch`, `LDAP help need`, `Problems with room's capacity`, `support`, `spanish help`, `support request`, `help wanted` i `custom view help`.
 
-Dana 26. jula 2026. samo oznaka `support request` sadržala je 3.076 zahteva: 1.590 otvorenih i 1.486 zatvorenih. Mnogi su uvezeni istorijski slučajevi, jednokratna prilagođavanja, zahtevi za funkcije ili pitanja bez potvrđenog odgovora. U nastavku su uključena samo pitanja koja se ponavljaju sa odgovorom koji je još uvek koristan za 1.14.0. Veze ka zahtevima dokumentuju poreklo informacija, ali ne zamenjuju trenutnu referencu konfiguracije.
+Dana 26. jula 2026. samo oznaka `support request` sadržala je 3.076 zahteva: 1.590 otvorenih i 1.486 zatvorenih. Mnogi su uvezeni istorijski slučajevi, jednokratna prilagođavanja, zahtevi za funkcije ili pitanja bez potvrđenog odgovora. U nastavku su uključena samo pitanja koja se ponavljaju sa odgovorom koji je još uvek koristan za 1.14.2. Veze ka zahtevima dokumentuju poreklo informacija, ali ne zamenjuju trenutnu referencu konfiguracije.
 
 ## Instalacija i dijagnostika
 
@@ -150,7 +150,7 @@ Pogledajte [issue #3795](https://github.com/meeting-room-booking-system/mrbs-cod
 
 ### Može li MRBS da pošalje imejl osobi koja je rezervisala prostoriju pet minuta pre početka rezervacije?
 
-Ne. MRBS 1.14.0 može da [pošalje obaveštenje e-poštom](../admin-guide/email.md) pri kreiranju, izmeni ili brisanju rezervacije. Podešavanje `$mail_settings['booker']` određuje da li će osoba koja je napravila rezervaciju primiti obaveštenje, ali ne zakazuje podsetnik pre početka. Podešavanja `$reminders_enabled` i `$reminder_interval` određuju da li i koliko često korisnici mogu da podsete administratore na rezervacije koje čekaju odobrenje.
+Ne. MRBS 1.14.2 može da [pošalje obaveštenje e-poštom](../admin-guide/email.md) pri kreiranju, izmeni ili brisanju rezervacije. Podešavanje `$mail_settings['booker']` određuje da li će osoba koja je napravila rezervaciju primiti obaveštenje, ali ne zakazuje podsetnik pre početka. Podešavanja `$reminders_enabled` i `$reminder_interval` određuju da li i koliko često korisnici mogu da podsete administratore na rezervacije koje čekaju odobrenje.
 
 Za rezervacije sa određenim vremenom početka možete da podesite poseban cron zadatak koji svakog minuta proverava predstojeće rezervacije. Svaki termin u seriji obradite zasebno. Kada server e-pošte prihvati poruku, sačuvajte ID unosa i vreme početka odvojeno od polja `reminded`, koje MRBS koristi za odobravanje rezervacija.
 
@@ -176,7 +176,7 @@ Proverite, redom:
 
 Koristite IANA vremensku zonu kao što je `Europe/Berlin`. Opcija `$force_strftime` menja samo format datuma.
 
-[Rešavanje problema](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.0/web/systemdefaults.inc.php)
+[Rešavanje problema](../operations/troubleshooting.md) · [`web/systemdefaults.inc.php`](https://github.com/meeting-room-booking-system/mrbs-code/blob/v1.14.2/web/systemdefaults.inc.php)
 
 ### Kako da prilagodim ili prevedem stranicu pomoći i tekst interfejsa?
 
@@ -214,7 +214,7 @@ Kreirajte tabele svakog sajta sa skriptama šeme MRBS i dosledno primenite njiho
 
 Ne. Zahtevi kao što je umetanje dodatnog teksta sobe u određeni raspored kalendara, povezivanje inače nezavisnih rezervacija, dodavanje nivoa pristupa ili zamena arhitekture teme mogu zahtevati promene koda. Pre nego što primenite zakrpu iz problema sa podrškom:
 
-- proverite da li 1.14.0 već ima tačku podešavanja ili proširenja;
+- proverite da li 1.14.2 već ima tačku podešavanja ili proširenja;
 - zadržati promene izvan generisanih datoteka i datoteka dobavljača;
 - dodajte testove za kreiranje, uređivanje, brisanje, privatnost i dozvole; i
 - snimite prilagođavanje za sledeću nadogradnju.

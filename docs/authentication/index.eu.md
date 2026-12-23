@@ -12,11 +12,13 @@ $auth["session"] = "php";
 $auth["type"] = "db";
 ```
 
+[Cookie bidezko saioak](../admin-guide/config-file.md#session-cookie) (`$auth['session'] = 'cookie'`)
+
 ## Sarbide-mailak
 
 MRBSk saioa hasi ez duten bisitariak, autentifikatutako erabiltzaileak eta administratzaileak bereizten ditu. Autentifikazioak identitatea ezartzen du; konfigurazioak edo hautatutako metodoak sarbide-maila zehazten du.
 
-## Eskuragarri dauden metodoak 1.14.0
+## Eskuragarri dauden metodoak 1.14.2
 
 | Metodoa | Erabili noiz |
 | --- | --- |

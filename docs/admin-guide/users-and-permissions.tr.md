@@ -16,6 +16,8 @@ Varsayılan `db` kimlik doğrulama yöntemiyle, kullanıcılar ve erişim düzey
 
 Yöneticiler kullanıcılar oluşturabilir, erişim düzeylerini değiştirebilir, parolaları sıfırlayabilir ve korumalı profil alanlarını yönetebilir.
 
+Kullanıcı yöneticileri kendi erişim düzeylerinden daha yüksek düzeydeki hesapları düzenleyemez.
+
 [Veritabanı kimlik doğrulaması](../authentication/database.md) ·
 `$auth['db']['unique_email']`
 
@@ -31,7 +33,7 @@ Bölge ve oda kişileri bildirim alabilir ve politikaya bağlı olarak kaynaklar
 
 ## Yetenekleri kısıtla
 
-MRBS 1.14.0, kısıtlamaya yönelik ayarları içerir:
+MRBS 1.14.2, kısıtlamaya yönelik ayarları içerir:
 
 - kamu erişimi;
 - kimler rezervasyon oluşturabilir;

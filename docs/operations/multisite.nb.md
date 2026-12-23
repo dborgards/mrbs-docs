@@ -20,6 +20,8 @@ Nettsteder velges ved hjelp av søkestrengen:
 https://rooms.example.org/?site=example
 ```
 
+Oppgi ett mappenavn i `site`. MRBS svarer med HTTP 403 ved `.`, `..` eller navn med `/`, `\` eller en nullbyte.
+
 ## Isolasjonsmodell
 
 Hvert nettsted bør minimum bruke sitt eget tabellprefiks:
@@ -43,7 +45,7 @@ Nettstedkonfigurasjon kan også overstyre tema, autentisering, e-post og andre i
 - Bekreft kioskmodus og offentlige rapporter i hver nettstedskontekst.
 - Dokumenttabellprefikser for å unngå utilsiktet vedlikehold på tvers av nettsteder.
 
-WordPress multisite-autentisering støttes ikke av MRBS 1.14.0-integrasjonen.
+WordPress multisite-autentisering støttes ikke av MRBS 1.14.2-integrasjonen.
 
 [Tilbakestill passord](../authentication/database.md) · `$url_base` →
 `reset_password.php?…&site=example`

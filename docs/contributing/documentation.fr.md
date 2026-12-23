@@ -52,6 +52,6 @@ code, réglages, avertissements et liens, avec une terminologie naturelle.
 
 ## Périmètre
 
-Cette documentation vise MRBS 1.14.0. Un changement décrivant une version
+Cette documentation vise MRBS 1.14.2. Un changement décrivant une version
 ultérieure doit mettre à jour le périmètre visible ou appartenir à sa
 documentation dédiée.
